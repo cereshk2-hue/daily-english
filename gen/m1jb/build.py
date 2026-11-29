@@ -141,6 +141,16 @@ for n in range(1, 26):
 t6 = {'id': 'm1jb-6b', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 6과 시험에 꼭 나오는 문제 (01) 25문항', 'short': '족보 6과 꼭나오는', 'school': '중산중 1학년', 'minutes': 45,
       'note': '문제는 종이 족보(6.Good for the Earth, Good for Us 시험에 꼭 나오는 문제(01) · 교육지대)로 풀고, 여기엔 답만 입력해요. 서술형 4·9·17·18·25번은 영어로 직접 써요.', 'items': it6}
 tests.insert([t['id'] for t in tests].index('m1jb-6a') + 1, t6)
+# 11/29 족보 6과 최다오답 공략(01) 20문항 — 친절한 해설 (ex6c.py)
+from ex6c import KEY as K7, TYP as T7, EX as E7, DOT as D7
+it7 = []
+for n in range(1, 21):
+    core, notes, point = E7[n]; a = K7[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
+    lab = ['· '] * 5 if n in D7 else [c + ' ' for c in C]
+    it7.append({'n': n, 'src': T7[n], 'stem': '%d번%s' % (n, ' (모두 고르기 · %d개)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
+tests.insert([t['id'] for t in tests].index('m1jb-6b') + 1, {'id': 'm1jb-6c', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 6과 최다오답 공략 (01) 20문항', 'short': '족보 6과 최다오답', 'school': '중산중 1학년', 'minutes': 40,
+    'note': '문제는 종이 족보(6.Good for the Earth, Good for Us(01) 최다오답 공략 · 교육지대)로 풀고, 여기엔 답만 입력해요.', 'items': it7})
 src = open(path, encoding='utf-8').read()
 ids = [t['id'] for t in tests]
 _old = re.search(r'/\* M1JB-TESTS.*?/\* /M1JB-TESTS \*/\n?', src, flags=re.S)   # 11/28: 제자리에서 바꿈(실전기출 탭 순서 유지)
