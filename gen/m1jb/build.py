@@ -124,10 +124,27 @@ for S in SETS:
         items.append({'n': n, 'src': typ, 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
                       'ex': exs, 'ctx': '', 'pts': 100 // len(S['key']), 'words': [], 'kos': []})
     tests.append({'id': S['id'], 'kind': 'exam', 'retry': 1, 'title': S['title'], 'short': S['short'], 'school': '중산중 1학년', 'minutes': 40, 'note': '문제는 종이 족보(%s)로 풀고, 여기엔 답만 입력해요.' % S['src'], 'items': items})
+# 11/29 족보 6과 시험에 꼭 나오는 문제(01) — 서술형 5칸 포함, 친절한 해설 (ex6b.py)
+from ex6b import KEY as K6, TYP as T6, W as W6, EX as E6
+it6 = []
+for n in range(1, 26):
+    core, notes, point = E6[n]
+    if n in W6:
+        it6.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': T6[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': 4, 'ctx': '', 'blanks': W6[n]['blanks'], 'model': W6[n]['model'],
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
+        continue
+    a = K6[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
+    mark = ''.join(C[x] for x in A) if multi else C[A]
+    lab = ['· '] * 5 if n in (10, 12, 13, 21, 23, 24) else [c + ' ' for c in C]
+    it6.append({'n': n, 'src': T6[n], 'stem': '%d번%s' % (n, ' (2개 고르기)' if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 4, 'words': [], 'kos': []})
+t6 = {'id': 'm1jb-6b', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 6과 시험에 꼭 나오는 문제 (01) 25문항', 'short': '족보 6과 꼭나오는', 'school': '중산중 1학년', 'minutes': 45,
+      'note': '문제는 종이 족보(6.Good for the Earth, Good for Us 시험에 꼭 나오는 문제(01) · 교육지대)로 풀고, 여기엔 답만 입력해요. 서술형 4·9·17·18·25번은 영어로 직접 써요.', 'items': it6}
+tests.insert([t['id'] for t in tests].index('m1jb-6a') + 1, t6)
 src = open(path, encoding='utf-8').read()
 ids = [t['id'] for t in tests]
 _old = re.search(r'/\* M1JB-TESTS.*?/\* /M1JB-TESTS \*/\n?', src, flags=re.S)   # 11/28: 제자리에서 바꿈(실전기출 탭 순서 유지)
 _pre, _post = (src[:_old.start()], src[_old.end():]) if _old else (src.rstrip('\n') + '\n', '')
 src = _pre.rstrip('\n') + '\n/* M1JB-TESTS: 족보 OMR 답만 입력 (gen/m1jb/build.py 로 만듦 · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return %s.indexOf(t.id) < 0; }).concat(%s);\n/* /M1JB-TESTS */\n' % (json.dumps(ids), json.dumps(tests, ensure_ascii=False)) + _post
 open(path, 'w', encoding='utf-8').write(src)
-print([(t['id'], len(t['items']), ''.join(C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
+print([(t['id'], len(t['items']), ''.join('W' if 'ans' not in i else C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
