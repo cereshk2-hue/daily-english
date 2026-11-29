@@ -5,6 +5,7 @@
 /* 11/19: 5·6·7과 본문 문장 순서(2문장 조각 · 3덩이) DAY od5·od6·od7 맨 끝 (generators/gen_m1dorder.py) */
 /* 11/27: 대화문 꿰뚫기 DAY (gen/m1dlg/gen.py, 과별 l5·l6·l7.py) 맨 끝 */
 /* 11/28: 5과 본문 오류 고치기 DAY fx5 (gen/m1err/gen5.py, step type fixs) */
+/* 11/29: 6과 본문 오류 고치기 DAY fx6 (gen/m1err/gen6.py, step type fixs) */
 window.PKG = {
   id: 'm1-donga-yoon-L6',
   school: '중1 동아(윤정미)',
@@ -1302,6 +1303,33 @@ window.PKG = {
       { no: '23', s: 'Oh, he had blue eyes.', a: null, ex: '맞는 문장 ○' },
       { no: '24', s: 'Now, looks at the information about the suspects.', a: ['Now, look at the information about the suspects.'], ex: '명령문 → 동사원형 look' },
       { no: '25', s: 'Who the cake threw at the Monalisa?', a: ['Who threw the cake at the Monalisa?'], ex: '의문사 Who가 주어 → Who + 동사 + 목적어' }
+    ] }
+  ] },
+  { id: 'fx6', name: 'DAY 26', range: '6과 본문 오류 고치기 (Reading 연습 문제 2)', story: '23문장 · 틀린 부분을 모두 고쳐 쓰기 · 틀린 문장만 3번 더', passage: [['#', '6과 본문 · 오류 고치기 — 바른 본문은 다 풀고 나면 해설에 나와요', '']], steps: [
+    { type: 'fixs', title: '6과 본문 오류 고치기', guide: '각 문장에서 어법이나 어휘의 쓰임이 틀린 부분을 모두 찾아 바르게 고쳐 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'Every day, we produce lots for waste, and the Earth is getting sick and sick.', a: ['Every day, we produce lots of waste, and the Earth is getting sicker and sicker.'], ex: 'lots of(많은) / 비교급 and 비교급 = 점점 더 ~한 → sicker and sicker' },
+      { no: '02', s: 'Do you want save the Earth?', a: ['Do you want to save the Earth?'], ex: 'want + to부정사 → want to save' },
+      { no: '03', s: 'Then, to join the zero-waste challenge, and share your stories.', a: ['Then, join the zero-waste challenge, and share your stories.'], ex: '명령문은 동사원형으로 시작 → join (and share와 나란히)' },
+      { no: '04', s: 'Olivia: My birthday is last Saturday, and my family and I eat out.', a: ['Olivia: My birthday was last Saturday, and my family and I ate out.', 'My birthday was last Saturday, and my family and I ate out.'], ex: 'last Saturday(지난 일) → 과거 was, ate out(eat - ate)' },
+      { no: '05', s: 'There was lots of leftovers, but we brought it home.', a: ['There were lots of leftovers, but we brought them home.'], ex: 'leftovers(복수) → There were, 그것들 → them' },
+      { no: '06', s: 'The next day, I made a nice lunch out them.', a: ['The next day, I made a nice lunch out of them.'], ex: 'out of = ~로(재료) — of 빠짐' },
+      { no: '07', s: 'FYI, you can found great cooking ideas for leftovers in the Internet.', a: ['FYI, you can find great cooking ideas for leftovers on the Internet.'], ex: 'can + 동사원형 find / 인터넷에서 = on the Internet' },
+      { no: '08', s: 'Domingo: My dog teared my bag.', a: ['Domingo: My dog tore my bag.', 'My dog tore my bag.'], ex: 'tear - tore - torn (불규칙)' },
+      { no: '09', s: 'I wanted buying a new one, but I thinked again.', a: ['I wanted to buy a new one, but I thought again.'], ex: 'want + to부정사 / think - thought (불규칙)' },
+      { no: '10', s: 'I learned that reuse is important of zero-waste living.', a: ['I learned that reusing is important for zero-waste living.'], ex: '주어 자리 → 동명사 reusing / ~에 중요한 = important for' },
+      { no: '11', s: 'But, I decided fixing it and reusing it.', a: ['So, I decided to fix it and reuse it.'], ex: '앞 문장의 결과 → So(그래서) / decide + to부정사 → to fix ~ and (to) reuse' },
+      { no: '12', s: 'I\'m not very good at sew, and I don\'t think that the bag looks perfectly.', a: ['I\'m not very good at sewing, and I don\'t think that the bag looks perfect.', 'I\'m not very good at sewing, and I do not think that the bag looks perfect.', 'I am not very good at sewing, and I don\'t think that the bag looks perfect.', 'I am not very good at sewing, and I do not think that the bag looks perfect.', 'I\'m not very good at sewing, and I don\'t think the bag looks perfect.', 'I\'m not very good at sewing, and I do not think the bag looks perfect.', 'I am not very good at sewing, and I don\'t think the bag looks perfect.', 'I am not very good at sewing, and I do not think the bag looks perfect.'], ex: '전치사 at 뒤 → 동명사 sewing / look + 형용사 → looks perfect' },
+      { no: '13', s: 'I guess when it\'s all right.', a: ['I guess it\'s all right.', 'I guess it is all right.', 'I guess that it\'s all right.', 'I guess that it is all right.'], ex: 'guess 뒤 목적어절 → (that) it\'s all right. when(~할 때)은 뜻이 안 맞음' },
+      { no: '14', s: 'Emma: I use often food delivery services, but today I wasn\'t.', a: ['Emma: I often use food delivery services, but today I didn\'t.', 'I often use food delivery services, but today I didn\'t.', 'Emma: I often use food delivery services, but today I did not.', 'I often use food delivery services, but today I did not.'], ex: '빈도부사 often은 일반동사 앞 / 앞 동사가 일반동사 use → didn\'t (use ~ 생략)' },
+      { no: '15', s: 'Instead, I walked to my favorite restaurant with a reusable container and pick up the food.', a: ['Instead, I walked to my favorite restaurant with a reusable container and picked up the food.'], ex: 'walked와 나란히 과거 → picked up' },
+      { no: '16', s: 'I heard if plastic goes never away completely.', a: ['I heard that plastic never goes away completely.', 'I heard plastic never goes away completely.'], ex: 'heard 뒤 \'~라고\' → 접속사 that / 빈도부사 never는 일반동사 앞 → never goes away' },
+      { no: '17', s: 'I didn\'t use some single-use plastic today.', a: ['I didn\'t use any single-use plastic today.', 'I did not use any single-use plastic today.'], ex: '부정문에서는 some 대신 any' },
+      { no: '18', s: 'I felt well!', a: ['I felt good!'], ex: 'feel + 형용사 → felt good (well은 \'잘\'이라는 부사)' },
+      { no: '19', s: 'Minsu: Yesterday, I took some plastic and glass bottles from a recycling machine near my house.', a: ['Minsu: Yesterday, I took some plastic and glass bottles to a recycling machine near my house.', 'Yesterday, I took some plastic and glass bottles to a recycling machine near my house.'], ex: '병을 기계\'로\' 가져갔다 → take A to B (from은 \'~에서\')' },
+      { no: '20', s: 'I put it into the machine one by one, and I got some points on return.', a: ['I put them into the machine one by one, and I got some points in return.'], ex: '병들(복수) → them / 그 대가로 = in return' },
+      { no: '21', s: 'What I can do with those points?', a: ['What can I do with those points?'], ex: '의문문 어순: 의문사 + 조동사 + 주어 + 동사원형' },
+      { no: '22', s: 'Well, I can used them like money.', a: ['Well, I can use them like money.'], ex: 'can + 동사원형 use' },
+      { no: '23', s: 'Don\'t you think that cool?', a: ['Don\'t you think that\'s cool?', 'Do you not think that\'s cool?', 'Don\'t you think that is cool?', 'Do you not think that is cool?'], ex: 'that 뒤에 동사가 없음 → that\'s(that is) cool' }
     ] }
   ] }
   ]
