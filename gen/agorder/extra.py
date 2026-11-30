@@ -1,0 +1,350 @@
+# 11/30 안곡고2 '영어Ⅱ 2학기 2차 지필 추가지문 프린트' 6지문 완벽 대비 → h2-mock-2609-angok 맨 끝 DAY ax1~ax6 (지문 하나 = DAY 하나)
+# 원본: work_src/agx/extra.pdf (그림 PDF → 눈으로 옮김, 'satenthusiastic' → 'sat enthusiastic'). 선생님: 문법 문제 제외 → 어법 단계 없음
+# 단계: 어휘 · 어휘선택(문맥) · T/F · 내용(원본 유형·요지/주제·제목·불일치) · 빈칸 · 요약문 · 삽입 · 무관 · 순서 · 스크램블. 모든 문장 원문 대조 assert
+import sys, json, re, subprocess
+sys.path.insert(0, '/home/claude/srcrepo/generators')
+from gencommon import write
+path = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/proj/data/h2-mock-2609-angok.js'
+C5 = '①②③④⑤'
+def P(*xs): return '<div class="wbox en">' + ''.join('<p>%s</p>' % x for x in xs) + '</div>'
+X = []
+# ───────── 1. 고2 9월 22 (요지) ─────────
+X.append(dict(id='ax1', lab='추가지문 1 · 고2 9월 22번 (요지)', title='Eat Your Sandwich, Then Text', S=[
+ ("When we are 'always on' we are constantly ingesting content — reading alerts and texts, liking, checking emails, downloading, uploading, upgrading, updating, deleting, submitting responses, and posting.", "우리가 '항상 접속해' 있을 때 우리는 끊임없이 콘텐츠를 섭취한다 — 알림과 문자 읽기, '좋아요' 누르기, 이메일 확인, 다운로드, 업로드, 업그레이드, 업데이트, 삭제, 답변 제출, 게시물 올리기."),
+ ("If we do it while we are eating, our multi-tasking is overloading us.", "먹는 동안 그것을 하면 우리의 멀티태스킹은 우리에게 과부하를 준다."),
+ ("As our will attempts to digest the virtual content its forces are diverted from the physical content, our food.", "우리의 의지가 가상의 콘텐츠를 소화하려 할 때, 그 힘은 실제 콘텐츠인 음식으로부터 딴 데로 돌려진다."),
+ ("It's easy to eat a sandwich in a minute while talking on the phone.", "전화 통화를 하면서 1분 만에 샌드위치를 먹는 것은 쉽다."),
+ ("Some people are skilled at doing both at the same time.", "어떤 사람들은 두 가지를 동시에 하는 데 능숙하다."),
+ ("Others write a half-hearted, shorthand text while they hurriedly eat their sandwich at the same time.", "다른 사람들은 서둘러 샌드위치를 먹으면서 동시에 성의 없는 축약 문자를 쓴다."),
+ ("The result can be a misunderstood text with the need for further clarifying texts and the beginnings of nervous indigestion.", "그 결과는 오해를 사는 문자, 그것을 해명하는 문자를 더 보내야 할 필요, 그리고 신경성 소화불량의 시작일 수 있다."),
+ ("Eat your sandwich. Taste it. Let it go down. Then text.", "샌드위치를 먹어라. 맛을 느껴라. 삼켜라. 그다음에 문자를 보내라.")],
+ VOC=[("always on", "항상 접속해 있는"), ("ingest", "섭취하다"), ("content", "콘텐츠, 내용물"), ("alert", "알림"), ("submit", "제출하다"), ("overload", "과부하를 주다"), ("will", "의지"),
+      ("attempt to", "~하려고 시도하다"), ("digest", "소화하다"), ("virtual", "가상의"), ("physical", "실제의, 물리적인"), ("divert A from B", "A를 B에서 딴 데로 돌리다"),
+      ("be skilled at", "~에 능숙하다"), ("half-hearted", "성의 없는"), ("shorthand", "축약된, 약칭의"), ("hurriedly", "서둘러"), ("misunderstood", "오해받는"),
+      ("clarify", "명확히 하다, 해명하다"), ("nervous indigestion", "신경성 소화불량"), ("let it go down", "(음식을) 삼키다")],
+ PICK=[("When we are 'always on' we are {constantly|rarely} ingesting content", "항상 접속해 있으면 → '끊임없이(constantly)' 섭취"),
+       ("If we do it while we are eating, our multi-tasking is {overloading|relaxing} us.", "먹으면서 온라인 활동 → 과부하(overloading). 뒤에 소화불량 이야기"),
+       ("As our will attempts to digest the virtual content its forces are {diverted|gathered} from the physical content, our food.", "가상 콘텐츠에 힘을 쓰면 음식에서는 '딴 데로 돌려짐(diverted)'"),
+       ("Some people are {skilled|poor} at doing both at the same time.", "뒤 문장 Others(다른 사람들은 대충 문자) ↔ 어떤 사람들은 '능숙(skilled)'"),
+       ("Others write a {half-hearted|careful}, shorthand text while they hurriedly eat their sandwich at the same time.", "서둘러 먹으면서 쓰는 문자 → 성의 없는(half-hearted)"),
+       ("The result can be a {misunderstood|clear} text with the need for further clarifying texts", "해명 문자(clarifying texts)가 더 필요 → 오해받는(misunderstood) 문자"),
+       ("and the beginnings of nervous {indigestion|appetite}.", "먹으면서 신경 쓰면 → 소화불량(indigestion)")],
+ TF=[("Being 'always on' means we are constantly taking in content.", True, "'항상 접속'은 끊임없이 콘텐츠를 받아들이는 것이다.", "we are constantly ingesting content", "ingest = take in(섭취하다)"),
+     ("Multi-tasking while eating helps us digest food better.", False, "먹으면서 멀티태스킹을 하면 소화가 더 잘된다.", "our multi-tasking is overloading us", "과부하를 준다 → 소화를 돕는다는 반대"),
+     ("When we focus on virtual content, less of our energy goes to our food.", True, "가상 콘텐츠에 집중하면 음식에 가는 에너지가 줄어든다.", "its forces are diverted from the physical content, our food", "힘이 음식에서 딴 데로 돌려짐"),
+     ("Nobody can eat a sandwich while talking on the phone.", False, "아무도 통화하면서 샌드위치를 먹을 수 없다.", "It's easy to eat a sandwich in a minute while talking on the phone.", "쉽다(easy)고 함"),
+     ("Some people write careless texts while eating quickly.", True, "어떤 사람들은 빨리 먹으면서 성의 없는 문자를 쓴다.", "Others write a half-hearted, shorthand text while they hurriedly eat their sandwich", "half-hearted = careless"),
+     ("A hurried text may need more texts to explain it.", True, "서둘러 쓴 문자는 설명하는 문자가 더 필요할 수 있다.", "the need for further clarifying texts", "further clarifying texts = 더 해명하는 문자"),
+     ("The writer suggests texting first and eating later.", False, "글쓴이는 먼저 문자하고 나중에 먹으라고 한다.", "Eat your sandwich. Taste it. Let it go down. Then text.", "먼저 먹고 그다음(Then) 문자"),
+     ("Eating while texting can cause stomach problems.", True, "문자하면서 먹으면 위장 문제가 생길 수 있다.", "the beginnings of nervous indigestion", "indigestion = 소화불량")],
+ MC=[("다음 글의 요지로 가장 적절한 것은?", ["식사할 때는 온라인 활동을 멈추고 먹는 일에 집중해야 한다.", "규칙적인 식사는 건강한 식습관의 기본이다.", "문자를 보낼 때는 축약어를 쓰지 않아야 한다.", "멀티태스킹 능력은 연습으로 기를 수 있다.", "온라인 소통은 식사 중 스트레스를 줄여 준다."],
+      "마지막 명령문 Eat your sandwich. Taste it. ~ Then text. = 먹는 데 집중하고 문자는 나중에", None),
+     ("글의 제목으로 가장 적절한 것은?", ["Eat First, Text Later", "The Joy of Always Being Online", "How to Write Short, Clear Texts", "Multitasking Makes Us Efficient", "Sandwiches: The Perfect Fast Food"],
+      "먹으면서 온라인 활동 → 과부하·오해·소화불량 → 먼저 먹고 나중에 문자", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["Everyone is good at eating and texting at the same time.", "Being always on means taking in content all the time.", "Our energy is pulled away from food by virtual content.", "A hurried text can be misunderstood.", "The writer advises tasting your food."],
+      "Some people are skilled ~ / Others write a half-hearted ~ → 모두가 잘하는 건 아님",
+      [["모두가 먹으면서 문자를 잘한다.", "Some people are skilled at doing both", "불일치 → 어떤 사람들만, 다른 사람들은 대충"], ["항상 접속 = 늘 콘텐츠를 받아들임", "constantly ingesting content", "일치"],
+       ["가상 콘텐츠가 음식에서 힘을 빼앗음", "its forces are diverted from the physical content", "일치"], ["서둘러 쓴 문자는 오해받을 수 있다", "a misunderstood text", "일치"], ["음식 맛을 느끼라고 함", "Taste it.", "일치"]]),
+     ("밑줄 친 <u>its forces are diverted from the physical content, our food</u>가 의미하는 것은?", ["온라인 활동에 신경을 쓰느라 음식에 집중하지 못한다.", "음식을 먹을수록 온라인 활동에 더 집중하게 된다.", "가상 콘텐츠가 음식 맛을 더 좋게 만든다.", "음식 사진을 온라인에 올리는 데 힘을 쓴다.", "실제 음식보다 가상 음식이 더 건강하다."],
+      "will(의지)의 힘이 virtual content(온라인) 쪽으로 가서 physical content(음식)에서 멀어짐", None)],
+ BL=[("If we do it while we are eating, our multi-tasking is ____.", ["overloading us", "saving our time", "improving our taste", "helping our digestion"], "뒤에 오해·소화불량 → 과부하"),
+     ("As our will attempts to digest the virtual content its forces are ____, our food.", ["diverted from the physical content", "focused on the physical content", "added to the physical content", "protected by the physical content"], "가상 콘텐츠 쪽으로 → 실제 음식에서는 멀어짐"),
+     ("The result can be a misunderstood text with the need for ____ and the beginnings of nervous indigestion.", ["further clarifying texts", "fewer phone calls", "a bigger sandwich", "a faster internet"], "오해받는 문자 → 해명하는 문자가 더 필요")],
+ SUM=("Being 'always on' while eating (A) ______ our attention away from food, which can cause poor texts and indigestion, so we should (B) ______ our food before texting.",
+      ["pulls – enjoy", "brings – skip", "pulls – skip", "brings – enjoy", "keeps – share"], "(A) 음식에서 주의를 '빼앗음' pulls away (B) 먼저 음식을 '즐기고(Taste it)' 나중에 문자"),
+ INS=[(3, 4, "Some people → 뒤 문장 Others(다른 사람들)와 짝 / both = 먹기 + 통화"), (3, 6, "The result → 앞 문장 서둘러 먹으면서 대충 쓴 문자의 결과")],
+ ODD=[([1, 2, 3], "Sandwiches were named after an English nobleman who loved to play cards.", 2, "먹으면서 온라인 활동의 문제 ↔ 샌드위치 이름의 유래는 관계없음"),
+      ([4, 5, 6], "Fast food restaurants are becoming more popular among teenagers.", 1, "동시에 문자하며 먹는 이야기 ↔ 패스트푸드 인기는 관계없음")]))
+# ───────── 2. 고3 6월 36 (순서, 작년) ─────────
+X.append(dict(id='ax2', lab='추가지문 2 · 작년 고3 6월 36번 (순서)', title='We Have Engineered Activity Out of Our Lives', S=[
+ ("If we take an evolutionary look at our beginnings, we see a life in which high levels of physical activity were required for survival.", "우리의 기원을 진화론적으로 살펴보면, 생존을 위해 높은 수준의 신체 활동이 필요했던 삶을 보게 된다."),
+ ("Even one century ago, most people needed to be physically active to work, to travel, and to take care of homes and families.", "불과 100년 전만 해도 대부분의 사람들은 일하고, 이동하고, 집과 가족을 돌보기 위해 신체적으로 활동적이어야 했다."),
+ ("Our modern world has engineered such activity out of our lives.", "우리의 현대 세계는 그러한 활동을 우리 삶에서 사라지게 만들었다."),
+ ("There are fewer manual jobs, we do not need to travel on foot, we do not need to hunt and harvest for our food, and many domestic chores have been mechanized.", "육체노동 일자리는 더 적어졌고, 걸어서 이동할 필요도, 식량을 위해 사냥하고 수확할 필요도 없으며, 많은 집안일은 기계화되었다."),
+ ("While these changes have created many benefits for our longevity and quality of life, they have also created many problems.", "이러한 변화들은 우리의 수명과 삶의 질에 많은 이점을 주었지만, 많은 문제도 만들어 냈다."),
+ ("Lack of sufficient physical activity has now been linked to at least 17 unhealthy conditions, almost all of which are chronic diseases or considered risk factors for chronic diseases.", "충분한 신체 활동의 부족은 이제 적어도 17가지 건강하지 않은 상태와 관련된 것으로 밝혀졌는데, 그 거의 모두가 만성 질환이거나 만성 질환의 위험 요인으로 여겨진다."),
+ ("Adrianne Hardman has summarized this serious situation for public health: \"Physical inactivity is a waste of human potential for health and well-being.\"", "Adrianne Hardman은 공중 보건의 이 심각한 상황을 이렇게 요약했다: \"신체 활동 부족은 건강과 웰빙을 위한 인간 잠재력의 낭비이다.\"")],
+ VOC=[("take an evolutionary look at", "~을 진화론적으로 살펴보다"), ("be required for survival", "생존에 필요하다"), ("physically active", "신체적으로 활동적인"), ("engineer A out of B", "A를 B에서 사라지게 만들다"),
+      ("manual job", "육체노동 일자리"), ("on foot", "걸어서"), ("harvest", "수확하다"), ("domestic chores", "집안일"), ("mechanize", "기계화하다"), ("longevity", "장수, 수명"),
+      ("quality of life", "삶의 질"), ("sufficient", "충분한"), ("be linked to", "~과 관련되다"), ("chronic disease", "만성 질환"), ("risk factor", "위험 요인"),
+      ("summarize", "요약하다"), ("public health", "공중 보건"), ("physical inactivity", "신체 활동 부족"), ("human potential", "인간의 잠재력"), ("well-being", "웰빙, 행복")],
+ PICK=[("we see a life in which high levels of physical activity were {required|forbidden} for survival.", "옛날 생존 = 많이 움직여야 했음 → required"),
+       ("Even one century ago, most people needed to be physically {active|inactive} to work, to travel, and to take care of homes and families.", "일하고 이동하려면 → 활동적(active)"),
+       ("There are {fewer|more} manual jobs, we do not need to travel on foot", "현대는 활동이 사라짐 → 육체노동 일자리가 '적어짐(fewer)'"),
+       ("and many domestic chores have been {mechanized|increased}.", "집안일을 기계가 → 기계화(mechanized)"),
+       ("While these changes have created many benefits for our longevity and quality of life, they have also created many {problems|benefits}.", "While(~이지만) 이점 ↔ 문제(problems)"),
+       ("{Lack|Excess} of sufficient physical activity has now been linked to at least 17 unhealthy conditions", "건강하지 않은 상태와 관련 → 신체 활동 '부족(Lack)'"),
+       ("Adrianne Hardman has summarized this {serious|positive} situation for public health", "17가지 만성 질환 → 심각한(serious) 상황"),
+       ("Physical inactivity is a {waste|source} of human potential for health and well-being.", "신체 활동 부족 → 잠재력의 '낭비(waste)'")],
+ TF=[("In the distant past, people needed lots of physical activity to survive.", True, "먼 옛날 사람들은 생존하려면 많은 신체 활동이 필요했다.", "high levels of physical activity were required for survival", "그대로"),
+     ("A hundred years ago, most people could live without being active.", False, "100년 전 대부분의 사람들은 활동하지 않고도 살 수 있었다.", "most people needed to be physically active", "활동적이어야 했다"),
+     ("Today, many household tasks are done by machines.", True, "오늘날 많은 집안일은 기계가 한다.", "many domestic chores have been mechanized", "domestic chores = household tasks"),
+     ("Modern changes have brought only problems.", False, "현대의 변화는 문제만 가져왔다.", "these changes have created many benefits", "이점도 많음"),
+     ("Lack of physical activity is linked to at least 17 unhealthy conditions.", True, "신체 활동 부족은 적어도 17가지 건강하지 않은 상태와 관련 있다.", "linked to at least 17 unhealthy conditions", "그대로"),
+     ("Most of those conditions have nothing to do with chronic diseases.", False, "그 상태들 대부분은 만성 질환과 관계없다.", "almost all of which are chronic diseases", "거의 모두가 만성 질환"),
+     ("Hardman thinks physical inactivity wastes human potential.", True, "Hardman은 신체 활동 부족이 인간 잠재력을 낭비한다고 생각한다.", "Physical inactivity is a waste of human potential", "그대로"),
+     ("We still need to hunt and harvest for our food today.", False, "우리는 오늘날에도 식량을 위해 사냥하고 수확해야 한다.", "we do not need to hunt and harvest for our food", "필요 없다")],
+ MC=[("주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?" + P("If we take an evolutionary look at our beginnings, we see a life in which high levels of physical activity were required for survival.", "―――――――――――――――",
+       "(A) There are fewer manual jobs, we do not need to travel on foot, we do not need to hunt and harvest for our food, and many domestic chores have been mechanized. While these changes have created many benefits for our longevity and quality of life, they have also created many problems.",
+       "(B) Lack of sufficient physical activity has now been linked to at least 17 unhealthy conditions, almost all of which are chronic diseases or considered risk factors for chronic diseases. Adrianne Hardman has summarized this serious situation for public health: \"Physical inactivity is a waste of human potential for health and well-being.\"",
+       "(C) Even one century ago, most people needed to be physically active to work, to travel, and to take care of homes and families. Our modern world has engineered such activity out of our lives."),
+      ["(C) – (A) – (B)", "(A) – (C) – (B)", "(B) – (A) – (C)", "(B) – (C) – (A)", "(C) – (B) – (A)"],
+      "(C) 100년 전에도 활동적 → 현대는 such activity를 없앰 → (A) 구체적 변화(these changes) → 이점과 함께 problems → (B) 그 문제 = 활동 부족과 만성 질환", None),
+     ("글의 주제로 가장 적절한 것은?", ["현대 생활에서 줄어든 신체 활동과 그로 인한 건강 문제", "기계화가 가져온 경제적 이익", "만성 질환을 치료하는 새로운 방법", "고대인의 사냥과 수확 기술", "가사 노동을 줄이는 방법"],
+      "현대 세계가 활동을 없앰 → 활동 부족 → 만성 질환 = 공중 보건의 심각한 상황", None),
+     ("글의 제목으로 가장 적절한 것은?", ["Modern Life Has Taken Away Our Movement", "The Benefits of Mechanized Chores", "How Our Ancestors Hunted", "Living Longer Without Exercise", "Why Manual Jobs Are Disappearing"],
+      "engineered such activity out of our lives = 움직임을 빼앗음", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["Modern changes have not improved our longevity at all.", "People once needed high levels of activity to survive.", "Many domestic chores are now done by machines.", "Physical inactivity is linked to chronic diseases.", "Hardman called physical inactivity a waste of potential."],
+      "these changes have created many benefits for our longevity → 수명에 도움",
+      [["현대의 변화는 수명을 전혀 늘리지 못했다", "many benefits for our longevity", "불일치 → 수명에 이점"], ["옛날엔 생존에 많은 활동이 필요", "were required for survival", "일치"],
+       ["집안일 기계화", "many domestic chores have been mechanized", "일치"], ["활동 부족과 만성 질환", "almost all of which are chronic diseases", "일치"], ["Hardman: 잠재력의 낭비", "a waste of human potential", "일치"]])],
+ BL=[("Our modern world has engineered such activity ____.", ["out of our lives", "into our daily work", "back into our homes", "for our survival"], "100년 전엔 활동적 ↔ 현대는 활동을 '삶에서 없앰'"),
+     ("While these changes have created many benefits for our longevity and quality of life, they have also created ____.", ["many problems", "more manual jobs", "longer journeys", "new hunting skills"], "While(~이지만) 이점 ↔ 문제"),
+     ("Lack of sufficient physical activity has now been linked to ____, almost all of which are chronic diseases or considered risk factors for chronic diseases.", ["at least 17 unhealthy conditions", "a better quality of life", "fewer domestic chores", "longer human lives"], "뒤에 chronic diseases → 건강하지 않은 상태")],
+ SUM=("Modern life has (A) ______ much of the physical activity people once needed, and this lack of activity (B) ______ many chronic diseases.",
+      ["removed – is linked to", "increased – prevents", "removed – prevents", "increased – is linked to", "required – cures"], "(A) engineered ~ out of = 없앰(removed) (B) linked to(관련)"),
+ INS=[(0, 2, "such activity → 앞 문장 physically active(일·이동·집안일 활동)\n뒤 문장 fewer manual jobs ~ = 활동이 사라진 구체적 모습"), (1, 4, "these changes → 앞 문장 육체노동 감소·기계화\nmany problems → 뒤 문장 활동 부족과 만성 질환"),
+      (1, 6, "this serious situation → 앞 문장 17가지 건강하지 않은 상태(만성 질환)")],
+ ODD=[([1, 2, 3], "Hunting was also an important part of many ancient religious ceremonies.", 2, "현대에 사라진 신체 활동 ↔ 고대 종교의식의 사냥은 관계없음")]))
+# ───────── 3. 고3 9월 22 (요지, 올해) ─────────
+X.append(dict(id='ax3', lab='추가지문 3 · 올해 고3 9월 22번 (요지)', title='Where You Sit Affects How You Learn', S=[
+ ("Studies show that people who sit in the front row learn and retain more than others in the audience, partially because those in the front row are more eager to learn, and they show more attention to the speaker in order to avoid being called on.", "연구들은 앞줄에 앉는 사람들이 청중 속 다른 사람들보다 더 많이 배우고 기억한다는 것을 보여 주는데, 부분적으로는 앞줄 사람들이 배우려는 의욕이 더 강하고, 지목당하지 않으려고 발표자에게 더 주의를 기울이기 때문이다."),
+ ("Those in the middle sections are the next most attentive and ask the most questions, as the middle section is considered a safe area, surrounded by others.", "중간 구역 사람들은 그다음으로 주의를 많이 기울이고 가장 많이 질문하는데, 중간 구역은 다른 사람들에게 둘러싸인 안전한 곳으로 여겨지기 때문이다."),
+ ("The side areas and back are the least responsive and attentive.", "옆쪽과 뒤쪽 구역은 반응과 주의가 가장 적다."),
+ ("In one experiment we conducted, we placed name cards on participants' seats so they could not take their usual positions.", "우리가 실시한 한 실험에서, 참가자들이 평소 자리에 앉지 못하도록 좌석에 이름표를 놓았다."),
+ ("We intentionally sat enthusiastic people to the sides and rear of the room, and well-known back-row hermits sat in the front.", "우리는 의도적으로 열정적인 사람들을 강의실 옆쪽과 뒤쪽에 앉혔고, 뒷줄을 좋아하는 것으로 잘 알려진 은둔자들은 앞쪽에 앉았다."),
+ ("We found that this strategy not only increased the participation and recall of the normally negative participants who sat up front, it also decreased the participation and recall of the usually positive participants who had been sent to the back.", "우리는 이 전략이 앞에 앉은 평소 소극적인 참가자들의 참여와 기억을 높였을 뿐 아니라, 뒤로 보내진 평소 적극적인 참가자들의 참여와 기억은 낮췄다는 것을 발견했다.")],
+ VOC=[("retain", "기억하다, 보유하다"), ("audience", "청중"), ("partially", "부분적으로"), ("be eager to", "~하려는 의욕이 강하다"), ("be called on", "지목되다"), ("attentive", "주의를 기울이는"),
+      ("section", "구역"), ("be considered", "~로 여겨지다"), ("surrounded by", "~에 둘러싸인"), ("responsive", "반응하는"), ("conduct", "실시하다"), ("participant", "참가자"),
+      ("usual position", "평소 자리"), ("intentionally", "의도적으로"), ("enthusiastic", "열정적인"), ("rear", "뒤쪽"), ("hermit", "은둔자"), ("strategy", "전략"),
+      ("participation", "참여"), ("recall", "기억(해 내기), 회상"), ("normally", "평소에, 보통"), ("negative", "소극적인, 부정적인"), ("positive", "적극적인, 긍정적인")],
+ PICK=[("Studies show that people who sit in the front row learn and {retain|forget} more than others in the audience", "더 많이 배우고 더 많이 '기억(retain)'"),
+       ("partially because those in the front row are more {eager|unwilling} to learn", "앞줄 → 배우려는 의욕이 강함(eager)"),
+       ("and they show more attention to the speaker in order to {avoid|enjoy} being called on.", "지목당하는 걸 '피하려고(avoid)' 집중"),
+       ("as the middle section is considered a {safe|dangerous} area, surrounded by others.", "둘러싸여 있어 → 안전한(safe) 곳 → 질문을 많이 함"),
+       ("The side areas and back are the {least|most} responsive and attentive.", "앞 → 중간 → 옆·뒤 순서로 줄어듦 → 가장 적은(least)"),
+       ("We {intentionally|accidentally} sat enthusiastic people to the sides and rear of the room", "이름표를 놓은 실험 → 의도적으로(intentionally)"),
+       ("this strategy not only {increased|decreased} the participation and recall of the normally negative participants who sat up front", "앞에 앉으면 → 높아짐(increased)"),
+       ("it also {decreased|increased} the participation and recall of the usually positive participants who had been sent to the back.", "뒤로 가면 → 낮아짐(decreased)")],
+ TF=[("People in the front row learn more than others.", True, "앞줄 사람들은 다른 사람들보다 더 많이 배운다.", "learn and retain more than others in the audience", "그대로"),
+     ("People in the front row pay less attention to avoid being called on.", False, "앞줄 사람들은 지목당하지 않으려고 덜 집중한다.", "they show more attention to the speaker in order to avoid being called on", "더(more) 집중"),
+     ("People in the middle sections ask the most questions.", True, "중간 구역 사람들이 가장 많이 질문한다.", "ask the most questions", "그대로"),
+     ("The back of the room is the most attentive area.", False, "강의실 뒤쪽이 가장 집중하는 곳이다.", "The side areas and back are the least responsive and attentive.", "가장 적게(least)"),
+     ("In the experiment, participants chose their own seats.", False, "실험에서 참가자들은 스스로 자리를 골랐다.", "we placed name cards on participants' seats so they could not take their usual positions", "이름표로 자리를 정함"),
+     ("Enthusiastic people were seated at the sides and back.", True, "열정적인 사람들은 옆쪽과 뒤쪽에 앉혀졌다.", "We intentionally sat enthusiastic people to the sides and rear of the room", "그대로"),
+     ("Back-row hermits participated more when they sat in the front.", True, "뒷줄 은둔자들은 앞에 앉았을 때 더 많이 참여했다.", "increased the participation and recall of the normally negative participants who sat up front", "높아짐"),
+     ("Positive participants did just as well when sent to the back.", False, "적극적인 참가자들은 뒤로 보내져도 똑같이 잘했다.", "decreased the participation and recall of the usually positive participants who had been sent to the back", "낮아짐")],
+ MC=[("다음 글의 요지로 가장 적절한 것은?", ["앉는 위치가 학습 참여와 배운 내용의 기억에 영향을 준다.", "개인의 성향에 맞춰 좌석을 배정해야 효율이 높다.", "적극적인 참여는 생산적인 토론에 꼭 필요하다.", "자유로운 질문은 강연 분위기를 결정한다.", "수업 집중도와 기억력은 성격으로 정해진다."],
+      "앞·중간·뒤에 따라 집중과 기억이 다르고, 자리를 바꾸자 참여와 기억도 바뀜 → 위치가 영향", None),
+     ("글의 제목으로 가장 적절한 것은?", ["Where You Sit Changes How You Learn", "Why Shy Students Sit in the Back", "How to Make Name Cards", "Asking Questions in Class", "The Best Speakers Never Call on People"],
+      "좌석 위치 → 참여·기억 변화", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["The middle section is the least attentive area.", "Front-row people want to avoid being called on.", "Name cards were put on the seats in the experiment.", "Back-row hermits were moved to the front.", "Positive people did worse after moving to the back."],
+      "중간은 '그다음으로(next most)' 집중 / 가장 적은 곳은 옆·뒤",
+      [["중간 구역이 가장 덜 집중한다", "the next most attentive", "불일치 → 두 번째로 집중, 가장 적은 곳은 옆·뒤"], ["앞줄은 지목을 피하려 함", "to avoid being called on", "일치"],
+       ["실험에서 이름표를 놓음", "we placed name cards on participants' seats", "일치"], ["은둔자를 앞으로", "back-row hermits sat in the front", "일치"], ["적극적인 사람은 뒤에서 더 못함", "decreased the participation and recall", "일치"]]),
+     ("글의 실험 결과로 알 수 있는 것은?", ["자리를 바꾸면 사람들의 참여 정도도 달라진다.", "열정적인 사람은 어디에 앉아도 똑같이 참여한다.", "소극적인 사람은 앞에 앉아도 변하지 않는다.", "이름표는 참여를 줄이는 효과만 있다.", "질문을 가장 많이 하는 곳은 앞줄이다."],
+      "앞으로 간 소극적인 사람 ↑, 뒤로 간 적극적인 사람 ↓ → 위치가 참여를 바꿈", None)],
+ BL=[("Those in the middle sections are the next most attentive and ask the most questions, as the middle section is considered ____, surrounded by others.", ["a safe area", "a noisy area", "the best area", "an empty area"], "둘러싸여 있으니 → 안전한 곳"),
+     ("In one experiment we conducted, we placed name cards on participants' seats so they could not ____.", ["take their usual positions", "see the speaker", "ask questions", "leave the room"], "이름표로 자리 지정 → 평소 자리에 못 앉음"),
+     ("We found that this strategy not only increased the participation and recall of the normally negative participants who sat up front, it also ____ of the usually positive participants who had been sent to the back.", ["decreased the participation and recall", "increased the enthusiasm", "improved the memory", "raised the questions"], "not only 높임 ↔ also 뒤로 간 사람은 낮춤")],
+ SUM=("Where people sit (A) ______ how much they participate and remember, and when their seats were moved, their usual patterns (B) ______.",
+      ["affects – changed", "ignores – changed", "affects – remained", "reflects – disappeared", "ignores – remained"], "(A) 위치가 참여·기억에 영향(affects) (B) 자리를 바꾸자 패턴이 바뀜(changed)"),
+ INS=[(0, 1, "the next most attentive → 앞 문장 front row(가장 집중) 다음"),
+      (0, 4, "We intentionally sat ~ → 앞 문장 name cards(자리 지정 방법)\n뒤 문장 this strategy = 이렇게 자리를 바꾼 것")],
+ ODD=[([2, 3, 4], "Many students prefer online classes because they can study at home.", 2, "강의실 좌석 실험 ↔ 온라인 수업 선호는 관계없음")]))
+# ───────── 4. 고3 9월 36 (순서, 올해) ─────────
+X.append(dict(id='ax4', lab='추가지문 4 · 올해 고3 9월 36번 (순서)', title='Mixed Signals: What Should Be Rewarded?', S=[
+ ("Our choices and actions send messages to others about our values.", "우리의 선택과 행동은 우리의 가치관에 대해 다른 사람들에게 메시지를 보낸다."),
+ ("Consider a manager who communicates to her employees in a call center that \"customer care is the most important thing for our company.\"", "콜센터 직원들에게 \"고객 관리가 우리 회사에서 가장 중요한 일이다\"라고 전달하는 관리자를 생각해 보라."),
+ ("That's a signal to others regarding values.", "그것은 가치관에 관해 다른 사람들에게 보내는 신호이다."),
+ ("Now, imagine that the manager sets the incentives such that employees are paid by the number of calls they answer.", "이제 그 관리자가 직원들이 응대한 전화 수에 따라 보수를 받도록 장려책을 정한다고 상상해 보라."),
+ ("This incentive sends a very different signal about what the manager is looking for: it's about being fast, which comes at the expense of quality of care.", "이 장려책은 관리자가 원하는 것에 대해 매우 다른 신호를 보낸다: 그것은 빨리 하는 것이고, 이는 고객 관리의 질을 희생시킨다."),
+ ("Such mixed signals leave the employees confused about the manager's values and expectations.", "그러한 엇갈린 신호는 직원들을 관리자의 가치관과 기대에 대해 혼란스럽게 만든다."),
+ ("This mixed signals problem is channeled into a simple question: what should be rewarded?", "이 엇갈린 신호 문제는 하나의 간단한 질문으로 모아진다: 무엇에 보상해야 하는가?"),
+ ("In many cases, performance is multidimensional, but compensation is only given to one aspect of performance, typically the one that is easiest to measure.", "많은 경우 성과는 여러 측면을 가지지만, 보상은 성과의 한 측면, 보통 가장 측정하기 쉬운 측면에만 주어진다."),
+ ("Simple \"one-aspect\" compensation sends a clear message to the workers: concentrate on what we're paying you for and ignore everything else.", "단순한 '한 측면' 보상은 직원들에게 분명한 메시지를 보낸다: 우리가 돈을 주는 일에 집중하고 나머지는 모두 무시하라.")],
+ VOC=[("value", "가치(관)"), ("communicate", "전달하다"), ("employee", "직원"), ("customer care", "고객 관리"), ("signal", "신호"), ("regarding", "~에 관하여"),
+      ("incentive", "장려책, 유인책"), ("such that", "~하도록, ~할 정도로"), ("at the expense of", "~을 희생하여"), ("quality of care", "관리(서비스)의 질"), ("mixed signals", "엇갈린 신호"),
+      ("confused", "혼란스러운"), ("expectation", "기대"), ("be channeled into", "~으로 모아지다"), ("reward", "보상하다"), ("performance", "성과"),
+      ("multidimensional", "여러 측면의, 다차원의"), ("compensation", "보상, 보수"), ("aspect", "측면"), ("typically", "보통, 일반적으로"), ("measure", "측정하다"),
+      ("concentrate on", "~에 집중하다"), ("ignore", "무시하다")],
+ PICK=[("Our choices and actions send messages to others about our {values|weaknesses}.", "글 전체 = 가치관(values)에 대한 신호"),
+       ("employees are paid by the {number|quality} of calls they answer.", "뒤 문장 it's about being fast → 전화 '수(number)'"),
+       ("it's about being {fast|careful}, which comes at the expense of quality of care.", "전화 수로 보수 → 빨리(fast) / 질을 희생"),
+       ("Such {mixed|clear} signals leave the employees confused", "말(고객 관리) ↔ 보상(전화 수) → 엇갈린(mixed)"),
+       ("Such mixed signals leave the employees {confused|satisfied} about the manager's values and expectations.", "엇갈린 신호 → 혼란(confused)"),
+       ("In many cases, performance is {multidimensional|simple}, but compensation is only given to one aspect of performance", "but 뒤 '한 측면에만' ↔ 성과는 여러 측면(multidimensional)"),
+       ("typically the one that is {easiest|hardest} to measure.", "보상은 보통 측정하기 '가장 쉬운(easiest)' 측면에"),
+       ("concentrate on what we're paying you for and {ignore|value} everything else.", "돈 주는 일에 집중, 나머지는 '무시(ignore)'")],
+ TF=[("The manager says customer care is the most important thing.", True, "관리자는 고객 관리가 가장 중요하다고 말한다.", "customer care is the most important thing for our company", "그대로"),
+     ("Paying employees by the number of calls encourages careful service.", False, "전화 수로 보수를 주면 세심한 서비스가 장려된다.", "it's about being fast, which comes at the expense of quality of care", "빨리 하게 되고 질이 떨어짐"),
+     ("The incentive sends the same signal as the manager's words.", False, "장려책은 관리자의 말과 같은 신호를 보낸다.", "This incentive sends a very different signal", "매우 다른 신호"),
+     ("Mixed signals make employees confused about the manager's values.", True, "엇갈린 신호는 직원들을 관리자의 가치관에 대해 혼란스럽게 한다.", "Such mixed signals leave the employees confused about the manager's values", "그대로"),
+     ("The writer says performance usually has only one aspect.", False, "글쓴이는 성과가 보통 한 측면만 있다고 한다.", "performance is multidimensional", "여러 측면"),
+     ("Compensation is often given to the aspect that is easiest to measure.", True, "보상은 흔히 측정하기 가장 쉬운 측면에 주어진다.", "typically the one that is easiest to measure", "그대로"),
+     ("One-aspect compensation tells workers to focus on what they are paid for.", True, "한 측면 보상은 직원들에게 돈 받는 일에 집중하라고 알린다.", "concentrate on what we're paying you for", "concentrate on = focus on"),
+     ("Employees clearly understand what the manager wants when signals are mixed.", False, "신호가 엇갈려도 직원들은 관리자가 원하는 것을 분명히 안다.", "leave the employees confused", "혼란스러움")],
+ MC=[("주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?" + P("Our choices and actions send messages to others about our values. Consider a manager who communicates to her employees in a call center that \"customer care is the most important thing for our company.\"", "―――――――――――――――",
+       "(A) In many cases, performance is multidimensional, but compensation is only given to one aspect of performance, typically the one that is easiest to measure. Simple \"one-aspect\" compensation sends a clear message to the workers: concentrate on what we're paying you for and ignore everything else.",
+       "(B) That's a signal to others regarding values. Now, imagine that the manager sets the incentives such that employees are paid by the number of calls they answer. This incentive sends a very different signal about what the manager is looking for: it's about being fast, which comes at the expense of quality of care.",
+       "(C) Such mixed signals leave the employees confused about the manager's values and expectations. This mixed signals problem is channeled into a simple question: what should be rewarded?"),
+      ["(B) – (C) – (A)", "(A) – (C) – (B)", "(B) – (A) – (C)", "(C) – (A) – (B)", "(C) – (B) – (A)"],
+      "(B) That = 관리자의 말(고객 관리) → 다른 신호(전화 수) → (C) Such mixed signals → what should be rewarded? → (A) 그 답: 보상은 측정 쉬운 한 측면에", None),
+     ("글의 주제로 가장 적절한 것은?", ["말과 다른 보상 방식이 보내는 엇갈린 신호의 문제", "콜센터 직원의 근무 시간 관리", "고객 만족도를 측정하는 방법", "관리자의 의사소통 기술 향상법", "성과급이 생산성을 높이는 이유"],
+      "가치관을 말로 전달 ↔ 보상은 다른 것(전화 수) → 엇갈린 신호 → 무엇에 보상할까", None),
+     ("글의 제목으로 가장 적절한 것은?", ["Say One Thing, Pay for Another", "How to Answer Calls Faster", "Customer Care Is Easy to Measure", "Why Workers Love Incentives", "The Perfect Call Center"],
+      "말(고객 관리)과 보상(전화 수)이 다름 = Say one thing, pay for another", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["Compensation usually covers every aspect of performance.", "The manager values customer care in words.", "The incentive pays employees by the number of calls.", "Being fast can lower the quality of care.", "Mixed signals confuse employees."],
+      "compensation is only given to one aspect → 모든 측면 ✘",
+      [["보상은 보통 성과의 모든 측면을 다룬다", "compensation is only given to one aspect", "불일치 → 한 측면에만"], ["말로는 고객 관리를 중시", "customer care is the most important thing", "일치"],
+       ["전화 수로 보수", "paid by the number of calls they answer", "일치"], ["빠름이 질을 희생", "at the expense of quality of care", "일치"], ["엇갈린 신호 → 혼란", "leave the employees confused", "일치"]])],
+ BL=[("This incentive sends a very different signal about what the manager is looking for: it's about being fast, which comes at the expense of ____.", ["quality of care", "the number of calls", "fast service", "the company's profit"], "빨리 하면 → 고객 관리의 '질'을 희생"),
+     ("This mixed signals problem is channeled into a simple question: ____", ["what should be rewarded?", "who should be hired?", "when should we take a break?", "where should we work?"], "뒤 (A)가 보상(compensation) 이야기 → 무엇에 보상할까"),
+     ("In many cases, performance is multidimensional, but compensation is only given to one aspect of performance, typically the one that is ____.", ["easiest to measure", "most important to customers", "hardest to see", "most enjoyable"], "보상하기 편한 것 → 측정하기 가장 쉬운 것(전화 수처럼)")],
+ SUM=("When a manager's words and (A) ______ send different messages, employees become (B) ______ about what really matters.",
+      ["incentives – confused", "customers – confused", "incentives – confident", "calls – satisfied", "values – certain"], "(A) 말 ↔ 장려책(incentives) (B) 혼란(confused)"),
+ INS=[(1, 4, "This incentive → 앞 문장 sets the incentives(전화 수로 보수)\n뒤 문장 Such mixed signals → 말과 다른 신호"), (2, 5, "Such mixed signals → 앞 문장 a very different signal(말과 다른 신호)\n뒤 문장 This mixed signals problem"),
+      (3, 8, "Simple \"one-aspect\" compensation → 앞 문장 compensation is only given to one aspect")],
+ ODD=[([3, 4, 5], "Many call centers now use robots to answer simple customer questions.", 2, "엇갈린 신호(가치관 ↔ 보상) ↔ 로봇 상담은 관계없음")]))
+# ───────── 5. 고2 10월 35 (무관한 문장) ─────────
+ODD5 = "A human's average life expectancy has increased, but relying too much on medicine damages our body system."
+X.append(dict(id='ax5', lab='추가지문 5 · 고2 10월 35번 (무관한 문장)', title='Medicine Against Infectious Diseases', S=[
+ ("Scientific developments and technologies in medical practice have brought us enormous progress in the treatment and prevention of infectious diseases.", "의료 현장의 과학적 발전과 기술은 전염병의 치료와 예방에 엄청난 진보를 가져다주었다."),
+ ("The discovery of penicillin in 1928 by Alexander Fleming, for which he later received the Nobel Prize, was one of the biggest breakthroughs in the battle against infectious diseases.", "1928년 알렉산더 플레밍의 페니실린 발견은 — 그는 나중에 이것으로 노벨상을 받았다 — 전염병과의 싸움에서 가장 큰 돌파구 중 하나였다."),
+ ("Edward Jenner discovered around 1796 that humans were protected against the deadly smallpox virus after exposure to the cowpox virus, which is harmless to humans.", "에드워드 제너는 1796년 무렵, 인간에게 무해한 우두 바이러스에 노출된 뒤 인간이 치명적인 천연두 바이러스로부터 보호된다는 것을 발견했다."),
+ ("Vaccines developed in laboratories have contributed enormously to the reduction of the burden of bacterial and viral diseases and have even led to the elimination of poxvirus.", "실험실에서 개발된 백신은 세균성·바이러스성 질병의 부담을 줄이는 데 크게 기여했고, 천연두 바이러스의 퇴치로까지 이어졌다."),
+ ("For other infectious diseases (for example cholera and malaria), control and hygiene management measures have reduced their burden, while for others treatment therapies turned viral diseases that were deadly into chronic manageable diseases.", "다른 전염병(예: 콜레라, 말라리아)은 통제와 위생 관리 조치로 부담이 줄었고, 또 다른 질병들은 치료법 덕분에 치명적이던 바이러스성 질병이 관리 가능한 만성 질환이 되었다.")],
+ VOC=[("medical practice", "의료 현장"), ("enormous", "엄청난"), ("treatment", "치료"), ("prevention", "예방"), ("infectious disease", "전염병"), ("discovery", "발견"),
+      ("breakthrough", "돌파구, 큰 발전"), ("battle against", "~과의 싸움"), ("deadly", "치명적인"), ("smallpox", "천연두"), ("exposure", "노출"), ("cowpox", "우두"),
+      ("harmless", "무해한"), ("laboratory", "실험실"), ("contribute to", "~에 기여하다"), ("reduction", "감소"), ("burden", "부담"), ("bacterial", "세균성의"),
+      ("viral", "바이러스성의"), ("elimination", "퇴치, 제거"), ("hygiene", "위생"), ("measure", "조치"), ("therapy", "치료법"), ("chronic", "만성의"),
+      ("manageable", "관리 가능한"), ("life expectancy", "기대 수명")],
+ PICK=[("Scientific developments and technologies in medical practice have brought us enormous {progress|damage}", "치료와 예방에 → 진보(progress)"),
+       ("was one of the biggest {breakthroughs|failures} in the battle against infectious diseases.", "노벨상을 받은 발견 → 돌파구(breakthroughs)"),
+       ("humans were protected against the {deadly|harmless} smallpox virus", "천연두 = 치명적(deadly)"),
+       ("after exposure to the cowpox virus, which is {harmless|deadly} to humans.", "우두는 사람에게 '무해(harmless)' → 그래서 백신 원리"),
+       ("Vaccines developed in laboratories have contributed enormously to the {reduction|increase} of the burden", "백신 → 부담 '감소(reduction)'"),
+       ("and have even led to the {elimination|spread} of poxvirus.", "even(심지어) → 퇴치(elimination)"),
+       ("control and hygiene management measures have {reduced|increased} their burden", "위생 관리 → 부담을 줄임(reduced)"),
+       ("treatment therapies turned viral diseases that were deadly into chronic {manageable|incurable} diseases.", "치명적 → 관리 가능한(manageable)")],
+ TF=[("Medical technology has greatly helped treat and prevent infectious diseases.", True, "의료 기술은 전염병 치료와 예방에 크게 도움이 되었다.", "enormous progress in the treatment and prevention of infectious diseases", "그대로"),
+     ("Fleming discovered penicillin in 1928.", True, "플레밍은 1928년에 페니실린을 발견했다.", "The discovery of penicillin in 1928 by Alexander Fleming", "그대로"),
+     ("Fleming never received a prize for his discovery.", False, "플레밍은 발견으로 상을 받지 못했다.", "for which he later received the Nobel Prize", "노벨상을 받음"),
+     ("The cowpox virus is deadly to humans.", False, "우두 바이러스는 인간에게 치명적이다.", "the cowpox virus, which is harmless to humans", "무해함"),
+     ("Jenner found that exposure to cowpox protected people from smallpox.", True, "제너는 우두에 노출되면 천연두로부터 보호된다는 것을 발견했다.", "protected against the deadly smallpox virus after exposure to the cowpox virus", "그대로"),
+     ("Vaccines have even led to the elimination of poxvirus.", True, "백신은 천연두 바이러스 퇴치로까지 이어졌다.", "have even led to the elimination of poxvirus", "그대로"),
+     ("Hygiene measures have had no effect on cholera and malaria.", False, "위생 조치는 콜레라와 말라리아에 효과가 없었다.", "control and hygiene management measures have reduced their burden", "부담을 줄임"),
+     ("Some deadly viral diseases have become manageable chronic diseases.", True, "일부 치명적인 바이러스성 질병은 관리 가능한 만성 질환이 되었다.", "turned viral diseases that were deadly into chronic manageable diseases", "그대로")],
+ MC=[("다음 글에서 전체 흐름과 관계 <u>없는</u> 문장은?" + P("Scientific developments and technologies in medical practice have brought us enormous progress in the treatment and prevention of infectious diseases. ① The discovery of penicillin in 1928 by Alexander Fleming, for which he later received the Nobel Prize, was one of the biggest breakthroughs in the battle against infectious diseases. ② Edward Jenner discovered around 1796 that humans were protected against the deadly smallpox virus after exposure to the cowpox virus, which is harmless to humans. ③ " + ODD5 + " ④ Vaccines developed in laboratories have contributed enormously to the reduction of the burden of bacterial and viral diseases and have even led to the elimination of poxvirus. ⑤ For other infectious diseases (for example cholera and malaria), control and hygiene management measures have reduced their burden, while for others treatment therapies turned viral diseases that were deadly into chronic manageable diseases."),
+      list(C5), "글 = 전염병 치료·예방에서 의학의 성과 ↔ ③ 약에 너무 의존하면 몸이 상한다(부작용) → 흐름에서 벗어남", None, 2),
+     ("글의 주제로 가장 적절한 것은?", ["전염병의 치료와 예방에서 의학 발전이 이룬 성과", "약에 지나치게 의존하는 것의 위험", "노벨상을 받은 과학자들의 생애", "실험실 연구의 어려움", "만성 질환을 예방하는 생활 습관"],
+      "첫 문장 = enormous progress in the treatment and prevention of infectious diseases + 예(페니실린·제너·백신·위생·치료법)", None),
+     ("글의 제목으로 가장 적절한 것은?", ["How Medicine Has Won Battles Against Infectious Diseases", "The Dangers of Taking Too Much Medicine", "Why Viruses Are Harmless", "The Life of Alexander Fleming", "Cholera and Malaria in History"],
+      "전염병과의 싸움(battle)에서 거둔 승리들", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["Jenner discovered penicillin around 1796.", "Fleming received the Nobel Prize later.", "Cowpox is harmless to humans.", "Vaccines led to the elimination of poxvirus.", "Hygiene measures reduced the burden of cholera."],
+      "페니실린은 플레밍(1928), 제너(1796)는 우두·천연두",
+      [["제너가 1796년경 페니실린을 발견", "The discovery of penicillin in 1928 by Alexander Fleming", "불일치 → 페니실린은 플레밍, 1928"], ["플레밍은 나중에 노벨상", "he later received the Nobel Prize", "일치"],
+       ["우두는 인간에게 무해", "which is harmless to humans", "일치"], ["백신 → 천연두 퇴치", "led to the elimination of poxvirus", "일치"], ["위생 조치 → 콜레라 부담 감소", "hygiene management measures have reduced their burden", "일치"]])],
+ BL=[("The discovery of penicillin in 1928 by Alexander Fleming, for which he later received the Nobel Prize, was one of the biggest ____ in the battle against infectious diseases.", ["breakthroughs", "mistakes", "delays", "dangers"], "노벨상 → 큰 돌파구"),
+     ("Vaccines developed in laboratories have contributed enormously to ____ of bacterial and viral diseases and have even led to the elimination of poxvirus.", ["the reduction of the burden", "the spread", "the discovery", "the cost"], "even 퇴치까지 → 부담 감소에 기여"),
+     ("For other infectious diseases (for example cholera and malaria), control and hygiene management measures have reduced their burden, while for others treatment therapies turned viral diseases that were deadly into ____.", ["chronic manageable diseases", "more deadly diseases", "new infectious diseases", "harmless viruses"], "치료법 → 관리 가능한 만성 질환")],
+ SUM=("Scientific advances such as new drugs, vaccines, and hygiene measures have greatly (A) ______ infectious diseases, even (B) ______ some of them completely.",
+      ["controlled – eliminating", "spread – eliminating", "controlled – creating", "caused – curing", "ignored – creating"], "(A) 전염병을 통제(controlled) (B) 천연두처럼 완전히 퇴치(eliminating)"),
+ INS=[(0, 4, "For other infectious diseases → 앞 문장 백신으로 퇴치한 질병(poxvirus)과 '다른' 질병들 / 마무리")],
+ ODD=[([1, 2, 3], ODD5, 2, "의학이 전염병을 이겨 온 성과 ↔ 약 의존의 부작용(실제 모의고사 정답 문장)"),
+      ([0, 1, 2], "Many hospitals today are crowded with patients waiting for hours.", 2, "전염병 치료·예방의 발전 ↔ 병원 대기 시간은 관계없음")]))
+# ───────── 6. 고2 10월 38 (문장 삽입) ─────────
+X.append(dict(id='ax6', lab='추가지문 6 · 고2 10월 38번 (문장 삽입)', title='Different Water, Different Safety Limits', S=[
+ ("When we say that water is \"clean,\" we don't just mean that it looks like a glass of water.", "우리가 물이 '깨끗하다'고 말할 때, 그것이 한 잔의 물처럼 보인다는 것만을 뜻하지는 않는다."),
+ ("Water quality is about following a certain set of criteria, or \"benchmarks.\"", "수질은 일정한 기준, 즉 '기준치'를 따르는 것에 관한 것이다."),
+ ("These guidelines inform us exactly how much physical, chemical, or biological stuff can be in the water.", "이러한 지침은 물속에 물리적·화학적·생물학적 물질이 정확히 얼마나 있어도 되는지 알려 준다."),
+ ("These rules ensure the water is safe for anything we want to do with it, whether that's drinking it at home, watering crops on a farm, or running it through a huge industrial boiler.", "이러한 규칙은 집에서 마시든, 농장에서 작물에 물을 주든, 거대한 산업용 보일러에 돌리든, 우리가 물로 하려는 어떤 일에도 물이 안전하도록 보장한다."),
+ ("We can't utilize the same \"one size fits all\" rule for everyone because we use water for so many diverse things.", "우리는 물을 아주 다양한 일에 쓰기 때문에 모두에게 똑같은 '천편일률적인' 규칙을 적용할 수 없다."),
+ ("For instance, the water that cools down a huge power plant generator doesn't need to be as clean as the water you drink from the kitchen tap.", "예를 들어, 거대한 발전소 발전기를 식히는 물은 부엌 수도꼭지에서 마시는 물만큼 깨끗할 필요는 없다."),
+ ("This is why groups set different \"safety limits\" for the water dependent on how it will be utilized.", "이것이 단체들이 물이 어떻게 쓰일지에 따라 서로 다른 '안전 제한치'를 정하는 이유이다.")],
+ VOC=[("quality", "질"), ("criteria", "기준(criterion의 복수)"), ("benchmark", "기준(점), 기준치"), ("guideline", "지침"), ("inform", "알려 주다"), ("chemical", "화학적인"),
+      ("biological", "생물학적인"), ("stuff", "물질"), ("ensure", "보장하다"), ("crop", "작물"), ("industrial", "산업의"), ("boiler", "보일러"), ("utilize", "이용하다"),
+      ("one size fits all", "천편일률적인, 모두에게 똑같이 적용되는"), ("diverse", "다양한"), ("cool down", "식히다"), ("power plant", "발전소"), ("generator", "발전기"),
+      ("tap", "수도꼭지"), ("safety limit", "안전 제한치"), ("dependent on", "~에 따라")],
+ PICK=[("Water quality is about following a certain set of {criteria|colors}, or \"benchmarks.\"", "or \"benchmarks\"(기준치)로 바꿔 말함 → 기준(criteria)"),
+       ("These rules {ensure|prevent} the water is safe for anything we want to do with it", "규칙 → 안전을 '보장(ensure)'"),
+       ("We can't utilize the same \"one size fits all\" rule for everyone because we use water for so many {diverse|similar} things.", "같은 규칙을 못 쓰는 이유 → 용도가 '다양(diverse)'"),
+       ("the water that cools down a huge power plant generator doesn't need to be as {clean|dirty} as the water you drink from the kitchen tap.", "발전기용 물은 마시는 물만큼 '깨끗할(clean)' 필요 없음"),
+       ("This is why groups set {different|the same} \"safety limits\" for the water", "용도마다 → 서로 다른(different) 제한치"),
+       ("dependent on how it will be {utilized|cleaned}.", "용도에 따라 → 어떻게 '쓰일지(utilized)'")],
+ TF=[("Clean water simply means water that looks clear.", False, "깨끗한 물은 그저 맑아 보이는 물을 뜻한다.", "we don't just mean that it looks like a glass of water", "보이는 것만이 아님"),
+     ("Water quality is about following certain benchmarks.", True, "수질은 일정한 기준치를 따르는 것이다.", "following a certain set of criteria, or \"benchmarks.\"", "그대로"),
+     ("Guidelines tell us how much stuff can be in the water.", True, "지침은 물에 물질이 얼마나 있어도 되는지 알려 준다.", "inform us exactly how much physical, chemical, or biological stuff can be in the water", "그대로"),
+     ("The same rule works for every use of water.", False, "모든 물 사용에 같은 규칙이 통한다.", "We can't utilize the same \"one size fits all\" rule for everyone", "같은 규칙을 쓸 수 없음"),
+     ("Water for a power plant generator must be as clean as drinking water.", False, "발전기용 물은 마시는 물만큼 깨끗해야 한다.", "doesn't need to be as clean as the water you drink", "그럴 필요 없음"),
+     ("Water rules also keep water safe for farming.", True, "물 규칙은 농사에 쓰는 물도 안전하게 해 준다.", "watering crops on a farm", "농장에서 작물에 물 주기도 포함"),
+     ("Safety limits depend on how the water will be used.", True, "안전 제한치는 물이 어떻게 쓰일지에 따라 다르다.", "dependent on how it will be utilized", "utilize = use")],
+ MC=[("글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?<div class=\"wgiven\">We can't utilize the same \"one size fits all\" rule for everyone because we use water for so many diverse things.</div>" + P("When we say that water is \"clean,\" we don't just mean that it looks like a glass of water. ( ① ) Water quality is about following a certain set of criteria, or \"benchmarks.\" ( ② ) These guidelines inform us exactly how much physical, chemical, or biological stuff can be in the water. ( ③ ) These rules ensure the water is safe for anything we want to do with it, whether that's drinking it at home, watering crops on a farm, or running it through a huge industrial boiler. ( ④ ) For instance, the water that cools down a huge power plant generator doesn't need to be as clean as the water you drink from the kitchen tap. ( ⑤ ) This is why groups set different \"safety limits\" for the water dependent on how it will be utilized."),
+      list(C5), "④ 앞: 마시기·작물·보일러(다양한 용도) → 그래서 같은 규칙 ✘ → 뒤 For instance(발전기 물 vs 마시는 물) = 같은 규칙을 못 쓰는 예", None, 3),
+     ("글의 요지로 가장 적절한 것은?", ["물은 쓰임새에 따라 서로 다른 안전 기준을 적용해야 한다.", "모든 물은 마실 수 있을 만큼 깨끗해야 한다.", "깨끗한 물은 눈으로 보고 판단할 수 있다.", "발전소는 물을 아껴 써야 한다.", "수질 기준은 하나로 통일해야 한다."],
+      "one size fits all ✘ → 용도에 따라 다른 safety limits", None),
+     ("글의 제목으로 가장 적절한 것은?", ["Different Uses, Different Water Standards", "Why All Water Must Be Drinkable", "How to Clean a Glass of Water", "Power Plants Waste Water", "One Rule for All Water"],
+      "용도가 다르면 기준도 다름", None),
+     ("글의 내용과 일치하지 <u>않는</u> 것은?", ["Water that looks clear is always safe to drink.", "Benchmarks set how much stuff can be in water.", "Water is used at home, on farms, and in industry.", "Water for cooling a generator can be less clean.", "Groups set safety limits based on the use of water."],
+      "we don't just mean that it looks like a glass of water → 맑아 보여도 기준을 따져야 함",
+      [["맑아 보이는 물은 항상 마셔도 안전하다", "we don't just mean that it looks like a glass of water", "불일치 → 보이는 것만으로 판단 ✘"], ["기준치가 물질의 양을 정함", "how much physical, chemical, or biological stuff can be in the water", "일치"],
+       ["집·농장·산업에서 씀", "drinking it at home, watering crops on a farm", "일치"], ["발전기 냉각수는 덜 깨끗해도 됨", "doesn't need to be as clean", "일치"], ["용도에 따라 제한치", "dependent on how it will be utilized", "일치"]])],
+ BL=[("Water quality is about following ____, or \"benchmarks.\"", ["a certain set of criteria", "the color of water", "the taste of water", "a single rule"], "or \"benchmarks\" = 기준들"),
+     ("We can't utilize ____ for everyone because we use water for so many diverse things.", ["the same \"one size fits all\" rule", "different safety limits", "many kinds of water", "clean kitchen taps"], "다양한 용도 → '같은' 규칙을 못 씀"),
+     ("This is why groups set different \"safety limits\" for the water dependent on ____.", ["how it will be utilized", "how it looks", "how much it costs", "who drinks it first"], "발전기 물 vs 마시는 물 → 쓰임에 따라")],
+ SUM=("Because water is used for (A) ______ purposes, its safety limits are set (B) ______ depending on how it will be used.",
+      ["diverse – differently", "similar – differently", "diverse – equally", "few – strictly", "similar – equally"], "(A) 다양한(diverse) 용도 (B) 다르게(differently)"),
+ INS=[(1, 4, "We can't utilize the same rule → 앞 문장 마시기·작물·보일러(다양한 용도)\n뒤 문장 For instance = 같은 규칙을 못 쓰는 예"), (1, 5, "For instance → 앞 문장 같은 규칙 ✘의 예(발전기 물 vs 마시는 물)"),
+      (1, 6, "This is why ~ different safety limits → 앞 문장 발전기 물은 덜 깨끗해도 됨(용도별 차이)")],
+ ODD=[([3, 4, 5], "Bottled water is more popular than tap water in many countries.", 2, "용도별 수질 기준 ↔ 생수 인기는 관계없음")]))
+# ───────── 확인 + DAY 만들기 ─────────
+fill = lambda s: re.sub(r'\{([^|}]*)\|[^}]*\}', r'\1', s)
+def tfx(b, kor, ev, why): return '정답 %s\n문장 해석 ▶ %s\n본문 ▶ %s\n왜 %s일까? ▶ %s' % ('T ✔' if b else 'F ✘', kor, ev, 'T' if b else 'F', why)
+days = []
+for x in X:
+    E = [s for s, _ in x['S']]; TXT = ' '.join(E)
+    for s, _ in x['PICK']: assert fill(s) in TXT, s
+    for t in x['TF']: assert t[3] in TXT, t[3]
+    for m in x['MC']:
+        assert len(m[1]) == 5 and len(set(m[1])) == 5, m[0][:30]
+        for pp in (m[3] or []): assert pp[1] in TXT, pp[1]
+    for s, o, _ in x['BL']: assert s.replace('____', o[0]) in E, s
+    assert len(x['SUM'][1]) == 5 and len(set(x['SUM'][1])) == 5
+    mcs = []
+    for m in x['MC']:
+        d = {'n': x['title'], 'box': [x['title']], 'q': m[0], 'opts': m[1], 'ex': '정답 ▶ %s\n%s' % (m[1][m[4]] if len(m) > 4 else m[1][0], m[2])}
+        if m[3]: d['per'] = m[3]
+        if len(m) > 4: d.update({'keep': True, 'a': m[4]})
+        mcs.append(d)
+    ins = []
+    for st, gi, ex in x['INS']:
+        win = E[st:st + 6]; g = gi - st; assert 3 <= len(win) <= 6 and 1 <= g <= len(win) - 1, (x['id'], st, gi)
+        ins.append({'lines': win, 'given': g, 'ex': '정답 ▶ %s번 자리\n단서 ▶ %s' % (C5[g - 1], ex)})
+    odd = []
+    for idxs, bad, pos, ex in x['ODD']:
+        L = [E[i] for i in idxs]; L.insert(pos, bad); odd.append({'lines': L, 'odd': pos, 'ex': ex})
+    s0, so, sx = x['SUM']
+    days.append({'id': x['id'], 'name': '', 'range': x['lab'] + ' 완벽 대비', 'story': '%s · %s · %d문장 · 어휘·내용·요지·빈칸·요약·삽입·순서까지 (문법 제외)' % (x['lab'], x['title'], len(E)),
+     'passage': [['#', '영어Ⅱ 2학기 2차 지필 추가지문 프린트 · ' + x['lab'], ''], ['', x['title'], '']] + [['', s, k] for s, k in x['S']],
+     'steps': [
+      {'type': 'vocab', 'title': '핵심어휘', 'quizN': min(15, len(x['VOC'])), 'items': [list(v) for v in x['VOC']]},
+      {'type': 'pick', 'title': '어휘선택 (문맥)', 'guide': '문맥에 맞는 낱말을 고르세요. 앞뒤 문장의 흐름(대조·결과)이 단서예요.', 'items': [{'s': s, 'ex': e} for s, e in x['PICK']]},
+      {'type': 'tf', 'title': 'T/F 내용 확인', 'guide': '본문과 일치하면 T, 다르면 F. 바꿔 쓴 표현에 주의!', 'items': [[a, b, tfx(b, k, ev, why), None, ev] for a, b, k, ev, why in x['TF']]},
+      {'type': 'mc', 'title': '내용 · 모의고사 유형 (원본 유형·요지/주제·제목·일치)', 'guide': '첫 문항은 실제 모의고사 유형 그대로예요.', 'items': mcs},
+      {'type': 'blank', 'title': '빈칸추론', 'guide': '빈칸에 들어갈 말로 가장 알맞은 것을 고르세요.', 'items': [{'s': s, 'opts': o, 'ex': e} for s, o, e in x['BL']]},
+      {'type': 'mc', 'title': '요약문 완성', 'guide': '글을 한 문장으로 요약할 때 (A), (B)에 알맞은 말을 고르세요.', 'items': [{'n': x['title'], 'box': [x['title']], 'q': '글의 내용을 한 문장으로 요약할 때, (A), (B)에 들어갈 말로 가장 적절한 것은?' + P(s0), 'opts': so, 'ex': '정답 ▶ %s\n%s' % (so[0], sx)}]},
+      {'type': 'insert', 'title': '문장삽입', 'guide': '주어진 문장이 들어가기에 가장 알맞은 곳을 고르세요. 답은 한 곳뿐이에요.', 'items': ins},
+      {'type': 'odd', 'title': '무관한 문장', 'guide': '글의 흐름과 관계없는 문장을 고르세요.', 'items': odd},
+      {'type': 'order', 'title': '문장순서 (지문 전체)', 'tries': 3, 'guide': '지문 전체 문장을 본문 순서대로 놓으세요. 연결어·지시어가 단서예요.', 'items': [{'lines': E}]},
+      {'type': 'scramble', 'title': '본문 스크램블 (전 문장)', 'guide': '우리말에 맞게 단어를 눌러 문장을 완성하세요.', 'items': [{'ko': k, 'en': s} for s, k in x['S']]}]})
+PK = json.loads(subprocess.check_output(['node', '-e', "global.window={};require('%s');process.stdout.write(JSON.stringify(window.PKG))" % path]))
+NEW = [d['id'] for d in days]
+PK['days'] = [d for d in PK['days'] if d['id'] not in NEW] + days
+for i, d in enumerate(PK['days']): d['name'] = 'DAY %d' % (i + 1)
+src = open(path, encoding='utf-8').read(); head = src[:src.index('window.PKG')]
+tail = src[src.index('/* WRAPUP-TESTS'):]
+if 'agorder/extra.py' not in head: head = head.rstrip('\n') + '\n/* 11/30: 추가지문 프린트 6지문 완벽 대비 DAY ax1~ax6 맨 끝 (gen/agorder/extra.py) */\n'
+PK.pop('tests', None)
+write(PK, path, head)
+open(path, 'a', encoding='utf-8').write(tail)
+print([(d['name'], d['range'], sum(len(s['items']) for s in d['steps'])) for d in days])
