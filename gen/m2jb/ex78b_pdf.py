@@ -1,15 +1,19 @@
-# 중산중2 족보 최다오답 공략 7과(02)·8과(02) 친절한 해설지 PDF (python3 ex78b_pdf.py m2jb-7b|m2jb-8b)
+# 중산중2 족보 최다오답 공략 7·8과(02)(03) 친절한 해설지 PDF (python3 ex78b_pdf.py m2jb-7b|8b|7c|8c)
 import sys, html
 sys.path.insert(0, '/home/claude/srcrepo/gen/m1jb')
-from ex78b import EX as EXA, DOT as DOTA
 import re
 SID = sys.argv[1]
-src = open('/home/claude/srcrepo/gen/m2jb/build.py').read()
-seg = src[src.index("'id': '%s'" % SID):]; seg = seg[seg.index("'key': ["):seg.index(']}')]
-KEY = {k + 1: v for k, v in enumerate(eval('[' + seg.split('[', 1)[1] + ']'))}
-KEY = {k: v[0] for k, v in KEY.items()}
-EX, DOT, W = EXA[SID], DOTA[SID], {}
-TT = {'m2jb-7b': ("7.Let's Enjoy Festivals(02)_동아(윤정미)", 'Jungsan_M2_L7_choda02_explained'), 'm2jb-8b': ('8.Time Travel(02)_동아(윤정미)', 'Jungsan_M2_L8_choda02_explained')}[SID]
+if SID in ('m2jb-7c', 'm2jb-8c'):
+    from ex78c import SET
+    TTL, KEY, _typ, DOT, EX = SET[SID]; W = {}
+    TT = (TTL, {'m2jb-7c': 'Jungsan_M2_L7_choda03_explained', 'm2jb-8c': 'Jungsan_M2_L8_choda03_explained'}[SID])
+else:
+    from ex78b import EX as EXA, DOT as DOTA
+    src = open('/home/claude/srcrepo/gen/m2jb/build.py').read()
+    seg = src[src.index("'id': '%s'" % SID):]; seg = seg[seg.index("'key': ["):seg.index(']}')]
+    KEY = {k + 1: v[0] for k, v in enumerate(eval('[' + seg.split('[', 1)[1] + ']'))}
+    EX, DOT, W = EXA[SID], DOTA[SID], {}
+    TT = {'m2jb-7b': ("7.Let's Enjoy Festivals(02)_동아(윤정미)", 'Jungsan_M2_L7_choda02_explained'), 'm2jb-8b': ('8.Time Travel(02)_동아(윤정미)', 'Jungsan_M2_L8_choda02_explained')}[SID]
 from playwright.sync_api import sync_playwright
 C = '①②③④⑤'
 ANS = KEY

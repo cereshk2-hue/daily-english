@@ -66,6 +66,17 @@ for S in SETS:
                       'ex': exf(S['id'], n, why), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
     assert len(items) == 20
     tests.append({'id': S['id'], 'kind': 'exam', 'retry': 1, 'title': S['title'], 'short': S['short'], 'school': '중산중 2학년', 'minutes': 40, 'note': '문제는 종이 족보(%s)로 풀고, 여기엔 답만 입력해요.' % S['src'], 'items': items})
+# 11/30 최다오답 공략 7과(03)·8과(03) — 친절한 해설 (ex78c.py), 8과(02) 바로 뒤
+from ex78c import SET as S78C
+for sid, (ttl, key, typ, dot, exd) in S78C.items():
+    its = []
+    for n in range(1, 21):
+        core, notes, point = exd[n]; lab = ['· '] * 5 if n in dot else [c + ' ' for c in C]
+        its.append({'n': n, 'src': typ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': key[n] - 1,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
+    lno = ttl.split('.')[0]
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최다오답 공략] 중2 영어 %s · 20문항' % ttl, 'short': '최다오답 %s과(03)' % lno, 'school': '중산중 2학년', 'minutes': 40,
+                  'note': '문제는 종이 족보(족보닷컴 최다오답 공략 · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
 # 11/30 2학기 기말 예상문제(중산중 대비 29문항) — 서술형 4문항 포함, 친절한 해설 (exyz.py)
 from exyz import KEY as KZ, TYP as TZ, W as WZ, EX as EZ, DOT as DZ
 itz = []
