@@ -584,40 +584,40 @@
   "made": "2026-11-23"
  },
  "m1-chunjae-so-L6__m1cx-1": {
-  "hash": "c4cf85e699cc",
-  "made": "2026-11-25"
+  "hash": "b2b723c1b055",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-2": {
-  "hash": "e345287ccf90",
-  "made": "2026-11-25"
+  "hash": "ec452a07feac",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-3": {
-  "hash": "d9c3f43d60b5",
-  "made": "2026-11-25"
+  "hash": "de2990ba71ad",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-4": {
-  "hash": "6eaccbe156b3",
-  "made": "2026-11-25"
+  "hash": "420d5cad499c",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-5": {
-  "hash": "3953561857e7",
-  "made": "2026-11-25"
+  "hash": "9d5b0b843430",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-6": {
   "hash": "0b0e2f0089b9",
   "made": "2026-11-25"
  },
  "m1-chunjae-so-L6__m1cx-7": {
-  "hash": "a6d7179c4627",
-  "made": "2026-11-25"
+  "hash": "46f3499eabb5",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-8": {
-  "hash": "25ce921bbd8b",
-  "made": "2026-11-25"
+  "hash": "5786232800bb",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1cx-9": {
-  "hash": "8aea1ec9a324",
-  "made": "2026-11-25"
+  "hash": "e3250d5b075f",
+  "made": "2026-11-30"
  },
  "m1-chunjae-so-L6__m1sjb-4a": {
   "hash": "579903b820e3",
@@ -743,9 +743,21 @@
   "hash": "5d9a1760125c",
   "made": "2026-11-28"
  },
+ "m1-donga-yoon-L6__m1jb-6b": {
+  "hash": "2529ac3bcc1c",
+  "made": "2026-11-30"
+ },
+ "m1-donga-yoon-L6__m1jb-6c": {
+  "hash": "d00376cd15e0",
+  "made": "2026-11-30"
+ },
  "m1-donga-yoon-L6__m1jb-7a": {
   "hash": "a7c6c4380d2a",
   "made": "2026-11-28"
+ },
+ "m1-donga-yoon-L6__m1jb-7b": {
+  "hash": "fc39a839884b",
+  "made": "2026-11-30"
  },
  "m1-donga-yoon-L6__m1jb-5s": {
   "hash": "653b4cc5810a",
@@ -890,6 +902,10 @@
  "m2-donga-yoon-L7__m2jb-8b": {
   "hash": "0a7f02e5ba73",
   "made": "2026-11-28"
+ },
+ "m2-donga-yoon-L7__m2jb-yz": {
+  "hash": "f4a63b7ea32a",
+  "made": "2026-11-30"
  },
  "m2-visang-hwang-L7__bs7-1": {
   "hash": "3ee8ae1a2806",
