@@ -20,7 +20,7 @@ h1{font-size:15pt;margin:0}.sub{color:#666;font-size:9pt;margin:2px 0 8px}table{
 .cols{columns:2;column-gap:7mm}.q{break-inside:avoid;border:1px solid #c9cfe0;border-radius:8px;padding:7px 9px;margin:0 0 9px}.h{display:flex;justify-content:space-between;border-bottom:1px solid #e1e5f0;padding-bottom:3px;margin-bottom:4px}
 .n{font-weight:800;color:#2b4bb8;font-size:11pt}.a{font-weight:800;color:#c8372d}.c{margin:2px 0 4px}.c b,.p b{background:#eef2ff;color:#2b4bb8;border-radius:4px;padding:0 4px;margin-right:4px;font-size:8.5pt}
 ul{list-style:none;padding:0;margin:0}li{margin:2px 0;padding-left:1.4em;text-indent:-1.4em}li.ok{color:#1d6b3a}li.no{color:#333}.m{margin:2px 0 4px;color:#c8372d;font-weight:600}.m b{background:#fdecea;border-radius:4px;padding:0 4px;margin-right:4px;font-size:8.5pt}.p{margin:5px 0 0;font-size:9pt;background:#fffbe8;border-radius:5px;padding:3px 6px}</style></head><body>
-<h1>2학기 기말 예상문제 (중산중 대비) · 친절한 해설지</h1><div class="sub">중산중2 동아(윤정미) 7. Let's Enjoy Festivals · 8. Time Travel · 29문항 (서술형 4) · 선지마다 해석과 맞고 틀린 이유</div>
+<h1>[학교별 족보] 중산중 대비 중2 2026년 2학기 기말고사 대비 · 친절한 해설지</h1><div class="sub">중산중2 동아(윤정미) 7. Let's Enjoy Festivals · 8. Time Travel · 29문항 (서술형 4) · 선지마다 해석과 맞고 틀린 이유</div>
 <table><tr>%s</tr></table><div class="cols">%s</div></body></html>''' % (key, ''.join(rows))
 open('/home/claude/out/m2jb/exyz.html', 'w', encoding='utf-8').write(doc)
 with sync_playwright() as p:

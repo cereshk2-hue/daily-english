@@ -5,7 +5,7 @@ import json, re
 path = '/home/claude/proj/data/m2-donga-yoon-L7.js'
 C = '①②③④⑤'
 SETS = [
- {'id': 'm2jb-7b', 'title': "족보 OMR · 7과 Let's Enjoy Festivals (02) 20문항", 'short': '족보 7과 (02)', 'src': "7.Let's Enjoy Festivals(02) 최다오답 공략(교육지대)",
+ {'id': 'm2jb-7b', 'title': "족보 OMR · [최다오답 공략] 중2 영어 7.Let's Enjoy Festivals(02)_동아(윤정미) · 20문항", 'short': '최다오답 7과(02)', 'src': "족보닷컴 최다오답 공략 · 중2 영어 · 7.Let's Enjoy Festivals(02)_동아(윤정미)",
   'key': [
    ([1, 3], '대화 내용', '① 할머니 선물을 찾음 ③ 크지만 아주 가볍다고 함 (두 개 고르기)'),
    (5, '내용 이해', 'remember dead people = 세상을 떠난 가족·친구를 기억하기'),
@@ -27,7 +27,7 @@ SETS = [
    (2, '5형식', 'call it the Midsummer festival = 목적어 + 목적격 보어 → ② named our new puppy Max'),
    (2, '어법', 'ⓒ to saving, ⓔ to finishing → 동사원형이어야 함 (2개)'),
    (4, '내용 일치', '④ ✘ — K-pop 공연 추가 요금은 나오지 않음')]},
- {'id': 'm2jb-8b', 'title': '족보 OMR · 8과 Time Travel (02) 20문항', 'short': '족보 8과 (02)', 'src': '8.Time Travel(02) 최다오답 공략(교육지대)',
+ {'id': 'm2jb-8b', 'title': '족보 OMR · [최다오답 공략] 중2 영어 8.Time Travel(02)_동아(윤정미) · 20문항', 'short': '최다오답 8과(02)', 'src': '족보닷컴 최다오답 공략 · 중2 영어 · 8.Time Travel(02)_동아(윤정미)',
   'key': [
    (5, '-thing + 형용사', '⑤ heavy something → something heavy'),
    (5, '어법', "ⓔ didn't killed → didn't kill (did 뒤 동사원형)"),
@@ -50,6 +50,12 @@ SETS = [
    (4, '내용 일치', 'ⓐ 100m 밖 T.rex ⓒ 겁에 질려 실수로 길을 벗어남 ⓔ 나가게 해 달라고 함'),
    (3, '영영풀이', 'returned(돌아왔다)의 풀이는 <보기>에 없음')]},
 ]
+from ex78b import EX as E78, DOT as D78   # 11/30 친절한 해설
+def exf(sid, n, why):
+    if sid not in E78: return '풀이 ▶ ' + why
+    core, notes, point = E78[sid][n]
+    lab = ['· '] * 5 if n in D78[sid] else [c + ' ' for c in C]
+    return '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point)
 tests = []
 for S in SETS:
     items = []
@@ -57,7 +63,7 @@ for S in SETS:
         multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
         mark = ''.join(C[x] for x in A) if multi else C[A]
         items.append({'n': n, 'src': typ, 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
-                      'ex': '정답 ▶ %s\n풀이 ▶ %s' % (mark, why), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
+                      'ex': exf(S['id'], n, why), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
     assert len(items) == 20
     tests.append({'id': S['id'], 'kind': 'exam', 'retry': 1, 'title': S['title'], 'short': S['short'], 'school': '중산중 2학년', 'minutes': 40, 'note': '문제는 종이 족보(%s)로 풀고, 여기엔 답만 입력해요.' % S['src'], 'items': items})
 # 11/30 2학기 기말 예상문제(중산중 대비 29문항) — 서술형 4문항 포함, 친절한 해설 (exyz.py)
@@ -73,8 +79,8 @@ for n in range(1, 30):
     itz.append({'n': n, 'src': TZ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': KZ[n] - 1,
                 'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 3, 'words': [], 'kos': []})
 assert sum(i['pts'] for i in itz) == 100 and all(sum(b['pts'] for b in i['blanks']) == i['pts'] for i in itz if 'blanks' in i)
-tests.append({'id': 'm2jb-yz', 'kind': 'exam', 'retry': 1, 'title': '2학기 기말 예상문제 OMR (중산중 대비 · 7·8과) 29문항', 'short': '기말 예상문제', 'school': '중산중 2학년', 'minutes': 45,
-              'note': '문제는 종이 예상문제(2026 2학기 기말고사 대비 · 중산중 대비)로 풀고, 여기엔 답만 입력해요. 서술형 2·14·23·27번은 직접 써요(우리말 해석은 정해 둔 답과 다르면 선생님이 확인).', 'items': itz})
+tests.append({'id': 'm2jb-yz', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 중산중 대비 중2 2026년 2학기 기말고사 대비 (7·8과) · 29문항', 'short': '중산중 대비 기말', 'school': '중산중 2학년', 'minutes': 45,
+              'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 중산중 대비 · 중2 2026년 2학기 기말고사 대비 · 영어)로 풀고, 여기엔 답만 입력해요. 서술형 2·14·23·27번은 직접 써요(우리말 해석은 정해 둔 답과 다르면 선생님이 확인).', 'items': itz})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M2JB-TESTS.*?/\* /M2JB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]

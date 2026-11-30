@@ -6,7 +6,7 @@ sys.path.insert(0, '/home/claude/srcrepo/gen/m1jb')
 path = '/home/claude/proj/data/m1-donga-yoon-L6.js'
 C = '①②③④⑤'
 SETS = [
- {'id': 'm1jb-5a', 'title': '족보 OMR · 5과 문법 공략 (01) 25문항', 'short': '족보 5과 (01)', 'src': '5.Think like Sherlock Holmes!(01) 문법 공략(교육지대)',
+ {'id': 'm1jb-5a', 'title': '족보 OMR · [영어문법 공략] 중1 영어 5.Think like Sherlock Holmes!(01)_동아(윤정미) · 25문항', 'short': '영어문법 5과(01)', 'src': '족보닷컴 영어문법 공략 · 중1 영어 · 5.Think like Sherlock Holmes!(01)_동아(윤정미)',
   'key': [   # (정답 번호(1~5, 여러 개면 리스트), 유형, 짧은 해설)
    (3, '영작', '말을 걸다 speak to의 과거 spoke to + 목적어 him + in Spanish'),
    (3, '영작', '과거 부정 didn’t + 동사원형 understand, 타동사라 바로 목적어 me'),
@@ -33,7 +33,7 @@ SETS = [
    (2, '-ing 쓰임', 'ⓐ following(다음 것)·ⓒ painting(그림)은 명사, 나머지는 과거진행형'),
    ([3, 4], '비교 추론', '③ Yena가 셋 중 가장 작다 ④ 남동생은 나보다 일찍 오지 않았다 (두 개 고르기)'),
    (5, '종합', "지훈 ✘ — a little은 '조금, 약간'(조금 더 크다)")]},
- {'id': 'm1jb-6a', 'title': '족보 OMR · 6과 문법 공략 (01) 25문항', 'short': '족보 6과 (01)', 'src': '6.Good for the Earth, Good for Us(01) 문법 공략(교육지대)',
+ {'id': 'm1jb-6a', 'title': '족보 OMR · [영어문법 공략] 중1 영어 6.Good for the Earth, Good for Us(01)_동아(윤정미) · 25문항', 'short': '영어문법 6과(01)', 'src': '족보닷컴 영어문법 공략 · 중1 영어 · 6.Good for the Earth, Good for Us(01)_동아(윤정미)',
   'key': [
    (3, 'to부정사', '(가) forgot to turn off(끄는 것을 잊다) (나) and 뒤 동사원형 turn off'),
    (4, 'to부정사', '④ 보어(꿈은 ~하는 것), 나머지는 want·plan·hope·decide의 목적어'),
@@ -60,7 +60,7 @@ SETS = [
    (1, '종합', '(A) 동명사 주어 → is (B) looks + 형용사 perfect (C) 과거 got (D) Don’t you'),
    (4, '접속사 that', '④ 옳음 — that절 주어는 단수 취급(means, was), The news is, Her wish is'),
    (2, '종합', '설명이 틀린 사람 → ②(유나 등) — that절 시제 was, 주어 자리 that 생략 불가')]},
- {'id': 'm1jb-7a', 'title': '족보 OMR · 7과 문법 공략 (01) 25문항', 'short': '족보 7과 (01)', 'src': '7.Find Your Dream(01) 문법 공략(교육지대)',
+ {'id': 'm1jb-7a', 'title': '족보 OMR · [영어문법 공략] 중1 영어 7.Find Your Dream(01)_동아(윤정미) · 25문항', 'short': '영어문법 7과(01)', 'src': '족보닷컴 영어문법 공략 · 중1 영어 · 7.Find Your Dream(01)_동아(윤정미)',
   'key': [
    (4, 'to부정사', '④ want to make ✓ — be동사 빠짐·likes flying/to fly·병렬 fly·try making'),
    (3, '영작', "I'm going to use drones to capture their happy moments. (목적 to)"),
@@ -87,7 +87,7 @@ SETS = [
    (4, 'after', '공통으로 after(~한 후에)'),
    (2, 'to부정사 부사적', '공통 to(~하기 위해) → ② to / To'),
    (1, 'after 쓰임', "① after는 전치사(뒤에 명사), 나머지는 접속사")]},
- {'id': 'm1jb-7b', 'title': '족보 OMR · 7과 최다오답 공략 (01) 20문항', 'short': '족보 7과 최다오답', 'src': '7.Find Your Dream(01) 최다오답 공략(교육지대)',
+ {'id': 'm1jb-7b', 'title': '족보 OMR · [최다오답 공략] 중1 영어 7.Find Your Dream(01)_동아(윤정미) · 20문항', 'short': '최다오답 7과(01)', 'src': '족보닷컴 최다오답 공략 · 중1 영어 · 7.Find Your Dream(01)_동아(윤정미)',
   'key': [
    ([2, 5], '대화 내용', '② Lucy는 조종에는 관심 없음 ⑤ 둘 다 비행기 관련이지만 방식이 다름 (두 개 고르기)'),
    (2, '대화 흐름', 'ⓑ 패션에 관심 있다면서 hate(싫어하다)는 어색 → love/like'),
@@ -138,8 +138,8 @@ for n in range(1, 26):
     lab = ['· '] * 5 if n in (10, 12, 13, 21, 23, 24) else [c + ' ' for c in C]
     it6.append({'n': n, 'src': T6[n], 'stem': '%d번%s' % (n, ' (2개 고르기)' if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
                 'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 4, 'words': [], 'kos': []})
-t6 = {'id': 'm1jb-6b', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 6과 시험에 꼭 나오는 문제 (01) 25문항', 'short': '족보 6과 꼭나오는', 'school': '중산중 1학년', 'minutes': 45,
-      'note': '문제는 종이 족보(6.Good for the Earth, Good for Us 시험에 꼭 나오는 문제(01) · 교육지대)로 풀고, 여기엔 답만 입력해요. 서술형 4·9·17·18·25번은 영어로 직접 써요.', 'items': it6}
+t6 = {'id': 'm1jb-6b', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [꼭 나오는 문제] 중1 영어 6.Good for the Earth, Good for Us_동아(윤정미) · 25문항', 'short': '꼭 나오는 6과', 'school': '중산중 1학년', 'minutes': 45,
+      'note': '문제는 종이 족보(족보닷컴 꼭 나오는 문제 · 중1 영어 · 6.Good for the Earth, Good for Us_동아(윤정미))로 풀고, 여기엔 답만 입력해요. 서술형 4·9·17·18·25번은 영어로 직접 써요.', 'items': it6}
 tests.insert([t['id'] for t in tests].index('m1jb-6a') + 1, t6)
 # 11/29 족보 6과 최다오답 공략(01) 20문항 — 친절한 해설 (ex6c.py)
 from ex6c import KEY as K7, TYP as T7, EX as E7, DOT as D7
@@ -149,8 +149,8 @@ for n in range(1, 21):
     lab = ['· '] * 5 if n in D7 else [c + ' ' for c in C]
     it7.append({'n': n, 'src': T7[n], 'stem': '%d번%s' % (n, ' (모두 고르기 · %d개)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
                 'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
-tests.insert([t['id'] for t in tests].index('m1jb-6b') + 1, {'id': 'm1jb-6c', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 6과 최다오답 공략 (01) 20문항', 'short': '족보 6과 최다오답', 'school': '중산중 1학년', 'minutes': 40,
-    'note': '문제는 종이 족보(6.Good for the Earth, Good for Us(01) 최다오답 공략 · 교육지대)로 풀고, 여기엔 답만 입력해요.', 'items': it7})
+tests.insert([t['id'] for t in tests].index('m1jb-6b') + 1, {'id': 'm1jb-6c', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최다오답 공략] 중1 영어 6.Good for the Earth, Good for Us(01)_동아(윤정미) · 20문항', 'short': '최다오답 6과(01)', 'school': '중산중 1학년', 'minutes': 40,
+    'note': '문제는 종이 족보(족보닷컴 최다오답 공략 · 중1 영어 · 6.Good for the Earth, Good for Us(01)_동아(윤정미))로 풀고, 여기엔 답만 입력해요.', 'items': it7})
 src = open(path, encoding='utf-8').read()
 ids = [t['id'] for t in tests]
 _old = re.search(r'/\* M1JB-TESTS.*?/\* /M1JB-TESTS \*/\n?', src, flags=re.S)   # 11/28: 제자리에서 바꿈(실전기출 탭 순서 유지)
