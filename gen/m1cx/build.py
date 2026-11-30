@@ -12,11 +12,15 @@ EXCL = {201: 'ⓘ All summer long을 "긴 여름 동안"으로 본 것을 틀렸
         194: '서술형', 196: '정답 둘(T/F)', 204: '서술형', 209: '서술형', 210: '그림', 211: '그림', 212: '서술형', 213: '서술형'}
 FIX_TXT = {49: [("How I'm worried", "Now I'm worried")], 47: [("El'’s", "El's")], 146: [('Scra', 'Sera')], 153: [('plaant', 'plant')],
            102: [('at the time.Plant.', 'at the time.')], 64: [('(라) – (B) – (나)', '(라) – (다) – (나)')], 110: [('net spicy', 'not spicy')], 117: [('tired? hot', 'tired?')],
-           224: [('할미니', '할머니'), ('EI', 'El')], 78: [('thetide', 'the tide')]}
+           224: [('할미니', '할머니'), ('EI', 'El')], 78: [('thetide', 'the tide')],
+           178: [('__________  time, it', 'In time, it')], 100: [("it'llgrow", "it'll grow")], 103: [('a a half moon', 'a half moon')], 227: [('over the\nsummer', 'over the summer')], 2: [('I threw way _______', 'I threw _______')],
+           108: [("A: I'm worried about my math grade.\nIt's going to be fine.\nB: (B)_____________________", "A: I'm worried about my math grade.\nB: (B)_____________________ It's going to be fine.")]}   # 11/30 선생님 지적 뒤 전수 점검으로 추가
 FIX_ANS = {227: (2, '원본 정답 ②는 오류: ⓐ·ⓑ·ⓓ·ⓔ는 모두 El이 받은 작은 화분(과꽃), ⓒ all the plants만 다른 친구들이 가져간 꽃들 → ③'),
            232: (3, '원본 정답 ②는 오류: soil(토양, 흙)은 맞는 풀이. Thanks to는 "~ 덕분에"이므로 "~에도 불구하고"가 어색 → ④'),
            273: (2, '원본 정답 ⑤는 오류: luckyer → luckier가 맞음. ③ My brother runs more slowly than I.가 옳은 문장')}
-NOTE = {49: '원본 오타 How → Now', 146: '원본 오타 Scra → Sera(이름)', 110: '원본 오타 net → not', 224: '원본 오타(할미니·EI) 고쳐 실음', 102: '원본 끝에 정답(Plant.)이 새어 있어 지움', 53: '같은 지문의 어법 문제(오류로 제외)에 쓰인 틀린 철자(visitted·enjoied·eaten)를 바르게 고쳐 실음', 64: '원본 선택지 ④ 오타 (B) → (다)'}
+NOTE = {49: '원본 오타 How → Now', 146: '원본 오타 Scra → Sera(이름)', 110: '원본 오타 net → not', 224: '원본 오타(할미니·EI) 고쳐 실음', 102: '원본 끝에 정답(Plant.)이 새어 있어 지움', 53: '같은 지문의 어법 문제(오류로 제외)에 쓰인 틀린 철자(visitted·enjoied·eaten)를 바르게 고쳐 실음', 64: '원본 선택지 ④ 오타 (B) → (다)',
+        226: '원본 파일에서 (A)~(D) 지문이 빠져 있던 것을 넣음', 117: '같은 지문의 어법 문제(모두 고르기라 제외)에 쓰인 틀린 표현(in)a, thank to, It\'s surprised)을 바르게 고쳐 실음',
+        195: '같은 지문의 배열 서술형 (가)(나)를 완성된 문장으로 바꿔 실음', 178: "원본 '___ time' 빈칸은 알맞은 말(In)이 선택지에 없어 In을 채워 실음", 2: '원본 오타: I threw way ___ → I threw ___ (way 지움)', 108: "원본 줄 배치 오류: It's going to be fine.은 B의 말 → (B) 뒤로 옮김"}
 LES = {66: '4·5과', 226: '5과'}
 def T(rows):
     h = '<table class="gt" style="border-collapse:collapse;margin:4px 0">'
@@ -46,6 +50,15 @@ for i, o in enumerate(RAW):
         if g and a in g: g = g.replace(a, b); hit = True
         assert hit, (i, a)
     if i == 53: g = re.sub(r'[ⓐ-ⓖ]', '', g).replace('\ue000', '').replace('\ue001', '').replace('visitted', 'visited').replace('enjoied', 'enjoyed').replace('eaten', 'ate')
+    if i == 226:   # 11/30: 지문이 통째로 빠져 있었음 → 같은 묶음(227)의 지문에서 ⓐ~ⓔ 표시만 지워 넣음
+        body = re.sub(r'[ⓐ-ⓔ]', '', RAW[227]['group']['text']).replace('\ue000', '').replace('\ue001', '').replace('over the\nsummer', 'over the summer')
+    if i == 117:   # 11/30: 어법 문제용 틀린 문장 → 바른 본문
+        g = re.sub(r'[ⓐ-ⓔ]', '', g).replace('\ue000', '').replace('\ue001', '').replace('in)a very hot day', 'on a very hot day').replace('thank to', 'thanks to').replace("It's surprised in two  ways.", 'It surprised me in two ways.')
+        assert 'in)' not in g and 'thank to' not in g and 'surprised me' in g
+    if i == 195:   # 11/30: 배열 서술형 (가)(나) → 완성된 문장
+        g = re.sub(r'\(가\)\(\ue000[^\ue001]*\ue001\)', 'Seeing the blue ocean and the green islands was fantastic', g)
+        g = re.sub(r'\(나\)\(\ue000[^\ue001]*\ue001\)', "It wasn't like other types of gimbap", g)
+        assert '(가)' not in g and '(나)' not in g
     ans = C.index(o['ans'][0]); note = NOTE.get(i, '')
     if i in FIX_ANS: ans, note = FIX_ANS[i]
     assert all(x.strip() for x in opts), (i, opts)
@@ -82,7 +95,13 @@ def test(no, S):
     for u in S:
         for j, it in enumerate(u):
             n += 1; body = it['body']
-            if it['ghtml'] and j == 0:
+            if re.search(r'(주어진|다음) 문장이 들어가', it['stem']) and body.strip():   # 11/30: 주어진 문장을 상자로, 지문보다 먼저
+                gv, _, rest = body.partition('<br>')
+                body = '<div class="wgiven">%s</div>' % gv.strip() + (('<div class="wbox"><p>%s</p></div>' % rest.strip()) if rest.strip() else '')
+                if it['ghtml'] and j == 0:
+                    rng = '[%d~%d] ' % (n, n + len(u) - 1) if len(u) > 1 else ''
+                    body = body + '<div class="wbox"><p><b>%s%s</b></p><p>%s</p></div>' % (rng, html.escape(it['ghead']), it['ghtml'])
+            elif it['ghtml'] and j == 0:
                 rng = '[%d~%d] ' % (n, n + len(u) - 1) if len(u) > 1 else ''
                 body = '<div class="wbox"><p><b>%s%s</b></p><p>%s</p></div>' % (rng, html.escape(it['ghead']), it['ghtml']) + (('<div>' + body + '</div>') if body.strip() else '')
             elif body.strip(): body = '<div class="wbox"><p>%s</p></div>' % body
