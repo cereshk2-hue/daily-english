@@ -7,6 +7,7 @@
 /* 11/18: 7·8과 본문 어법 선택 한 판 DAY gt7·gt8 맨 끝 (generators/gen_m2dgate.py) */
 /* 11/25: 7·8과 본문 순서·삽입 완벽 학습 DAY od7·oi7·od8·oi8 맨 끝 + 시험 m2oi-7·8 (gen/m2doi/gen.py) */
 /* 11/27: 대화문 꿰뚫기 DAY (gen/m1dlg/gen.py, 과별 l5·l6·l7.py) 맨 끝 */
+/* 11/30: 외부지문 고양국제꽃박람회 DAY exgy 맨 끝 (generators/gen_jsgy.py) */
 window.PKG = {
   id: 'm2-donga-yoon-L7',
   school: '중2 동아(윤정미)',
@@ -1267,6 +1268,100 @@ window.PKG = {
       { q: 'Review 1에서 Tom이 Amy에게 추천한 것은?', opts: ['탄두리 치킨', '피자', '스파게티', '체리 소다', '김밥'], ex: '정답 ▶ 탄두리 치킨\n이유: why don\'t you try tandoori chicken?\n오답 ▶ 피자 / 스파게티 / 체리 소다 / 김밥', box: ['6과 Review · Listening 1 · 좋아하는 음식'] },
       { q: 'Review 2에서 남자아이의 말 다음에 이어질 여자아이의 말로 알맞은 것은?<br><span class="en">B: Me, too. Can you recommend a good sci-fi movie for me?<br>G: ________</span>', opts: ['Try Travel to the Future. It\'s really good.', 'I like to watch sci-fi movies a lot.', 'OK. Why don\'t we watch a movie together?', 'I didn\'t see it.', 'What kinds of movies do you like?'], ex: '정답 ▶ Try Travel to the Future. It\'s really good.\n이유: 추천 요청에는 추천으로 대답 → Try ~. (교과서 Review 2번 정답)\n오답 ▶ I like to watch sci-fi movies a lot. / OK. Why don\'t we watch a movie together? / I didn\'t see it. / What kinds of movies do you like?' },
       { q: '다음 중 \'추천하기\' 표현이 <u>아닌</u> 것은?', opts: ['What kinds of books are you looking for?', 'What about Audrey Hepburn?', 'Why don\'t you try tandoori chicken?', 'Try Travel to the Future.', 'I strongly recommend it.'], ex: '정답 ▶ What kinds of books are you looking for?\n이유: What kinds of ~?는 종류 묻기, 나머지는 추천하기\n오답 ▶ What about Audrey Hepburn? / Why don\'t you try tandoori chicken? / Try Travel to the Future. / I strongly recommend it.' }
+    ] }
+  ] },
+  { id: 'exgy', name: 'DAY 24', range: '외부지문 · 고양국제꽃박람회 완벽 대비', story: 'Goyang International Flower Festival · 5문장 한 줄씩, 끊어 읽기부터 문법·내용까지 — 이것만 하면 다 외워져요', passage: [['#', '외부지문 · 중산중2 프린트 (끊어 읽기 표)', ''], ['', 'Goyang International Flower Festival', '고양국제꽃박람회'], ['', 'Goyang International Flower Festival is held every spring at Ilsan Lake Park.', '고양국제꽃박람회는 매년 봄 일산호수공원에서 열린다.'], ['', 'Many people visit the festival to see beautiful flowers from many countries.', '많은 사람들이 여러 나라에서 온 아름다운 꽃들을 보기 위해 그 축제를 방문한다.'], ['', 'Visitors can also enjoy flower shows, concerts, and fun activities.', '방문객들은 꽃 쇼, 콘서트, 그리고 재미있는 활동들도 즐길 수 있다.'], ['', 'The festival is colorful and popular with people of all ages.', '그 축제는 화려하고 모든 연령대의 사람들에게 인기가 있다.'], ['', 'It is wonderful to see flowers from around the world.', '전 세계에서 온 꽃들을 보는 것은 멋지다.']], steps: [
+    { type: 'vocab', title: '핵심어휘·숙어', quizN: 15, items: [['international', '국제적인'], ['festival', '축제'], ['be held', '열리다, 개최되다'], ['every spring', '매년 봄'], ['lake', '호수'], ['park', '공원'], ['visit', '방문하다'], ['from many countries', '여러 나라에서 온'], ['visitor', '방문객'], ['also', '또한, ~도'], ['enjoy', '즐기다'], ['flower show', '꽃 쇼(꽃 전시 공연)'], ['concert', '콘서트, 음악회'], ['activity', '활동'], ['fun', '재미있는'], ['colorful', '다채로운, 화려한'], ['be popular with', '~에게 인기가 있다'], ['people of all ages', '모든 연령대의 사람들'], ['wonderful', '멋진, 훌륭한'], ['from around the world', '전 세계에서 온']] },
+    { type: 'scramble', title: '끊어 읽기 덩어리 맞추기 (14덩어리)', guide: '사진의 끊어 읽기(/) 단위 그대로예요. 우리말에 맞게 단어를 눌러 덩어리를 완성하세요.', items: [
+      { ko: '고양국제꽃박람회는', en: 'Goyang International Flower Festival' },
+      { ko: '매년 봄 열린다', en: 'is held every spring' },
+      { ko: '일산호수공원에서', en: 'at Ilsan Lake Park.' },
+      { ko: '많은 사람들이 그 축제를 방문한다', en: 'Many people visit the festival' },
+      { ko: '아름다운 꽃들을 보기 위해', en: 'to see beautiful flowers' },
+      { ko: '여러 나라에서 온', en: 'from many countries.' },
+      { ko: '방문객들은 또한 즐길 수 있다', en: 'Visitors can also enjoy' },
+      { ko: '꽃 쇼, 콘서트,', en: 'flower shows, concerts,' },
+      { ko: '그리고 재미있는 활동들을', en: 'and fun activities.' },
+      { ko: '그 축제는 다채롭다', en: 'The festival is colorful' },
+      { ko: '그리고 모든 연령대의 사람들에게 인기가 있다', en: 'and popular with people of all ages.' },
+      { ko: '멋지다', en: 'It is wonderful' },
+      { ko: '꽃들을 보는 것은', en: 'to see flowers' },
+      { ko: '전 세계에서 온', en: 'from around the world.' }
+    ] },
+    { type: 'pick', title: '어휘선택', guide: '문맥에 맞는 낱말을 고르세요.', items: [
+      { s: 'Goyang International Flower Festival is held every {spring|winter} at Ilsan Lake Park.', ex: '꽃 축제 → 꽃이 피는 봄(spring)에 열려요.' },
+      { s: 'Many people visit the festival to see beautiful {flowers|animals} from many countries.', ex: '꽃 축제(Flower Festival)에서 보는 것 → 꽃(flowers)' },
+      { s: '{Visitors|Teachers} can also enjoy flower shows, concerts, and fun activities.', ex: '축제를 \'방문한 사람들\' → 방문객(visitors)' },
+      { s: 'The festival is {colorful|boring} and popular with people of all ages.', ex: '인기가 있다(popular)와 함께 오는 좋은 말 → 다채로운(colorful). boring(지루한)이면 인기와 안 맞아요.' },
+      { s: 'The festival is colorful and popular with people of all {ages|countries}.', ex: 'people of all ages = 모든 \'연령대\'의 사람들(아이부터 어른까지)' },
+      { s: 'It is {wonderful|terrible} to see flowers from around the world.', ex: '전 세계 꽃을 보는 것 → 멋지다(wonderful). terrible(끔찍한) ✘' },
+      { s: 'Visitors can {also|never} enjoy flower shows, concerts, and fun activities.', ex: '꽃 구경에 더해 \'또한\' 즐길 수 있다 → also' }
+    ] },
+    { type: 'tf', title: 'T/F 내용 확인', guide: '본문 내용과 일치하면 T, 다르면 F를 고르세요. 바꿔 쓴 표현(take place = be held 등)에 주의!', items: [['The festival is held every autumn.', false, '정답 F ✘\n문장 해석 ▶ 그 축제는 매년 가을에 열린다.\n본문 ▶ is held every spring\n왜 F일까? ▶ 가을(autumn)이 아니라 봄(spring) → F', null, 'is held every spring'], ['The festival takes place at Ilsan Lake Park.', true, '정답 T ✔\n문장 해석 ▶ 그 축제는 일산호수공원에서 열린다.\n본문 ▶ at Ilsan Lake Park\n왜 T일까? ▶ take place = be held(열리다) → T', null, 'at Ilsan Lake Park'], ['Visitors can see flowers only from Korea.', false, '정답 F ✘\n문장 해석 ▶ 방문객들은 한국 꽃만 볼 수 있다.\n본문 ▶ beautiful flowers from many countries\n왜 F일까? ▶ 여러 나라(many countries)의 꽃 → \'한국 꽃만\'은 F', null, 'beautiful flowers from many countries'], ['Visitors can enjoy concerts at the festival.', true, '정답 T ✔\n문장 해석 ▶ 방문객들은 축제에서 콘서트를 즐길 수 있다.\n본문 ▶ Visitors can also enjoy flower shows, concerts, and fun activities.\n왜 T일까? ▶ concerts가 즐길 거리에 들어 있어요 → T', null, 'Visitors can also enjoy flower shows, concerts, and fun activities.'], ['The festival is popular only with children.', false, '정답 F ✘\n문장 해석 ▶ 그 축제는 아이들에게만 인기가 있다.\n본문 ▶ popular with people of all ages\n왜 F일까? ▶ 모든 연령대(all ages)에게 인기 → \'아이들에게만\'은 F', null, 'popular with people of all ages'], ['The festival takes place once a year.', true, '정답 T ✔\n문장 해석 ▶ 그 축제는 1년에 한 번 열린다.\n본문 ▶ is held every spring\n왜 T일까? ▶ 매년 봄(every spring) = 1년에 한 번 → T', null, 'is held every spring'], ['Flower shows are not part of the festival.', false, '정답 F ✘\n문장 해석 ▶ 꽃 쇼는 축제의 일부가 아니다.\n본문 ▶ flower shows, concerts, and fun activities\n왜 F일까? ▶ 꽃 쇼도 즐길 수 있어요 → F', null, 'flower shows, concerts, and fun activities'], ['The writer thinks seeing flowers from around the world is wonderful.', true, '정답 T ✔\n문장 해석 ▶ 글쓴이는 전 세계의 꽃을 보는 것이 멋지다고 생각한다.\n본문 ▶ It is wonderful to see flowers from around the world.\n왜 T일까? ▶ 마지막 문장 그대로 → T', null, 'It is wonderful to see flowers from around the world.'], ['Only a few people visit the festival.', false, '정답 F ✘\n문장 해석 ▶ 소수의 사람들만 그 축제를 방문한다.\n본문 ▶ Many people visit the festival\n왜 F일까? ▶ 많은 사람들(Many people)이 방문 → F', null, 'Many people visit the festival']] },
+    { type: 'mc', title: '일치·불일치·제목·목적', guide: '선택지는 본문 표현을 조금 바꿔 썼어요. 해설의 "바꿔 쓴 표현"을 꼭 확인하세요.', items: [
+      { n: 'Goyang International Flower Festival', box: ['Goyang International Flower Festival'], q: '글의 내용과 일치하지 <u>않는</u> 것은?', opts: ['The festival shows flowers only from Asia.', 'The festival is held at Ilsan Lake Park.', 'Visitors can enjoy fun activities.', 'The festival is held every spring.', 'People of all ages like the festival.'], ex: '정답 근거: beautiful flowers from many countries / from around the world — 아시아만이 아니에요.\n· 바꿔 쓴 표현: popular with people of all ages = people of all ages like', per: [['축제는 아시아 꽃만 보여 준다.', 'from many countries', '불일치 → 여러 나라·전 세계의 꽃'], ['축제는 일산호수공원에서 열린다.', 'at Ilsan Lake Park', '일치'], ['방문객은 재미있는 활동을 즐길 수 있다.', 'fun activities', '일치'], ['축제는 매년 봄에 열린다.', 'is held every spring', '일치'], ['모든 연령대 사람들이 축제를 좋아한다.', 'popular with people of all ages', '일치']] },
+      { n: 'Goyang International Flower Festival', box: ['Goyang International Flower Festival'], q: '글의 내용과 일치하는 것은?', opts: ['Visitors can watch flower shows and concerts.', 'The festival is held in a big city hall.', 'Only adults can visit the festival.', 'Most flowers come from one country.', 'The festival happens twice a year.'], ex: '정답 근거: Visitors can also enjoy flower shows, concerts, and fun activities.\n· 바꿔 쓴 표현: enjoy = watch, every spring = 1년에 한 번', per: [['방문객은 꽃 쇼와 콘서트를 볼 수 있다.', 'Visitors can also enjoy flower shows, concerts', '일치'], ['축제는 큰 시청에서 열린다.', 'at Ilsan Lake Park', '불일치 → 호수공원'], ['어른만 방문할 수 있다.', 'people of all ages', '불일치 → 모든 연령대'], ['대부분의 꽃이 한 나라에서 온다.', 'from many countries', '불일치 → 여러 나라'], ['축제는 1년에 두 번 열린다.', 'every spring', '불일치 → 매년 봄 한 번']] },
+      { n: 'Goyang International Flower Festival', box: ['Goyang International Flower Festival'], q: '글을 읽고 답할 수 <u>없는</u> 질문은?', opts: ['How much is a ticket for the festival?', 'Where is the festival held?', 'When is the festival held?', 'What can visitors enjoy at the festival?', 'Who is the festival popular with?'], ex: '정답 근거: 표 가격(ticket)은 글에 나오지 않아요.', per: [['축제 표는 얼마인가?', 'Goyang International Flower Festival', '본문에 없음 → 답할 수 없음'], ['축제는 어디서 열리나?', 'at Ilsan Lake Park', '일산호수공원'], ['축제는 언제 열리나?', 'every spring', '매년 봄'], ['방문객은 무엇을 즐길 수 있나?', 'flower shows, concerts, and fun activities', '꽃 쇼·콘서트·재미있는 활동'], ['축제는 누구에게 인기 있나?', 'people of all ages', '모든 연령대']] },
+      { n: 'Goyang International Flower Festival', box: ['Goyang International Flower Festival'], q: '글의 제목으로 가장 알맞은 것은?', opts: ['A Colorful Flower Festival in Goyang', 'How to Grow Flowers at Home', 'The History of Ilsan Lake', 'Popular Concerts in Seoul', 'Why Flowers Die in Winter'], ex: '고양에서 매년 봄 열리는, 세계의 꽃과 공연을 즐기는 화려한 축제 소개 → ①', per: [['고양의 화려한 꽃 축제', 'The festival is colorful', '글 전체 내용'], ['집에서 꽃 기르는 법', 'Goyang International Flower Festival', '본문에 없음'], ['일산호수의 역사', 'at Ilsan Lake Park', '장소만 나옴, 역사 ✘'], ['서울의 인기 콘서트', 'concerts', '콘서트는 즐길 거리 중 하나, 서울 ✘'], ['꽃이 겨울에 죽는 이유', 'every spring', '본문에 없음']] },
+      { n: 'Goyang International Flower Festival', box: ['Goyang International Flower Festival'], q: '글의 목적으로 가장 알맞은 것은?', opts: ['축제를 소개하려고', '축제 취소를 알리려고', '꽃 기르는 법을 설명하려고', '공원 이용 규칙을 안내하려고', '콘서트 표를 팔려고'], ex: '언제·어디서 열리고, 무엇을 볼 수 있고, 누구에게 인기 있는지 → 축제 소개', per: [['축제를 소개하려고', 'is held every spring at Ilsan Lake Park', '언제·어디서·무엇을'], ['축제 취소를 알리려고', 'is held every spring', '취소 이야기 없음'], ['꽃 기르는 법 설명', 'beautiful flowers', '기르는 법 ✘'], ['공원 이용 규칙 안내', 'Ilsan Lake Park', '규칙 ✘'], ['콘서트 표 판매', 'concerts', '표 판매 ✘']] }
+    ] },
+    { type: 'pick', title: '어법선택', guide: '어법상 알맞은 것을 고르세요.', items: [
+      { s: 'Goyang International Flower Festival {is held|holds} every spring at Ilsan Lake Park.', ex: '축제가 \'열리는\' 것 → 수동태 be + p.p. (is held)' },
+      { s: 'Goyang International Flower Festival is {held|hold} every spring at Ilsan Lake Park.', ex: 'be동사 + 과거분사 → held (hold - held - held)' },
+      { s: 'Goyang International Flower Festival is held {every|all} spring at Ilsan Lake Park.', ex: '매년 봄 = every spring (every + 단수 명사)' },
+      { s: 'Many people {visit|visits} the festival to see beautiful flowers from many countries.', ex: '주어 Many people(복수) → visit' },
+      { s: 'Many people visit the festival {to see|seeing} beautiful flowers from many countries.', ex: '\'보기 위해\' 목적 → to부정사 to see' },
+      { s: 'Many people visit the festival to see beautiful flowers from {many|much} countries.', ex: '셀 수 있는 복수 countries → many' },
+      { s: 'Visitors can also {enjoy|enjoys} flower shows, concerts, and fun activities.', ex: '조동사 can + 동사원형 → enjoy' },
+      { s: 'Visitors can also enjoy flower shows, concerts, and fun {activities|activity}.', ex: 'A, B, and C — 앞의 shows, concerts처럼 복수 → activities' },
+      { s: 'The festival is colorful and popular {with|to} people of all ages.', ex: '~에게 인기가 있다 = be popular with' },
+      { s: 'The festival is colorful and popular with people of all {ages|age}.', ex: 'all + 복수 명사 → ages' },
+      { s: '{It|That} is wonderful to see flowers from around the world.', ex: '뒤의 to부정사를 대신하는 가주어 → It' },
+      { s: 'It is wonderful {to see|see} flowers from around the world.', ex: '가주어 It ~ 진주어 to부정사 → to see' },
+      { s: 'It is {wonderful|wonderfully} to see flowers from around the world.', ex: 'be동사 뒤 보어 → 형용사 wonderful' }
+    ] },
+    { type: 'verb', title: '동사변형', guide: '( ) 안의 동사를 알맞은 형태로 바꿔 쓰세요.', items: [
+      { s: 'Goyang International Flower Festival is ___ every spring at Ilsan Lake Park.', v: 'hold', a: ['held'], ex: '수동태 be + p.p. → held' },
+      { s: 'Many people visit the festival ___ beautiful flowers from many countries.', v: 'see', a: ['to see'], ex: '목적(~하기 위해) → to see' },
+      { s: 'Visitors can also ___ flower shows, concerts, and fun activities.', v: 'enjoy', a: ['enjoy'], ex: 'can + 동사원형' },
+      { s: 'It is wonderful ___ flowers from around the world.', v: 'see', a: ['to see'], ex: '가주어 It ~ to부정사' }
+    ] },
+    { type: 'error', title: '오류찾기', guide: '어법상 틀린 곳을 고르세요.', items: [
+      { s: 'Goyang International Flower Festival [[is]] [[holding]] [[every]] spring [[at]] Ilsan Lake Park.', w: 1, fix: 'held', ex: '축제는 \'열리는\' 것 → is held (수동태)' },
+      { s: 'Many people [[visit]] the festival [[seeing]] [[beautiful]] flowers [[from]] many countries.', w: 1, fix: 'to see', ex: '\'보기 위해\' → to see (목적의 to부정사)' },
+      { s: 'Visitors [[can]] also [[enjoys]] flower shows, [[concerts]], and fun [[activities]].', w: 1, fix: 'enjoy', ex: 'can + 동사원형 → enjoy' },
+      { s: 'The festival [[is]] [[colorful]] and popular [[to]] people of all [[ages]].', w: 2, fix: 'with', ex: 'be popular with = ~에게 인기 있다' },
+      { s: '[[It]] is [[wonderfully]] [[to see]] flowers [[from]] around the world.', w: 1, fix: 'wonderful', ex: 'be동사의 보어 → 형용사 wonderful' }
+    ] },
+    { type: 'scramble', title: '본문 스크램블 (5문장 전부)', guide: '우리말에 맞게 단어를 눌러 문장을 완성하세요.', items: [
+      { ko: '고양국제꽃박람회는 매년 봄 일산호수공원에서 열린다.', en: 'Goyang International Flower Festival is held every spring at Ilsan Lake Park.' },
+      { ko: '많은 사람들이 여러 나라에서 온 아름다운 꽃들을 보기 위해 그 축제를 방문한다.', en: 'Many people visit the festival to see beautiful flowers from many countries.' },
+      { ko: '방문객들은 꽃 쇼, 콘서트, 그리고 재미있는 활동들도 즐길 수 있다.', en: 'Visitors can also enjoy flower shows, concerts, and fun activities.' },
+      { ko: '그 축제는 화려하고 모든 연령대의 사람들에게 인기가 있다.', en: 'The festival is colorful and popular with people of all ages.' },
+      { ko: '전 세계에서 온 꽃들을 보는 것은 멋지다.', en: 'It is wonderful to see flowers from around the world.' }
+    ] },
+    { type: 'order', title: '문장순서', guide: '5문장을 본문 순서대로 눌러서 배열하세요.', items: [
+      { lines: ['Goyang International Flower Festival is held every spring at Ilsan Lake Park.', 'Many people visit the festival to see beautiful flowers from many countries.', 'Visitors can also enjoy flower shows, concerts, and fun activities.', 'The festival is colorful and popular with people of all ages.', 'It is wonderful to see flowers from around the world.'], flow: ['축제 소개(언제·어디서) → 많은 사람이 여러 나라 꽃을 보러 옴 → 또한(also) 꽃 쇼·콘서트·활동 → 화려하고 모든 연령에 인기 → 전 세계 꽃을 보는 건 멋지다(마무리)'] }
+    ] },
+    { type: 'insert', title: '문장삽입', guide: '주어진 문장이 들어가기에 가장 알맞은 곳을 고르세요.', items: [
+      { lines: ['Goyang International Flower Festival is held every spring at Ilsan Lake Park.', 'Many people visit the festival to see beautiful flowers from many countries.', 'Visitors can also enjoy flower shows, concerts, and fun activities.', 'The festival is colorful and popular with people of all ages.', 'It is wonderful to see flowers from around the world.'], given: 1, ex: '\'Many people visit the festival\' 뒤에 와야 다음 문장의 also(~도 또한)가 자연스러워요. 꽃 구경 → 또한 쇼·콘서트를 즐김.' }
+    ] },
+    { type: 'odd', title: '어색한 문장', guide: '글의 흐름과 관계없는 문장을 고르세요.', items: [
+      { lines: ['Goyang International Flower Festival is held every spring at Ilsan Lake Park.', 'Many people visit the festival to see beautiful flowers from many countries.', 'Spring is the best season for planting rice in Korea.', 'Visitors can also enjoy flower shows, concerts, and fun activities.', 'The festival is colorful and popular with people of all ages.'], odd: 2, ex: '축제 소개 글인데 \'모내기에 좋은 계절\'은 관계없는 내용이에요.' },
+      { lines: ['Many people visit the festival to see beautiful flowers from many countries.', 'Visitors can also enjoy flower shows, concerts, and fun activities.', 'The festival is colorful and popular with people of all ages.', 'Many people do not like to visit crowded places.', 'It is wonderful to see flowers from around the world.'], odd: 3, ex: '축제가 인기 있다는 흐름인데 \'붐비는 곳을 싫어한다\'는 관계없는 내용이에요.' }
+    ] },
+    { type: 'blank', title: '빈칸추론', guide: '빈칸에 들어갈 말로 가장 알맞은 것을 고르세요.', items: [
+      { s: 'Visitors can ____ flower shows, concerts, and fun activities.', opts: ['also enjoy', 'never see', 'not join', 'only sell'], ex: '꽃 구경에 더해 \'또한 즐길 수 있다\' → also enjoy' },
+      { s: 'The festival is colorful and ____ people of all ages.', opts: ['popular with', 'afraid of', 'different from', 'bad for'], ex: '모든 연령대에게 \'인기 있다\' → popular with' },
+      { s: 'It is wonderful to see flowers ____.', opts: ['from around the world', 'only in Goyang', 'in the winter', 'at night'], ex: '여러 나라의 꽃 → 전 세계에서 온(from around the world)' }
+    ] },
+    { type: 'mc', title: '핵심문법 (가주어 it · to부정사 · 수동태)', guide: '알맞은 답을 고르세요.', items: [
+      { q: '다음 문장과 의미가 같은 것은?<br><b>It is wonderful to see flowers from around the world.</b>', opts: ['To see flowers from around the world is wonderful.', 'To see flowers from around the world are wonderful.', 'See flowers from around the world is wonderful.', 'It is wonderful see flowers from around the world.', 'That is wonderful to seeing flowers from around the world.'], ex: '가주어 It ~ 진주어 to부정사 = To부정사 주어(단수 취급 → is)' },
+      { q: '밑줄 친 It과 쓰임이 같은 것은?<br><b><u>It</u> is wonderful to see flowers from around the world.</b>', opts: ['It is fun to visit a flower festival.', 'It is spring now.', 'It is my new bag.', 'It is very cold today.', 'It is seven o\'clock.'], ex: '본문 It = 가주어(뒤의 to부정사를 대신) → ① / ②④⑤ 비인칭 주어(계절·날씨·시간) ③ 대명사(그것)' },
+      { q: '밑줄 친 <u>to see</u>와 쓰임이 같은 것은?<br><b>Many people visit the festival <u>to see</u> beautiful flowers.</b>', opts: ['She went to the park to take pictures.', 'I want to see the flowers.', 'It is fun to see the flowers.', 'My dream is to see the world.', 'To see flowers is wonderful.'], ex: '본문 to see = ~하기 위해(목적) → ① 사진을 찍기 위해 / ② 목적어 ③ 진주어 ④ 보어 ⑤ 주어(모두 \'~하는 것\')' },
+      { q: '다음 문장을 바르게 바꾼 것은?<br><b>People hold the festival every spring.</b>', opts: ['The festival is held every spring.', 'The festival is hold every spring.', 'The festival held every spring.', 'The festival is holding every spring.', 'The festival was holded every spring.'], ex: '수동태: be + p.p. → is held (hold - held - held)' },
+      { q: '빈칸에 알맞은 것은?<br><b>The festival is popular ______ people of all ages.</b>', opts: ['with', 'to', 'of', 'at', 'in'], ex: 'be popular with + 사람: ~에게 인기가 있다' },
+      { q: '우리말을 영어로 바르게 옮긴 것은?<br><b>전 세계에서 온 꽃들을 보는 것은 멋지다.</b>', opts: ['It is wonderful to see flowers from around the world.', 'It is wonderful seeing flowers around from the world.', 'That is wonderful to see flowers from around the world.', 'It is wonderfully to see flowers from around the world.', 'It are wonderful to see flowers from around the world.'], ex: '가주어 It + is + 형용사 wonderful + to see + from around the world(전 세계에서 온)' }
     ] }
   ] }
   ]
