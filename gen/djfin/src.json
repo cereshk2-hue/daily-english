@@ -1,0 +1,2591 @@
+{
+ "d1": {
+  "range": "3과 본문 ❶❷❸",
+  "story": "집단 의사 결정과 투표 · 학생 자치회의 투표 준비",
+  "passage": [
+   [
+    "",
+    "❶",
+    ""
+   ],
+   [
+    "",
+    "We make many personal choices in our lives, from who to have lunch with to what career to pursue.",
+    "우리는 누구와 점심을 먹을 것인지부터 어떠한 직업을 추구할 것인지까지 우리의 삶에서 많은 개인적인 선택을 한다."
+   ],
+   [
+    "",
+    "However, there are many situations where we must make decisions as a group.",
+    "하지만, 우리가 집단으로서 결정을 내려야 하는 상황들이 많이 있다."
+   ],
+   [
+    "",
+    "Group decision-making is not as simple as our personal choices, as it involves numerous voices with differing opinions.",
+    "집단 의사 결정은 다른 의견을 가진 수많은 목소리를 수반하기 때문에 우리의 개인적인 선택들만큼 간단하지 않다."
+   ],
+   [
+    "",
+    "Voting is often used to make group decisions fairer and more efficient, and various voting methods have been developed over time.",
+    "투표는 흔히 집단 의사 결정을 더 공정하고 더 효율적으로 만들기 위해 사용되며, 시간이 흐르면서 다양한 투표 방법이 개발되어 왔다."
+   ],
+   [
+    "",
+    "The following story illustrates how these different voting methods work.",
+    "다음 이야기는 이러한 다양한 투표 방법이 어떻게 적용되는지 보여준다."
+   ],
+   [
+    "",
+    "❷",
+    ""
+   ],
+   [
+    "",
+    "The members of the Greenville High School student council needed to decide how to raise money for children in need.",
+    "Greenville 고등학교 학생 자치회의 구성원들은 어려움에 처한 아이들을 위해 모금할 방법을 결정해야 했다."
+   ],
+   [
+    "",
+    "Their three options were an art show, a bake sale, and a charity concert, but there were conflicting opinions.",
+    "그들의 세 가지 선택지는 미술 전시회, 빵 바자회, 그리고 자선 콘서트였지만, 상충되는 의견들이 있었다."
+   ],
+   [
+    "",
+    "So they decided to put it to a vote.",
+    "그래서 그들은 그것을 투표에 부치기로 결정했다."
+   ],
+   [
+    "",
+    "When they asked for advice from Ms. Akers, the council's advisor, she encouraged them not to use the familiar voting method, but to try something different instead.",
+    "그들이 자치회의 고문 교사인 Akers 선생님에게 조언을 구했을 때, 그녀는 익숙한 투표 방법을 사용하지 말고, 대신 다른 것을 시도해 보라고 권장했다."
+   ],
+   [
+    "",
+    "After doing some research, the council members decided to try three different voting systems: the first-past-the-post (FPTP) method, the alternative vote (AV) method, and the Condorcet method.",
+    "약간의 조사를 한 후, 자치회 구성원들은 단순 다수결(FPTP) 방식, 대안 투표(AV) 방식, 그리고 콩도르세 방식이라는 세 가지의 다른 투표 시스템을 시도해 보기로 결정했다."
+   ],
+   [
+    "",
+    "The entire council was curious to find out if the different methods would yield different results.",
+    "모든 자치회 구성원들은 각각 다른 방법이 서로 다른 결과를 낼지 궁금해했다."
+   ],
+   [
+    "",
+    "❸",
+    ""
+   ],
+   [
+    "",
+    "On the day of the vote, each possible event was given a letter: \"art show\" was represented by the letter A, the letter B indicated \"bake sale,\" and C stood for \"charity concert.\"",
+    "투표 당일, 각각의 가능한 행사에 글자가 하나씩 부여되었다. '미술 전시회'는 글자 A로 표시되었고, 글자 B는 '빵 바자회'를 나타냈으며, C는 '자선 콘서트'를 의미했다."
+   ],
+   [
+    "",
+    "Each of the 20 council members was given a voting slip and instructed to write down the options in order of preference.",
+    "20명의 자치회 구성원들 각각은 투표용지를 받았고, 선호하는 순서대로 선택지를 적으라는 지시를 받았다."
+   ],
+   [
+    "",
+    "For example, if the charity concert was their first choice, followed by the bake sale and the art show, they would write CBA.",
+    "예를 들어, 자선 콘서트가 첫 번째 선택이고 빵 바자회와 미술 전시회가 뒤따른다면, 그들은 CBA를 적을 것이다."
+   ],
+   [
+    "",
+    "After every member had voted, the voting slips were counted.",
+    "모든 구성원이 투표를 마친 후, 투표용지가 집계되었다."
+   ],
+   [
+    "",
+    "The results were as follows:",
+    "결과는 다음과 같았다."
+   ]
+  ]
+ },
+ "d2": {
+  "range": "3과 본문 ❹❺",
+  "story": "단순 다수결(FPTP) 방식 · 대안 투표(AV) 방식",
+  "passage": [
+   [
+    "",
+    "❹",
+    ""
+   ],
+   [
+    "",
+    "The First-Past-The-Post Method",
+    "단순 다수결(FPTP) 방식"
+   ],
+   [
+    "",
+    "The FPTP method is the simplest of the three methods.",
+    "FPTP 방식은 세 가지 방식 중 가장 간단하다."
+   ],
+   [
+    "",
+    "Voters are given several options, and whichever gets the most first-preference votes wins.",
+    "투표자들에게는 여러 가지 선택지가 주어지고, 어떤 것이든 가장 많은 1지망 표를 얻은 것이 이긴다."
+   ],
+   [
+    "",
+    "Neither the second nor third preference matters at all, so they are ignored.",
+    "2지망도 3지망도 둘 다 전혀 중요하지 않으므로, 그것들은 무시된다."
+   ],
+   [
+    "",
+    "This method is commonly used in political elections around the world.",
+    "이 방식은 전 세계 정치 선거에서 흔히 사용된다."
+   ],
+   [
+    "",
+    "The student council quickly determined that the winner would be option C, the charity concert.",
+    "학생 자치회는 빠르게 자선 콘서트인 선택지 C가 승자가 될 것임을 알아냈다."
+   ],
+   [
+    "",
+    "This was because it received 8 first-preference votes, while option A received 5 and option B received 7.",
+    "이는 선택지 A는 5표, 선택지 B는 7표를 받은 반면, 그것은 8표의 1지망 표를 받았기 때문이었다."
+   ],
+   [
+    "",
+    "The FPTP method is uncomplicated and easy to understand, but it has a significant weakness.",
+    "FPTP 방식은 복잡하지 않고 이해하기 쉽지만, 상당한 약점을 가지고 있다."
+   ],
+   [
+    "",
+    "It is possible to win a vote without the support of the majority.",
+    "과반수의 지지 없이도 투표에서 승리하는 것이 가능하다."
+   ],
+   [
+    "",
+    "That was the case here.",
+    "이것이 바로 그런 경우였다."
+   ],
+   [
+    "",
+    "According to the results of the FPTP method, the council's choice was to hold a charity concert.",
+    "FPTP 방식의 결과에 따르면, 자치회의 선택은 자선 콘서트를 개최하는 것이었다."
+   ],
+   [
+    "",
+    "However, only 8 out of 20 council members chose the charity concert as their first preference, which equaled 40% of the total votes.",
+    "하지만 20명의 자치회 구성원 중 8명만이 1지망으로 자선 콘서트를 골랐는데, 이는 전체 표의 40%에 해당했다."
+   ],
+   [
+    "",
+    "❺",
+    ""
+   ],
+   [
+    "",
+    "The Alternative Vote Method",
+    "대안 투표(AV) 방식"
+   ],
+   [
+    "",
+    "Next, the council members examined the votes using the AV method, and they soon realized that there would be a different result.",
+    "다음으로, 자치회 구성원들은 AV 방식을 사용하여 표를 검토했고, 그들은 곧 다른 결과가 나올 것이라는 것을 깨달았다."
+   ],
+   [
+    "",
+    "The AV method can potentially include more than one round of counting.",
+    "AV 방식은 잠재적으로 한 차례 이상의 집계를 포함할 수 있다."
+   ],
+   [
+    "",
+    "For an option to win in the first round, it needs to get more than 50% of the first-preference votes.",
+    "어떤 선택지가 1차 집계에서 승리하기 위해서는, 1지망 표의 50% 이상을 얻어야 한다."
+   ],
+   [
+    "",
+    "As the charity concert only received 40% of the total votes, a second round of counting was required.",
+    "자선 콘서트는 전체 표의 40%만을 받았기 때문에, 2차 집계가 필요했다."
+   ],
+   [
+    "",
+    "Option A, the art show, received the fewest first-preference votes, with only 5 council members voting for it.",
+    "미술 전시회인 선택지 A는 오직 5명의 자치회 구성원들만 그것에 투표하며 가장 적은 1지망 표를 받았다."
+   ],
+   [
+    "",
+    "Therefore, option A was eliminated, and the 5 council members' votes were redistributed based on their second preferences.",
+    "따라서 선택지 A는 제거되었고, 5명의 자치회 구성원들의 표가 그들의 두 번째 선호도에 따라 재분배되었다."
+   ],
+   [
+    "",
+    "As a result, 4 votes for option B (ABC) and 1 for option C (ACB) were added to the total.",
+    "그 결과, 선택지 B에 4표(ABC), 선택지 C에 1표(ACB)가 합계에 추가되었다."
+   ],
+   [
+    "",
+    "This meant that option B had 11 total votes, while option C had only 9.",
+    "이것은 선택지 C는 9표밖에 얻지 못한 반면 선택지 B가 총 11표를 얻었다는 것을 의미했다."
+   ],
+   [
+    "",
+    "As a result, the bake sale would be the winner.",
+    "결과적으로, 빵 바자회가 승자가 될 것이었다."
+   ],
+   [
+    "",
+    "Unfortunately, the AV method is not perfect either.",
+    "안타깝게도, AV 방식도 완벽하지는 않다."
+   ],
+   [
+    "",
+    "It sometimes allows second-preference votes to have a greater influence than first-preference votes.",
+    "그것은 때때로 2지망 표가 1지망 표보다 더 큰 영향력을 갖게 하기도 한다."
+   ],
+   [
+    "",
+    "In this case, the bake sale won, but this was mainly due to the second-preference votes it received.",
+    "이 경우에는 빵 바자회가 승리했지만, 이는 주로 그것이 얻은 2지망 표 때문이었다."
+   ]
+  ]
+ },
+ "d3": {
+  "range": "3과 본문 ❻❼",
+  "story": "콩도르세 방식 · 투표 방식을 이해하는 것의 가치",
+  "passage": [
+   [
+    "",
+    "❻",
+    ""
+   ],
+   [
+    "",
+    "The Condorcet Method",
+    "콩도르세 방식"
+   ],
+   [
+    "",
+    "Finally, the student council counted the votes using the Condorcet method.",
+    "마지막으로, 학생 자치회는 콩도르세 방식을 사용하여 표를 집계했다."
+   ],
+   [
+    "",
+    "This method involves comparing the voters' preferences between each possible pair of options.",
+    "이 방식은 가능한 선택지 쌍에 대한 투표자들의 선호도를 비교하는 것을 수반한다."
+   ],
+   [
+    "",
+    "In this case, there were three pairs to consider: A vs. B, B vs. C, and A vs. C.",
+    "이 경우에는, 고려해야 할 세 쌍이 있었는데, 그것은 바로 A와 B, B와 C, A와 C였다."
+   ],
+   [
+    "",
+    "Through this method, the student council discovered that its members preferred option A to option B by a count of 11 to 9.",
+    "이 방식을 통해, 학생 자치회는 구성원들이 11대 9로 선택지 B보다 선택지 A를 선호한다는 사실을 발견했다."
+   ],
+   [
+    "",
+    "In other words, 11 people preferred A to B, voting either ABC, ACB, or CAB.",
+    "즉, 11명이 ABC, ACB, CAB 중 하나에 투표하며 B보다 A를 선호했다."
+   ],
+   [
+    "",
+    "Meanwhile, 9 people preferred B to A by voting BAC, BCA, or CBA.",
+    "한편, 9명은 BAC, BCA 또는 CBA에 투표함으로써 A보다 B를 선호했다."
+   ],
+   [
+    "",
+    "Interestingly, the voters preferred option B to option C by the same count of 11 to 9.",
+    "흥미롭게도, 투표자들은 동일하게 11대 9로 선택지 C보다 선택지 B를 선호했다."
+   ],
+   [
+    "",
+    "They also preferred option A to option C by 11 to 9.",
+    "그들은 또한 11대 9로 선택지 C보다 선택지 A를 선호했다."
+   ],
+   [
+    "",
+    "As option A, the art show, was preferred to both of the other options, it would be considered the winner.",
+    "미술 전시회인 선택지 A가 나머지 두 선택지보다 더 선호되었으므로, 이 선택지가 승자로 간주될 것이었다."
+   ],
+   [
+    "",
+    "The Condorcet method's weakness is that, along with being complex, it sometimes fails to select a winner.",
+    "콩도르세 방식의 약점은 복잡하다는 것에 더해, 때때로 승자를 선정하지 못한다는 것이다."
+   ],
+   [
+    "",
+    "This is especially true in elections that contain numerous options.",
+    "이는 특히 수많은 선택지가 있는 선거에서 그렇다."
+   ],
+   [
+    "",
+    "It is possible that no option will be clearly preferred over the others.",
+    "어떤 선택지도 다른 것들보다 명확하게 선호되지 않을 수도 있다."
+   ],
+   [
+    "",
+    "❼",
+    ""
+   ],
+   [
+    "",
+    "Instead of all methods pointing toward a single option and making the council's choice easier, the winner differed with each method.",
+    "모든 방식이 하나의 선택지를 가리키고 자치회의 선택을 더 쉽게 만드는 대신, 각 방식마다 승자는 달랐다."
+   ],
+   [
+    "",
+    "After a long, intense discussion with Ms. Akers, the student council members decided to choose the Condorcet method, as they liked the idea of directly comparing each option with the others.",
+    "Akers 선생님과의 오랜 열띤 논의 끝에, 학생 자치회 구성원들은 콩도르세 방식을 선택하기로 결정했는데, 각 선택지를 다른 선택지들과 직접 비교한다는 점이 마음에 들었기 때문이다."
+   ],
+   [
+    "",
+    "Everyone agreed that they learned a lot about different voting systems through this experience.",
+    "모두가 이번 경험을 통해 각기 다른 투표 시스템에 대해 많은 것을 배웠다는 것에 동의했다."
+   ],
+   [
+    "",
+    "It is obvious that choosing an ideal voting method is a complex and challenging task.",
+    "이상적인 투표 방법을 선택하는 것은 복잡하고 도전적인 일이라는 것은 분명하다."
+   ],
+   [
+    "",
+    "No voting system is flawless or clearly superior to another.",
+    "어떤 투표 시스템도 완벽하거나 다른 시스템보다 명백히 우수하지는 않다."
+   ],
+   [
+    "",
+    "Whichever we choose will have pros and cons.",
+    "우리가 선택하는 어느 것이든 장단점이 있을 것이다."
+   ],
+   [
+    "",
+    "Some people believe that it is best to keep the process simple by not ranking our choices at all.",
+    "어떤 사람들은 우리의 선택들에 아예 순위를 매기지 않음으로써 과정을 단순하게 유지하는 것이 최선이라고 생각한다."
+   ],
+   [
+    "",
+    "Others continue to develop and test new ways of voting, arguing that more complex methods deliver more accurate results.",
+    "다른 사람들은 더 복잡한 방식이 더 정확한 결과를 가져온다고 주장하며 계속해서 새로운 투표 방법을 개발하고 시험한다."
+   ],
+   [
+    "",
+    "All of these efforts are designed not to make decision-making difficult and inefficient, but to help us make better decisions as a society.",
+    "이러한 모든 노력은 의사 결정을 어렵고 비효율적으로 만들기 위한 것이 아니라, 우리가 사회로서 더 나은 결정을 내릴 수 있게 돕기 위해 고안된 것이다."
+   ],
+   [
+    "",
+    "Ultimately, understanding all of the possible voting methods and weighing their pros and cons allows us to better understand the process of decision-making.",
+    "결국, 모든 가능한 투표 방법을 이해하고 장단점을 따져 보는 것은 우리가 의사 결정 과정을 더 잘 이해할 수 있게 한다."
+   ],
+   [
+    "",
+    "When we understand decision-making better, we are more likely to become better decision-makers ourselves.",
+    "우리가 의사 결정을 더 잘 이해할 때, 우리 스스로 더 나은 의사 결정자가 될 가능성이 더 높다."
+   ]
+  ]
+ },
+ "v1": {
+  "range": "어휘 ① 1~13번",
+  "story": "Lesson 3 어휘 완전정복 · 1~13번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "어휘 1~13번",
+    ""
+   ],
+   [
+    "",
+    "1. vote",
+    "투표하다 | = cast a ballot, poll"
+   ],
+   [
+    "",
+    "2. pursue",
+    "추구하다, 따라가다 | = strive for, seek, chase, follow | ↔ abandon"
+   ],
+   [
+    "",
+    "3. differ",
+    "다르다 | = vary, diverge | ↔ match, correspond | differ from A: A와 다르다"
+   ],
+   [
+    "",
+    "4. fair",
+    "공정한, 공평한 | = impartial, unbiased, just | ↔ partial, biased, unfair"
+   ],
+   [
+    "",
+    "5. efficient",
+    "효율적인 | = economical, productive | ↔ inefficient, wasteful"
+   ],
+   [
+    "",
+    "6. method",
+    "방법 | = manner, technique, approach, means"
+   ],
+   [
+    "",
+    "7. illustrate",
+    "보여주다, 설명하다 | = demonstrate, clarify"
+   ],
+   [
+    "",
+    "8. student council",
+    "학생자치회 | cf) student government"
+   ],
+   [
+    "",
+    "9. charity",
+    "자선 | = philanthropy, donation, non-profit"
+   ],
+   [
+    "",
+    "10. conflict",
+    "상충하다 | = clash, contradict, collide, disagree | ↔ harmonize, accord | conflict with A: A와 상충하다"
+   ],
+   [
+    "",
+    "11. advisor",
+    "고문, 조언자 | = consultant, mentor, counselor"
+   ],
+   [
+    "",
+    "12. encourage",
+    "권장하다 | = foster, promote, inspire, motivate | ↔ discourage, dissuade"
+   ],
+   [
+    "",
+    "13. alternative",
+    "대체의, 대안적인 | = substitute, replacement, optional"
+   ]
+  ]
+ },
+ "v2": {
+  "range": "어휘 ② 14~26번",
+  "story": "Lesson 3 어휘 완전정복 · 14~26번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "어휘 14~26번",
+    ""
+   ],
+   [
+    "",
+    "14. entire",
+    "전부의, 전체의 | = whole, complete, total | ↔ partial, incomplete"
+   ],
+   [
+    "",
+    "15. yield",
+    "(결과 등을) 내다, 산출[생산]하다 | = produce, generate, render, bear"
+   ],
+   [
+    "",
+    "16. represent",
+    "표현[표시]하다, 나타내다 | = symbolize, stand for, depict"
+   ],
+   [
+    "",
+    "17. indicate",
+    "나타내다, 표시하다 | = show, point out, signify | ↔ hide"
+   ],
+   [
+    "",
+    "18. slip",
+    "용지, 종이조각 | = note, piece of paper"
+   ],
+   [
+    "",
+    "19. instruct",
+    "지시하다 | = direct, order, command, mandate"
+   ],
+   [
+    "",
+    "20. preference",
+    "선호(도) | = inclination, favor, liking, priority | ↔ dislike"
+   ],
+   [
+    "",
+    "21. matter",
+    "중요하다 | = count"
+   ],
+   [
+    "",
+    "22. ignore",
+    "무시하다 | = neglect, disregard, overlook | ↔ notice, pay attention to"
+   ],
+   [
+    "",
+    "23. commonly",
+    "흔히, 보통 | = usually, generally, frequently | ↔ rarely, seldom, hardly, scarcely, never, little"
+   ],
+   [
+    "",
+    "24. political",
+    "정치적인 | political party 정당 / political issue 정치적 이슈"
+   ],
+   [
+    "",
+    "25. election",
+    "선거 | = voting, ballot"
+   ],
+   [
+    "",
+    "26. determine",
+    "알아내다, 밝히다 | = ascertain, identify, figure out"
+   ]
+  ]
+ },
+ "v3": {
+  "range": "어휘 ③ 27~39번",
+  "story": "Lesson 3 어휘 완전정복 · 27~39번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "어휘 27~39번",
+    ""
+   ],
+   [
+    "",
+    "27. uncomplicated",
+    "복잡하지 않은, 단순한 | = simple, straightforward | ↔ complicated, complex"
+   ],
+   [
+    "",
+    "28. significant",
+    "상당한, 커다란, 중요한 | = crucial, important, substantial, considerable | ↔ insignificant, trivial"
+   ],
+   [
+    "",
+    "29. weakness",
+    "약점 | = flaw, drawback, shortcoming | ↔ strength, advantage"
+   ],
+   [
+    "",
+    "30. majority",
+    "(투표·투표자 등의) 과반수 | = bulk, lion's share | ↔ minority"
+   ],
+   [
+    "",
+    "31. examine",
+    "검토[조사]하다 | = inspect, investigate, scrutinize"
+   ],
+   [
+    "",
+    "32. potentially",
+    "잠재적으로, 가능성 있게 | = possibly, likely"
+   ],
+   [
+    "",
+    "33. total",
+    "총, 전체의 | = entire, aggregate | ↔ partial, fractional"
+   ],
+   [
+    "",
+    "34. eliminate",
+    "제거하다 | = remove, get rid of, eradicate | ↔ add, retain"
+   ],
+   [
+    "",
+    "35. redistribute",
+    "재분배하다 | = reallocate, reapportion"
+   ],
+   [
+    "",
+    "36. compare",
+    "비교하다, 대조하다 | = contrast, match"
+   ],
+   [
+    "",
+    "37. meanwhile",
+    "그동안에, 한편 | = in the meantime"
+   ],
+   [
+    "",
+    "38. complex",
+    "복잡한 | = complicated, intricate | ↔ straightforward"
+   ],
+   [
+    "",
+    "39. select",
+    "선정[선발]하다 | = choose, elect | ↔ reject, dismiss"
+   ]
+  ]
+ },
+ "v4": {
+  "range": "어휘 ④ 40~52번",
+  "story": "Lesson 3 어휘 완전정복 · 40~52번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "어휘 40~52번",
+    ""
+   ],
+   [
+    "",
+    "40. contain",
+    "포함하다, 담고 있다 | = include, embrace, hold, encompass | ↔ exclude, omit, leave out"
+   ],
+   [
+    "",
+    "41. intense",
+    "열정적인, 열렬한 | = passionate, fervent | ↔ mild, moderate"
+   ],
+   [
+    "",
+    "42. directly",
+    "직접적으로 | = straight, immediately, face-to-face"
+   ],
+   [
+    "",
+    "43. obvious",
+    "분명한, 명백한 | = evident, apparent, conspicuous | ↔ obscure, vague"
+   ],
+   [
+    "",
+    "44. ideal",
+    "이상적인 | = perfect, optimal | ↔ deficient, flawed | cf) optimum, optimize"
+   ],
+   [
+    "",
+    "45. challenging",
+    "도전적인 | = demanding | ↔ effortless"
+   ],
+   [
+    "",
+    "46. flawless",
+    "완벽한 | = perfect, faultless, impeccable | ↔ flawed, defective"
+   ],
+   [
+    "",
+    "47. superior",
+    "(~보다 더) 우수한, 우월한 | = excellent, outstanding | ↔ inferior"
+   ],
+   [
+    "",
+    "48. rank",
+    "순위를 매기다 | = grade, classify, rate"
+   ],
+   [
+    "",
+    "49. argue",
+    "주장하다 | = claim, assert, contend, maintain"
+   ],
+   [
+    "",
+    "50. accurate",
+    "정확한 | = precise, exact | ↔ erroneous, flawed"
+   ],
+   [
+    "",
+    "51. ultimately",
+    "궁극적으로, 결국 | = eventually, in the end"
+   ],
+   [
+    "",
+    "52. weigh",
+    "따져 보다, 저울질하다 | = deliberate, evaluate, ponder"
+   ]
+  ]
+ },
+ "v5": {
+  "range": "어휘 실전 모의고사 39",
+  "story": "Lesson 3 어휘 · 섞어서 39문항 (37개 이상 목표)",
+  "passage": [
+   [
+    "#",
+    "실전 모의고사 범위: 어휘 1~52번 전체",
+    ""
+   ],
+   [
+    "",
+    "1. vote",
+    "투표하다 | = cast a ballot, poll"
+   ],
+   [
+    "",
+    "2. pursue",
+    "추구하다, 따라가다 | = strive for, seek, chase, follow | ↔ abandon"
+   ],
+   [
+    "",
+    "3. differ",
+    "다르다 | = vary, diverge | ↔ match, correspond | differ from A: A와 다르다"
+   ],
+   [
+    "",
+    "4. fair",
+    "공정한, 공평한 | = impartial, unbiased, just | ↔ partial, biased, unfair"
+   ],
+   [
+    "",
+    "5. efficient",
+    "효율적인 | = economical, productive | ↔ inefficient, wasteful"
+   ],
+   [
+    "",
+    "6. method",
+    "방법 | = manner, technique, approach, means"
+   ],
+   [
+    "",
+    "7. illustrate",
+    "보여주다, 설명하다 | = demonstrate, clarify"
+   ],
+   [
+    "",
+    "8. student council",
+    "학생자치회 | cf) student government"
+   ],
+   [
+    "",
+    "9. charity",
+    "자선 | = philanthropy, donation, non-profit"
+   ],
+   [
+    "",
+    "10. conflict",
+    "상충하다 | = clash, contradict, collide, disagree | ↔ harmonize, accord | conflict with A: A와 상충하다"
+   ],
+   [
+    "",
+    "11. advisor",
+    "고문, 조언자 | = consultant, mentor, counselor"
+   ],
+   [
+    "",
+    "12. encourage",
+    "권장하다 | = foster, promote, inspire, motivate | ↔ discourage, dissuade"
+   ],
+   [
+    "",
+    "13. alternative",
+    "대체의, 대안적인 | = substitute, replacement, optional"
+   ],
+   [
+    "",
+    "14. entire",
+    "전부의, 전체의 | = whole, complete, total | ↔ partial, incomplete"
+   ],
+   [
+    "",
+    "15. yield",
+    "(결과 등을) 내다, 산출[생산]하다 | = produce, generate, render, bear"
+   ],
+   [
+    "",
+    "16. represent",
+    "표현[표시]하다, 나타내다 | = symbolize, stand for, depict"
+   ],
+   [
+    "",
+    "17. indicate",
+    "나타내다, 표시하다 | = show, point out, signify | ↔ hide"
+   ],
+   [
+    "",
+    "18. slip",
+    "용지, 종이조각 | = note, piece of paper"
+   ],
+   [
+    "",
+    "19. instruct",
+    "지시하다 | = direct, order, command, mandate"
+   ],
+   [
+    "",
+    "20. preference",
+    "선호(도) | = inclination, favor, liking, priority | ↔ dislike"
+   ],
+   [
+    "",
+    "21. matter",
+    "중요하다 | = count"
+   ],
+   [
+    "",
+    "22. ignore",
+    "무시하다 | = neglect, disregard, overlook | ↔ notice, pay attention to"
+   ],
+   [
+    "",
+    "23. commonly",
+    "흔히, 보통 | = usually, generally, frequently | ↔ rarely, seldom, hardly, scarcely, never, little"
+   ],
+   [
+    "",
+    "24. political",
+    "정치적인 | political party 정당 / political issue 정치적 이슈"
+   ],
+   [
+    "",
+    "25. election",
+    "선거 | = voting, ballot"
+   ],
+   [
+    "",
+    "26. determine",
+    "알아내다, 밝히다 | = ascertain, identify, figure out"
+   ],
+   [
+    "",
+    "27. uncomplicated",
+    "복잡하지 않은, 단순한 | = simple, straightforward | ↔ complicated, complex"
+   ],
+   [
+    "",
+    "28. significant",
+    "상당한, 커다란, 중요한 | = crucial, important, substantial, considerable | ↔ insignificant, trivial"
+   ],
+   [
+    "",
+    "29. weakness",
+    "약점 | = flaw, drawback, shortcoming | ↔ strength, advantage"
+   ],
+   [
+    "",
+    "30. majority",
+    "(투표·투표자 등의) 과반수 | = bulk, lion's share | ↔ minority"
+   ],
+   [
+    "",
+    "31. examine",
+    "검토[조사]하다 | = inspect, investigate, scrutinize"
+   ],
+   [
+    "",
+    "32. potentially",
+    "잠재적으로, 가능성 있게 | = possibly, likely"
+   ],
+   [
+    "",
+    "33. total",
+    "총, 전체의 | = entire, aggregate | ↔ partial, fractional"
+   ],
+   [
+    "",
+    "34. eliminate",
+    "제거하다 | = remove, get rid of, eradicate | ↔ add, retain"
+   ],
+   [
+    "",
+    "35. redistribute",
+    "재분배하다 | = reallocate, reapportion"
+   ],
+   [
+    "",
+    "36. compare",
+    "비교하다, 대조하다 | = contrast, match"
+   ],
+   [
+    "",
+    "37. meanwhile",
+    "그동안에, 한편 | = in the meantime"
+   ],
+   [
+    "",
+    "38. complex",
+    "복잡한 | = complicated, intricate | ↔ straightforward"
+   ],
+   [
+    "",
+    "39. select",
+    "선정[선발]하다 | = choose, elect | ↔ reject, dismiss"
+   ],
+   [
+    "",
+    "40. contain",
+    "포함하다, 담고 있다 | = include, embrace, hold, encompass | ↔ exclude, omit, leave out"
+   ],
+   [
+    "",
+    "41. intense",
+    "열정적인, 열렬한 | = passionate, fervent | ↔ mild, moderate"
+   ],
+   [
+    "",
+    "42. directly",
+    "직접적으로 | = straight, immediately, face-to-face"
+   ],
+   [
+    "",
+    "43. obvious",
+    "분명한, 명백한 | = evident, apparent, conspicuous | ↔ obscure, vague"
+   ],
+   [
+    "",
+    "44. ideal",
+    "이상적인 | = perfect, optimal | ↔ deficient, flawed | cf) optimum, optimize"
+   ],
+   [
+    "",
+    "45. challenging",
+    "도전적인 | = demanding | ↔ effortless"
+   ],
+   [
+    "",
+    "46. flawless",
+    "완벽한 | = perfect, faultless, impeccable | ↔ flawed, defective"
+   ],
+   [
+    "",
+    "47. superior",
+    "(~보다 더) 우수한, 우월한 | = excellent, outstanding | ↔ inferior"
+   ],
+   [
+    "",
+    "48. rank",
+    "순위를 매기다 | = grade, classify, rate"
+   ],
+   [
+    "",
+    "49. argue",
+    "주장하다 | = claim, assert, contend, maintain"
+   ],
+   [
+    "",
+    "50. accurate",
+    "정확한 | = precise, exact | ↔ erroneous, flawed"
+   ],
+   [
+    "",
+    "51. ultimately",
+    "궁극적으로, 결국 | = eventually, in the end"
+   ],
+   [
+    "",
+    "52. weigh",
+    "따져 보다, 저울질하다 | = deliberate, evaluate, ponder"
+   ]
+  ]
+ },
+ "p1": {
+  "range": "4과 본문 ❶❷",
+  "story": "고장 난 노트북과 전자 쓰레기 문제",
+  "passage": [
+   [
+    "",
+    "❶",
+    ""
+   ],
+   [
+    "",
+    "On her way to a study group meeting, Liz accidentally dropped her laptop on the street, seriously damaging it.",
+    "스터디 그룹 모임에 가는 길에, Liz는 실수로 그녀의 노트북을 길에 떨어뜨려 그것을 심각하게 손상시켰다."
+   ],
+   [
+    "",
+    "Although it still turns on, the screen is cracked, and some keys are not working.",
+    "그것은 여전히 켜지기는 하지만, 화면은 금이 갔고, 몇몇 키들은 작동하지 않는다."
+   ],
+   [
+    "",
+    "She can have it repaired, but she is hesitating to do so.",
+    "그녀는 그것을 수리할 수 있지만, 그렇게 하기를 망설이고 있다."
+   ],
+   [
+    "",
+    "Sometimes repairs are expensive, and they often take a long time.",
+    "때때로 수리 작업은 돈이 많이 들고, 보통 오랜 시간이 걸린다."
+   ],
+   [
+    "",
+    "Besides, the laptop is about five years old.",
+    "게다가 그 노트북은 5년 정도 되었다."
+   ],
+   [
+    "",
+    "In this case, getting rid of the old one and purchasing a new one might seem like a more reasonable option.",
+    "이 경우에 오래된 노트북은 버리고 새로운 것을 구입하는 것이 더 합리적인 선택처럼 보일 수 있다."
+   ],
+   [
+    "",
+    "In reality, however, it may not be the best thing to do.",
+    "하지만 실제로는 그것이 최선이 아닐 수 있다."
+   ],
+   [
+    "",
+    "If Liz throws her laptop in the trash, she will be contributing to a serious problem: e-waste.",
+    "만약 Liz가 그녀의 노트북을 쓰레기통에 버린다면, 그녀는 전자 쓰레기라는 심각한 문제에 기여하게 될 것이다."
+   ],
+   [
+    "",
+    "❷",
+    ""
+   ],
+   [
+    "",
+    "What exactly is e-waste?",
+    "전자 쓰레기란 정확히 무엇인가?"
+   ],
+   [
+    "",
+    "The term refers to discarded electronic devices and electrical appliances.",
+    "이 용어는 버려진 전자 장치와 전기 기기를 나타낸다."
+   ],
+   [
+    "",
+    "Due to toxic materials contained in these products, such as lead, e-waste is a serious health and environmental hazard.",
+    "이 제품들에 포함된 납과 같은 유독성 물질 때문에 전자 쓰레기는 심각한 건강 및 환경 위험 요소이다."
+   ],
+   [
+    "",
+    "To make matters worse, the amount of e-waste produced each year is increasing at an alarming rate.",
+    "설상가상으로, 매년 생산되는 전자 쓰레기의 양은 걱정스러운 속도로 증가하고 있다."
+   ],
+   [
+    "",
+    "In 2021, a total of 57.4 million metric tons of e-waste was generated worldwide, which was a 37% increase from 2014, the year when data about e-waste was first collected.",
+    "2021년에 전 세계적으로 총 5,740만 메트릭톤의 전자 쓰레기가 발생했는데, 이는 전자 쓰레기에 대한 자료가 처음으로 수집된 해인 2014년에 비해 37% 증가한 것이다."
+   ],
+   [
+    "",
+    "Experts predict that by 2030, the amount of e-waste generated annually will have doubled in just 16 years.",
+    "전문가들은 2030년에는 매년 발생하는 전자 쓰레기의 양이 단 16년 만에 두 배가 될 것으로 예측한다."
+   ],
+   [
+    "",
+    "For this reason, efforts are being made to address this problem, most of which are focused on making products easier to repair.",
+    "이러한 이유로 이 문제를 다루기 위해 노력이 이루어지고 있는데, 이 중 대부분은 제품들을 수리하기 더 쉽게 만드는 것에 중점을 두고 있다."
+   ],
+   [
+    "",
+    "Let's take a look at some practical approaches from around the world.",
+    "전 세계의 현실성 있는 접근법을 몇 가지 살펴보자."
+   ]
+  ]
+ },
+ "p2": {
+  "range": "4과 본문 ❸",
+  "story": "수리할 권리 운동",
+  "passage": [
+   [
+    "",
+    "❸",
+    ""
+   ],
+   [
+    "",
+    "Right-to-Repair Movement: Empowering Consumers",
+    "수리할 권리 운동: 소비자들에게 권한 부여하기"
+   ],
+   [
+    "",
+    "One reason many people dispose of their damaged devices is that they are too difficult to repair.",
+    "많은 사람이 그들의 고장 난 장치들을 버리는 한 가지 이유는 그것들이 수리하기 너무 어렵기 때문이다."
+   ],
+   [
+    "",
+    "For example, a device may be difficult to disassemble, or its manufacturer may require that it be brought to an official service center to be fixed.",
+    "예를 들어, 어떤 장치는 분해하기 어려울 수 있고, 또는 그것의 제조사가 그것을 고치려면 공식 수리소로 가져올 것을 요구할 수도 있다."
+   ],
+   [
+    "",
+    "Many companies do not allow their customers to take their damaged items to third-party repair shops.",
+    "많은 회사는 그들의 고객들이 고장 난 물건들을 제삼자의 수리점으로 가지고 가는 것을 허용하지 않는다."
+   ],
+   [
+    "",
+    "What is more, some products are intentionally designed to be difficult to repair.",
+    "게다가, 몇몇 제품은 의도적으로 수리하기 어렵게 만들어진다."
+   ],
+   [
+    "",
+    "It is common for consumers to be unable to acquire the instructions for how to fix their items or the parts needed to complete repairs.",
+    "소비자들이 그들의 물건을 고치는 방법에 대한 설명이나 수리를 완료하기 위해 필요한 부품들을 얻지 못하는 것은 흔하다."
+   ],
+   [
+    "",
+    "The right-to-repair movement is trying to solve these problems by promoting legislation that states the following: If you own a product, you have the right to fix it yourself or bring it to a technician of your choice.",
+    "수리할 권리 운동은 다음 내용을 명시하는 법률 제정을 추진함으로써 이러한 문제들을 해결하려고 하고 있는데, 그것은 만약 당신이 어떤 제품을 소유하고 있다면, 당신은 그것을 직접 고치거나 당신이 선택한 기술자에게 가지고 갈 권리가 있다는 내용이다."
+   ],
+   [
+    "",
+    "To protect the rights of consumers, the right-to-repair movement demands four things.",
+    "소비자의 권리를 보호하기 위해, 수리할 권리 운동은 네 가지를 요구한다."
+   ],
+   [
+    "",
+    "First, companies must make information about their products available to everyone.",
+    "첫 번째로, 회사들은 그들의 제품에 대한 정보를 모두가 이용할 수 있게 해야 한다."
+   ],
+   [
+    "",
+    "Second, third parties, including individuals, should be able to obtain the parts and tools required to make repairs.",
+    "두 번째로, 개인을 포함한 제삼자가 수리를 하기 위해 필요한 부품들과 도구들을 구할 수 있어야 한다."
+   ],
+   [
+    "",
+    "Third, the practice of preventing consumers from installing custom software on their own devices should be prohibited by law.",
+    "세 번째로, 소비자들이 맞춤형 소프트웨어를 자신의 장치에 설치하지 못하게 하는 행위는 법으로 금지되어야 한다."
+   ],
+   [
+    "",
+    "Finally, it demands that manufacturers design devices in a way that makes repairs as easy as possible.",
+    "마지막으로, 그것은 제조사들에게 수리를 최대한 쉽게 만드는 방식으로 장치를 설계할 것을 요구한다."
+   ],
+   [
+    "",
+    "Advocates of the movement say that if all these goals are accomplished, far less e-waste will be generated.",
+    "이 운동의 지지자들은 만약 이 모든 목표가 이루어진다면, 훨씬 적은 전자 쓰레기가 발생할 것이라고 말한다."
+   ],
+   [
+    "",
+    "Thanks to their efforts, more than 40 states in the U.S. have begun working on right-to-repair legislation.",
+    "그들의 노력 덕분에 미국 40개 이상의 주에서 수리할 권리 법률 제정을 위해 노력하기 시작했다."
+   ],
+   [
+    "",
+    "This movement is gaining a growing influence in Europe as well, with more and more countries joining the cause.",
+    "이 운동은 점점 더 많은 국가들이 그 대의에 동참하면서 유럽에서도 영향력이 커지고 있다."
+   ]
+  ]
+ },
+ "p3": {
+  "range": "4과 본문 ❹❺",
+  "story": "프랑스의 수리 가능성 지수",
+  "passage": [
+   [
+    "",
+    "❹",
+    ""
+   ],
+   [
+    "",
+    "Repairability Index: Information at a Glance",
+    "수리 가능성 지수: 한눈에 보는 정보"
+   ],
+   [
+    "",
+    "In January 2021, the French government passed a bill that requires that every manufacturer include a “repairability index” on five categories of electronic devices and electrical appliances: smartphones, laptops, washing machines, televisions, and lawn mowers.",
+    "2021년 1월, 프랑스 정부는 모든 제조사가 스마트폰, 노트북, 세탁기, 텔레비전, 그리고 잔디 깎는 기계라는 다섯 가지 종류의 전자 장치와 전자 기기에 ‘수리 가능성 지수’를 포함시킬 것을 요구하는 법안을 통과시켰다."
+   ],
+   [
+    "",
+    "Using a score ranging from 0 to 10, as well as a color-coded system, the index lets consumers see how easily the product can be repaired before they purchase it.",
+    "그 지수는 색상으로 표시되는 시스템뿐만 아니라 0에서 10 사이의 점수도 사용하여 소비자들이 제품을 구입하기 전에 그것이 얼마나 쉽게 수리될 수 있는지 알 수 있게 해 준다."
+   ],
+   [
+    "",
+    "The index takes into account several elements, including the availability of repair information, the ease of disassembly, and the price of spare parts.",
+    "그 지수는 수리 정보의 이용 가능성, 분해의 용이성, 그리고 여분 부품의 가격을 포함하여 몇 가지 요소를 고려한다."
+   ],
+   [
+    "",
+    "A low number on a bright red label means that repairing the product will be difficult, whereas a high number on a green label indicates that the product is easy to repair.",
+    "초록색 라벨의 높은 숫자는 그 제품이 수리하기 쉽다는 것을 나타내는 데에 반하여, 밝은 빨간색 라벨의 낮은 숫자는 그 제품을 수리하는 것이 어려울 것이라는 것을 의미한다."
+   ],
+   [
+    "",
+    "❺",
+    ""
+   ],
+   [
+    "",
+    "The index was designed to have two positive effects.",
+    "그 지수는 두 가지의 긍정적인 효과를 가지도록 만들어졌다."
+   ],
+   [
+    "",
+    "Firstly, it allows consumers to make informed decisions when purchasing new devices and appliances.",
+    "첫 번째로, 그것은 소비자들이 새로운 장치와 기기를 구입할 때 정보에 근거한 결정을 내릴 수 있도록 한다."
+   ],
+   [
+    "",
+    "Secondly, it encourages manufacturers to make their products easier to repair.",
+    "두 번째로, 그것은 제조사들이 자신의 제품을 수리하기 더 쉽게 만들도록 장려한다."
+   ],
+   [
+    "",
+    "As a result, with fewer electronic and electrical items ending up in its landfills, France can expect to make a transition to a more sustainable society in the near future.",
+    "결과적으로, 더 적은 전자 및 전기 제품들이 쓰레기 매립지에 이르게 되면서, 프랑스는 가까운 미래에 더 지속 가능한 사회로 변화할 것을 기대할 수 있다."
+   ],
+   [
+    "",
+    "The impact of the index, however, is likely to spread far beyond France.",
+    "하지만 그 지수의 영향은 프랑스를 넘어 더 멀리 퍼질 가능성이 있다."
+   ],
+   [
+    "",
+    "We live in a global economy, and any company that wants to sell its appliances on the French market will need to label its products according to the repairability index.",
+    "우리는 세계 경제 속에 살고 있으며, 프랑스 시장에서 기기를 판매하고 싶은 모든 회사는 그들의 제품에 수리 가능성 지수에 따라 라벨을 붙여야 할 것이다."
+   ],
+   [
+    "",
+    "If the index is successful, we can anticipate seeing more countries around the world following France's innovative lead.",
+    "만약 이 지수가 성공적이라면, 우리는 전 세계의 더 많은 나라들이 프랑스의 혁신적인 선례를 따르는 것을 보길 기대할 수 있다."
+   ]
+  ]
+ },
+ "p4": {
+  "range": "4과 본문 ❻❼",
+  "story": "수리 카페 · 수리가 일상인 지속 가능한 세상",
+  "passage": [
+   [
+    "",
+    "❻",
+    ""
+   ],
+   [
+    "",
+    "Repair Cafés: It Takes a Community",
+    "수리 카페: 온 지역 사회가 나서야 한다"
+   ],
+   [
+    "",
+    "When consumers are given the right tools and materials, along with some helpful advice, they can repair much of the damage that occurs to electronic products by themselves.",
+    "소비자들에게 유용한 조언과 함께 알맞은 도구와 재료가 주어지면, 그들은 전자 제품에 발생하는 대부분의 손상을 직접 수리할 수 있다."
+   ],
+   [
+    "",
+    "That is why Repair Cafés were started.",
+    "그것이 수리 카페가 시작된 이유이다."
+   ],
+   [
+    "",
+    "They are free meeting places where people can gather together and fix their broken devices.",
+    "그곳은 사람들이 함께 모여 자신들의 고장 난 장치들을 고칠 수 있는 자유로운 만남의 장소이다."
+   ],
+   [
+    "",
+    "The cafés are staffed by volunteer experts who can give technical advice and teach people how to fix things.",
+    "그 카페들은 기술적인 조언을 줄 수 있고, 사람들에게 물건을 고치는 방법을 가르쳐 줄 수 있는 자원봉사자 전문가들을 직원으로 두고 있다."
+   ],
+   [
+    "",
+    "The first Repair Café was opened in the Netherlands in the city of Amsterdam in 2009.",
+    "가장 첫 번째 수리 카페는 네덜란드의 도시 암스테르담에서 2009년에 열렸다."
+   ],
+   [
+    "",
+    "It was such a success that the idea soon spread to neighboring countries.",
+    "그것은 너무 성공적이어서 그 아이디어가 곧 이웃 나라들로 확산되었다."
+   ],
+   [
+    "",
+    "Before long, there were Repair Cafés in over 30 countries around the world.",
+    "얼마 후, 전 세계 30개국 이상에 수리 카페가 생겼다."
+   ],
+   [
+    "",
+    "Along with preventing damaged items from becoming e-waste, these cafés also encourage people to share their invaluable skills and knowledge about the repair and maintenance of electronics.",
+    "고장 난 물건들이 전자 쓰레기가 되는 것을 막는 것과 더불어, 이 카페들은 또한 사람들이 전자 제품의 수리와 보수 관리에 대한 매우 유용한 기술들과 지식을 공유할 수 있도록 장려한다."
+   ],
+   [
+    "",
+    "They continue to grow in popularity, with more and more people signing up to volunteer.",
+    "점점 더 많은 사람들이 자원봉사를 하기 위해 신청하면서, 이 카페들은 계속해서 인기를 얻고 있다."
+   ],
+   [
+    "",
+    "By providing spaces where people can learn, Repair Cafés enable individuals to maintain their devices and extend their life spans.",
+    "사람들이 배울 수 있는 공간을 제공함으로써, 수리 카페들은 개인이 자신들의 장치를 유지하고 그것들의 수명을 연장할 수 있게 한다."
+   ],
+   [
+    "",
+    "Furthermore, they foster a sustainable perspective that can have a huge positive impact on our future.",
+    "게다가 그것들은 우리의 미래에 막대한 긍정적인 영향을 미칠 수 있는 지속 가능한 관점을 조성한다."
+   ],
+   [
+    "",
+    "❼",
+    ""
+   ],
+   [
+    "",
+    "Do you remember Liz, the girl who dropped her laptop?",
+    "노트북을 떨어뜨렸던 소녀 Liz를 기억하는가?"
+   ],
+   [
+    "",
+    "Imagine she lived in a world where repairing damaged devices and appliances was simply part of everyday life.",
+    "그녀가 손상된 장치와 기기를 수리하는 것이 그저 일상의 한 부분인 세상에 살고 있었다고 상상해 보라."
+   ],
+   [
+    "",
+    "If that were the case, her options wouldn't be limited to paying for expensive repairs or throwing away her laptop and buying a new one.",
+    "만약 그랬다면, 그녀의 선택지는 비싼 수리를 위해 비용을 지불하거나 노트북을 버리고 새것을 사는 것으로 제한되지는 않았을 것이다."
+   ],
+   [
+    "",
+    "She would be able to order the necessary parts online and replace them herself.",
+    "그녀는 인터넷에서 필요한 부품들을 주문하고, 그것들을 직접 교체할 수 있었을 것이다."
+   ],
+   [
+    "",
+    "Alternatively, she could bring her damaged device to the nearest Repair Café to get advice on how to fix it.",
+    "그렇지 않으면, 그녀는 그것을 고치는 방법에 대한 조언을 얻기 위해 고장 난 장치를 가장 가까운 수리 카페에 가지고 갈 수도 있었을 것이다."
+   ],
+   [
+    "",
+    "Repairing it probably wouldn't be very hard, as she likely would have purchased a laptop with a high repairability score.",
+    "그녀는 높은 수리 가능성 점수를 가진 노트북을 구매했을 것이기 때문에, 그것을 수리하는 것은 아마 아주 어렵지는 않았을 것이다."
+   ],
+   [
+    "",
+    "In fact, this sustainable world is a future we can all enjoy if we work toward it together.",
+    "사실, 이 지속 가능한 세상은 우리가 그것을 향해 함께 노력한다면 우리 모두가 누릴 수 있는 미래이다."
+   ],
+   [
+    "",
+    "Even more importantly, it is a future in which people will generate far less e-waste, making our planet a cleaner, healthier place for everyone.",
+    "훨씬 더 중요한 것은 그것은 사람들이 훨씬 적은 전자 쓰레기를 발생시킬 미래이며, 이는 우리의 지구를 모두를 위한 더 깨끗하고 건강한 곳으로 만들 것이라는 것이다."
+   ]
+  ]
+ },
+ "w1": {
+  "range": "4과 어휘 ① 1~16번",
+  "story": "Lesson 4 어휘 · 1~16번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "Lesson 4 어휘 1~16번",
+    ""
+   ],
+   [
+    "",
+    "1. cycle",
+    "순환 | = sequence, rotation"
+   ],
+   [
+    "",
+    "2. accidentally",
+    "실수로, 잘못하여 | = unintentionally, by mistake, by accident | ↔ intentionally"
+   ],
+   [
+    "",
+    "3. damage",
+    "~에 손상[손해]을 입히다 | = harm, impair, injure | ↔ fix, mend, restore"
+   ],
+   [
+    "",
+    "4. crack",
+    "금이 가다 | = break, split, fracture | cf) crack down 단속하다"
+   ],
+   [
+    "",
+    "5. repair",
+    "수리하다, 고치다 | = fix, mend, restore"
+   ],
+   [
+    "",
+    "6. hesitate",
+    "망설이다, 주저하다 | = pause, waver, falter | ↔ stand firm | cf) hesitant 망설이는"
+   ],
+   [
+    "",
+    "7. reasonable",
+    "합리적인 | = fair, practical, sensible | ↔ unreasonable"
+   ],
+   [
+    "",
+    "8. contribute",
+    "기여하다, 이바지하다 | = play a part in, conduce | contribute to N: N의 원인이 되다"
+   ],
+   [
+    "",
+    "9. discard",
+    "버리다, 폐기하다 | = throw away, dispose of, dump | ↔ keep, retain"
+   ],
+   [
+    "",
+    "10. electronic",
+    "전자의 | cf) electronic device 전자 기기"
+   ],
+   [
+    "",
+    "11. electrical",
+    "전기의, 전기를 이용하는 | cf) electrical power 전력"
+   ],
+   [
+    "",
+    "12. appliance",
+    "(가정용) 기기 | = device, machine, equipment"
+   ],
+   [
+    "",
+    "13. toxic",
+    "유독성의 | = lethal, hazardous, noxious | ↔ nontoxic, harmless, innocuous, beneficial, salutary | lethal = fatal"
+   ],
+   [
+    "",
+    "14. material",
+    "물질, 재료 | = substance, element"
+   ],
+   [
+    "",
+    "15. lead",
+    "납 | cf) heavy metal 중금속"
+   ],
+   [
+    "",
+    "16. hazard",
+    "위험, 위협 | = danger, risk, threat, peril"
+   ]
+  ]
+ },
+ "w2": {
+  "range": "4과 어휘 ② 17~31번",
+  "story": "Lesson 4 어휘 · 17~31번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "Lesson 4 어휘 17~31번",
+    ""
+   ],
+   [
+    "",
+    "17. alarming",
+    "걱정스러운, 불안하게 하는, 충격적인 | = worrying, disturbing, shocking | ↔ comforting, reassuring"
+   ],
+   [
+    "",
+    "18. rate",
+    "속도 | = speed, pace, ratio"
+   ],
+   [
+    "",
+    "19. generate",
+    "발생시키다, 산출하다, 야기하다 | = spawn, yield, engender, bring about, give rise to | ↔ deplete, exhaust"
+   ],
+   [
+    "",
+    "20. predict",
+    "예측[예견]하다 | = forecast, foresee, project"
+   ],
+   [
+    "",
+    "21. address",
+    "다루다, 처리하다, 대처하다 | = deal with, handle, tackle, confront"
+   ],
+   [
+    "",
+    "22. practical",
+    "현실성 있는, 실용적인 | = sensible, realistic, feasible | ↔ unrealistic, impractical"
+   ],
+   [
+    "",
+    "23. approach",
+    "접근 방식, 방법 | = method, strategy, tactic"
+   ],
+   [
+    "",
+    "24. empower",
+    "~에게 권한을 부여하다 | = authorize, entitle, qualify"
+   ],
+   [
+    "",
+    "25. dispose of",
+    "~을 버리다, ~을 처리하다 | = get rid of, discard, throw away, eradicate | ↔ retain"
+   ],
+   [
+    "",
+    "26. disassemble",
+    "분해하다 | = take apart, dismantle | ↔ assemble, put together, fabricate"
+   ],
+   [
+    "",
+    "27. manufacturer",
+    "제조사[자] | = producer, maker"
+   ],
+   [
+    "",
+    "28. intentionally",
+    "의도적으로, 일부러 | = on purpose, deliberately, by design | ↔ accidentally, by mistake, by chance, coincidentally"
+   ],
+   [
+    "",
+    "29. acquire",
+    "얻다, 습득하다 | = attain, procure, garner | ↔ forfeit, relinquish"
+   ],
+   [
+    "",
+    "30. legislation",
+    "법률 제정, 입법 | = enactment, regulation | cf) statute 법률, 법령"
+   ],
+   [
+    "",
+    "31. state",
+    "명시하다 | = express, declare, specify"
+   ]
+  ]
+ },
+ "w3": {
+  "range": "4과 어휘 ③ 32~47번",
+  "story": "Lesson 4 어휘 · 32~47번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "Lesson 4 어휘 32~47번",
+    ""
+   ],
+   [
+    "",
+    "32. demand",
+    "요구하다; 수요 | = request, require, claim, call for"
+   ],
+   [
+    "",
+    "33. obtain",
+    "얻다, 구하다 | = acquire, secure | ↔ forfeit, relinquish"
+   ],
+   [
+    "",
+    "34. install",
+    "설치하다 | = set up, put in, embed | ↔ uninstall, dismantle"
+   ],
+   [
+    "",
+    "35. customized",
+    "맞춤의 | = tailored, personalized"
+   ],
+   [
+    "",
+    "36. prohibit",
+    "금지하다 | = disallow, preclude, forbid, ban, bar, inhibit | ↔ sanction | sanction 허가하다"
+   ],
+   [
+    "",
+    "37. advocate",
+    "옹호하다, 주장하다; 지지자 | = supporter, proponent, defender | ↔ opponent"
+   ],
+   [
+    "",
+    "38. cause",
+    "대의, 명분, 원인 | = enterprise, endeavor | endeavor 노력, 시도"
+   ],
+   [
+    "",
+    "39. index",
+    "지수, 지표 | = indicator, measure, gauge"
+   ],
+   [
+    "",
+    "40. glance",
+    "힐끗 봄, 일견 | = quick look, peek, glimpse | ↔ gaze at, peer at"
+   ],
+   [
+    "",
+    "41. bill",
+    "법안, 청구서 | = proposed law, act"
+   ],
+   [
+    "",
+    "42. range",
+    "(범위가) ~에서 …사이이다; 범위 | = vary, fluctuate"
+   ],
+   [
+    "",
+    "43. take into account",
+    "~을 고려하다 | = consider, take into consideration"
+   ],
+   [
+    "",
+    "44. element",
+    "요소, 성분 | = component, factor, part"
+   ],
+   [
+    "",
+    "45. spare",
+    "여분의, 예비의 | = extra, additional, reserved"
+   ],
+   [
+    "",
+    "46. label",
+    "라벨, 표; 라벨을 붙이다 | = tag, sticker, mark"
+   ],
+   [
+    "",
+    "47. informed",
+    "정보에 근거한, 잘 아는 | = knowledgeable, educated"
+   ]
+  ]
+ },
+ "w4": {
+  "range": "4과 어휘 ④ 48~62번",
+  "story": "Lesson 4 어휘 · 48~62번 (뜻 · 유의어 모두 고르기 · 반의어 · 철자)",
+  "passage": [
+   [
+    "#",
+    "Lesson 4 어휘 48~62번",
+    ""
+   ],
+   [
+    "",
+    "48. landfill",
+    "쓰레기 매립지 | = dump, waste site"
+   ],
+   [
+    "",
+    "49. transition",
+    "변화, 이행, 과도기 | = change, shift, transformation"
+   ],
+   [
+    "",
+    "50. sustainable",
+    "지속 가능한 | = eco-friendly, renewable"
+   ],
+   [
+    "",
+    "51. anticipate",
+    "기대하다, 고대하다, 예상하다 | = expect, foresee, predict"
+   ],
+   [
+    "",
+    "52. innovative",
+    "혁신적인 | = ground-breaking, inventive, ingenious"
+   ],
+   [
+    "",
+    "53. occur",
+    "발생하다 | = happen, take place, arise"
+   ],
+   [
+    "",
+    "54. neighboring",
+    "인접한, 이웃의 | = adjacent, nearby"
+   ],
+   [
+    "",
+    "55. invaluable",
+    "매우 유용한, 귀중한 | = extremely valuable, priceless | ↔ worthless, valueless | invaluable ≠ 가치 없는!"
+   ],
+   [
+    "",
+    "56. maintenance",
+    "보수 관리, 정비 | = preservation, care, upkeep"
+   ],
+   [
+    "",
+    "57. extend",
+    "연장하다 | = lengthen, prolong, elongate | ↔ curtail, condense"
+   ],
+   [
+    "",
+    "58. life span",
+    "수명 | = lifetime, longevity"
+   ],
+   [
+    "",
+    "59. foster",
+    "조성하다, 발달시키다, 육성하다 | = nurture, cultivate, promote | ↔ stifle"
+   ],
+   [
+    "",
+    "60. perspective",
+    "관점, 시각 | = viewpoint, angle, outlook | ↔ blind spot"
+   ],
+   [
+    "",
+    "61. limit",
+    "제한하다, 한정하다 | = restrict, confine, circumscribe | ↔ unconstrain"
+   ],
+   [
+    "",
+    "62. alternatively",
+    "그렇지 않으면, 그 대신에 | = otherwise, instead | ↔ likewise, inevitably"
+   ]
+  ]
+ },
+ "q20": {
+  "range": "10월 모고 20번",
+  "story": "20 필자의 주장 · 정원사형 부모",
+  "passage": [
+   [
+    "#",
+    "20번 · 필자의 주장",
+    ""
+   ],
+   [
+    "",
+    "Life is full of possibilities.",
+    "삶은 가능성으로 가득 차 있다."
+   ],
+   [
+    "",
+    "If we, like gardeners, provide a suitable environment and let children grow at their own pace, they will spontaneously explore the world, developing curiosity, creativity, and independence.",
+    "만약 우리가 정원사처럼 적절한 환경을 제공하고 아이들이 그들 자신의 속도로 자라도록 둔다면, 그들은 호기심, 창의성, 그리고 독립심을 발달시키며 자연스럽게 세상을 탐구할 것이다."
+   ],
+   [
+    "",
+    "Such children love life, dare to challenge, and possess initiative.",
+    "그러한 아이들은 삶을 사랑하고, 담대하게 도전하며, 진취성을 갖는다."
+   ],
+   [
+    "",
+    "But if we, like carpenters, always try to “shape” children into our ideal image, they will gradually lose autonomy, becoming accustomed to following others’ instructions.",
+    "그러나 만약 우리가 목수처럼 항상 아이들을 우리의 이상적인 모습에 맞춰 ‘형태를 만들려고’ 노력한다면, 그들은 점점 자율성을 잃어버리고 타인의 지시를 따르는 데 익숙해질 것이다."
+   ],
+   [
+    "",
+    "Such children quickly lose their sense of direction as they grow, because they are used to being arranged for, rather than actively choosing their path.",
+    "그러한 아이들은 자라면서 그들의 방향 감각을 빠르게 잃어버리는데, 왜냐하면 그들은 능동적으로 자신의 길을 선택하기보다는 놓여지는 것에 익숙하기 때문이다."
+   ],
+   [
+    "",
+    "As parents, our role should be that of gardeners, providing sunlight, rain, and fertile soil, allowing children to grow naturally at their own pace.",
+    "부모로서 우리의 역할은 햇빛, 비, 그리고 기름진 토양을 제공하는 것인 정원사의 그것이어야 하고, 이는 아이들이 그들 자신의 속도로 자연스럽게 자라도록 해 준다."
+   ],
+   [
+    "",
+    "It should not be that of carpenters, trying to carve out a “perfect” piece according to our will.",
+    "그것은 우리의 의지대로 ‘완벽한’ 작품을 조각해 내려고 노력하는 것인 목수의 그것이면 안 된다."
+   ],
+   [
+    "",
+    "The core of education starts with understanding life and helping children find their own “map” to find their direction in a complex world.",
+    "교육의 핵심은 삶을 이해하는 것과 아이들이 복잡한 세상에서 자신의 방향을 찾기 위해 그들 자신만의 ‘지도’를 찾도록 돕는 것에서 시작한다."
+   ]
+  ]
+ },
+ "q21": {
+  "range": "10월 모고 21번",
+  "story": "21 밑줄 함축 의미 · 이자와 시간의 가치",
+  "passage": [
+   [
+    "#",
+    "21번 · 밑줄 함축 의미",
+    ""
+   ],
+   [
+    "",
+    "To see how borrowing and lending changes a person’s worldview, consider what the rate of interest does to people’s perception of time.",
+    "돈을 빌리고 빌려주는 일이 어떻게 한 사람의 세계관을 바꾸는지 알아보기 위해, 이자율이 시간에 대한 사람들의 인식에 무슨 일을 하는지 생각해 보라."
+   ],
+   [
+    "",
+    "Imagine you are lending to somebody at an interest rate of 10 percent per year for five years.",
+    "여러분이 누군가에게 연 10퍼센트의 이자율로 5년 동안 돈을 빌려주고 있다고 상상해 보라."
+   ],
+   [
+    "",
+    "This rate tells us that the money lent has a cost that reflects the risk of you not being repaid and the opportunity cost of not spending that money yourself.",
+    "이 이자율은 빌려준 돈이 여러분이 상환받지 못할 위험과 그 돈을 직접 소비하지 않는 기회비용을 반영하는 대가를 가진다는 것을 우리에게 말해 준다."
+   ],
+   [
+    "",
+    "The longer the term of the loan, the higher the chance you won’t be paid back because it is further into the future — which by definition is unknowable — and the longer you will have to wait before spending the money yourself.",
+    "대출 기간이 길어질수록, 상환을 못 받을 가능성이 더 높아지는데, 정의상 알 수 없는 더 먼 미래의 일이 되기 때문이며, 여러분이 그 돈을 직접 소비하기 전까지 더 오래 기다려야 할 것이다."
+   ],
+   [
+    "",
+    "In order to make this worthwhile for the lender, money has to have a price — a cost to the borrower and income to the lender.",
+    "돈을 빌려준 사람에게 이것을 가치 있게 만들기 위해서, 빌린 사람에게는 대가이고 빌려준 사람에게는 수입인 비용을 돈이 가져야만 한다."
+   ],
+   [
+    "",
+    "This price factors in the value of time.",
+    "이 비용은 시간의 가치를 감안한다."
+   ],
+   [
+    "",
+    "To put it another way, a bird in the hand is worth two in the bush.",
+    "달리 말하면, 손 안의 새 한 마리가 덤불 속의 두 마리만큼의 가치가 있다."
+   ]
+  ]
+ },
+ "q22": {
+  "range": "10월 모고 22번",
+  "story": "22 글의 요지 · 콘텐츠 제작자의 책임",
+  "passage": [
+   [
+    "#",
+    "22번 · 글의 요지",
+    ""
+   ],
+   [
+    "",
+    "Social and environmental responsibility has become an increasingly important ethical consideration for content creators.",
+    "사회적 그리고 환경적 책임은 콘텐츠 제작자들에게 점점 더 중요한 윤리적 고려 사항이 되어 왔다."
+   ],
+   [
+    "",
+    "As global awareness of social, environmental, and sustainability issues grows, many content creators are being called upon to consider the broader impact of their work.",
+    "사회적, 환경적, 그리고 지속가능성 문제들에 대한 전 세계적인 인식이 커짐에 따라, 많은 콘텐츠 제작자들은 자신의 작업의 더 폭넓은 영향력을 고려하도록 요구받고 있다."
+   ],
+   [
+    "",
+    "This includes addressing topics such as climate change, social justice, and ethical consumerism in their content.",
+    "이것은 그들의 콘텐츠에서 기후 변화, 사회 정의, 그리고 윤리적 소비주의와 같은 주제들을 다루는 것을 포함한다."
+   ],
+   [
+    "",
+    "Content creators have a platform that can influence their audience’s attitudes and behaviors, and they have a responsibility to use that platform for positive change.",
+    "콘텐츠 제작자들은 자신의 청중의 태도와 행동에 영향을 미칠 수 있는 플랫폼을 가지고 있으며, 그들은 그 플랫폼을 긍정적인 변화를 위해 사용할 책임을 지닌다."
+   ],
+   [
+    "",
+    "For example, promoting environmentally sustainable products or supporting causes related to equality and justice can help raise awareness and drive meaningful social impact.",
+    "예를 들어, 환경적으로 지속 가능한 제품들을 홍보하거나 평등과 정의에 관련된 대의명분을 지지하는 것은 인식을 높이고 의미 있는 사회적 영향을 이끌어 내는 것을 도울 수 있다."
+   ],
+   [
+    "",
+    "Ethical content creators not only focus on promoting their products or services but also consider the values and causes they support, ensuring that their content aligns with their social and environmental principles.",
+    "윤리적인 콘텐츠 제작자들은 자신의 제품이나 서비스를 홍보하는 데만 초점을 맞추는 것이 아니라, 자신이 지지하는 가치와 대의명분도 고려하며, 자신의 콘텐츠가 자신의 사회적 그리고 환경적 원칙과 반드시 일치하게 한다."
+   ]
+  ]
+ },
+ "q23": {
+  "range": "10월 모고 23번",
+  "story": "23 글의 주제 · 문어의 분산 신경계",
+  "passage": [
+   [
+    "#",
+    "23번 · 주제",
+    ""
+   ],
+   [
+    "",
+    "Research on cephalopod neurobiology suggests that an octopus possesses roughly five hundred million neurons.",
+    "두족류 신경생물학 연구는 문어가 약 5억 개의 뉴런을 가지고 있다는 것을 보여 준다."
+   ],
+   [
+    "",
+    "What makes this system unusual is where many of those neurons are located.",
+    "이 체계를 특이하게 만드는 것은 그 뉴런 중 상당수가 위치한 곳이다."
+   ],
+   [
+    "",
+    "More than half are distributed throughout the arms rather than concentrated entirely in the central brain.",
+    "절반 이상이 중추 뇌에 전부 집중되어 있는 것이 아니라 팔 전체에 분포되어 있다."
+   ],
+   [
+    "",
+    "Each arm contains networks of nerve cells capable of controlling complex movements and responding to sensory input locally.",
+    "각 팔에는 복잡한 움직임을 제어하고 감각 입력에 그 자리에서 반응할 수 있는 신경 세포망이 들어 있다."
+   ],
+   [
+    "",
+    "This means that many actions do not require detailed instructions from the brain itself.",
+    "이는 많은 동작이 뇌 자체로부터의 세세한 지시를 필요로 하지 않는다는 것을 의미한다."
+   ],
+   [
+    "",
+    "Instead, the arms function as highly capable extensions of the nervous system that interact with the environment directly.",
+    "대신, 팔은 환경과 직접 상호 작용하는, 신경계의 매우 유능한 연장선으로 기능한다."
+   ],
+   [
+    "",
+    "The suckers lining each arm play an important role in this process.",
+    "각 팔에 줄지어 붙어 있는 빨판은 이 과정에서 중요한 역할을 한다."
+   ],
+   [
+    "",
+    "These structures provide strong grip but also detect chemical signals on surfaces they contact.",
+    "이 구조들은 강한 접지력을 제공할 뿐 아니라 닿는 표면의 화학 신호도 감지한다."
+   ],
+   [
+    "",
+    "Marine biologists studying octopus behavior have shown that this allows the animal to gather chemical information through touch.",
+    "문어의 행동을 연구하는 해양 생물학자들은 이것이 문어가 촉각을 통해 화학 정보를 모을 수 있게 한다는 것을 보여 주었다."
+   ],
+   [
+    "",
+    "In practical terms, an octopus can effectively taste what it touches.",
+    "실질적으로 말하면, 문어는 사실상 자기가 만지는 것을 맛볼 수 있다."
+   ]
+  ]
+ },
+ "q24": {
+  "range": "10월 모고 24번",
+  "story": "24 글의 제목 · 아리스토텔레스 윤리학의 한계",
+  "passage": [
+   [
+    "#",
+    "24번 · 제목",
+    ""
+   ],
+   [
+    "",
+    "Consistent though he may be, some of Aristotle's ideas meet us today as strange.",
+    "그가 일관성은 있을지 몰라도, 아리스토텔레스의 생각 중 일부는 오늘날 우리에게 이상하게 다가온다."
+   ],
+   [
+    "",
+    "He had no difficulty justifying slavery, for example, and in his era, philosophers enjoyed positions of high privilege and influence.",
+    "예를 들어 그는 노예 제도를 정당화하는 데 아무런 어려움이 없었고, 그의 시대에 철학자들은 높은 특권과 영향력을 지닌 지위를 누렸다."
+   ],
+   [
+    "",
+    "Because of their practice of contemplation for the highest human good, philosophers were considered worthy to have all the best things in life.",
+    "인간의 최고선을 위해 사유를 실천한다는 이유로, 철학자들은 삶의 모든 좋은 것을 누릴 자격이 있다고 여겨졌다."
+   ],
+   [
+    "",
+    "Somehow that assertion seems oddly self-serving.",
+    "어쩐지 그 주장은 묘하게 자기 잇속만 차리는 것처럼 보인다."
+   ],
+   [
+    "",
+    "It serves us to remember that every great thinker is of her own time and speaks to a particular audience, and certainly Aristotle is no exception.",
+    "모든 위대한 사상가는 자기 시대에 속해 있고 특정한 청중에게 말한다는 것을 기억하는 것이 우리에게 도움이 되며, 분명 아리스토텔레스도 예외가 아니다."
+   ],
+   [
+    "",
+    "Human flourishing as he understood it probably would not be nearly as inclusive as we would want it to be today.",
+    "그가 이해한 인간의 번영은 아마 오늘날 우리가 원하는 만큼 포용적인 것과는 거리가 멀 것이다."
+   ],
+   [
+    "",
+    "How he understood right and good is best taken to be an indicator of how the privileged elite of ancient Greek society tended to understand right and good.",
+    "그가 옳음과 선을 어떻게 이해했는지는 고대 그리스 사회의 특권층 엘리트가 옳음과 선을 어떻게 이해하는 경향이 있었는지 보여 주는 지표로 받아들이는 것이 가장 좋다."
+   ],
+   [
+    "",
+    "As a result, for all it does well, it is also deeply flawed.",
+    "그 결과, 그것이 잘하는 모든 점에도 불구하고, 그것은 또한 깊은 결함을 지니고 있다."
+   ]
+  ]
+ },
+ "q29": {
+  "range": "10월 모고 29번",
+  "story": "29 어법 · 생존이라는 허들 경주",
+  "passage": [
+   [
+    "#",
+    "29번 · 어법",
+    ""
+   ],
+   [
+    "",
+    "You might think of survival as a race in which a hurdle has to be jumped every year.",
+    "여러분은 생존을 매년 하나의 허들을 뛰어넘어야 하는 경주라고 생각할지도 모른다."
+   ],
+   [
+    "",
+    "The early hurdles were once very high, and many people fell before clearing the first few.",
+    "초기의 허들은 한때 매우 높았고, 많은 사람들은 처음 몇 개를 넘기 전에 넘어졌다."
+   ],
+   [
+    "",
+    "Demographically, humankind was living close to a state of nature, and nature is extremely wasteful of life.",
+    "인구 통계학적으로, 인류는 자연 상태에 가깝게 살았었고, 자연은 생명을 극도로 낭비한다."
+   ],
+   [
+    "",
+    "From only a very small number of figs will even one of many seeds become a fig tree.",
+    "극소수의 무화과로부터 나오는 많은 씨앗들 중 단 하나만이 무화과나무가 될 것이다."
+   ],
+   [
+    "",
+    "Almost a quarter of baboons born in the wild die before they are a year old, which is fairly typical for primates.",
+    "야생에서 태어난 개코원숭이의 거의 4분의 1이 한 살이 되기 전에 죽는데, 이것은 영장류에게 꽤 전형적이다."
+   ],
+   [
+    "",
+    "Infant mortality rates for humans in pre-modern agricultural societies were similar to, and sometimes higher, than those of apes.",
+    "전근대 농업 사회에서 인간의 유아 사망률은 유인원의 그것과 비슷했고, 때로는 더 높았다."
+   ],
+   [
+    "",
+    "Things were little better for our hunter-gatherer ancestors, a quarter of whom failed to reach their first birthday, while another quarter didn’t live long enough to reproduce just about everywhere until the nineteenth century.",
+    "우리의 수렵 채집 조상들에게도 사정은 별로 나을 것이 없었는데, 그들 중 4분의 1이 자신들의 첫 번째 생일에 이르지 못했고, 19세기까지 거의 모든 곳에서 또 다른 4분의 1은 자손을 낳을 만큼 충분히 오래 살지 못했다."
+   ],
+   [
+    "",
+    "Had it been otherwise, the huge recent growth in human population would have occurred much earlier.",
+    "만약 그렇지 않았더라면, 최근의 엄청난 인구 증가는 훨씬 더 일찍 일어났었을 것이다."
+   ]
+  ]
+ },
+ "q30": {
+  "range": "10월 모고 30번",
+  "story": "30 어휘 · 비언어 신호의 우위",
+  "passage": [
+   [
+    "#",
+    "30번 · 어휘",
+    ""
+   ],
+   [
+    "",
+    "A study by Eva McMahan, professor of speech communication, confirmed the dominance of nonverbal signals.",
+    "발화 의사소통 교수인 Eva McMahan의 한 연구는 비언어적 신호들의 우위를 확인했다."
+   ],
+   [
+    "",
+    "The phenomenon, however, was especially pronounced when adults found themselves in situations with conflicting messages (i.e., situations in which the contents of the verbal and nonverbal messages differ).",
+    "그러나, 그 현상은 성인들이 모순되는 메시지들이 있는 상황, 즉 언어적 메시지와 비언어적 메시지의 내용들이 일치하지 않는 상황에 처해 있는 자신을 발견했을 때 특히 두드러졌다."
+   ],
+   [
+    "",
+    "Attempts to manipulate another person verbally are therefore likely to fail if the accompanying nonverbal communication does not match the spoken message.",
+    "그러므로 만약 동반되는 비언어적 의사소통이 발화된 메시지와 일치하지 않는다면 다른 사람을 언어적으로 조종하려는 시도는 실패할 가능성이 있다."
+   ],
+   [
+    "",
+    "This is because people trust nonverbal messages more than verbal ones.",
+    "이는 사람들이 비언어적 메시지들을 언어적인 것들보다 더 많이 신뢰하기 때문이다."
+   ],
+   [
+    "",
+    "When somebody tells you that they enjoy spending time with you, but you notice how they are looking away and are forcing a smile, you are probably less inclined to believe their words.",
+    "누군가가 여러분에게 그들이 여러분과 시간을 보내는 것을 즐긴다고 말하지만 그들이 눈길을 돌리고 억지웃음을 짓고 있는 모습을 여러분이 알아차리면 여러분은 아마도 그들의 말을 덜 믿게 될 것이다."
+   ],
+   [
+    "",
+    "The same is probably true when you are back at the office after a sickness and your colleague tells you with a grumpy expression that they were happy to take over your workload.",
+    "여러분이 병이 나은 후 회사로 돌아갔을 때 여러분의 동료가 여러분의 업무량을 떠맡게 되어 즐거웠다고 언짢은 표정으로 여러분에게 말할 때에도 아마도 마찬가지일 것이다."
+   ],
+   [
+    "",
+    "You might not believe that they enjoyed replacing you while you were gone.",
+    "여러분은 아마도 그들이 여러분이 없는 동안 여러분을 대신하기를 즐거워했다는 것을 믿지 않을 것이다."
+   ]
+  ]
+ },
+ "q31": {
+  "range": "10월 모고 31번",
+  "story": "31 빈칸 · 자동화된 기본 설정",
+  "passage": [
+   [
+    "#",
+    "31번 · 빈칸",
+    ""
+   ],
+   [
+    "",
+    "A person who lives eighty years lives some twenty-nine thousand days, and the overwhelming majority of the behaviour packed into them runs on settings laid down, most of them, decades earlier and rarely inspected since.",
+    "80년을 사는 사람은 약 2만 9천 일을 살며, 그 날들에 채워진 행동의 압도적 다수는 대부분 수십 년 전에 정해지고 그 이후로 거의 점검되지 않은 설정에 따라 작동한다."
+   ],
+   [
+    "",
+    "This need not be a hopeless thought.",
+    "이것이 절망적인 생각일 필요는 없다."
+   ],
+   [
+    "",
+    "In one light it is a triumph of engineering.",
+    "어떤 관점에서 보면 그것은 공학의 승리이다."
+   ],
+   [
+    "",
+    "If you had to consciously decide every footstep and every fork-grip and every word, you would never make it out of bed; the deliberate mind is far too slow and too costly to run a whole life in real time, and any creature that tried would be outcompeted by a creature that didn't.",
+    "걸음 하나, 포크 쥐기 하나, 말 한마디까지 모두 의식적으로 결정해야 한다면 침대에서 나오지도 못할 것이다. 숙고하는 정신은 삶 전체를 실시간으로 운영하기에는 너무 느리고 비용이 너무 많이 들며, 그렇게 하려는 생물은 그러지 않는 생물에게 경쟁에서 밀릴 것이다."
+   ],
+   [
+    "",
+    "The automation is precisely what frees the captain to come up on deck for the few problems that actually require him.",
+    "자동화야말로 선장이 실제로 그를 필요로 하는 몇 안 되는 문제를 위해 갑판으로 올라올 수 있게 해 주는 바로 그것이다."
+   ],
+   [
+    "",
+    "The default is not a flaw in the human design.",
+    "기본 설정은 인간 설계의 결함이 아니다."
+   ],
+   [
+    "",
+    "It is arguably the central feature, the thing that makes a complex life affordable at all.",
+    "그것은 아마도 핵심적인 특징, 즉 복잡한 삶을 감당할 수 있게 해 주는 바로 그것이다."
+   ]
+  ]
+ },
+ "q32": {
+  "range": "10월 모고 32번",
+  "story": "32 빈칸 · 대중의 압박과 재판",
+  "passage": [
+   [
+    "#",
+    "32번 · 빈칸 추론",
+    ""
+   ],
+   [
+    "",
+    "If we understand mass culture as a weakening factor of the cultural ties that unite people to their traditions, mass culture weakens the intermediary institutions in society (e.g. the family or the school), diminishing their role and overlapping these institutions.",
+    "만약 우리가 대중문화를 자신들의 전통들에 사람들을 결속시키는 문화적 유대감을 약화시키는 요인으로 이해한다면, 대중문화는 예를 들어 가족 또는 학교와 같은 사회 내의 매개하는 제도들을 약화시켜, 그것들의 역할을 축소시키고 이 제도들과 중첩된다."
+   ],
+   [
+    "",
+    "For example, courts are traditional social institutions and important for the normal and harmonious functioning of collective life.",
+    "예를 들어, 법정은 전통적인 사회 기관이며 집단생활의 정상적이고 조화로운 기능을 위해 중요하다."
+   ],
+   [
+    "",
+    "However, when people turn to social networks to put pressure on judicial decisions in certain mediated and politicized processes, this practice is popularized and becomes a habitual form of culture, which is harmful.",
+    "하지만, 조정되고 정치화되는 어떤 과정에 있는 사법적 결정에 압박을 가하기 위해 사람들이 소셜 네트워크에 의존할 때, 이러한 관행은 대중화되고 습관적인 문화의 형태가 되며, 이는 해롭다."
+   ],
+   [
+    "",
+    "Justice must not be done in the public square, which today is converted into a virtual dimension, the social networks.",
+    "재판은 대중 광장에서 집행되어서는 안 되며, 그것은 오늘날 가상의 차원, 즉 소셜 네트워크로 전환된다."
+   ],
+   [
+    "",
+    "In a democratic state of law, the appropriate place to judge and make justice is the court and in a way that is immune to popular pressure.",
+    "민주적인 법치 국가에서, 재판하고 정의를 실현하기에 적절한 장소는 법정이며 대중의 압박에 영향을 받지 않는 방식이어야 한다."
+   ]
+  ]
+ },
+ "q33": {
+  "range": "10월 모고 33번",
+  "story": "33 빈칸 · 평생 이어지는 발달",
+  "passage": [
+   [
+    "#",
+    "33번 · 빈칸",
+    ""
+   ],
+   [
+    "",
+    "Human development is now increasingly understood as an ongoing, flexible, and evolving process rather than a fixed sequence of stages.",
+    "인간 발달은 이제 고정된 단계의 연속이 아니라 지속적이고 유연하며 진화하는 과정으로 점점 더 이해되고 있다."
+   ],
+   [
+    "",
+    "At the core of this perspective lies the concept of plasticity.",
+    "이 관점의 핵심에는 가소성이라는 개념이 있다."
+   ],
+   [
+    "",
+    "Plasticity refers to the human capacity to change, adapt, and reorganize cognitive, emotional, and behavioural patterns in response to life experiences, environmental demands, and biological changes.",
+    "가소성은 삶의 경험, 환경적 요구, 생물학적 변화에 반응하여 인지적·정서적·행동적 패턴을 바꾸고, 적응시키고, 재구성하는 인간의 능력을 가리킨다."
+   ],
+   [
+    "",
+    "It highlights that individuals are not merely passive recipients of development but active agents capable of growth throughout their lives.",
+    "그것은 개인이 단지 발달을 수동적으로 받아들이는 존재가 아니라 평생에 걸쳐 성장할 수 있는 능동적인 주체라는 점을 강조한다."
+   ],
+   [
+    "",
+    "In earlier views, development was believed to occur mainly during childhood, with adulthood seen as a period of stability and old age as a phase of decline.",
+    "이전의 관점에서는 발달이 주로 아동기에 일어난다고 믿었고, 성인기는 안정의 시기로, 노년기는 쇠퇴의 단계로 여겨졌다."
+   ],
+   [
+    "",
+    "The concept of plasticity challenges this rigid outlook by emphasizing that development continues across the entire lifespan.",
+    "가소성 개념은 발달이 전 생애에 걸쳐 계속된다는 점을 강조함으로써 이 경직된 관점에 이의를 제기한다."
+   ],
+   [
+    "",
+    "Although the extent of change may vary at different stages, every phase of life allows room for adaptation and transformation.",
+    "변화의 정도는 단계마다 다를 수 있지만, 삶의 모든 단계는 적응과 변화의 여지를 허용한다."
+   ]
+  ]
+ },
+ "q34": {
+  "range": "10월 모고 34번",
+  "story": "34 빈칸 · 상호 연결과 실패의 확산",
+  "passage": [
+   [
+    "#",
+    "34번 · 빈칸 추론",
+    ""
+   ],
+   [
+    "",
+    "Social media has altered business, politics, and friendships, making going viral a household term.",
+    "소셜 미디어는 비즈니스, 정치, 친목을 변화시켰으며, ‘입소문이 나다’를 일상적인 용어로 만들었다."
+   ],
+   [
+    "",
+    "The global financial industry links every bank and countless households in every country, making us vulnerable to human error taking place on the other side of the world.",
+    "세계 금융 산업은 모든 은행과 전 세계 각국의 수많은 가정을 연결하여, 우리를 세계의 다른 곳에서 발생한 인간의 오류에 취약해지게 만들었다."
+   ],
+   [
+    "",
+    "As Columbia University strategy professor Rita McGrath explains, years ago most of our institutions were separate and thereby buffered from the effects of errors outside their walls.",
+    "Columbia University 전략학 교수 Rita McGrath가 설명하듯이, 수년 전 우리의 기관들 중 대부분은 서로 분리되어 있었고, 따라서 그것들의 장벽 밖에 있는 오류들의 영향으로부터 보호되었다."
+   ],
+   [
+    "",
+    "That is no longer the case.",
+    "더 이상은 그렇지 않다."
+   ],
+   [
+    "",
+    "The digitization of massive amounts of information has continued to grow enormously as the cost of computing power has decreased.",
+    "컴퓨팅 능력의 비용이 감소함에 따라 방대한 양의 정보의 디지털화는 계속해서 엄청나게 증가해 왔다."
+   ],
+   [
+    "",
+    "The development of smart systems that communicate autonomously gave rise to an infinite variety of potential breakdowns.",
+    "자율적으로 소통하는 스마트 시스템의 발달은 무한히 다양한 잠재적 고장들을 초래했다."
+   ],
+   [
+    "",
+    "This interdependence is a breeding ground for complex failure.",
+    "이러한 상호 의존성은 복합적 실패의 온상이다."
+   ],
+   [
+    "",
+    "As Rita puts it, when “things that used to be kept separate bump up against each other, it becomes far more difficult to predict what’s going to happen next.”",
+    "Rita가 말하듯, ‘분리되어 있던 것들이 서로 부딪치게 될 때, 다음에 무슨 일이 일어날지를 예측하는 것은 훨씬 더 어려워진다.’"
+   ],
+   [
+    "",
+    "Information technology creates new vulnerabilities because interconnectedness instantly spreads the impact of small failures.",
+    "정보 기술은 새로운 취약성을 만들어 내는데, 왜냐하면 상호 연결성이 작은 실패들의 영향을 즉각적으로 확산시키기 때문이다."
+   ]
+  ]
+ },
+ "q35": {
+  "range": "10월 모고 35번",
+  "story": "35 무관한 문장 · 전염병 치료의 진보",
+  "passage": [
+   [
+    "#",
+    "35번 · 무관한 문장",
+    ""
+   ],
+   [
+    "",
+    "Scientific developments and technologies in medical practice have brought us enormous progress in the treatment and prevention of infectious diseases.",
+    "의료 행위에서의 과학적 발전들과 기술들은 우리에게 전염병의 치료와 예방에 있어 엄청난 진보를 가져다주었다."
+   ],
+   [
+    "",
+    "The discovery of penicillin in 1928 by Alexander Fleming, for which he later received the Nobel Prize, was one of the biggest breakthroughs in the battle against infectious diseases.",
+    "1928년에 Alexander Fleming에 의한 페니실린의 발견은 전염병과의 싸움에서 가장 큰 획기적 발전들 중 하나였으며, 그것에 대해 그는 후에 노벨상을 받았다."
+   ],
+   [
+    "",
+    "Edward Jenner discovered around 1796 that humans were protected against the deadly smallpox virus after exposure to the cowpox virus, which is harmless to humans.",
+    "1796년경 Edward Jenner는 인간들에게 무해한 우두 바이러스에 인간들이 노출된 후 치명적인 천연두 바이러스로부터 보호된다는 점을 발견했다."
+   ],
+   [
+    "",
+    "Vaccines developed in laboratories have contributed enormously to the reduction of the burden of bacterial and viral diseases and have even led to the elimination of poxvirus.",
+    "실험실에서 개발된 백신은 세균성 질병과 바이러스성 질병의 부담의 감소에 엄청나게 기여했으며, 심지어 수두 바이러스의 퇴치로 이끌었다."
+   ],
+   [
+    "",
+    "For other infectious diseases (for example cholera and malaria), control and hygiene management measures have reduced their burden, while for others treatment therapies turned viral diseases that were deadly into chronic manageable diseases.",
+    "예를 들어 콜레라와 말라리아 같은 다른 전염병의 경우에는 통제와 위생 관리 조치들이 그것들의 부담을 줄였으며, 또 다른 것들의 경우에는 치료법이 치명적인 바이러스성 질병을 만성적인 관리 가능한 질병으로 바꾸었다."
+   ]
+  ]
+ },
+ "q36": {
+  "range": "10월 모고 36번",
+  "story": "36 글의 순서 · 우리는 사용자가 아니다",
+  "passage": [
+   [
+    "#",
+    "36번 · 글의 순서",
+    ""
+   ],
+   [
+    "",
+    "A simple truth that designers must embrace in order to create more effective products and experiences is the fact that we are not the user.",
+    "디자이너들이 더 효과적인 제품과 경험을 만들어 내기 위해 수용해야만 하는 단순한 진리는 우리가 ‘사용자가 아니라’는 사실이다."
+   ],
+   [
+    "",
+    "We’re much too close to what we build to objectively see it and understand how users will interact with it.",
+    "우리는 우리가 만드는 것에 너무 가까워서 그것을 객관적으로 보고 사용자들이 그것과 어떻게 상호 작용할지 이해할 수 없다."
+   ],
+   [
+    "",
+    "The best user interfaces are those that have been shaped by observations of real users and their interactions with them.",
+    "가장 좋은 사용자 인터페이스들은 실제 사용자들과 그들의 그것들과의 상호 작용에 대한 관찰 결과들에 의해 만들어져 온 것들이다."
+   ],
+   [
+    "",
+    "So how can designers shape their work to be more effective?",
+    "그러면 디자이너들은 어떻게 자신의 작업이 더 효과적일 수 있도록 만들 수 있을까?"
+   ],
+   [
+    "",
+    "An incredibly effective way is with usability testing.",
+    "한 가지 엄청나게 효과적인 방법은 사용성 테스트를 가지고 하는 것이다."
+   ],
+   [
+    "",
+    "The goal of this method is to uncover problems in a design, discover existing opportunities, and learn more about the behaviors and preferences of users by asking participants to engage in realistic activities.",
+    "이 방법의 목표는 참가자들이 실제적인 활동들에 참여하도록 요청함으로써 디자인상의 문제들을 밝혀내고, 현재 있는 가능성들을 발견하고, 사용자들의 행동들과 선호하는 것들에 대해 더 많이 학습하는 것이다."
+   ],
+   [
+    "",
+    "This technique is effective for understanding how well a design will perform once it is in the hands of real users.",
+    "이 기술은 디자인이 실제 사용자들의 손 안에 있을 때 얼마나 그것이 잘 작동할 것인지를 이해하는 데 효과적이다."
+   ],
+   [
+    "",
+    "Designers can use this method to improve their work through subsequent revisions based on the findings from representative users.",
+    "디자이너들은 대표적인 사용자들로부터 발견한 것들에 기반한 차후의 수정들을 통해 그들의 작업물을 개선하기 위해 이 방법을 사용할 수 있다."
+   ]
+  ]
+ },
+ "q37": {
+  "range": "10월 모고 37번",
+  "story": "37 글의 순서 · 감정 재평가",
+  "passage": [
+   [
+    "#",
+    "37번 · 글의 순서",
+    ""
+   ],
+   [
+    "",
+    "Reappraisal—changing the way one thinks about emotional situations—might present a particularly effective avenue to regulating emotions because it transforms emotions at their root.",
+    "재평가, 즉 감정적 상황에 대해 생각하는 방식을 바꾸는 것은 감정을 근본에서 변화시키기 때문에 감정을 조절하는 특히 효과적인 방법이 될 수 있다."
+   ],
+   [
+    "",
+    "Take, for example, someone who is going through a divorce.",
+    "예를 들어, 이혼을 겪고 있는 사람을 생각해 보자."
+   ],
+   [
+    "",
+    "This is often an adverse event, and yet, it can be construed in different ways.",
+    "이것은 흔히 불행한 사건이지만, 그런데도 여러 방식으로 해석될 수 있다."
+   ],
+   [
+    "",
+    "One might view it as an overpowering loss that will mark one's family for life.",
+    "어떤 사람은 그것을 가족에게 평생 흔적을 남길 압도적인 상실로 볼 수 있다."
+   ],
+   [
+    "",
+    "Alternatively, one might see it as something that is painful but that might lead to positive outcomes in the long run, such as improved relationships.",
+    "또는, 그것을 고통스럽지만 장기적으로는 개선된 관계 같은 긍정적인 결과로 이어질 수 있는 것으로 볼 수도 있다."
+   ],
+   [
+    "",
+    "As a result of these different construals, one might feel different emotions.",
+    "이러한 서로 다른 해석의 결과로, 사람은 서로 다른 감정을 느낄 수 있다."
+   ],
+   [
+    "",
+    "The first construal may bring intense sadness and anger.",
+    "첫 번째 해석은 강렬한 슬픔과 분노를 가져올 수 있다."
+   ],
+   [
+    "",
+    "The second construal might also bring sadness and anger but perhaps at lower levels.",
+    "두 번째 해석도 슬픔과 분노를 가져올 수 있지만 아마 더 낮은 수준일 것이다."
+   ],
+   [
+    "",
+    "Crucially, it might also bring some positive emotions, such as hope, strength, or gratitude.",
+    "결정적으로, 그것은 희망, 힘, 감사 같은 긍정적인 감정도 가져올 수 있다."
+   ],
+   [
+    "",
+    "This example illustrates how reappraisal might powerfully transform short-term emotional responses.",
+    "이 예는 재평가가 단기적인 감정 반응을 얼마나 강력하게 변화시킬 수 있는지 보여 준다."
+   ],
+   [
+    "",
+    "When repeated over time, these short-term emotional consequences of reappraisal might accumulate to shape people's psychological health.",
+    "시간이 지나며 반복되면, 재평가가 낳은 이러한 단기적인 감정 결과는 쌓여서 사람들의 심리적 건강을 형성할 수 있다."
+   ],
+   [
+    "",
+    "Thereby, reappraisal might be a key to resilience.",
+    "그렇게 함으로써, 재평가는 회복 탄력성의 열쇠가 될 수 있다."
+   ]
+  ]
+ },
+ "q38": {
+  "range": "10월 모고 38번",
+  "story": "38 문장 삽입 · 용도에 따른 수질 기준",
+  "passage": [
+   [
+    "#",
+    "38번 · 문장 삽입",
+    ""
+   ],
+   [
+    "",
+    "When we say that water is “clean,” we don’t just mean that it looks like a glass of water.",
+    "우리가 물이 ‘깨끗하다’라고 말할 때, 우리는 단지 그것이 마실 물 한 잔처럼 보인다는 것을 의미하지는 않는다."
+   ],
+   [
+    "",
+    "Water quality is about following a certain set of criteria, or “benchmarks.”",
+    "수질은 특정한 기준들의 집합, 즉 ‘지표들’을 따르는 것에 관한 것이다."
+   ],
+   [
+    "",
+    "These guidelines inform us exactly how much physical, chemical, or biological stuff can be in the water.",
+    "이러한 지침들은 우리에게 정확히 얼마나 많은 물리적, 화학적, 혹은 생물학적인 것들이 물 안에 있을 수 있는지를 알려 준다."
+   ],
+   [
+    "",
+    "These rules ensure the water is safe for anything we want to do with it, whether that’s drinking it at home, watering crops on a farm, or running it through a huge industrial boiler.",
+    "이러한 규칙들은 우리가 물로 하고 싶은 것이 집에서 물을 마시는 것이든, 농장에서 작물들에 물을 주는 것이든, 혹은 거대한 산업용 보일러를 통해 물을 흘려보내는 것이든 간에 그것에서 그 물이 안전하다고 보장한다."
+   ],
+   [
+    "",
+    "We can’t utilize the same “one size fits all” rule for everyone because we use water for so many diverse things.",
+    "우리가 물을 아주 많은 다양한 일에 사용하기 때문에 우리는 동일한 ‘일률적인’ 규칙을 모두에게 활용할 수 없다."
+   ],
+   [
+    "",
+    "For instance, the water that cools down a huge power plant generator doesn’t need to be as clean as the water you drink from the kitchen tap.",
+    "예를 들어, 거대한 발전소의 발전기를 식히는 물은 여러분이 주방 수도꼭지로부터 마시는 물만큼 깨끗할 필요가 없다."
+   ],
+   [
+    "",
+    "This is why groups set different “safety limits” for the water dependent on how it will be utilized.",
+    "이것이 물이 어떻게 활용될지에 따라 집단들이 그것에 대한 각기 다른 ‘안전 허용치’를 설정하는 이유이다."
+   ]
+  ]
+ },
+ "q39": {
+  "range": "10월 모고 39번",
+  "story": "39 문장 삽입 · 결을 거슬러 읽는 사회사",
+  "passage": [
+   [
+    "#",
+    "39번 · 문장 삽입",
+    ""
+   ],
+   [
+    "",
+    "Like all historians, social historians draw from a variety of primary sources.",
+    "모든 역사학자들과 마찬가지로, 사회사학자들은 다양한 원자료들을 가져와 쓴다."
+   ],
+   [
+    "",
+    "Social history often emphasizes ordinary people rather than elites.",
+    "사회사는 대개 엘리트들보다 평범한 사람들을 강조한다."
+   ],
+   [
+    "",
+    "Yet, in most places and times, non-elites lacked access to education and, thus, did not produce substantial amounts of documentation.",
+    "하지만, 대부분의 지역들과 시대들에서, 엘리트가 아닌 사람들은 교육에 대한 접근 기회가 부족했고, 따라서, 풍부한 양의 문서로 된 기록을 생산하지 못했다."
+   ],
+   [
+    "",
+    "Even when they did produce documentation, these materials rarely ended up in archives where they could be preserved and made available to researchers.",
+    "심지어 그들이 문서로 된 기록을 정말로 생산했을 때조차도, 이러한 자료들은 그것들이 보존될 수 있고 연구자들에게 이용 가능해질 수 있는 기록 보관소들에 거의 다다르지 못했다."
+   ],
+   [
+    "",
+    "Because of such biases in the historical record, social historians have to be very creative in their work.",
+    "역사적 기록에서의 그러한 편향들 때문에, 사회사학자들은 자신들의 작업에 있어서 매우 창의적이어야 한다."
+   ],
+   [
+    "",
+    "Like other historians, social historians analyze textual sources produced by government officials, employers, and other elites.",
+    "다른 역사학자들처럼 사회사학자들은 정부 관료들, 고용주들, 그리고 다른 엘리트들에 의해 생산된 텍스트 자료를 분석한다."
+   ],
+   [
+    "",
+    "Yet rather than simply take such sources at face value, they read them “against the grain”.",
+    "하지만 그러한 자료들을 단순히 액면 그대로 받아들이기보다 그들은 그것들을 ‘일반적인 방식과 다르게’ 해석한다."
+   ],
+   [
+    "",
+    "So, for example, a social historian will read legal documents not only for the “facts” provided by slaveowners; she will also examine the silences, interruptions, rumors, and other details that offer hints about the enslaved peoples’ attitudes and actions.",
+    "그래서, 예를 들어, 어떤 사회사학자는 법적 문서들을 노예 소유주들에 의해 제공된 ‘사실들’을 얻기 위해 읽을 뿐만 아니라, 그녀는 또한 노예가 된 사람들의 태도들과 행동들에 대한 힌트들을 제공하는 공백들, 단절들, 소문들, 그리고 다른 세부 사항들을 조사할 것이다."
+   ]
+  ]
+ },
+ "q40": {
+  "range": "10월 모고 40번",
+  "story": "40 요약문 · 돌고래의 병렬 처리",
+  "passage": [
+   [
+    "#",
+    "40번 · 요약문",
+    ""
+   ],
+   [
+    "",
+    "Dolphins’ brains have evolved specialized areas dedicated to echolocation, allowing them to process acoustic information more quickly and with less energy.",
+    "돌고래들의 뇌는 반향 정위에 사용되는 특화된 구역들을 진화시켰고, 그것은 그것들이 음향 정보를 더 빠르게 그리고 더 적은 에너지로 처리하게 해 준다."
+   ],
+   [
+    "",
+    "One key adaptation is the structure of the dolphin’s auditory pathway.",
+    "한 가지 핵심적인 적응 구조는 돌고래의 청각 경로의 구조이다."
+   ],
+   [
+    "",
+    "The signals from the ears are rapidly transmitted to the auditory cortex, the brain region responsible for processing sound.",
+    "귀로부터의 신호들은 소리를 처리하는 것을 담당하는 뇌 영역인 청각 피질로 빠르게 전달된다."
+   ],
+   [
+    "",
+    "However, unlike many other mammals, dolphins have a highly specialized auditory cortex with distinct areas dedicated to processing different aspects of echolocation signals.",
+    "그러나, 많은 다른 포유류들과 달리, 돌고래는 반향 정위 신호들의 서로 다른 측면들을 처리하는 것에 사용되는 개별 구역들을 가진 고도로 특화된 청각 피질을 가지고 있다."
+   ],
+   [
+    "",
+    "Some areas may be responsible for analyzing the timing of echoes, while others focus on the frequency content or the intensity of the sound.",
+    "어떤 구역들은 반사파들의 타이밍을 분석하는 것을 담당할지도 모르지만 한편으로는 다른 구역들은 소리의 주파수 성분 또는 강도에 초점을 맞춘다."
+   ],
+   [
+    "",
+    "This specialization allows the dolphin’s brain to process echo information in parallel, rather than sequentially.",
+    "이러한 특화는 돌고래의 뇌가 반사파 정보를 순차적이기보다 병렬로 처리하게 해 준다."
+   ],
+   [
+    "",
+    "Imagine a factory assembly line, where different workers are responsible for different tasks.",
+    "공장 조립 라인을 상상해 보면, 그곳에서는 서로 다른 노동자들이 서로 다른 과업들을 담당한다."
+   ],
+   [
+    "",
+    "By dividing the work among specialized areas, the brain can process information much faster and more efficiently.",
+    "특화된 구역들 사이에서 업무를 분담함으로써, 뇌는 정보를 훨씬 더 빠르고 더 효율적으로 처리할 수 있다."
+   ],
+   [
+    "",
+    "This parallel processing reduces the cognitive load associated with echolocation, allowing dolphins to react quickly to changes in their environment.",
+    "이러한 병렬 처리는 반향 정위와 연관된 인지 부하를 줄이고, 돌고래들이 자신의 환경에서의 변화들에 빠르게 반응하게 해 준다."
+   ]
+  ]
+ },
+ "q41": {
+  "range": "10월 모고 41~42번",
+  "story": "41~42 장문 · 지루함이라는 기회",
+  "passage": [
+   [
+    "#",
+    "41~42번 · 장문 (제목 · 어휘)",
+    ""
+   ],
+   [
+    "",
+    "It is crucial to recognize that boredom can give rise to harmful emotions such as depression, despair, and irritation if not adequately addressed.",
+    "지루함이 적절히 다루어지지 않으면 우울, 절망, 짜증 같은 해로운 감정을 일으킬 수 있다는 것을 인식하는 것이 매우 중요하다."
+   ],
+   [
+    "",
+    "When we believe that the only way to be happy is by searching for fun activities, then we become dependent on those activities, and negative thoughts and emotions arise.",
+    "행복해지는 유일한 방법이 재미있는 활동을 찾는 것이라고 믿으면, 우리는 그런 활동에 의존하게 되고 부정적인 생각과 감정이 생겨난다."
+   ],
+   [
+    "",
+    "It is suggested that 'Idle time is the devil's workshop' implies that those with too much time on their hands may fill that time with troubling thoughts and behavior.",
+    "'한가한 시간은 악마의 작업장'이라는 말은 시간이 너무 많은 사람들이 그 시간을 골치 아픈 생각과 행동으로 채울 수 있다는 것을 암시한다고 한다."
+   ],
+   [
+    "",
+    "The balance is to not see it as idle time, wasted time, or boredom but rather as a perfect time for self-improvement, self-identification, and positive reflection time.",
+    "균형은 그것을 한가한 시간, 낭비된 시간, 지루함으로 보지 않고, 오히려 자기 계발, 자기 정체성 확인, 긍정적인 성찰을 위한 완벽한 시간으로 보는 것이다."
+   ],
+   [
+    "",
+    "Reflecting, just how lucky are we to be bored?",
+    "생각해 보면, 지루할 수 있다니 우리는 얼마나 운이 좋은가?"
+   ],
+   [
+    "",
+    "Boredom doesn't exist in the presence of danger, as it is only an indulgence pastime in a safe zone.",
+    "지루함은 안전한 영역에서만 누리는 탐닉의 소일거리이기 때문에 위험이 있는 곳에서는 존재하지 않는다."
+   ],
+   [
+    "",
+    "Boredom can be perceived as a luxury that typically manifests in safe and inactive situations, providing an occasion to appreciate and comprehend the environment.",
+    "지루함은 대개 안전하고 활동이 없는 상황에서 나타나는 사치로 여겨질 수 있으며, 환경을 감상하고 이해할 기회를 제공한다."
+   ],
+   [
+    "",
+    "In hazardous circumstances, the luxury of boredom is unavailable.",
+    "위험한 상황에서는 지루함이라는 사치를 누릴 수 없다."
+   ],
+   [
+    "",
+    "Thus, it is paramount to utilize idle moments for profound self-reflection.",
+    "따라서 한가한 순간을 깊은 자기 성찰에 활용하는 것이 가장 중요하다."
+   ],
+   [
+    "",
+    "It represents an occasion to listen, observe, and appreciate before expressing.",
+    "그것은 표현하기 전에 듣고, 관찰하고, 감상할 기회를 나타낸다."
+   ],
+   [
+    "",
+    "Rather than viewing boredom as unproductive, it should be regarded as an opportunity for personal development and constructive contemplation.",
+    "지루함을 비생산적인 것으로 보기보다는 개인적 발달과 건설적인 사색의 기회로 여겨야 한다."
+   ]
+  ]
+ }
+}
