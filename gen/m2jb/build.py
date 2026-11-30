@@ -60,9 +60,24 @@ for S in SETS:
                       'ex': '정답 ▶ %s\n풀이 ▶ %s' % (mark, why), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
     assert len(items) == 20
     tests.append({'id': S['id'], 'kind': 'exam', 'retry': 1, 'title': S['title'], 'short': S['short'], 'school': '중산중 2학년', 'minutes': 40, 'note': '문제는 종이 족보(%s)로 풀고, 여기엔 답만 입력해요.' % S['src'], 'items': items})
+# 11/30 2학기 기말 예상문제(중산중 대비 29문항) — 서술형 4문항 포함, 친절한 해설 (exyz.py)
+from exyz import KEY as KZ, TYP as TZ, W as WZ, EX as EZ, DOT as DZ
+itz = []
+for n in range(1, 30):
+    core, notes, point = EZ[n]
+    if n in WZ:
+        itz.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': TZ[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': WZ[n]['pts'], 'ctx': '', 'blanks': WZ[n]['blanks'], 'model': WZ[n]['model'],
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
+        continue
+    lab = ['· '] * 5 if n in DZ else [c + ' ' for c in C]
+    itz.append({'n': n, 'src': TZ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': KZ[n] - 1,
+                'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 3, 'words': [], 'kos': []})
+assert sum(i['pts'] for i in itz) == 100 and all(sum(b['pts'] for b in i['blanks']) == i['pts'] for i in itz if 'blanks' in i)
+tests.append({'id': 'm2jb-yz', 'kind': 'exam', 'retry': 1, 'title': '2학기 기말 예상문제 OMR (중산중 대비 · 7·8과) 29문항', 'short': '기말 예상문제', 'school': '중산중 2학년', 'minutes': 45,
+              'note': '문제는 종이 예상문제(2026 2학기 기말고사 대비 · 중산중 대비)로 풀고, 여기엔 답만 입력해요. 서술형 2·14·23·27번은 직접 써요(우리말 해석은 정해 둔 답과 다르면 선생님이 확인).', 'items': itz})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M2JB-TESTS.*?/\* /M2JB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
 src = src.rstrip('\n') + '\n/* M2JB-TESTS: 족보 OMR 답만 입력 (gen/m2jb/build.py 로 만듦 · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return %s.indexOf(t.id) < 0; }).concat(%s);\n/* /M2JB-TESTS */\n' % (json.dumps(ids), json.dumps(tests, ensure_ascii=False))
 open(path, 'w', encoding='utf-8').write(src)
-print([(t['id'], len(t['items']), ''.join(C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
+print([(t['id'], len(t['items']), ''.join('W' if 'ans' not in i else C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
