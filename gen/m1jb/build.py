@@ -151,6 +151,27 @@ for n in range(1, 21):
                 'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
 tests.insert([t['id'] for t in tests].index('m1jb-6b') + 1, {'id': 'm1jb-6c', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최다오답 공략] 중1 영어 6.Good for the Earth, Good for Us(01)_동아(윤정미) · 20문항', 'short': '최다오답 6과(01)', 'school': '중산중 1학년', 'minutes': 40,
     'note': '문제는 종이 족보(족보닷컴 최다오답 공략 · 중1 영어 · 6.Good for the Earth, Good for Us(01)_동아(윤정미))로 풀고, 여기엔 답만 입력해요.', 'items': it7})
+# 12/1 족보 5과 [시험에 꼭 나오는 문제] (ex5d.py) · 7과 [대단원평가](03) (ex7d.py) — 서술형 포함, 친절한 해설
+def _mk(mod, N):
+    out = []
+    for n in range(1, N + 1):
+        core, notes, point = mod.EX[n]
+        if n in mod.W:
+            out.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': mod.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in mod.W[n]['blanks']), 'ctx': '', 'blanks': mod.W[n]['blanks'], 'model': mod.W[n]['model'],
+                        'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
+            continue
+        a = mod.KEY[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
+        lab = ['· '] * 5 if n in mod.DOT else [c + ' ' for c in C]
+        assert len(notes) == 5, (mod.__name__, n)
+        out.append({'n': n, 'src': mod.TYP[n], 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 4, 'words': [], 'kos': []})
+    assert abs(sum(i['pts'] for i in out) - 100) < 1e-9, (mod.__name__, sum(i['pts'] for i in out))
+    return out
+import ex5d, ex7d
+tests.insert([t['id'] for t in tests].index('m1jb-5a') + 1, {'id': 'm1jb-5d', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [꼭 나오는 문제] 중1 영어 5.Think like Sherlock Holmes!_동아(윤정미) · 25문항', 'short': '꼭 나오는 5과', 'school': '중산중 1학년', 'minutes': 45,
+    'note': '문제는 종이 족보(족보닷컴 꼭 나오는 문제 · 중1 영어 · 5.Think like Sherlock Holmes!_동아(윤정미))로 풀고, 여기엔 답만 입력해요. 서술형 6·8·12번은 영어로 직접 써요.', 'items': _mk(ex5d, 25)})
+tests.insert([t['id'] for t in tests].index('m1jb-7b') + 1, {'id': 'm1jb-7d', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [대단원평가] 중1 영어 7.Find Your Dream(03)_동아(윤정미) · 25문항', 'short': '대단원평가 7과(03)', 'school': '중산중 1학년', 'minutes': 45,
+    'note': '문제는 종이 족보(족보닷컴 대단원평가 · 중1 영어 · 7.Find Your Dream(03)_동아(윤정미))로 풀고, 여기엔 답만 입력해요. 서술형 22~25번은 영어로 직접 써요.', 'items': _mk(ex7d, 25)})
 src = open(path, encoding='utf-8').read()
 ids = [t['id'] for t in tests]
 _old = re.search(r'/\* M1JB-TESTS.*?/\* /M1JB-TESTS \*/\n?', src, flags=re.S)   # 11/28: 제자리에서 바꿈(실전기출 탭 순서 유지)
