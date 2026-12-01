@@ -5,11 +5,11 @@ I = []
 # ───────── [1~3] 3과 ❹❺ (FPTP · AV) ─────────
 I.append(G('[1~3] 다음 글을 읽고 물음에 답하시오.', P(
  "The FPTP method is the most straightforward of the three methods. Voters are given several options, and whichever gets the most first-preference votes wins. Neither the second nor third preference ① " + U('counts') + " at all, so they are ② " + U('disregarded') + ". This method is ③ " + U('frequently') + " used in political elections around the world. The student council quickly ascertained that the winner would be option C, the charity concert. This was because it received 8 first-preference votes, while option A received 5 and option B received 7. The FPTP method is uncomplicated and easy to understand, but it has a significant ④ " + U('strength') + ". It is possible to win a vote without the support of the majority. That was the case here.",
- "Next, the council members scrutinized the votes using the AV method, and they soon realized that there would be a different result. The AV method can ⑤ " + U('conceivably') + " include more than one round of counting. For an option to win in the first round, it needs to get more than 50% of the first-preference votes. As the charity concert only received 40% of the total votes, a second round of counting was required. Option A, the art show, received the fewest first-preference votes, with only 5 council members voting for it. Therefore, option A was eliminated, and the 5 council members' votes were reallocated based on their second preferences. As a result, 4 votes for option B (ABC) and 1 for option C (ACB) were added to the aggregate. This meant that option B had 11 total votes, while option C had only 9. As a result, the bake sale would be the winner. Unfortunately, the AV method is not impeccable either. It sometimes allows second-preference votes to have a greater influence than first-preference votes. In this case, the bake sale won, but ________________________.")))
+ "Next, the council members scrutinized the votes using the AV method, and they soon realized that there would be a different result. The AV method can ⑤ " + U('possibly') + " include more than one round of counting. For an option to win in the first round, it needs to get more than 50% of the first-preference votes. As the charity concert only received 40% of the total votes, a second round of counting was required. Option A, the art show, received the fewest first-preference votes, with only 5 council members voting for it. Therefore, option A was eliminated, and the 5 council members' votes were reallocated based on their second preferences. As a result, 4 votes for option B (ABC) and 1 for option C (ACB) were added to the total. This meant that option B had 11 total votes, while option C had only 9. As a result, the bake sale would be the winner. Unfortunately, the AV method is not impeccable either. It sometimes allows second-preference votes to have a greater influence than first-preference votes. In this case, the bake sale won, but ________________________.")))
 I.append(M('3과 ❹❺', '위 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 <u>않은</u> 것은?', '', list(C), 3,
  "본문 낱말을 어휘 프린트 유의어로 바꿔 쓴 글이에요. 바로 뒤 문장 '과반의 지지 없이도 이길 수 있다'는 FPTP의 '약점'이에요.",
  ['counts = matters(중요하다) ✔ 2·3지망은 전혀 중요하지 않다', 'disregarded = ignored(무시되는) ✔', 'frequently = commonly(흔히) ✔ 정치 선거에서 흔히 쓰임',
-  'strength(강점) ✘ → weakness(약점)의 반의어. drawback·flaw·shortcoming이어야 해요', 'conceivably = potentially(잠재적으로) ✔'],
+  'strength(강점) ✘ → weakness(약점)의 반의어. drawback·flaw·shortcoming이어야 해요', 'possibly = potentially(잠재적으로) ✔'],
  "어휘 프린트 weakness = flaw, drawback, shortcoming ↔ strength, advantage — 반의어를 하나 끼워 넣는 게 대진고 단골"))
 I.append(M('3과 ❹❺', '위 글의 내용과 일치하지 <u>않는</u> 것끼리 짝지은 것은?',
  BOX(P("ⓐ Under the FPTP method, only the voters' top choices are taken into account.",
@@ -23,10 +23,10 @@ I.append(M('3과 ❹❺', '위 글의 내용과 일치하지 <u>않는</u> 것�
  ['ⓐ는 맞는 내용(2·3지망은 무시)', 'ⓒ·ⓔ 둘 다 틀린 내용', 'ⓑ는 맞는 내용(8/20 = 40%, 과반 아님)', 'ⓓ는 맞는 내용(5표로 가장 적음)', 'ⓓ·ⓕ 모두 맞는 내용(11 대 9)'],
  "선지가 고급 어휘로 통째로 바뀌어요: take into account = consider, backing = support, outnumber = 수가 더 많다. 숫자(50% 초과, 4표+1표, 11 대 9)는 꼭 확인!"))
 I.append(M('3과 ❺', '위 글의 빈칸에 들어갈 말로 가장 적절한 것은?', '',
- ['its victory owed largely to the second choices it collected', 'it gained the most first-preference votes of all the options', 'the art show was preferred to both of the other options',
+ ['it owed its victory largely to the second choices it collected', 'it gained the most first-preference votes of all the options', 'the art show was preferred to both of the other options',
   'the majority of members chose it as their top preference', "the charity concert's supporters switched their first choices to it"], 0,
  "본문: In this case, the bake sale won, but this was mainly due to the second-preference votes it received. → AV 방식은 2지망 표가 1지망보다 더 큰 영향을 줄 수 있다는 약점의 예",
- ['✔ owe A to B = A는 B 덕분이다 · second choices = second-preference votes', '✘ 1지망 표가 가장 많은 건 C(8표), B는 7표', '✘ 콩도르세 방식의 결과(미술 전시회 승리)',
+ ['✔ owe A to B = A는 B 덕분이다(owed its victory to ~) · second choices = second-preference votes', '✘ 1지망 표가 가장 많은 건 C(8표), B는 7표', '✘ 콩도르세 방식의 결과(미술 전시회 승리)',
   '✘ 과반이 1지망으로 고른 선택지는 없음', '✘ 재분배된 건 미술 전시회(A) 지지자들의 표'],
  "빈칸 바로 앞 문장(It sometimes allows second-preference votes to have a greater influence)이 단서"))
 # ───────── 4. 3과 ❼ 어법 ─────────
@@ -39,20 +39,20 @@ I.append(M('3과 ❼', '다음 글의 밑줄 친 부분 중, 어법상 <u>틀린
  "be likely to-V / be able to-V / be willing to-V — 형용사 + to부정사 짝은 통째로 외우기"))
 # ───────── 5. 4과 ❸ 네모 ─────────
 I.append(M('4과 ❸', '(A), (B), (C)의 각 네모 안에서 문맥에 맞는 낱말로 가장 적절한 것은?', BOX(P(
- "Many companies do not allow their customers to take their damaged items to third-party repair shops. What is more, some products are (A) [ <b>deliberately</b> / <b>coincidentally</b> ] designed to be difficult to repair. It is common for consumers to be unable to (B) [ <b>procure</b> / <b>forfeit</b> ] the instructions for how to fix their items or the parts needed to complete repairs. (…) Third, the practice of preventing consumers from installing custom software on their own devices should be (C) [ <b>banned</b> / <b>sanctioned</b> ] by law.")),
- ['deliberately – procure – banned', 'deliberately – forfeit – banned', 'coincidentally – procure – sanctioned', 'coincidentally – forfeit – banned', 'deliberately – procure – sanctioned'], 0,
+ "Many companies do not allow their customers to take their damaged items to third-party repair shops. What is more, some products are (A) [ <b>deliberately</b> / <b>coincidentally</b> ] designed to be difficult to repair. It is common for consumers to be unable to (B) [ <b>procure</b> / <b>forfeit</b> ] the instructions for how to fix their items or the parts needed to complete repairs. (…) Third, the practice of preventing consumers from installing custom software on their own devices should be (C) [ <b>banned</b> / <b>permitted</b> ] by law.")),
+ ['deliberately – procure – banned', 'deliberately – forfeit – banned', 'coincidentally – procure – permitted', 'coincidentally – forfeit – banned', 'deliberately – procure – permitted'], 0,
  "(A) 수리하기 어렵게 '일부러' 설계 (B) 설명서를 '구할' 수 없다 (C) 막는 관행은 법으로 '금지'되어야",
- ['✔ intentionally = deliberately / acquire = procure / prohibit = ban', '✘ forfeit(잃다, 몰수당하다) = acquire의 반의어', '✘ coincidentally(우연히)는 intentionally의 반의어, sanction(허가하다)은 prohibit의 반의어',
-  '✘ coincidentally·forfeit 모두 반의어', '✘ sanctioned(허가되다) → 소비자 권리 보호와 반대'],
- "어휘 프린트 ↔ 칸: intentionally ↔ coincidentally · acquire ↔ forfeit · prohibit ↔ sanction 짝이 네모로 그대로 나와요"))
+ ['✔ intentionally = deliberately / acquire = procure / prohibit = ban', '✘ forfeit(잃다, 몰수당하다) = acquire의 반의어', '✘ coincidentally(우연히)는 intentionally의 반의어, permit(허용하다)은 prohibit의 반대',
+  '✘ coincidentally·forfeit 모두 반의어', '✘ permitted(허용되다) → 소비자 권리 보호와 반대'],
+ "어휘 프린트 ↔ 칸: intentionally ↔ coincidentally · acquire ↔ forfeit · prohibit(= ban) ↔ permit 짝이 네모로 그대로 나와요"))
 # ───────── 6. 4과 ❹❺ 요약 ─────────
 I.append(M('4과 ❹❺', '다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?', BOX(P(
  "Using a score ranging from 0 to 10, as well as a color-coded system, the index lets consumers see how easily the product can be repaired before they purchase it. The index takes into account several elements, including the availability of repair information, the ease of disassembly, and the price of spare parts. (…) The index was designed to have two positive effects. Firstly, it allows consumers to make informed decisions when purchasing new devices and appliances. Secondly, it encourages manufacturers to make their products easier to repair.")) +
  BOX("→ France's repairability index (A) ________ how repairable a product is, which enables consumers to make (B) ________ purchases and motivates manufacturers to design more repairable products."),
- ['displays – impulsive', 'conceals – knowledgeable', 'exaggerates – costly', 'displays – knowledgeable', 'conceals – impulsive'], 3,
+ ['displays – impulsive', 'conceals – well-informed', 'exaggerates – costly', 'displays – well-informed', 'conceals – impulsive'], 3,
  "지수는 수리 용이성을 '보여 주고'(lets consumers see), 소비자가 '정보에 근거한'(informed) 결정을 하게 해요",
- ['✘ impulsive(충동적인) — 정보에 근거한 결정과 반대', '✘ conceals(숨기다) — 보여 주는 것과 반대', '✘ 과장한다는 내용 없음 · costly 무관', '✔ informed = knowledgeable(어휘 프린트 유의어)', '✘ 둘 다 반대'],
- "informed = knowledgeable, educated — 요약문·선지에서 유의어로 바뀌어 나와요"))
+ ['✘ impulsive(충동적인) — 정보에 근거한 결정과 반대', '✘ conceals(숨기다) — 보여 주는 것과 반대', '✘ 과장한다는 내용 없음 · costly 무관', '✔ well-informed = informed(정보에 근거한)', '✘ 둘 다 반대'],
+ "informed decisions(정보에 근거한 결정) — 요약문에선 well-informed purchases로 바뀌어 나와요 · 사람을 꾸밀 땐 knowledgeable(어휘 프린트)"))
 # ───────── 7. 4과 ❷ 주제 ─────────
 I.append(M('4과 ❷', '다음 글의 주제로 가장 적절한 것은?', BOX(P(
  "What exactly is e-waste? The term refers to discarded electronic devices and electrical appliances. Due to toxic materials contained in these products, such as lead, e-waste is a serious health and environmental hazard. To make matters worse, the amount of e-waste produced each year is increasing at an alarming rate. In 2021, a total of 57.4 million metric tons of e-waste was generated worldwide, which was a 37% increase from 2014, the year when data about e-waste was first collected. Experts predict that by 2030, the amount of e-waste generated annually will have doubled in just 16 years. For this reason, efforts are being made to address this problem, most of which are focused on making products easier to repair.")),
@@ -159,10 +159,10 @@ I.append(M('4과 ❼', '위 글의 내용과 일치하지 <u>않는</u> 것은?'
  "선지 어휘 바꿔치기: procure·mend·demanding·bring about — 뜻이 같은지 하나씩 대조"))
 I.append(W('4과 ❼', '위 글의 빈칸에 들어갈 문장을 아래 조건에 맞게 영작하시오.',
  BOX('[만약 그렇다면, 그녀의 선택지는 비싼 수리비를 내거나 노트북을 버리고 새것을 사는 것에 한정되지 않을 것이다.]'),
- '조건1. 빈칸에 들어갈 말을 위 우리말을 참고하여 정확하게 영작할 것.<br>조건2. [보기]의 단어를 모두 이용할 것.<br>조건3. 필요시 단어를 문맥 및 어법에 맞게 변형하거나 추가할 것.<br>조건4. 가정법을 사용하고, If를 생략한 표현으로 작성할 것.<br>조건5. 10개 단어로 작성할 것. (축약형 쓰지 말 것)<br>[보기] be / that / the case / her options / would / not / limited',
- [('', 5, ['Were that the case, her options would not be limited'], [], True)],
- 'Were that the case, her options would not be limited',
- "핵심 ▶ 본문: If that were the case, her options wouldn't be limited to ~ (가정법 과거)\n· If 생략 → 동사(Were)가 주어(that) 앞으로: Were that the case\n· 주절: 주어 + would + not + be + p.p.(be limited to: ~에 한정되다)\n· 단어 수: Were(1) that(2) the(3) case(4) her(5) options(6) would(7) not(8) be(9) limited(10)\n채점 ▶ 문장이 정확해야 5점 · 표기만 다르면 선생님 확인\n포인트 ▶ If I were → Were I / If I had p.p. → Had I p.p. / If I should → Should I"))
+ '조건1. 빈칸에 들어갈 말을 위 우리말을 참고하여 정확하게 영작할 것.<br>조건2. [보기]의 단어를 모두 이용할 것.<br>조건3. 필요시 단어를 문맥 및 어법에 맞게 변형하거나 추가할 것.<br>조건4. 가정법을 사용하고, If를 생략한 표현으로 작성할 것.<br>조건5. 10개 단어로 작성할 것. (축약형 쓰지 말 것)<br>[보기] be / that / the case / her options / would / not / restricted',
+ [('', 5, ['Were that the case, her options would not be restricted'], [], True)],
+ 'Were that the case, her options would not be restricted',
+ "핵심 ▶ 본문: If that were the case, her options wouldn't be limited to ~ (가정법 과거)\n· If 생략 → 동사(Were)가 주어(that) 앞으로: Were that the case\n· 주절: 주어 + would + not + be + p.p.(be restricted to = be limited to: ~에 한정되다, 어휘 프린트 limit = restrict)\n· 단어 수: Were(1) that(2) the(3) case(4) her(5) options(6) would(7) not(8) be(9) restricted(10)\n채점 ▶ 문장이 정확해야 5점 · 표기만 다르면 선생님 확인\n포인트 ▶ If I were → Were I / If I had p.p. → Had I p.p. / If I should → Should I"))
 # ───────── 논술형 2. 10월 34 → 어법 4문장 고쳐 쓰기 ─────────
 I.append(W('10월 모고 34', '다음 글을 읽고, 아래 조건에 맞게 답안을 작성하시오.', BOX(P(
  "Social media has altered business, politics, and friendships, making going viral a household term. (A) " + U('The global financial industry links every bank and countless households in every country, makes us vulnerable to human error taking place on the other side of the world.') + " As Columbia University strategy professor Rita McGrath explains, (B) " + U('years ago most of our institutions were separate and thereby buffering from the effects of errors outside their walls.') + " That is no longer the case. (C) " + U('The digitization of massive amounts of information have continued to grow enormously as the cost of computing power has decreased.') + " (D) " + U('The development of smart systems that communicates autonomously gave rise to an infinite variety of potential breakdowns.') + " This interdependence is a breeding ground for complex failure.")),
@@ -192,7 +192,7 @@ I.append(W('10월 모고 30', '다음 글을 아래와 같이 요약하고자 �
 # ───────── 논술형 5. 3과 ❼ → 배열 영작 ─────────
 I.append(W('3과 ❼', '다음 글을 읽고, 투표 방식을 개발하고 시험하는 노력의 목적을 요약한 아래 문장의 빈칸을 조건에 맞게 완성하시오.', BOX(P(
  "It is obvious that choosing an ideal voting method is a complex and challenging task. No voting system is flawless or clearly superior to another. Whichever we choose will have pros and cons. Some people believe that it is best to keep the process simple by not ranking our choices at all. Others continue to develop and test new ways of voting, arguing that more complex methods deliver more accurate results. All of these efforts are designed not to make decision-making difficult and inefficient, but to help us make better decisions as a society.")) +
- BOX('All of the efforts to develop and test voting methods focus ______________________________________.'),
+ BOX('All of the efforts to develop and test voting techniques focus ______________________________________.'),
  '조건1. 아래 [보기]에 주어진 단어 및 어구들을 모두 한 번씩만 사용할 것. (단어 추가 불가)<br>조건2. 문맥과 어법에 맞게 [보기]에 주어진 단어 중 4개의 형태를 반드시 변형할 것.<br>조건3. 변형 시 to부정사는 사용하지 말 것.<br>조건4. not A but B 구문을 활용할 것.<br>조건5. 답안 작성 시 요약문 전체를 쓰지 말고, 빈칸에 들어갈 내용만 기재할 것.<br>[보기] not / but / on / on / complicate / decision-making / help / us / make / good / decision / as a society',
  [('', 6, ['not on complicating decision-making but on helping us make better decisions as a society'], [], True)],
  'not on complicating decision-making but on helping us make better decisions as a society',

@@ -6,10 +6,18 @@ import sys, json, re, html, importlib, os
 sys.path.insert(0, '/home/claude/srcrepo/gen/djfin')
 from xcommon import C, PTS, WPTS
 DATA = '/home/claude/proj/data/h2-ne-oh-L3.js'
+import vxswap
+# 해설·선지가 원래 낱말을 직접 인용하는 곳은 바꾸지 않음(해설과 지문이 어긋나지 않게)
+SK = {1: {'4과 ❷': ('address',)}, 2: {'3과 ❼': ('ultimately', 'flawless', 'argue', 'weigh'), '4과 ❻': ('neighboring',), '4과 ❸': ('prohibit',), '3과 ❻': ('select',)},
+      3: {'4과 ❸': ('disassemble', 'prohibit'), '3과 ❻❼': ('ultimately',)}, 4: {'3과 ❷❸': ('conflict', 'vote'), '4과 ❼': ('limit',), '3과 ❹❺': ('matter',)},
+      5: {'4과 ❶❷': ('reasonable', 'hazard', 'toxic'), '3과 ❸': ('preference',)}}
+REP = {}
 SETS = []
 for n in range(1, 6):
     if os.path.exists('/home/claude/srcrepo/gen/djfin/set%d.py' % n):
-        m = importlib.import_module('set%d' % n); SETS.append((n, m.I, m.KEY))
+        m = importlib.import_module('set%d' % n)
+        REP[n] = vxswap.apply(m.I, SK[n])   # 12/1 교과서 지문 전체에 어휘 프린트 유의어 적용
+        SETS.append((n, m.I, m.KEY))
 def strip(s): return re.sub(r'<[^>]+>', '', s)
 def app_test(n, I):
     its = []; k = 0; w = 0
@@ -29,6 +37,10 @@ def app_test(n, I):
             'note': '문제는 종이 시험지(대진고2 기말 대비 실전 모의고사 %d회)로 풀고, 여기엔 답만 입력해요. 선택형 1~20번은 번호를, 논술형 1~5는 영어로 직접 써요. 제출하면 틀린 번호만 알려 주고, 한 번 더 풀어 본 뒤에 정답과 해설이 열려요.' % n,
             'items': its}
 TESTS = [app_test(n, I) for n, I, K in SETS]
+if 'swaps' in sys.argv:
+    for n in REP:
+        print('== %d회' % n, sum(len(r[3]) for r in REP[n]), '곳')
+        for idx, t, src, log in REP[n]: print('  ', src, ', '.join('%s→%s' % (l[1], l[2]) for l in log))
 for t in TESTS:
     mc = [i for i in t['items'] if 'kind' not in i]; ws = [i for i in t['items'] if 'kind' in i]
     assert len(mc) == 20 and len(ws) == 5

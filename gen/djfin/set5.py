@@ -188,7 +188,7 @@ I.append(W('10월 모고 33', '다음 글을 아래와 같이 요약하고자 �
 # ───────── 논술형 5. 3과 ❻ → 배열 영작 ─────────
 I.append(W('3과 ❻', '다음 글을 읽고, 콩도르세 방식이 승자를 정하는 방법을 요약한 아래 문장의 빈칸을 조건에 맞게 완성하시오.', BOX(P(
  "Finally, the student council counted the votes using the Condorcet method. This method involves comparing the voters' preferences between each possible pair of options. In this case, there were three pairs to consider: A vs. B, B vs. C, and A vs. C. Through this method, the student council discovered that its members preferred option A to option B by a count of 11 to 9. (…) As option A, the art show, was preferred to both of the other options, it would be considered the winner.")) +
- BOX("Unlike the FPTP method, the Condorcet method decides the winner ______________________________________."),
+ BOX("Unlike the FPTP technique, the Condorcet technique determines the winner ______________________________________."),
  '조건1. 아래 [보기]에 주어진 단어 및 어구들을 모두 한 번씩만 사용할 것. (단어 추가 불가)<br>조건2. 문맥과 어법에 맞게 [보기]에 주어진 단어 중 3개의 형태를 반드시 변형할 것.<br>조건3. 변형 시 to부정사는 사용하지 말 것.<br>조건4. not A but B 구문을 활용할 것.<br>조건5. 답안 작성 시 요약문 전체를 쓰지 말고, 빈칸에 들어갈 내용만 기재할 것.<br>[보기] not / but / by / by / count / first-preference vote / compare / voters\' preferences / between / each pair of options',
  [('', 6, ["not by counting first-preference votes but by comparing voters' preferences between each pair of options"], ["not by counting first-preference votes but by comparing voters’ preferences between each pair of options"], True)],
  "not by counting first-preference votes but by comparing voters' preferences between each pair of options",

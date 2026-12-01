@@ -35,10 +35,10 @@ I.append(M('4과 ❶', '다음 글의 밑줄 친 부분 중, 어법상 <u>틀린
  "사역 have + O + p.p.(사물이 ~되게) / the thing to do(to부정사의 형용사적 용법)"))
 # ───────── 5. 3과 ❶ 어휘 ─────────
 I.append(M('3과 ❶', '다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 <u>않은</u> 것은?', BOX(P(
- "We make many personal choices in our lives, from who to have lunch with to what career to ① " + U('seek') + ". However, there are many situations where we must make decisions as a group. Group decision-making is not as simple as our personal choices, as it involves numerous voices with ② " + U('corresponding') + " opinions. Voting is often used to make group decisions more ③ " + U('impartial') + " and more ④ " + U('economical') + ", and various voting methods have been developed over time. The following story ⑤ " + U('demonstrates') + " how these different voting methods work.")),
+ "We make many personal choices in our lives, from who to have lunch with to what career to ① " + U('strive for') + ". However, there are many situations where we must make decisions as a group. Group decision-making is not as simple as our personal choices, as it involves numerous voices with ② " + U('corresponding') + " opinions. Voting is often used to make group decisions more ③ " + U('impartial') + " and more ④ " + U('efficient') + ", and various voting methods have been developed over time. The following story ⑤ " + U('demonstrates') + " how these different voting methods work.")),
  list(C), 1,
  "집단 결정이 간단하지 않은 이유 = 수많은 목소리가 '서로 다른(differing)' 의견을 가져서. corresponding(일치하는)은 differ의 반의어",
- ['seek = pursue(추구하다) ✔', 'corresponding ✘ → diverging·varying이어야 해요', 'impartial = fair(공정한) ✔', 'economical = efficient(효율적인) ✔', 'demonstrate = illustrate(보여 주다) ✔'],
+ ['strive for = pursue(추구하다) ✔', 'corresponding ✘ → diverging·varying이어야 해요', 'impartial = fair(공정한) ✔', 'efficient(효율적인) ✔ 본문 그대로', 'demonstrate = illustrate(보여 주다) ✔'],
  "differ = vary, diverge ↔ match, correspond (3과 어휘 프린트 3번)"))
 # ───────── 6. 3과 ❹❺ 내용 불일치 ─────────
 I.append(M('3과 ❹❺', '다음 글의 내용과 일치하지 <u>않는</u> 것은?', BOX(P(
@@ -190,8 +190,8 @@ I.append(W('10월 모고 41~42', '다음 글을 아래와 같이 요약하고자
 I.append(W('4과 ❼', '다음 글을 읽고, 수리가 일상인 세상에서 Liz가 문제를 해결하는 방법을 요약한 아래 문장의 빈칸을 조건에 맞게 완성하시오.', BOX(P(
  "Imagine she lived in a world where repairing damaged devices and appliances was simply part of everyday life. If that were the case, her options wouldn't be limited to paying for expensive repairs or throwing away her laptop and buying a new one. She would be able to order the necessary parts online and replace them herself. Alternatively, she could bring her damaged device to the nearest Repair Café to get advice on how to fix it.")) +
  BOX("Living in a world where repair is part of everyday life, Liz ______________________________________."),
- '조건1. 아래 [보기]에 주어진 단어 및 어구들을 모두 한 번씩만 사용할 것. (단어 추가 불가)<br>조건2. 문맥과 어법에 맞게 [보기]에 주어진 단어 중 3개의 형태를 반드시 변형할 것. (명사의 단·복수 변화 포함 · 본문 내용대로)<br>조건3. 변형 시 to부정사는 사용하지 말 것.<br>조건4. not A but B 구문을 활용할 것.<br>조건5. 답안 작성 시 요약문 전체를 쓰지 말고, 빈칸에 들어갈 내용만 기재할 것.<br>[보기] could / solve / her problem / not / but / by / by / throw away / her laptop / replace / the broken part / herself',
- [('', 6, ['could solve her problem not by throwing away her laptop but by replacing the broken parts herself'], ['could solve her problem not by throwing her laptop away but by replacing the broken parts herself'], True)],
- 'could solve her problem not by throwing away her laptop but by replacing the broken parts herself',
- "핵심 ▶ 본문: her options wouldn't be limited to ~ throwing away her laptop ~ / order the necessary parts online and replace them herself\n· not A but B: not by -ing / but by -ing (by + 동명사 = ~함으로써)\n· 변형 3개: throw → throwing, replace → replacing, part → parts(본문: the necessary parts ~ replace them → 복수)\n· could + 동사원형(solve)\n채점 ▶ 빈칸 전체가 맞아야 6점 · 표기만 다르면 선생님 확인\n포인트 ▶ 전치사(by) 뒤 동명사 · not A but B는 A·B 형태를 똑같이"))
+ '조건1. 아래 [보기]에 주어진 단어 및 어구들을 모두 한 번씩만 사용할 것. (단어 추가 불가)<br>조건2. 문맥과 어법에 맞게 [보기]에 주어진 단어 중 3개의 형태를 반드시 변형할 것. (명사의 단·복수 변화 포함 · 본문 내용대로)<br>조건3. 변형 시 to부정사는 사용하지 말 것.<br>조건4. not A but B 구문을 활용할 것.<br>조건5. 답안 작성 시 요약문 전체를 쓰지 말고, 빈칸에 들어갈 내용만 기재할 것.<br>[보기] could / tackle / her problem / not / but / by / by / discard / her laptop / replace / the broken part / herself',
+ [('', 6, ['could tackle her problem not by discarding her laptop but by replacing the broken parts herself'], [], True)],
+ 'could tackle her problem not by discarding her laptop but by replacing the broken parts herself',
+ "핵심 ▶ 본문: her options wouldn't be limited to ~ throwing away her laptop ~ / order the necessary parts online and replace them herself\n· not A but B: not by -ing / but by -ing (by + 동명사 = ~함으로써)\n· 어휘 프린트: throw away = discard, solve = tackle(= address)\n· 변형 3개: discard → discarding, replace → replacing, part → parts(본문: the necessary parts ~ replace them → 복수)\n· could + 동사원형(tackle)\n채점 ▶ 빈칸 전체가 맞아야 6점 · 표기만 다르면 선생님 확인\n포인트 ▶ 전치사(by) 뒤 동명사 · not A but B는 A·B 형태를 똑같이"))
 check(I, KEY)

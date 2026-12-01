@@ -34,7 +34,7 @@ try:
     t=[x for x in T if x['id']=='djfin1'][0]; I=t['items']
     pg=start(b,'검수틀림'); go(pg,t)
     w3=(I[2]['ans']+1)%5; w11=(I[10]['ans']+1)%5
-    fill(pg,I,{3:[w3],11:[w11]},{('논술형 3',2):'separately',('논술형 1',0):'Were that the case, her options wouldnt be limited'})
+    fill(pg,I,{3:[w3],11:[w11]},{('논술형 3',2):'separately',('논술형 1',0):'Were that the case, her options wouldnt be restricted'})
     pg.click('#tsubmit'); pg.wait_for_timeout(800); txt=pg.inner_text('#app')
     exp=100-I[2]['pts']-I[10]['pts']-1-5
     chk(pg.locator('#rsubmit').count()==1,'retry view'); chk('3번' in txt and '11번' in txt and '논술형 3' in txt,'틀린 번호: '+txt[:250].replace('\n',' '))
