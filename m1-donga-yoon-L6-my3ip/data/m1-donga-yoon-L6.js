@@ -6,6 +6,7 @@
 /* 11/27: 대화문 꿰뚫기 DAY (gen/m1dlg/gen.py, 과별 l5·l6·l7.py) 맨 끝 */
 /* 11/28: 5과 본문 오류 고치기 DAY fx5 (gen/m1err/gen5.py, step type fixs) */
 /* 11/29: 6과 본문 오류 고치기 DAY fx6 (gen/m1err/gen6.py, step type fixs) */
+/* 12/1: 학교 문법 프린트 완전정복 DAY pw5a~pw7b 맨 끝 (gen/m1pr/gen.py) */
 window.PKG = {
   id: 'm1-donga-yoon-L6',
   school: '중1 동아(윤정미)',
@@ -1330,6 +1331,272 @@ window.PKG = {
       { no: '21', s: 'What I can do with those points?', a: ['What can I do with those points?'], ex: '의문문 어순: 의문사 + 조동사 + 주어 + 동사원형' },
       { no: '22', s: 'Well, I can used them like money.', a: ['Well, I can use them like money.'], ex: 'can + 동사원형 use' },
       { no: '23', s: 'Don\'t you think that cool?', a: ['Don\'t you think that\'s cool?', 'Do you not think that\'s cool?', 'Don\'t you think that is cool?', 'Do you not think that is cool?'], ex: 'that 뒤에 동사가 없음 → that\'s(that is) cool' }
+    ] }
+  ] },
+  { id: 'pw5a', name: 'DAY 27', range: '프린트 완전정복 · 5과 ① 비교급과 최상급', story: '학교 프린트 No.14 — 비교급(-er than / more ~ than) · 최상급(the -est in/of) · 불규칙(good-better-best, bad-worse-worst)', passage: [['#', '프린트 완전정복 · 5과 ① 비교급과 최상급', ''], ['', '비교급: -er + than (~보다 더 …한)', ''], ['', '최상급: the -est + in(장소·범위) / of(비교 대상)', ''], ['', '3음절 이상: more ~ / the most ~', ''], ['', 'hot-hotter · easy-easier · good-better-best · bad-worse-worst', ''], ['', 'Ted is younger than Olivia.', 'Ted는 Olivia보다 더 어립니다.'], ['', 'Leo runs faster than Sam.', 'Leo는 Sam보다 더 빨리 달립니다.'], ['', 'Mark is the tallest student in his class.', 'Mark는 그의 반에서 가장 키가 큰 학생입니다.'], ['', 'She is the smartest of all.', '그녀는 모두 중에서 가장 똑똑합니다.'], ['', 'Eating fruits is better than eating candies.', '과일을 먹는 것이 사탕을 먹는 것보다 더 좋다.'], ['', 'The blue box is the biggest of the three.', '파란색 상자가 셋 중에서 제일 크다.']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: 'My backpack is ____ than your backpack.', opts: ['heavier', 'heavy', 'heavyer', 'the heaviest'], ex: 'than → 비교급 · y → i + er' },
+      { s: 'My new phone is ____ than my old one.', opts: ['better', 'good', 'best', 'more good'], ex: 'good의 비교급 = better (불규칙)' },
+      { s: 'A: Is Minsu taller than you? B: Yes, he is. He is ____ student in my class.', opts: ['the tallest', 'tallest', 'the most tallest', 'the very tallest'], ex: 'in my class(범위) → the + 최상급' },
+      { s: 'This puzzle is ____ than the last one.', opts: ['more difficult', 'difficulter', 'most difficult', 'the more difficult'], ex: '3음절 difficult → more difficult' },
+      { s: 'The weather today is ____ than yesterday.', opts: ['worse', 'badder', 'worst', 'more bad'], ex: 'bad의 비교급 = worse (불규칙)' },
+      { s: 'The blue box is the biggest ____ the three.', opts: ['of', 'in', 'than', 'at'], ex: '비교 대상(셋) 앞 → of' },
+      { s: 'Mark is the tallest student ____ his class.', opts: ['in', 'of', 'than', 'at'], ex: '장소·범위(반) 앞 → in' },
+      { s: 'Leo runs ____ than Sam.', opts: ['faster', 'fast', 'more fast', 'fastest'], ex: 'than → 비교급 faster' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: 'They [[arrived]] the [[most earliest]] of [[all]].', w: 1, fix: 'earliest', ex: 'most와 -est를 같이 쓰면 ✘ → the earliest' },
+      { s: 'This is the [[more largest]] building [[in]] the [[city]].', w: 0, fix: 'largest', ex: 'more와 -est를 같이 쓰면 ✘ → the largest' },
+      { s: 'Her dress [[was]] the [[beautifulest]] one [[at]] the party.', w: 1, fix: 'most beautiful', ex: '3음절 beautiful → the most beautiful' },
+      { s: 'The air [[was]] [[more bad]] than [[last]] week.', w: 1, fix: 'worse', ex: 'bad의 비교급 = worse' },
+      { s: 'Math is [[the harder]] than English [[for]] [[me]].', w: 0, fix: 'harder', ex: 'than 앞 비교급에는 the ✘' },
+      { s: 'This question is [[more easy]] than [[that]] [[one]].', w: 0, fix: 'easier', ex: 'easy → easier (y → i + er)' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: 'I got ___ score in my class.', v: 'high', a: ['the highest'], ex: 'in my class → the highest' },
+      { s: 'This puzzle is ___ than the last one.', v: 'difficult', a: ['more difficult'], ex: '3음절 → more difficult' },
+      { s: 'The weather was ___ in the morning.', v: 'bad', a: ['the worst'], ex: 'bad의 최상급 = the worst' },
+      { s: 'It is ___ today than yesterday.', v: 'hot', a: ['hotter'], ex: '단모음+단자음 → t 한 번 더 + er' },
+      { s: 'This quiz is ___ than that one.', v: 'easy', a: ['easier'], ex: 'y → i + er' },
+      { s: 'She sings ___ than her sister.', v: 'well', a: ['better'], ex: 'well의 비교급 = better' },
+      { s: 'My dog is ___ than my friend\'s dog.', v: 'smart', a: ['smarter'], ex: '1음절 → smarter (more ✘)' },
+      { s: 'He is the ___ boy in our class.', v: 'happy', a: ['happiest'], ex: 'the 뒤 최상급 · y → i + est' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: 'Ted는 Olivia보다 더 어립니다.', en: 'Ted is younger than Olivia.' },
+      { ko: 'Leo는 Sam보다 더 빨리 달립니다.', en: 'Leo runs faster than Sam.' },
+      { ko: 'Mark는 그의 반에서 가장 키가 큰 학생입니다.', en: 'Mark is the tallest student in his class.' },
+      { ko: '그녀는 모두 중에서 가장 똑똑합니다.', en: 'She is the smartest of all.' },
+      { ko: '과일을 먹는 것이 사탕을 먹는 것보다 더 좋다.', en: 'Eating fruits is better than eating candies.' },
+      { ko: '파란색 상자가 셋 중에서 제일 크다.', en: 'The blue box is the biggest of the three.' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'He runs the fastest than the other players.', a: ['He runs faster than the other players.'], ex: 'than → 비교급 faster' },
+      { no: '02', s: 'This restaurant is the more expensive in town.', a: ['This restaurant is the most expensive in town.'], ex: 'in town(범위) → 최상급 the most expensive' },
+      { no: '03', s: 'My dog is more smarter than my friend\'s dog.', a: ['My dog is smarter than my friend\'s dog.'], ex: 'more와 -er 중복 ✘ → smarter' },
+      { no: '04', s: 'John speaks louder than his brother.', a: null, ex: '맞는 문장 (loud → louder)' },
+      { no: '05', s: 'The blue box is the biggest in the three.', a: ['The blue box is the biggest of the three.'], ex: '비교 대상(셋) → of the three' },
+      { no: '06', s: 'That movie is the best of the year.', a: null, ex: '맞는 문장 (good → the best)' }
+    ] }
+  ] },
+  { id: 'pw5b', name: 'DAY 28', range: '프린트 완전정복 · 5과 ② There is / There are', story: '학교 프린트 No.14 — There + be동사 + 주어: 단수·셀 수 없는 명사 is/was, 복수 are/were · 부정 · 의문과 대답', passage: [['#', '프린트 완전정복 · 5과 ② There is / There are', ''], ['', 'There is/was + 단수·셀 수 없는 명사', ''], ['', 'There are/were + 복수 명사', ''], ['', '부정: There isn\'t / aren\'t ~', ''], ['', '의문: Is/Are there ~? → Yes, there is. / No, there isn\'t.', ''], ['', 'There is a bird in the tree.', '나무에 새 한 마리가 있습니다.'], ['', 'There are pictures on the wall.', '벽에 사진들이 있습니다.'], ['', 'There was a cute doll in the box.', '그 상자 안에는 귀여운 인형이 있었다.'], ['', 'There isn\'t a cup on the shelf.', '선반 위에 컵이 없습니다.'], ['', 'Is there a library near your house?', '당신의 집 근처에 도서관이 있나요?'], ['', 'Were there any mistakes in my report?', '제 보고서에 실수가 있었나요?']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: 'There is ____ over there.', opts: ['a red car', 'two cats', 'many dogs', 'some cars'], ex: 'There is + 단수 명사' },
+      { s: 'There ____ some water in the bottle.', opts: ['is', 'are', 'be', 'have'], ex: 'water는 셀 수 없음 → is' },
+      { s: 'There ____ pandas in the zoo.', opts: ['are', 'is', 'be', 'has'], ex: 'pandas(복수) → are' },
+      { s: '____ there an empty seat on the bus?', opts: ['Is', 'Are', 'Do', 'Does'], ex: 'an empty seat(단수) → Is there ~?' },
+      { s: 'A: Is there a good restaurant around here? B: ____', opts: ['Yes, there is.', 'Yes, it is.', 'No, it doesn\'t.', 'Yes, there are.'], ex: 'Is there ~? → Yes, there is.' },
+      { s: 'There ____ five members in Yuna\'s family.', opts: ['are', 'is', 'has', 'have'], ex: 'five members(복수) → are' },
+      { s: '____ there problems with your computer?', opts: ['Are', 'Is', 'Do', 'Does'], ex: 'problems(복수) → Are there ~?' },
+      { s: 'There aren\'t ____ in this city.', opts: ['many museums', 'a museum', 'much museum', 'museum'], ex: 'aren\'t + 복수 명사' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: '[[Is]] there [[old computers]] on [[the desk]]?', w: 0, fix: 'Are', ex: 'old computers(복수) → Are there' },
+      { s: 'There [[aren\'t]] [[much cheese]] on [[the pizza]].', w: 0, fix: 'isn\'t', ex: 'cheese(셀 수 없음) → isn\'t' },
+      { s: 'There [[were]] [[twenty question]] on [[the exam]].', w: 1, fix: 'twenty questions', ex: 'twenty 뒤 복수 명사' },
+      { s: 'There [[is]] a park near my house. There [[are]] a small lake in it. There [[are]] flowers around the lake.', w: 1, fix: 'is', ex: 'a small lake(단수) → is' },
+      { s: 'A: [[Is]] there [[a library]] near your house? B: Yes, [[it]] is.', w: 2, fix: 'there', ex: 'Is there ~? → Yes, there is.' },
+      { s: 'There [[is]] [[a bank]] near here, but there [[isn\'t]] many museums.', w: 2, fix: 'aren\'t', ex: 'many museums(복수) → aren\'t' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: 'There ___ a bird in the tree.', v: 'be · 현재', a: ['is'], ex: 'a bird(단수) → is' },
+      { s: 'There ___ pictures on the wall.', v: 'be · 현재', a: ['are'], ex: 'pictures(복수) → are' },
+      { s: 'There ___ four eyewitnesses.', v: 'be · 과거', a: ['were'], ex: 'four eyewitnesses(복수) + 과거 → were' },
+      { s: 'There ___ a cute doll in the box.', v: 'be · 과거', a: ['was'], ex: 'a cute doll(단수) + 과거 → was' },
+      { s: 'There ___ flowers in the garden.', v: 'be not · 현재 · 축약', a: ['aren\'t'], ex: 'flowers(복수) 부정 → aren\'t' },
+      { s: '___ there any mistakes in my report?', v: 'be · 과거', a: ['Were'], ex: 'mistakes(복수) 과거 의문 → Were there' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: '나무에 새 한 마리가 있습니다.', en: 'There is a bird in the tree.' },
+      { ko: '벽에 사진들이 있습니다.', en: 'There are pictures on the wall.' },
+      { ko: '그 상자 안에는 귀여운 인형이 있었다.', en: 'There was a cute doll in the box.' },
+      { ko: '선반 위에 컵이 없습니다.', en: 'There isn\'t a cup on the shelf.' },
+      { ko: '당신의 집 근처에 도서관이 있나요?', en: 'Is there a library near your house?' },
+      { ko: '제 보고서에 실수가 있었나요?', en: 'Were there any mistakes in my report?' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'Is there old computers on the desk?', a: ['Are there old computers on the desk?'], ex: 'old computers(복수) → Are there' },
+      { no: '02', s: 'There aren\'t much cheese on the pizza.', a: ['There isn\'t much cheese on the pizza.'], ex: 'cheese(셀 수 없음) → isn\'t' },
+      { no: '03', s: 'There is two cats over there.', a: ['There are two cats over there.'], ex: 'two cats(복수) → are' },
+      { no: '04', s: 'There are some mistakes in the report.', a: null, ex: '맞는 문장 (mistakes 복수 → are)' },
+      { no: '05', s: 'A: Is there a park near here? B: Yes, it is.', a: ['A: Is there a park near here? B: Yes, there is.'], ex: 'Is there ~? → Yes, there is.' },
+      { no: '06', s: 'There is not a cloud in the sky today.', a: null, ex: '맞는 문장 (a cloud 단수 → is not)' }
+    ] }
+  ] },
+  { id: 'pw6a', name: 'DAY 29', range: '프린트 완전정복 · 6과 ① to부정사의 명사적 용법', story: '학교 프린트 No.9 — to + 동사원형 = ~하는 것 · 주어(단수 취급) · 목적어(want, hope, decide, plan) · 보어', passage: [['#', '프린트 완전정복 · 6과 ① to부정사의 명사적 용법', ''], ['', '주어: To watch dramas is fun. (단수 동사)', ''], ['', '목적어: want / hope / decide / plan + to부정사', ''], ['', '보어: My dream is to live a happy life.', ''], ['', 'finish / enjoy는 -ing!', ''], ['', 'To cook can be a fun activity.', '요리하는 것은 즐거운 활동이 될 수 있다.'], ['', 'I love to play the guitar.', '나는 기타 치는 것을 정말 좋아한다.'], ['', 'My dream is to live a happy life.', '내 꿈은 행복한 삶을 사는 것이다.'], ['', 'To wear a helmet can save your life.', '헬멧을 쓰는 것은 당신의 목숨을 구할 수 있다.'], ['', 'Our goal is to improve our English.', '우리의 목표는 우리의 영어 실력을 향상하는 것이다.'], ['', 'They decided to clean the room.', '그들은 방을 청소하기로 결정했다.']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: 'We ____ to go camping this weekend.', opts: ['planned', 'finished', 'enjoyed', 'kept'], ex: 'plan + to부정사 (finish·enjoy·keep은 -ing)' },
+      { s: 'I love ____ the guitar.', opts: ['to play', 'play', 'played', 'plays'], ex: 'love + to부정사(목적어)' },
+      { s: 'My dream is ____ a happy life.', opts: ['to live', 'live', 'lives', 'lived'], ex: '보어 → to live(사는 것)' },
+      { s: 'To watch dramas ____ fun.', opts: ['is', 'are', 'be', 'were'], ex: 'to부정사 주어는 단수 → is' },
+      { s: 'They decided ____ the room.', opts: ['to clean', 'cleaning', 'cleaned', 'clean'], ex: 'decide + to부정사' },
+      { s: 'To help others ____ happiness.', opts: ['brings', 'bring', 'bringing', 'to bring'], ex: 'to부정사 주어 → 단수 동사 brings' },
+      { s: 'His hobby is ____ pictures.', opts: ['to draw', 'draws', 'drew', 'draw'], ex: '보어 → to draw(그리는 것)' },
+      { s: 'Kate wanted ____ a book.', opts: ['to write', 'writing', 'wrote', 'writes'], ex: 'want + to부정사' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: 'She [[loves]] [[play]] the piano [[every]] day.', w: 1, fix: 'to play', ex: 'love + to부정사' },
+      { s: 'He [[decided]] [[staying]] [[home]].', w: 1, fix: 'to stay', ex: 'decide + to부정사' },
+      { s: 'They [[plan]] [[joining]] the tennis [[club]].', w: 1, fix: 'to join', ex: 'plan + to부정사' },
+      { s: '[[To watch]] dramas [[are]] [[fun]].', w: 1, fix: 'is', ex: 'to부정사 주어 → 단수 is' },
+      { s: 'Did she [[finish]] [[to wash]] [[the dishes]]?', w: 1, fix: 'washing', ex: 'finish + -ing' },
+      { s: 'Kate [[wanted]] [[write]] a [[book]].', w: 1, fix: 'to write', ex: 'want + to부정사' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: 'I hope ___ you again.', v: 'see', a: ['to see'], ex: 'hope + to부정사' },
+      { s: 'She wants ___ a cooking class.', v: 'take', a: ['to take'], ex: 'want + to부정사' },
+      { s: 'My friends and I plan ___ to the amusement park.', v: 'go', a: ['to go'], ex: 'plan + to부정사' },
+      { s: 'We hope ___ the roller coaster.', v: 'ride', a: ['to ride'], ex: 'hope + to부정사' },
+      { s: 'We want ___ lots of pictures.', v: 'take', a: ['to take'], ex: 'want + to부정사' },
+      { s: '___ dramas is fun.', v: 'watch', a: ['To watch'], ex: '주어 자리 → To watch(보는 것은)' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: '요리하는 것은 즐거운 활동이 될 수 있다.', en: 'To cook can be a fun activity.' },
+      { ko: '나는 기타 치는 것을 정말 좋아한다.', en: 'I love to play the guitar.' },
+      { ko: '내 꿈은 행복한 삶을 사는 것이다.', en: 'My dream is to live a happy life.' },
+      { ko: '헬멧을 쓰는 것은 당신의 목숨을 구할 수 있다.', en: 'To wear a helmet can save your life.' },
+      { ko: '우리의 목표는 우리의 영어 실력을 향상하는 것이다.', en: 'Our goal is to improve our English.' },
+      { ko: '그들은 방을 청소하기로 결정했다.', en: 'They decided to clean the room.' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'She loves play the piano.', a: ['She loves to play the piano.'], ex: 'love + to부정사' },
+      { no: '02', s: 'He decided staying home.', a: ['He decided to stay home.'], ex: 'decide + to부정사' },
+      { no: '03', s: 'To help others bring happiness.', a: ['To help others brings happiness.'], ex: 'to부정사 주어 → brings' },
+      { no: '04', s: 'I don\'t want to eat spaghetti for lunch.', a: null, ex: '맞는 문장 (want + to부정사)' },
+      { no: '05', s: 'They plan joining the tennis club.', a: ['They plan to join the tennis club.'], ex: 'plan + to부정사' },
+      { no: '06', s: 'My dream is to become a doctor.', a: null, ex: '맞는 문장 (보어 to become)' }
+    ] }
+  ] },
+  { id: 'pw6b', name: 'DAY 30', range: '프린트 완전정복 · 6과 ② 접속사 that', story: '학교 프린트 No.9 — that + 주어 + 동사 = ~라는 것 · 목적어(think, believe, know, hear, hope, learn 뒤, 생략 가능) · 보어', passage: [['#', '프린트 완전정복 · 6과 ② 접속사 that', ''], ['', '목적어: I think (that) the book is fun.', ''], ['', '보어: Good news is that Bryan finally got a job.', ''], ['', '동사 뒤 목적어 that은 생략 가능', ''], ['', 'want는 that절 ✘ → want to + 동사원형', ''], ['', 'I think that the book is fun.', '나는 그 책이 재미있다고 생각한다.'], ['', 'Good news is that Bryan finally got a job.', '좋은 소식은 Bryan이 마침내 취직을 했다는 것이다.'], ['', 'I believe that Mr. Kim is the best teacher in our school.', '나는 김 선생님이 우리 학교에서 최고의 선생님이라고 믿는다.'], ['', 'We think that he is lying.', '우리는 그가 거짓말을 하고 있다고 생각한다.'], ['', 'They heard that the scientist won a Nobel Prize.', '그들은 그 과학자가 노벨상을 받았다는 것을 들었다.'], ['', 'I learned that reusing is important for zero-waste living.', '나는 재사용이 제로 웨이스트 생활에 중요하다고 배웠다.']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: 'I think ____ swimming is a good exercise.', opts: ['that', 'what', 'and', 'to'], ex: 'think + that + 주어 + 동사' },
+      { s: 'Do you think that ____?', opts: ['she will join us', 'the best movie', 'to join us', 'joining us'], ex: 'that 뒤에는 주어 + 동사(절)' },
+      { s: 'Good news is ____ Bryan finally got a job.', opts: ['that', 'what', 'to', 'it'], ex: '보어 that절(~라는 것)' },
+      { s: 'He wants ____ visit there again.', opts: ['to', 'that', 'what', 'for'], ex: 'want + to부정사 (that ✘)' },
+      { s: 'I didn\'t know ____ you were sick.', opts: ['that', 'to', 'what', 'it'], ex: 'know + that절' },
+      { s: 'She believes that her children ____ smart.', opts: ['are', 'is', 'be', 'being'], ex: 'that절 주어 her children(복수) → are' },
+      { s: 'I learned that reusing ____ important.', opts: ['is', 'are', 'be', 'to be'], ex: 'that절 주어 reusing(동명사, 단수) → is' },
+      { s: 'I heard that plastic never ____ away completely.', opts: ['goes', 'go', 'going', 'to go'], ex: 'that절 주어 plastic(단수) → goes' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: 'I [[think]] [[that]] the book [[are]] fun.', w: 2, fix: 'is', ex: 'that절 주어 the book(단수) → is' },
+      { s: 'She [[believes]] [[that]] her children [[is]] smart.', w: 2, fix: 'are', ex: 'her children(복수) → are' },
+      { s: 'He [[wants]] [[that]] [[visit]] there again.', w: 1, fix: 'to', ex: 'want + to부정사' },
+      { s: 'I [[heard]] [[that]] you [[interested]] in science.', w: 2, fix: 'are interested', ex: 'that 뒤 주어 + 동사 → you are interested' },
+      { s: 'We [[think]] [[that]] he [[lying]].', w: 2, fix: 'is lying', ex: 'that절에도 동사 필요 → he is lying' },
+      { s: 'They [[heard]] [[that]] the scientist [[win]] a Nobel Prize.', w: 2, fix: 'won', ex: '과거 일 → won' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: 'I think ___ swimming is a good exercise.', v: '접속사', a: ['that'], ex: 'think + that절' },
+      { s: 'He ___ that everything will be okay.', v: 'think · 현재', a: ['thinks'], ex: '주어 He(3인칭 단수) → thinks' },
+      { s: 'She hopes that the rain ___ soon.', v: 'stop · 미래', a: ['will stop'], ex: '미래 → will stop' },
+      { s: 'They ___ that the scientist won a Nobel Prize.', v: 'hear · 과거', a: ['heard'], ex: 'hear의 과거 heard' },
+      { s: 'I didn\'t know that you ___ sick.', v: 'be · 과거', a: ['were'], ex: '주어 you + 과거 → were' },
+      { s: 'I learned that reusing ___ important.', v: 'be · 현재', a: ['is'], ex: '동명사 주어 → is' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: '나는 그 책이 재미있다고 생각한다.', en: 'I think that the book is fun.' },
+      { ko: '좋은 소식은 Bryan이 마침내 취직을 했다는 것이다.', en: 'Good news is that Bryan finally got a job.' },
+      { ko: '나는 김 선생님이 우리 학교에서 최고의 선생님이라고 믿는다.', en: 'I believe that Mr. Kim is the best teacher in our school.' },
+      { ko: '우리는 그가 거짓말을 하고 있다고 생각한다.', en: 'We think that he is lying.' },
+      { ko: '그들은 그 과학자가 노벨상을 받았다는 것을 들었다.', en: 'They heard that the scientist won a Nobel Prize.' },
+      { ko: '나는 재사용이 제로 웨이스트 생활에 중요하다고 배웠다.', en: 'I learned that reusing is important for zero-waste living.' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'She believes that her children is smart.', a: ['She believes that her children are smart.'], ex: 'her children(복수) → are' },
+      { no: '02', s: 'He wants that visit there again.', a: ['He wants to visit there again.'], ex: 'want + to부정사' },
+      { no: '03', s: 'I think that the music is too loud.', a: null, ex: '맞는 문장 (that 생략도 가능)' },
+      { no: '04', s: 'We think that he lying.', a: ['We think that he is lying.'], ex: 'that절 동사 → is lying' },
+      { no: '05', s: 'I heard that plastic never go away completely.', a: ['I heard that plastic never goes away completely.'], ex: 'plastic(단수) → goes' },
+      { no: '06', s: 'Do you know that today is Jimin\'s birthday?', a: null, ex: '맞는 문장 (know + that절)' }
+    ] }
+  ] },
+  { id: 'pw7a', name: 'DAY 31', range: '프린트 완전정복 · 7과 ① to부정사의 부사적 용법', story: '학교 프린트 No.3 — 목적(~하기 위해) · 감정의 원인(~해서) · 결과(…해서 ~하다) · 형용사 수식(~하기에)', passage: [['#', '프린트 완전정복 · 7과 ① to부정사의 부사적 용법', ''], ['', '목적: We recycle to reduce waste.', ''], ['', '감정의 원인: I\'m so glad to meet you.', ''], ['', '결과: The boy grew up to be a great musician.', ''], ['', '형용사 수식: The quiz is fun to solve.', ''], ['', 'I got up early to prepare breakfast.', '나는 아침 식사를 준비하기 위해 일찍 일어났다.'], ['', 'To learn more, I ask questions.', '더 많이 배우기 위해, 나는 질문을 한다.'], ['', 'We recycle to reduce waste.', '우리는 쓰레기를 줄이기 위해 재활용한다.'], ['', 'They were excited to see the singer in person.', '그들은 그 가수를 직접 봐서 신났다.'], ['', 'The boy grew up to be a great musician.', '그 소년은 자라서 훌륭한 음악가가 되었다.'], ['', 'The question was difficult to answer.', '그 질문은 대답하기에 어려웠다.']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: 'A: Why did they go to the park? B: They went there ____ soccer.', opts: ['to play', 'play', 'plays', 'playing'], ex: '목적(~하기 위해) → to play' },
+      { s: 'I got up early ____ breakfast.', opts: ['to prepare', 'prepare', 'prepared', 'preparing'], ex: '목적 → to prepare' },
+      { s: 'I\'m so glad ____ you.', opts: ['to meet', 'meet', 'met', 'meeting'], ex: '감정의 원인(~해서) → to meet' },
+      { s: 'The boy grew up ____ a great musician.', opts: ['to be', 'be', 'being', 'is'], ex: '결과 → grew up to be' },
+      { s: 'The quiz is fun ____.', opts: ['to solve', 'solve', 'solving', 'solved'], ex: '형용사 수식(~하기에) → to solve' },
+      { s: '건강을 유지하기 위해 그녀는 매일 요가를 한다. → ____', opts: ['To stay healthy, she does yoga every day.', 'She does yoga stay healthy every day.', 'She stays healthy to do yoga every day.', 'When she does yoga every day, she stays healthy.'], ex: '목적 to stay healthy가 앞에 오면 콤마' },
+      { s: 'He ran fast ____ the ball.', opts: ['to catch', 'catch', 'catching', 'caught'], ex: '목적 → to catch' },
+      { s: 'We saved money ____ on a trip.', opts: ['to go', 'go', 'going', 'went'], ex: '목적 → to go' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: 'We [[recycle]] [[reduce]] [[waste]].', w: 1, fix: 'to reduce', ex: '목적 → to reduce' },
+      { s: '[[To stay]] healthy, [[eats]] [[fruits]].', w: 1, fix: 'eat', ex: '명령문 → 동사원형 eat' },
+      { s: 'They were [[excited]] [[see]] the singer [[in person]].', w: 1, fix: 'to see', ex: '감정의 원인 → to see' },
+      { s: 'Greg [[lived]] [[to being]] [[ninety]].', w: 1, fix: 'to be', ex: '결과 → lived to be' },
+      { s: 'The question [[was]] [[difficult]] [[answer]].', w: 2, fix: 'to answer', ex: '형용사 수식 → difficult to answer' },
+      { s: 'He came home [[early]] [[seeing]] his [[kids]].', w: 1, fix: 'to see', ex: '목적 → to see' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: '___ healthy, eat fruits.', v: 'stay', a: ['To stay'], ex: '목적 → To stay' },
+      { s: 'I\'m so glad ___ you.', v: 'meet', a: ['to meet'], ex: '감정의 원인 → to meet' },
+      { s: 'Greg lived ___ ninety.', v: 'be', a: ['to be'], ex: '결과 → to be' },
+      { s: 'The quiz is fun ___.', v: 'solve', a: ['to solve'], ex: '형용사 수식 → to solve' },
+      { s: 'He came home early ___ his kids.', v: 'see', a: ['to see'], ex: '목적 → to see' },
+      { s: 'I use my smartphone ___ pictures.', v: 'take', a: ['to take'], ex: '목적 → to take' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: '나는 아침 식사를 준비하기 위해 일찍 일어났다.', en: 'I got up early to prepare breakfast.' },
+      { ko: '더 많이 배우기 위해, 나는 질문을 한다.', en: 'To learn more, I ask questions.' },
+      { ko: '우리는 쓰레기를 줄이기 위해 재활용한다.', en: 'We recycle to reduce waste.' },
+      { ko: '그들은 그 가수를 직접 봐서 신났다.', en: 'They were excited to see the singer in person.' },
+      { ko: '그 소년은 자라서 훌륭한 음악가가 되었다.', en: 'The boy grew up to be a great musician.' },
+      { ko: '그 질문은 대답하기에 어려웠다.', en: 'The question was difficult to answer.' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'We recycle reduce waste.', a: ['We recycle to reduce waste.'], ex: '목적 → to reduce' },
+      { no: '02', s: 'They left early getting good seats.', a: ['They left early to get good seats.'], ex: '목적 → to get' },
+      { no: '03', s: 'The book is interesting to read.', a: null, ex: '맞는 문장 (형용사 수식)' },
+      { no: '04', s: 'I turned on the light see better.', a: ['I turned on the light to see better.'], ex: '목적 → to see' },
+      { no: '05', s: 'He was happy to get a new tablet.', a: null, ex: '맞는 문장 (감정의 원인)' },
+      { no: '06', s: 'She was very happy see her friends.', a: ['She was very happy to see her friends.'], ex: '감정의 원인 → to see' }
+    ] }
+  ] },
+  { id: 'pw7b', name: 'DAY 32', range: '프린트 완전정복 · 7과 ② 시간의 부사절 (when · before · after)', story: '학교 프린트 No.3 — when(~할 때) · before(~하기 전에) · after(~한 후에) + 주어 + 동사 · 앞에 오면 콤마 · 미래도 현재시제', passage: [['#', '프린트 완전정복 · 7과 ② 시간의 부사절 (when · before · after)', ''], ['', 'when / before / after + 주어 + 동사', ''], ['', '부사절이 앞에 오면 콤마(,)', ''], ['', '시간의 부사절은 미래도 현재시제: When Amy arrives, …', ''], ['', '의문사 When?(언제)과 구별', ''], ['', 'I listen to music when I\'m free.', '나는 시간이 날 때 음악을 듣는다.'], ['', 'When I hear that song, I feel happy.', '내가 그 노래를 들을 때, 나는 행복하다.'], ['', 'I read a book before I go to bed.', '나는 자기 전에 책을 읽는다.'], ['', 'After Kevin did his homework, he played outside.', 'Kevin은 숙제를 한 후에, 밖에서 놀았다.'], ['', 'When Amy arrives, we will have dinner.', 'Amy가 도착할 때, 우리는 저녁을 먹을 것이다.'], ['', 'My work begins after the shooting is over.', '내 일은 촬영이 끝나고 나서 시작된다.']], steps: [
+    { type: 'blank', title: '① 빈칸 고르기', guide: '프린트 문장이에요. 빈칸에 알맞은 말을 고르세요.', items: [
+      { s: '____ I feel tired, I take a nap. (내가 피곤할 때)', opts: ['When', 'Before', 'After', 'That'], ex: '~할 때 → When' },
+      { s: 'I read a book ____ I go to bed. (자기 전에)', opts: ['before', 'after', 'when', 'that'], ex: '~하기 전에 → before' },
+      { s: '____ Kevin did his homework, he played outside. (숙제를 한 후에)', opts: ['After', 'Before', 'When', 'That'], ex: '~한 후에 → After' },
+      { s: 'When Amy ____, we will have dinner.', opts: ['arrives', 'will arrive', 'arrive', 'arriving'], ex: '시간의 부사절 → 미래도 현재시제 arrives' },
+      { s: 'After I ____ my homework, I will play computer games.', opts: ['finish', 'will finish', 'finishing', 'to finish'], ex: '시간의 부사절 → 현재시제 finish' },
+      { s: 'You should be careful ____ you cross the street.', opts: ['when', 'and', 'but', 'that'], ex: '길을 건널 때 → when' },
+      { s: 'She takes a nap ____ she\'s tired. (피곤할 때)', opts: ['when', 'before', 'after', 'that'], ex: '~할 때 → when' },
+      { s: 'He got better ____ he took the medicine. (약을 먹은 후에)', opts: ['after', 'before', 'when', 'that'], ex: '~한 후에 → after' }
+    ] },
+    { type: 'error', title: '② 오류 찾기', guide: '표시된 곳 중 어법상 틀린 곳을 고르세요.', items: [
+      { s: '[[Before]] I [[will go]] home, I [[will check]] my homework.', w: 1, fix: 'go', ex: '시간의 부사절 → 현재시제 go' },
+      { s: '[[After]] school [[will be]] over, I\'ll [[go]] to the gym.', w: 1, fix: 'is', ex: '시간의 부사절 → is over' },
+      { s: 'Brush your teeth [[first]] [[before]] you [[wake]] up.', w: 1, fix: 'after', ex: '일어난 후에 이를 닦음 → after' },
+      { s: 'When Amy [[will arrive]], we [[will have]] [[dinner]].', w: 0, fix: 'arrives', ex: '시간의 부사절 → arrives' },
+      { s: '[[After]] I [[will finish]] this book, I\'ll [[lend]] it to you.', w: 1, fix: 'finish', ex: '시간의 부사절 → finish' },
+      { s: '[[Before]] Kevin [[did]] his homework, he [[played]] outside. (Kevin은 숙제를 한 후에 밖에서 놀았다.)', w: 0, fix: 'After', ex: '~한 후에 → After' }
+    ] },
+    { type: 'verb', title: '③ 알맞은 형태로 쓰기', guide: '괄호 속 말을 알맞은 형태로 바꿔 쓰세요.', ph: '알맞은 형태', items: [
+      { s: 'When Amy ___, we will have dinner.', v: 'arrive', a: ['arrives'], ex: '시간의 부사절 → 현재시제(3인칭 단수)' },
+      { s: 'After I ___ my homework, I will play computer games.', v: 'finish', a: ['finish'], ex: '시간의 부사절 → 현재시제' },
+      { s: 'After school ___ over, I\'ll go to the gym.', v: 'be', a: ['is'], ex: '시간의 부사절 → is' },
+      { s: 'When he ___ the news, he was very excited.', v: 'hear · 과거', a: ['heard'], ex: '과거 이야기 → heard' },
+      { s: 'Let\'s go out after it ___ raining.', v: 'stop', a: ['stops'], ex: '시간의 부사절 → 현재시제 stops' },
+      { s: 'Before I ___ home, I will check my homework.', v: 'go', a: ['go'], ex: '시간의 부사절 → 현재시제 go' }
+    ] },
+    { type: 'scramble', title: '④ 프린트 문장 스크램블', guide: '우리말에 맞게 단어를 눌러 프린트 문장을 완성하세요.', items: [
+      { ko: '나는 시간이 날 때 음악을 듣는다.', en: 'I listen to music when I\'m free.' },
+      { ko: '내가 그 노래를 들을 때, 나는 행복하다.', en: 'When I hear that song, I feel happy.' },
+      { ko: '나는 자기 전에 책을 읽는다.', en: 'I read a book before I go to bed.' },
+      { ko: 'Kevin은 숙제를 한 후에, 밖에서 놀았다.', en: 'After Kevin did his homework, he played outside.' },
+      { ko: 'Amy가 도착할 때, 우리는 저녁을 먹을 것이다.', en: 'When Amy arrives, we will have dinner.' },
+      { ko: '내 일은 촬영이 끝나고 나서 시작된다.', en: 'My work begins after the shooting is over.' }
+    ] },
+    { type: 'fixs', title: '⑤ 문장 고쳐 쓰기', guide: '틀린 곳을 찾아 고쳐서 문장 전체를 다시 쓰세요. 맞는 문장이면 ○를 누르세요.', items: [
+      { no: '01', s: 'Before I will go home, I will check my homework.', a: ['Before I go home, I will check my homework.'], ex: '시간의 부사절 → go' },
+      { no: '02', s: 'After school will be over, I\'ll go to the gym.', a: ['After school is over, I\'ll go to the gym.'], ex: '시간의 부사절 → is over' },
+      { no: '03', s: 'When Amy will arrive, we will have dinner.', a: ['When Amy arrives, we will have dinner.'], ex: '시간의 부사절 → arrives' },
+      { no: '04', s: 'She called me when she needed help.', a: null, ex: '맞는 문장 (when + 과거)' },
+      { no: '05', s: 'When he heard the news, he was very excited.', a: null, ex: '맞는 문장' },
+      { no: '06', s: 'After I will finish this book, I\'ll lend it to you.', a: ['After I finish this book, I\'ll lend it to you.'], ex: '시간의 부사절 → finish' }
     ] }
   ] }
   ]
