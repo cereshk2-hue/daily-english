@@ -138,14 +138,17 @@ def V(*xs):
 def B(lab, ans, review=False): return {'label': lab, 'ans': ans if isinstance(ans, list) else V(ans), 'review': review}
 def arrow(a, b): return [a + s + b for s in (' → ', '→', ' -> ', '->', ' - ', ' ')] + [b]
 META = [('20-21', 'jb-2021', '20·21번'), ('22-23', 'jb-2223', '22·23번'), ('24_26', 'jb-24', '24번'), ('29-30', 'jb-2930', '29·30번'), ('31-32', 'jb-3132', '31·32번'),
-        ('33-34', 'jb-3334', '33·34번'), ('35-36', 'jb-35', '35번'), ('37-38', 'jb-3738', '37·38번'), ('39-40', 'jb-3940', '39·40번')]
+        ('33-34', 'jb-3334', '33·34번'), ('35-36', 'jb-35', '35번'), ('35-36', 'jb-36', '36번', 'cfg_36', 21), ('37-38', 'jb-3738', '37·38번'), ('39-40', 'jb-3940', '39·40번')]
 if __name__ == '__main__':
     only = sys.argv[1:]
     tests = []; GR = {}
-    for fk, tid, sh in META:
-        try: C = importlib.import_module('cfg_' + fk.replace('-', '').replace('_', '')).C
+    for meta in META:
+        fk, tid, sh = meta[:3]
+        try: C = importlib.import_module(meta[3] if len(meta) > 3 else 'cfg_' + fk.replace('-', '').replace('_', '')).C
         except ModuleNotFoundError: continue
         its, grs = parse(fk, C)
+        if len(meta) > 4:   # 12/1 jb-36: 파일 35-36 뒤쪽 → 원본 시험지 번호(35번 21문항 다음 22번부터)
+            for i in its: i['n'] = str(int(i['n']) + meta[4])
         GR[tid] = {str(k): v for k, v in grs.items()}
         tests.append({'id': tid, 'kind': 'bimi', 'title': '비밀노트 변형문제 ' + sh, 'short': '비밀노트 ' + sh, 'school': '저동고 1학년', 'minutes': 50, 'items': its})
         mc = [i for i in its if i.get('kind') != 'write']
