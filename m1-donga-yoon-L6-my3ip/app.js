@@ -494,7 +494,23 @@
   }
 
   /* ---------- 홈 (탭) ---------- */
+  /* 12/1 DAY 학생별 리셋: P.dayReset = [[DAY id, 리셋 시각(ms), [학생 이름…] 또는 null(전원)], …]
+     → 그 시각 전에 시작한 기록이 있는 학생(이 기기)은 지금 기록을 'N회차'로 남기고 그 DAY를 처음부터 다시. 리셋 뒤에 다시 푼 기록은 그대로 둔다 */
+  function dayResetCheck() {
+    if (!S.name || !P.dayReset) return;
+    var me = String(S.name).replace(/\s+/g, '');
+    P.dayReset.forEach(function (r) {
+      var d = P.days.filter(function (x) { return x.id === r[0]; })[0], at = +r[1];
+      if (!d || !at) return;
+      if (r[2] && !r[2].some(function (n) { return String(n).replace(/\s+/g, '') === me; })) return;
+      var st = S.days[d.id]; if (!st || (st.resetAt || 0) >= at) return;
+      var t0 = st.started || st.finished || 0;
+      if (t0 && t0 < at) { newAttempt(d); S.days[d.id].resetAt = at; save(); }
+      else { st.resetAt = at; save(); }
+    });
+  }
   function home(tab) {
+    try { dayResetCheck(); } catch (e) {}
     if (tab) TAB = tab;
     RS = null; top();
     var h = '<header class="htop' + (TAB === 'today' && S.name && !P.pick ? '' : ' flat') + '">' + (FROM_HUB ? '<a class="hublink" href="../' + FROM_HUB + '/">← 전체 목록</a>' : '') +
