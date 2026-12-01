@@ -151,10 +151,25 @@ T.append(('6', '시간의 부사절 (when · before · after)', '7과 · 프린�
   ('알맞은 접속사(when, before, after)를 넣어 영작하시오.', '(1) 그녀는 피곤할 때 낮잠을 잔다.<br>(2) 떠나기 전에 모든 창문을 닫아라.<br>(3) 그는 약을 먹은 후에 나아졌다.',
    "(1) She takes a nap when she's tired. (2) Before you leave, close all the windows. (3) He got better after he took the medicine."),
   ('우리말에 맞게 영작하시오.', '비가 그친 후에 밖에 나가자. (let\'s, go out, stop raining)', "Let's go out after it stops raining.")]))
+import re as _re
+from inv import INV
+def norm(x): return _re.sub(r"[^a-z0-9' ]", ' ', x.lower().replace('’', "'").replace('(that)', 'that')).split()
+def covered(en, pool): return ' '.join(norm(en)) in pool
+DX = {}
+for _i, t in enumerate(T):
+    pool = ' '.join(' '.join(norm(a[2])) for a in t[4] + t[5] + t[6])
+    DX[_i] = [x for x in INV[_i + 1] if not covered(x[0], pool)]
+    for x in INV[_i + 1]: assert covered(x[0], pool + ' ' + ' '.join(' '.join(norm(d[0])) for d in DX[_i])), x
 def L(n=1): return '<div class="ln"></div>' * n
-def page():
+def page(part=1):
     out = []
     for no, ti, src, core, A, B, C in T:
+        if part == 2:
+            D = DX[int(no) - 1]
+            s = '<section class="topic"><h2><span class="no">%s</span>%s <small>%s · 2차</small></h2><div class="core"><b>핵심</b><ul>%s</ul></div>' % (no, ti, src, ''.join('<li>%s</li>' % c for c in core))
+            s += '<h3>프린트 문장 영작 2차 <small>1차에서 다루지 않은 프린트 문장 전부예요 (Exercise의 틀린 선지는 바르게 고친 문장).</small></h3><ol class="q d">'
+            for en, ko, hint in D: s += '<li><span class="ko">%s</span>%s%s</li>' % (ko, (' <span class="hint">(%s)</span>' % E_(hint)) if hint else '', L(1 if len(en) < 62 else 2))
+            out.append(s + '</ol></section>'); continue
         s = '<section class="topic"><h2><span class="no">%s</span>%s <small>%s</small></h2><div class="core"><b>핵심</b><ul>%s</ul></div>' % (no, ti, src, ''.join('<li>%s</li>' % c for c in core))
         s += '<h3>A. 프린트 예문 영작 <small>학교 프린트에 나온 문장이에요. 우리말을 보고 영어로 쓰세요.</small></h3><ol class="q">'
         for ko, hint, ans in A: s += '<li><span class="ko">%s</span> <span class="hint">(%s)</span>%s</li>' % (ko, E_(hint), L(1 if len(ans) < 60 else 2))
@@ -167,11 +182,15 @@ def page():
         s += '</ol></section>'
         out.append(s)
     return ''.join(out)
-def key():
+def key(part=1):
+    if part == 2:
+        o = ['<section class="key"><h1>2차 정답 (선생님·채점용)</h1><p class="kn">※ 축약형·that 생략은 써도 되고 안 써도 돼요.</p>']
+        for k, t in enumerate(T): o.append('<h2 class="kh">%s. %s</h2><div class="kc">%s</div>' % (t[0], t[1], ' '.join('%d) %s' % (i + 1, E_(d[0])) for i, d in enumerate(DX[k]))))
+        return ''.join(o) + '</section>'
     out = ['<section class="key"><h1>정답 (선생님·채점용)</h1><p class="kn">※ that 생략, 축약형(I\'m / isn\'t) 등 괄호 속 표현은 써도 되고 안 써도 돼요. 부사절·to부정사(목적)는 문장 앞·뒤 어디에 와도 정답이에요(앞에 오면 콤마).</p>']
-    for no, ti, src, core, A, B, C in T:
-        out.append('<h2 class="kh">%s. %s</h2><div class="kc"><b>A</b> %s<br><b>B</b> %s<br><b>C</b> %s</div>' % (no, ti,
-            ' '.join('%d) %s' % (i + 1, E_(a[2])) for i, a in enumerate(A)), ' '.join('%d) %s' % (i + 1, E_(b[2])) for i, b in enumerate(B)), ' '.join('%d) %s' % (i + 1, E_(c[2])) for i, c in enumerate(C))))
+    for k, (no, ti, src, core, A, B, C) in enumerate(T):
+        out.append('<h2 class="kh">%s. %s</h2><div class="kc"><b>A</b> %s<br><b>B</b> %s<br><b>C</b> %s%s</div>' % (no, ti,
+            ' '.join('%d) %s' % (i + 1, E_(a[2])) for i, a in enumerate(A)), ' '.join('%d) %s' % (i + 1, E_(b[2])) for i, b in enumerate(B)), ' '.join('%d) %s' % (i + 1, E_(c[2])) for i, c in enumerate(C)), ''))
     out.append('</section>')
     return ''.join(out)
 CSS = '''<style>
@@ -186,26 +205,29 @@ h2 small { font-size: 9pt; font-weight: 500; color: #555; margin-left: 6px }
 .core { background: #f2f4f7; border: 1px solid #c9cfd8; border-radius: 5px; padding: 5px 10px; font-size: 9.2pt; margin-bottom: 6px }
 .core ul { margin: 2px 0 0 16px; padding: 0 } .core li { margin: 1px 0 }
 h3 { font-size: 10.5pt; margin: 9px 0 3px; break-after: avoid } h3 small { font-weight: 400; color: #555; font-size: 8.6pt; margin-left: 4px }
-ol.q { margin: 0; padding-left: 20px } ol.q li { margin: 0 0 5px; break-inside: avoid }
+ol.q { margin: 0; padding-left: 20px } ol.q li { margin: 0 0 5px; break-inside: avoid } ol.d li { margin-bottom: 3px }
 .ko { font-weight: 500 } .hint { color: #555; font-size: 9pt; font-family: 'Noto Sans', 'Noto Sans KR', sans-serif }
 .ins { font-size: 9.3pt; color: #222 } .prob { font-family: 'Noto Serif', 'Noto Sans KR', serif; margin: 2px 0 0 } .tb { display: inline-block; border: 1px solid #888; padding: 1px 6px; margin-top: 2px; font-size: 9pt }
 .ln { border-bottom: 1px solid #777; height: 1.9em }
 .key { break-before: page; font-size: 9pt } .key h1 { font-size: 13pt; margin: 0 0 4px } .kn { color: #444; margin: 0 0 6px }
 .kh { font-size: 10.5pt; border-bottom: 1px solid #111; margin: 8px 0 3px } .kc { line-height: 1.55 }
 </style>'''
-HTML = ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산중1 5·6·7과 문법 영작 워크시트</title>'
+def HTMLF(part):
+  return ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산중1 5·6·7과 문법 영작 워크시트</title>'
         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif:wght@400;700&family=Noto+Sans:wght@400&display=swap" rel="stylesheet">' + CSS + '</head><body>'
-        '<div class="hd"><h1>중산중1 동아(윤정미) 5·6·7과 문법 영작 워크시트<small>학교 프린트 No.14(5과) · No.9(6과) · No.3(7과) 문법 — 고르지 말고 직접 써 보기</small></h1><div class="nm">학년 &nbsp;&nbsp; 반 &nbsp;&nbsp; 번 &nbsp; 이름: ____________</div></div>'
-        + page() + key() + '</body></html>')
+        '<div class="hd"><h1>중산중1 동아(윤정미) 5·6·7과 문법 영작 워크시트 ' + ('1차' if part == 1 else '2차') + '<small>학교 프린트 No.14(5과) · No.9(6과) · No.3(7과) 문법 — ' + ('개념 예문 · 본문 문장 · 서술형' if part == 1 else '1차에 없던 프린트 문장 전부 (1차 + 2차 = 프린트 문장 237개 모두)') + '</small></h1><div class="nm">학년 &nbsp;&nbsp; 반 &nbsp;&nbsp; 번 &nbsp; 이름: ____________</div></div>'
+        + page(part) + key(part) + '</body></html>')
 if __name__ == '__main__':
-    import os, sys
+    import os
     os.makedirs('/home/claude/work/m1gw', exist_ok=True)
-    open('/home/claude/work/m1gw/ws.html', 'w').write(HTML)
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(); pg.goto('file:///home/claude/work/m1gw/ws.html'); pg.wait_for_timeout(1200)
-        pg.pdf(path='/home/claude/work/m1gw/중산중1_5-7과_문법영작_워크시트.pdf', format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True,
-               header_template='<div></div>', footer_template='<div style="width:100%;text-align:center;font-size:8pt;font-family:sans-serif">중산중1 5·6·7과 문법 영작 워크시트 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>',
-               margin={'top': '12mm', 'bottom': '14mm', 'left': '13mm', 'right': '13mm'})
+        b = p.chromium.launch(); pg = b.new_page()
+        for part, fn in ((1, '중산중1_5-7과_문법영작_워크시트.pdf'), (2, '중산중1_5-7과_문법영작_워크시트_2차.pdf')):
+            open('/home/claude/work/m1gw/ws%d.html' % part, 'w').write(HTMLF(part))
+            pg.goto('file:///home/claude/work/m1gw/ws%d.html' % part); pg.wait_for_timeout(1200)
+            pg.pdf(path='/home/claude/work/m1gw/' + fn, format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True,
+                   header_template='<div></div>', footer_template='<div style="width:100%%;text-align:center;font-size:8pt;font-family:sans-serif">중산중1 5·6·7과 문법 영작 워크시트 %d차 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>' % part,
+                   margin={'top': '12mm', 'bottom': '14mm', 'left': '13mm', 'right': '13mm'})
         b.close()
-    n = sum(len(t[4]) + len(t[5]) + len(t[6]) for t in T); print('문항', n)
+    print('1차', sum(len(t[4]) + len(t[5]) + len(t[6]) for t in T), '2차', sum(len(DX[i]) for i in DX), [len(DX[i]) for i in DX], '프린트 문장', sum(len(v) for v in INV.values()), '전부 포함 OK')

@@ -1,14 +1,14 @@
 # 12/1 중산중1 문법 영작 워크시트 — 수업용 컬러 해설지 (ws.py의 T를 그대로 씀)
 import re, html
-from ws import T
+from ws import T, DX
 E_ = lambda s: html.escape(s, quote=False)
 COL = ['#2563eb', '#0d9488', '#7c3aed', '#db2777', '#ea580c', '#16a34a']
 PAT = [  # 주제별 문법 부분 강조
  r"\b(?:more \w+|\w+(?:er|ier)|better|worse|less) than\b|\bthe (?:most \w+|\w+(?:est|iest)|best|worst)\b|\b\w+er and \w+er\b|\bolder\b|\btaller\b|\bfaster\b|\bsmarter\b",
  r"\b(?:There|there) (?:is|are|was|were|isn't|aren't|wasn't|weren't)\b|\b(?:Is|Are|Was|Were) there\b",
- r"\b[Tt]o (?!the\b|the|school|Paris|him|me|you|be kind to)\w+\b(?: kind to)?|\bTo be\b",
+ r"\b[Tt]o (?!(?:the|a|an|my|your|his|her|their|our|me|you|him|them|us|everyone|school|bed|space|Paris|6)\b)\w+\b",
  r"\bthat\b|\(that\)",
- r"\b[Tt]o (?!the\b)\w+\b",
+ r"\b[Tt]o (?!(?:the|a|an|my|your|his|her|their|our|me|you|him|them|us|everyone|school|bed|space|Paris|6)\b)\w+\b",
  r"\b(?:When|when|Before|before|After|after)\b(?= \w)",
 ]
 NOTE = [  # C 문항 해설 (주제별 순서대로)
@@ -76,6 +76,15 @@ HTML = ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>문�
         '</head><body><div class="top"><h1>중산중1 5·6·7과 문법 영작 — 수업용 해설지</h1><p>학교 프린트 No.14 · No.9 · No.3 &nbsp;|&nbsp; 워크시트 문항 번호 그대로</p></div>'
         '<p class="leg"><mark style="--c:#2563eb">색칠한 부분</mark> = 그 단원의 핵심 문법 &nbsp;·&nbsp; <s style="color:#dc2626">빨간 취소선</s> = 고쳐야 할 곳 &nbsp;·&nbsp; 💡 = 서술형 포인트 &nbsp;·&nbsp; (that), 축약형은 써도 되고 안 써도 돼요</p>'
         + ''.join(out) + '</body></html>')
+out2 = []
+for i, (no, ti, src, core, A, B, C) in enumerate(T):
+    c = COL[i]
+    s2 = '<section style="--c:%s"><h2><span class="no">%s</span>%s <small>%s · 2차</small></h2><div class="core">%s</div><table>' % (c, no, ti, src, ''.join('<p>%s</p>' % x for x in core))
+    for k, (en, ko, hint) in enumerate(DX[i]):
+        s2 += '<tr><td class="n">%d</td><td class="k">%s</td><td class="a">%s</td></tr>' % (k + 1, ko, ansfmt(en, i))
+    out2.append(s2 + '</table></section>')
+HTML2 = HTML.split('<div class="top">')[0] + ('<div class="top"><h1>중산중1 5·6·7과 문법 영작 2차 — 수업용 해설지</h1><p>1차에 없던 프린트 문장 전부 · 워크시트 2차 번호 그대로</p></div>'
+        '<p class="leg"><mark style="--c:#2563eb">색칠한 부분</mark> = 그 단원의 핵심 문법 &nbsp;·&nbsp; 괄호 속 (that = 지시대명사) 같은 표시는 접속사와 구별하는 문장</p>' + ''.join(out2) + '</body></html>')
 if __name__ == '__main__':
     open('/home/claude/work/m1gw/key.html', 'w').write(HTML)
     from playwright.sync_api import sync_playwright
@@ -83,5 +92,9 @@ if __name__ == '__main__':
         b = p.chromium.launch(); pg = b.new_page(); pg.goto('file:///home/claude/work/m1gw/key.html'); pg.wait_for_timeout(1200)
         pg.pdf(path='/home/claude/work/m1gw/중산중1_5-7과_문법영작_해설지.pdf', format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True,
                header_template='<div></div>', footer_template='<div style="width:100%;text-align:center;font-size:8pt;font-family:sans-serif;color:#666">문법 영작 해설지 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>',
+               margin={'top': '11mm', 'bottom': '13mm', 'left': '12mm', 'right': '12mm'})
+        open('/home/claude/work/m1gw/key2.html', 'w').write(HTML2); pg.goto('file:///home/claude/work/m1gw/key2.html'); pg.wait_for_timeout(1200)
+        pg.pdf(path='/home/claude/work/m1gw/중산중1_5-7과_문법영작_해설지_2차.pdf', format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True,
+               header_template='<div></div>', footer_template='<div style="width:100%;text-align:center;font-size:8pt;font-family:sans-serif;color:#666">문법 영작 2차 해설지 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>',
                margin={'top': '11mm', 'bottom': '13mm', 'left': '12mm', 'right': '12mm'})
         b.close()
