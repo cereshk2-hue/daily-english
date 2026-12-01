@@ -502,7 +502,7 @@
     P.dayReset.forEach(function (r) {
       var d = P.days.filter(function (x) { return x.id === r[0]; })[0], at = +r[1];
       if (!d || !at) return;
-      if (r[2] && !r[2].some(function (n) { return String(n).replace(/\s+/g, '') === me; })) return;
+      if (r[2] && !r[2].some(function (n) { n = String(n).replace(/\s+/g, ''); return n === me || (n.length === 2 && me.length === 3 && me.slice(1) === n); })) return; /* 이름만(서하) 적어도 성+이름(김서하)과 맞춤 */
       var st = S.days[d.id]; if (!st || (st.resetAt || 0) >= at) return;
       var t0 = st.started || st.finished || 0;
       if (t0 && t0 < at) { newAttempt(d); S.days[d.id].resetAt = at; save(); }
