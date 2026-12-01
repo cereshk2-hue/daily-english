@@ -494,7 +494,23 @@
   }
 
   /* ---------- 홈 (탭) ---------- */
+  /* 12/1 DAY 학생별 리셋: P.dayReset = [[DAY id, 리셋 시각(ms), [학생 이름…] 또는 null(전원)], …]
+     → 그 시각 전에 시작한 기록이 있는 학생(이 기기)은 지금 기록을 'N회차'로 남기고 그 DAY를 처음부터 다시. 리셋 뒤에 다시 푼 기록은 그대로 둔다 */
+  function dayResetCheck() {
+    if (!S.name || !P.dayReset) return;
+    var me = String(S.name).replace(/\s+/g, '');
+    P.dayReset.forEach(function (r) {
+      var d = P.days.filter(function (x) { return x.id === r[0]; })[0], at = +r[1];
+      if (!d || !at) return;
+      if (r[2] && !r[2].some(function (n) { n = String(n).replace(/\s+/g, ''); return n === me || (n.length === 2 && me.length === 3 && me.slice(1) === n); })) return; /* 이름만(서하) 적어도 성+이름(김서하)과 맞춤 */
+      var st = S.days[d.id]; if (!st || (st.resetAt || 0) >= at) return;
+      var t0 = st.started || st.finished || 0;
+      if (t0 && t0 < at) { newAttempt(d); S.days[d.id].resetAt = at; save(); }
+      else { st.resetAt = at; save(); }
+    });
+  }
   function home(tab) {
+    try { dayResetCheck(); } catch (e) {}
     if (tab) TAB = tab;
     RS = null; top();
     var h = '<header class="htop' + (TAB === 'today' && S.name && !P.pick ? '' : ' flat') + '">' + (FROM_HUB ? '<a class="hublink" href="../' + FROM_HUB + '/">← 전체 목록</a>' : '') +
@@ -536,7 +552,7 @@
       ['types', '유형별 연습', '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>']];
     if (TESTS.some(function (t) { return !isBoss(t) && !isBimi(t) && !isExam(t); })) TABS.push(['test', TL, '<path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/>']);
     if (TESTS.some(isBoss)) TABS.push(['boss', '끝판왕', '<path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0c0-2 1-3 1-3 .5 1.5 1.5 2 2 2 0-3-1-5 1-7.5z"/><path d="M8 21h8"/>']);
-    if (TESTS.some(isExam)) TABS.push(['exam', '실전기출', '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>']);
+    if (TESTS.some(isExam)) TABS.push(['exam', P.examTitle || '실전기출', '<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>']);
     if (TESTS.some(isBimi)) TABS.push(['bimi', '비밀노트 변형문제', '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/>']);
     h += '<div class="stack">';
     if (TAB === 'test' && TESTS.length) h += testsHTML();
@@ -584,7 +600,7 @@
   function isBoss(t) { return t.kind === 'boss'; } /* 11/2 요약문 끝판왕 챌린지: 아래 '끝판왕' 탭에 따로 (주말 도전) */
   function isExam(t) { return t.kind === 'exam'; } /* 11/25 심학중1 실전기출(다른 학교 기출 25문항 세트): 아래 '실전기출' 탭에 따로 */
   function isBimi(t) { return t.kind === 'bimi'; } /* 11/11 중산고1 비밀노트 변형문제: 아래 '비밀노트 변형문제' 탭에 따로 (종이 시험지 + 답안지) */
-  function tlOf(t) { return isBoss(t) ? '끝판왕' : isBimi(t) ? '비밀노트 변형문제' : isExam(t) ? '실전기출' : TL; }
+  function tlOf(t) { return isBoss(t) ? '끝판왕' : isBimi(t) ? '비밀노트 변형문제' : isExam(t) ? (P.examTitle || '실전기출') : TL; }
   function listTab(t) { return isBoss(t) ? 'boss' : isBimi(t) ? 'bimi' : isExam(t) ? 'exam' : 'test'; }
   function hasW(t) { return t.items.some(isW); }
   function wnorm(s) { return norm(String(s || '').replace(/[“”]/g, '"')).replace(/[.\s]+$/, ''); }
@@ -681,7 +697,7 @@
       TESTS.map(function (t, ti) { return isBoss(t) || isBimi(t) || isExam(t) ? '' : testCardHTML(ti); }).join('');
   }
   function examHTML() {
-    return '<h3 class="sech">실전기출</h3><p class="sub" style="margin:0 0 12px">다른 학교에서 실제로 나온 <b>기출 문제</b>를 한 세트씩 묶었어요. 선생님이 나눠 준 시험지로 풀고, 여기에는 <b>답만</b> 입력해요. 시험지 번호 그대로 입력하면 돼요. <b>처음 제출한 점수</b>가 선생님께 전달돼요.</p>' +
+    return '<h3 class="sech">' + E(P.examTitle || '실전기출') + '</h3><p class="sub" style="margin:0 0 12px">' + (P.examSub || '다른 학교에서 실제로 나온 <b>기출 문제</b>를 한 세트씩 묶었어요. 선생님이 나눠 준 시험지로 풀고, 여기에는 <b>답만</b> 입력해요. 시험지 번호 그대로 입력하면 돼요. <b>처음 제출한 점수</b>가 선생님께 전달돼요.') + '</p>' +
       TESTS.map(function (t, ti) { return isExam(t) ? testCardHTML(ti) : ''; }).join('');
   }
   function bimiHTML() {
