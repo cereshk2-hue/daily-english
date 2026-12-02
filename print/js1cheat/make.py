@@ -28,7 +28,7 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .ar { color: #888; font-weight: 700; font-size: 0.92em }
 .key { font-family: 'Noto Serif', serif; font-style: italic; font-size: 1em; border-left: 1.6px solid #111; padding-left: 1mm; line-height: 1.25 }
 .row { display: flex; gap: 0.8mm } .lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.6mm; height: 2.7mm; line-height: 2.7mm; margin-top: 0.2mm }
-.lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e } .lb.s { background: #be123c } .syn { font-family: 'Noto Serif', serif; font-style: italic } .syn b { font-style: normal; font-family: 'Noto Sans KR', sans-serif }
+.lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e } .lb.s { background: #be123c } .syn { font-family: 'Noto Serif', serif; font-style: italic } .syn .k { font-family: 'Noto Sans KR', sans-serif; font-style: normal; color: #555; font-size: 0.9em; margin-left: 0.5mm } .syn b { font-style: normal; font-family: 'Noto Sans KR', sans-serif }
 .hn { font-weight: 700; color: #be123c } .us { color: #999; letter-spacing: 0.4px; font-weight: 400 } .q { color: #888 } .bk { display: inline-block; border-bottom: 0.7px solid #333; height: 3.2mm; vertical-align: bottom; margin: 0 0.3mm } .nd .bk { border: none } .gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
 .voc { color: #222 }
 </style>'''
@@ -83,10 +83,23 @@ def blankify(c):
         h, r = x.split('≈'); out.append(h.strip() + ' ≈ ' + ' · '.join(hint(y.strip()) if ' ' not in y.strip() else hint(y.strip().split()[0]) + ' ' + ' '.join(y.strip().split()[1:]) for y in r.split('·')))
     c['syn'] = '|'.join(out)
     return c
+from synk import K as SK
+def synfmt(sy):
+    out = []
+    for x in sy.split('|'):
+        h, r = [t.strip() for t in x.split('≈', 1)]
+        hk = SK.get(__import__('re').sub(r'<[^>]+>', '', h), '')
+        if BLANK:
+            out.append('<b>%s</b><span class="k">%s</span> ≈ %s' % (h, hk, r))
+        else:
+            out.append('<b>%s</b><span class="k">%s</span> ≈ %s' % (h, hk, ' · '.join('%s<span class="k">%s</span>' % (y.strip(), SK.get(y.strip(), '')) for y in r.split('·'))))
+    return ' &nbsp;|&nbsp; '.join(out)
 MEMO = '<div class="memo"><span>✎ 이 지문을 내 말로 30초 설명 (한 줄 요약 → 흐름 → 결론)</span></div>'
 def cell(c):
     import copy
-    c = copy.deepcopy(c); c['gram'] = c['gram'][:3]; c['voc'] = ' · '.join(x.strip() for x in c['voc'].split('·')[:4])
+    c = copy.deepcopy(c); c['gram'] = c['gram'][:3]; heads = [x.split('≈')[0].strip().lower() for x in c['syn'].split('|')]
+    vv = [x.strip() for x in c['voc'].split('·') if x.strip().split()[0].lower() not in heads]
+    c['voc'] = ' · '.join(vv[:3])
     if BLANK: c = blankify(c)
     col = TY[c['ty']]
     fl = '<span class="ar">→</span>'.join('<span class="nd">%s</span>' % n for n in c['flow'])
@@ -96,7 +109,7 @@ def cell(c):
             '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
             '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div>%s</div>') % (
-        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')), MEMO if BIG else '')
+        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], synfmt(c['syn']), MEMO if BIG else '')
 GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 완성본의 같은 줄 4칸 공부 → 완성본 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
          '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
 def page(cells, sub, n):
@@ -113,7 +126,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 794, 'height': 1123} if BIG else {'width': 1123, 'height': 794})
     pg.goto('file://' + OUT + FN + '.html'); pg.wait_for_timeout(2000)
     # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
-    sizes = pg.evaluate("""(()=>{const MINF=""" + ('7.4' if BIG else '5.2' if BLANK else '5.7') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
+    sizes = pg.evaluate("""(()=>{const MINF=""" + ('7.4' if BIG else '5.2' if BLANK else '5.45') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
