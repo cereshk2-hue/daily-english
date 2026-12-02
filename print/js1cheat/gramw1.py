@@ -124,9 +124,9 @@ G = {
  'v': [('profile', '프로필', '옆모습'), ('impartially', '부분적으로', '공정하게'), ('indifference', '차이 없음', '무관심')]},
 '41·42': {'s': [
   ('①', '"May I help you?" are the worst four words ... because they don\'t <u>encourage</u> the customer <u>to talk</u> and <u>put</u> them on the defensive.',
-   '✕ encourage ... talk / putting', '◯ <b>encourage + O + to V</b> · don\'t encourage ... and <b>put</b> (동사 병렬)', '제목·주제 = 최악의 네 단어'),
+   '✕ encourage ... talk / putting', '◯ <b>encourage + O + to V</b> · don\'t encourage ... and <b>put</b> (동사 병렬)', '제목 = 최악의 네 단어'),
   ('④', 'The approach has to promote a comfortable environment <u>that makes</u> customers <u>feel</u> there is no rush.',
-   '✕ make / to feel', '◯ makes(← environment) · <b>사역동사 make + O + 동사원형</b>', '해결책 = 압박 없는 분위기')],
+   '✕ make / to feel', '◯ makes(← environment) · <b>사역동사 make + O + 동사원형</b>', '해결책 = 편한 분위기')],
  'v': [('utter', '완전한', '(말을) 하다(동사)'), ('rote', '경로', '판에 박힌·기계적인'), ('stop cold', '차갑게 멈추다', '딱 끊어 버리다')]},
 '3과 ❶❷': {'s': [
   ('③', 'her father moved the family 200 kilometers away <u>so that</u> she <u>could</u> enter high school.',
