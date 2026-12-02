@@ -136,7 +136,7 @@ C = [
       voc='intention 의도 · motive 동기 · consequence 결과 · slapstick 슬랩스틱 코미디 · contrary to ~와 반대로'),
  dict(no='40', ty='요약', ti='눈 vs 카메라',
       core='우리 눈은 <b>기능적 기대(선입견)</b>로 보고, 카메라는 <b>무심하게(impartially)</b> 기록한다',
-      flow=['시각 = 선입견·무의식적 위계(기능·우선순위)의 영향', '예) 망치: 옆모습·“쓰기 좋은” 각도로 떠올림', '기능 관계 → 시각적 기대 → “카메라처럼” 보기 방해', '카메라: 모양·색만, 공정하게 기록', '사진: 해석 없이 기계적 무관심 → 놀라움·알아보기 힘든 형태'],
+      flow=['시각 = 선입견·무의식적 위계(기능·우선순위)의 영향', '예) 망치: 옆모습·“쓰기 좋은” 각도로 떠올림', '기능 관계 → 시각적 기대 → “카메라처럼” 보기 방해', '카메라: 모양·색만, 공정하게 기록', '사진: 해석 없이 기계적 → 낯설고 놀라움'],
       key='The functional relationship we have with objects creates visual expectations that interfere with our ability to see “like a camera.”',
       abs='human vision = interpreted / camera = impartial',
       gram=['One would probably not visualize ~ (one = 일반인)', 'they don’t interpret ... but simply serve them up (not A but B)', 'that interfere with our ability (관계대명사 수일치 → expectations)'],
