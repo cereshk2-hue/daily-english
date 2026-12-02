@@ -82,6 +82,20 @@ for S in SETS:
                       'ex': '정답 ▶ %s\n풀이 ▶ %s' % (mark, why), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
     assert len(items) == 20
     tests.append({'id': S['id'], 'kind': 'exam', 'retry': 1, 'title': S['title'], 'short': S['short'], 'school': '심학중 1학년', 'minutes': 40, 'note': '문제는 종이 족보(%s)로 풀고, 여기엔 답만 입력해요.' % S['src'], 'items': items})
+# 12/2 최상위 공략 4·5·6과(01) — 15문항(7점×10 + 6점×5), 친절한 해설 (ex456s.py), 맨 끝
+from ex456s import SET as S456
+for sid, (ttl, key, typ, dot, exd, six) in S456.items():
+    its = []
+    for n in range(1, 16):
+        core, notes, point = exd[n]; lab = ['· '] * 5 if n in dot else [c + ' ' for c in C]
+        assert len(notes) == 5
+        a = key[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
+        its.append({'n': n, 'src': typ[n], 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 6 if n in six else 7, 'words': [], 'kos': []})
+    assert sum(i['pts'] for i in its) == 100
+    lno = ttl.split('.')[0]
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중1 영어 %s · 15문항' % ttl, 'short': '최상위 %s과 (01)' % lno, 'school': '심학중 1학년', 'minutes': 30,
+                  'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중1 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M1SJB-TESTS.*?/\* /M1SJB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
