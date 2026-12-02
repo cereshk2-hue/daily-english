@@ -94,9 +94,37 @@ for sid, ttl, series, key, typ, dot, exd in SETS:
                     'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 5, 'words': [], 'kos': []})
     tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [%s] 중2 영어 %s · 20문항' % (series, ttl), 'short': '%s 7과(01)' % series.split()[0], 'school': '발산중 2학년', 'minutes': 40,
                   'note': '문제는 종이 족보(족보닷컴 %s · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % (series, ttl), 'items': its})
+# 12/2 최상위 공략 7과(01)·8과(01) 15문항(7점×10 + 6점×5) — ex78s.py
+from ex78s import SET as S78S
+for sid, (ttl, key, typ, dot, exd, six) in S78S.items():
+    its = []
+    for n in range(1, 16):
+        core, notes, point = exd[n]; lab = ['· '] * 5 if n in dot else [c + ' ' for c in C]
+        assert len(notes) == 5
+        its.append({'n': n, 'src': typ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': key[n] - 1,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 6 if n in six else 7, 'words': [], 'kos': []})
+    assert sum(i['pts'] for i in its) == 100
+    lno = ttl.split('.')[0]
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중2 영어 %s · 15문항' % ttl, 'short': '최상위 %s과(01)' % lno, 'school': '발산중 2학년', 'minutes': 30,
+                  'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
+# 12/2 학교별 족보 '발산중 대비' 2학기 기말 29문항 (서술형 4·19·26) — exyz.py
+from exyz import KEY as KZ, TYP as TZ, W as WZ, EX as EZ, DOT as DZ
+itz = []
+for n in range(1, 30):
+    core, notes, point = EZ[n]
+    if n in WZ:
+        itz.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': TZ[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': WZ[n]['pts'], 'ctx': '', 'blanks': WZ[n]['blanks'], 'model': WZ[n]['model'],
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes if x), point), 'words': [], 'kos': []})
+        continue
+    lab = ['· '] * 5 if n in DZ else [c + ' ' for c in C]
+    itz.append({'n': n, 'src': TZ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': KZ[n] - 1,
+                'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 3, 'words': [], 'kos': []})
+assert sum(i['pts'] for i in itz) == 100 and all(sum(b['pts'] for b in i['blanks']) == i['pts'] for i in itz if 'blanks' in i)
+tests.append({'id': 'bsjb-yz', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 발산중 대비 중2 2026년 2학기 기말고사 대비 (7·8과) · 29문항', 'short': '발산중 대비 기말', 'school': '발산중 2학년', 'minutes': 45,
+              'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 발산중 대비 · 중2 2026년 2학기 기말고사 대비 · 영어)로 풀고, 여기엔 답만 입력해요. 서술형 4·19·26번은 직접 써요.', 'items': itz})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* BSJB-TESTS.*?/\* /BSJB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
 src = src.rstrip('\n') + '\n/* BSJB-TESTS: 족보 OMR 답만 입력 (gen/bsjb/build.py 로 만듦 · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return %s.indexOf(t.id) < 0; }).concat(%s);\n/* /BSJB-TESTS */\n' % (json.dumps(ids), json.dumps(tests, ensure_ascii=False))
 open(path, 'w', encoding='utf-8').write(src)
-print([(t['id'], ''.join(C[i['ans']] for i in t['items'])) for t in tests])
+print([(t['id'], ''.join('W' if 'ans' not in i else C[i['ans']] for i in t['items'])) for t in tests])
