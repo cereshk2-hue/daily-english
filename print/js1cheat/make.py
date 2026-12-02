@@ -1,0 +1,56 @@
+# 중산고1 치팅 시트 A4 가로 앞뒤 1장 (24칸 = 쪽당 4×3) → out/중산고1_치팅시트_9월모고_YBM3과.pdf
+import sys, os, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from data import C
+OUT = '/home/claude/work/js1cheat/'; os.makedirs(OUT, exist_ok=True)
+TY = {'목적': '#2563eb', '심경': '#db2777', '주장': '#dc2626', '함축': '#7c3aed', '요지': '#ea580c', '주제': '#0891b2', '제목': '#0d9488', '불일치': '#65a30d',
+      '어법': '#b45309', '어휘': '#9333ea', '빈칸': '#be123c', '무관': '#475569', '순서': '#1d4ed8', '삽입': '#0f766e', '요약': '#a16207', '장문': '#4338ca', '교과서': '#15803d'}
+CSS = '''<style>
+@page { size: A4 landscape; margin: 6mm 6mm 6mm 6mm }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 1.32; color: #111 }
+.page { width: 285mm; height: 198mm; display: flex; flex-direction: column; page-break-after: always; overflow: hidden }
+.page:last-child { page-break-after: auto }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.6px solid #111; padding-bottom: 1mm; margin-bottom: 1.4mm }
+.top b { font-size: 10pt; letter-spacing: -0.2px } .top span { font-size: 6.6pt; color: #444 }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4mm }
+.cell { font-size: 6.55pt; border: 1px solid #333; border-radius: 1.2mm; padding: 1.1mm 1.4mm; overflow: hidden; display: flex; flex-direction: column; gap: 0.55mm }
+.h { display: flex; align-items: center; gap: 1.2mm; border-bottom: 0.6px dashed #999; padding-bottom: 0.5mm }
+.no { color: #fff; font-weight: 800; padding: 0.1mm 1.2mm; border-radius: 0.8mm; font-size: 1.16em; white-space: nowrap }
+.ty { font-weight: 700; font-size: 0.98em; white-space: nowrap }
+.ti { font-weight: 800; font-size: 1.13em; letter-spacing: -0.2px; line-height: 1.15 }
+.core { font-size: 1.05em; font-weight: 500; background: #f3f4f6; padding: 0.4mm 0.9mm; border-radius: 0.8mm }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35mm 0.5mm }
+.nd { border: 0.7px solid #888; border-radius: 0.8mm; padding: 0 0.8mm; background: #fff; line-height: 1.28 }
+.ar { color: #888; font-weight: 700; font-size: 0.92em }
+.key { font-family: 'Noto Serif', serif; font-style: italic; font-size: 1em; border-left: 1.6px solid #111; padding-left: 1mm; line-height: 1.25 }
+.row { display: flex; gap: 0.8mm } .lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.6mm; height: 2.7mm; line-height: 2.7mm; margin-top: 0.2mm }
+.lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e }
+.gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
+.voc { color: #222 }
+</style>'''
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif:ital,wght@1,400&display=swap" rel="stylesheet">'
+def cell(c):
+    col = TY[c['ty']]
+    fl = '<span class="ar">→</span>'.join('<span class="nd">%s</span>' % n for n in c['flow'])
+    return ('<div class="cell" style="border-top:2.2px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
+            '<div class="core">%s</div><div class="flow">%s</div><div class="key">%s</div>'
+            '<div class="row"><span class="lb a">의미</span><div>%s</div></div>'
+            '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
+            '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div></div>') % (
+        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'])
+def page(cells, sub, n):
+    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 %s</b><span>%s · 지문마다 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 &nbsp;|&nbsp; %d / 2</span></div><div class="grid">%s</div></div>' % (sub, '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문', n, ''.join(cell(c) for c in cells)))
+H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
+open(OUT + 'cheat.html', 'w').write(H)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1123, 'height': 794})
+    pg.goto('file://' + OUT + 'cheat.html'); pg.wait_for_timeout(2000)
+    # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
+    sizes = pg.evaluate("""[...document.querySelectorAll('.cell')].map(c=>{let f=6.55; while(c.scrollHeight>c.clientHeight+0.5 && f>5.7){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})""")
+    print('font', sizes)
+    over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
+    print('overflow', over)
+    pg.pdf(path=OUT + '중산고1_치팅시트_9월모고_YBM3과.pdf', prefer_css_page_size=True, print_background=True)
+    b.close()
