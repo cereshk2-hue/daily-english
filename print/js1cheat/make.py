@@ -19,7 +19,7 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .no { color: #fff; font-weight: 800; padding: 0.1mm 1.2mm; border-radius: 0.8mm; font-size: 1.16em; white-space: nowrap }
 .ty { font-weight: 700; font-size: 0.98em; white-space: nowrap }
 .ti { font-weight: 800; font-size: 1.13em; letter-spacing: -0.2px; line-height: 1.15 }
-.core { font-size: 1.05em; font-weight: 500; background: #f3f4f6; padding: 0.4mm 0.9mm; border-radius: 0.8mm }
+.sum { font-size: 1.1em; line-height: 1.3; border: 1.2px solid #111; border-radius: 0.8mm; padding: 0.5mm 1mm; background: #fffbea } .sum .x { color: #888; text-decoration: line-through; text-decoration-color: #be123c } .sum .o { font-weight: 700 } .sum .o b { color: #be123c } .core { font-size: 1.05em; font-weight: 500; background: #f3f4f6; padding: 0.4mm 0.9mm; border-radius: 0.8mm }
 .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35mm 0.5mm }
 .nd { border: 0.7px solid #888; border-radius: 0.8mm; padding: 0 0.8mm; background: #fff; line-height: 1.28 }
 .ar { color: #888; font-weight: 700; font-size: 0.92em }
@@ -43,6 +43,7 @@ def blankify(c):
     c = copy.deepcopy(c)
     plain = lambda t: _re.sub(r'<[^>]+>', '', t)
     # 핵심 한 줄: 굵은 낱말만 비움(나머지 문장이 길잡이)
+    c['sum'] = (c['sum'][0], bl(42))
     c['core'] = _re.sub(r'<b>(.*?)</b>', lambda m: bl(max(10, len(plain(m.group(1))) * 1.7)), c['core'])
     # 구조도: 2·4번째 칸은 앞머리(콜론 앞 or 첫 낱말)만 남기고 비움
     def fb(n):
@@ -74,16 +75,16 @@ def cell(c):
     col = TY[c['ty']]
     fl = '<span class="ar">→</span>'.join('<span class="nd">%s</span>' % n for n in c['flow'])
     return ('<div class="cell" style="border-top:2.2px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
-            '<div class="core">%s</div><div class="flow">%s</div><div class="key">%s</div>'
+            '<div class="sum"><span class="x">✕ %s</span> <span class="o">◯ %s</span></div><div class="flow">%s</div><div class="key">%s</div>'
             '<div class="row"><span class="lb a">의미</span><div>%s</div></div>'
             '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
             '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div></div>') % (
-        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')))
+        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')))
 GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 완성본의 같은 줄 4칸 공부 → 완성본 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
-         '빈 곳 = 핵심어 · 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
+         '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
 def page(cells, sub, n):
-    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
+    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 한 줄 요약(✕ → ◯) → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
 H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
 FN = 'cheat_blank' if BLANK else 'cheat'
 open(OUT + FN + '.html', 'w').write(H)
