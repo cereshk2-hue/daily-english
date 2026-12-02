@@ -25,7 +25,7 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .ar { color: #888; font-weight: 700; font-size: 0.92em }
 .key { font-family: 'Noto Serif', serif; font-style: italic; font-size: 1em; border-left: 1.6px solid #111; padding-left: 1mm; line-height: 1.25 }
 .row { display: flex; gap: 0.8mm } .lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.6mm; height: 2.7mm; line-height: 2.7mm; margin-top: 0.2mm }
-.lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e }
+.lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e } .lb.s { background: #be123c } .syn { font-family: 'Noto Serif', serif; font-style: italic } .syn b { font-style: normal; font-family: 'Noto Sans KR', sans-serif }
 .gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
 .voc { color: #222 }
 </style>'''
@@ -37,10 +37,11 @@ def cell(c):
             '<div class="core">%s</div><div class="flow">%s</div><div class="key">%s</div>'
             '<div class="row"><span class="lb a">의미</span><div>%s</div></div>'
             '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
-            '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div></div>') % (
-        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'])
+            '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
+            '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div></div>') % (
+        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ')) for x in c['syn'].split('|')))
 def page(cells, sub, n):
-    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 %s</b><span>%s · 지문마다 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 &nbsp;|&nbsp; %d / 2</span></div><div class="grid">%s</div></div>' % (sub, '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문', n, ''.join(cell(c) for c in cells)))
+    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 %s</b><span>%s · 지문마다 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 초고난도 유의어 &nbsp;|&nbsp; %d / 2</span></div><div class="grid">%s</div></div>' % (sub, '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문', n, ''.join(cell(c) for c in cells)))
 H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
 open(OUT + 'cheat.html', 'w').write(H)
 from playwright.sync_api import sync_playwright
