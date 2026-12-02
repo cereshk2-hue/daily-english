@@ -26,11 +26,26 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .key { font-family: 'Noto Serif', serif; font-style: italic; font-size: 1em; border-left: 1.6px solid #111; padding-left: 1mm; line-height: 1.25 }
 .row { display: flex; gap: 0.8mm } .lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.6mm; height: 2.7mm; line-height: 2.7mm; margin-top: 0.2mm }
 .lb.a { background: #7c3aed } .lb.g { background: #b45309 } .lb.v { background: #0f766e } .lb.s { background: #be123c } .syn { font-family: 'Noto Serif', serif; font-style: italic } .syn b { font-style: normal; font-family: 'Noto Sans KR', sans-serif }
-.gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
+.bk { display: inline-block; border-bottom: 0.7px solid #333; height: 3.2mm; vertical-align: bottom; margin: 0 0.3mm } .nd .bk { border: none } .gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
 .voc { color: #222 }
 </style>'''
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif:ital,wght@1,400&display=swap" rel="stylesheet">'
+BLANK = 'blank' in sys.argv
+def bl(w): return '<span class="bk" style="min-width:%.1fmm"></span>' % w
+def blankify(c):
+    import copy, re as _re
+    c = copy.deepcopy(c)
+    c['core'] = bl(62)
+    c['flow'] = [n if i not in (1, 3) else bl(26) for i, n in enumerate(c['flow'])]
+    w = c['key'].split()
+    c['key'] = ' '.join(w[:4]) + ' ' + bl(40)
+    c['abs'] = bl(55)
+    c['gram'] = [_re.sub(r'\s*\(([^()]*[가-힣][^()]*)\)', '', g) for g in c['gram']]
+    c['voc'] = ' · '.join(_re.sub(r'^(.*?[A-Za-z)])\s+[^A-Za-z]*$', r'\1', x.strip()) for x in c['voc'].split('·')) + ' <span style="color:#777">(뜻 떠올리기)</span>'
+    c['syn'] = '|'.join(x.split('≈')[0].strip() + ' ≈ ' + bl(17) for x in c['syn'].split('|'))
+    return c
 def cell(c):
+    if BLANK: c = blankify(c)
     col = TY[c['ty']]
     fl = '<span class="ar">→</span>'.join('<span class="nd">%s</span>' % n for n in c['flow'])
     return ('<div class="cell" style="border-top:2.2px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
@@ -39,19 +54,20 @@ def cell(c):
             '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
             '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div></div>') % (
-        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ')) for x in c['syn'].split('|')))
+        col, col, c['no'], col, c['ty'], c['ti'], c['core'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')))
 def page(cells, sub, n):
-    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 %s</b><span>%s · 지문마다 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 초고난도 유의어 &nbsp;|&nbsp; %d / 2</span></div><div class="grid">%s</div></div>' % (sub, '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문', n, ''.join(cell(c) for c in cells)))
+    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 핵심 → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div><div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('지문을 보지 말고 채운 뒤 완성본과 맞춰 빨간 펜으로 고치기' if BLANK else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'), n, ''.join(cell(c) for c in cells)))
 H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
-open(OUT + 'cheat.html', 'w').write(H)
+FN = 'cheat_blank' if BLANK else 'cheat'
+open(OUT + FN + '.html', 'w').write(H)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1123, 'height': 794})
-    pg.goto('file://' + OUT + 'cheat.html'); pg.wait_for_timeout(2000)
+    pg.goto('file://' + OUT + FN + '.html'); pg.wait_for_timeout(2000)
     # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
     sizes = pg.evaluate("""[...document.querySelectorAll('.cell')].map(c=>{let f=6.55; while(c.scrollHeight>c.clientHeight+0.5 && f>5.7){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})""")
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
-    pg.pdf(path=OUT + '중산고1_치팅시트_9월모고_YBM3과.pdf', prefer_css_page_size=True, print_background=True)
+    pg.pdf(path=OUT + ('중산고1_치팅시트_빈칸_9월모고_YBM3과.pdf' if BLANK else '중산고1_치팅시트_9월모고_YBM3과.pdf'), prefer_css_page_size=True, print_background=True)
     b.close()
