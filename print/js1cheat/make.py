@@ -1,13 +1,20 @@
 # 중산고1 치팅 시트 A4 가로 앞뒤 1장 (24칸 = 쪽당 4×3) → out/중산고1_치팅시트_9월모고_YBM3과.pdf
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import C
+JS2 = 'js2' in sys.argv
+if JS2:
+    from data2 import C
+else:
+    from data import C
+SCH = '중산고2' if JS2 else '중산고1'
+SRC = '2026 고2 9월 모의고사 19~42번 + 미래엔(김성연) 4과 본문' if JS2 else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'
+TAG = '9월모고_미래엔4과' if JS2 else '9월모고_YBM3과'
 BIG = 'big' in sys.argv
 BLANK = 'blank' in sys.argv or BIG
 SC = 1.55 if BIG else 1.0
 OUT = '/home/claude/work/js1cheat/'; os.makedirs(OUT, exist_ok=True)
 TY = {'목적': '#2563eb', '심경': '#db2777', '주장': '#dc2626', '함축': '#7c3aed', '요지': '#ea580c', '주제': '#0891b2', '제목': '#0d9488', '불일치': '#65a30d',
-      '어법': '#b45309', '어휘': '#9333ea', '빈칸': '#be123c', '무관': '#475569', '순서': '#1d4ed8', '삽입': '#0f766e', '요약': '#a16207', '장문': '#4338ca', '교과서': '#15803d'}
+      '어법': '#b45309', '어휘': '#9333ea', '빈칸': '#be123c', '무관': '#475569', '순서': '#1d4ed8', '삽입': '#0f766e', '요약': '#a16207', '안내문': '#0369a1', '장문': '#4338ca', '교과서': '#15803d'}
 CSS = '''<style>
 @page { size: A4 landscape; margin: 6mm 6mm 6mm 6mm }
 * { box-sizing: border-box; margin: 0; padding: 0 }
@@ -57,7 +64,7 @@ def blankify(c):
     # 핵심 한 줄: 굵은 낱말만 비움(나머지 문장이 길잡이)
     c['sum'] = (c['sum'][0], bl(42))
     c['en'] = ' '.join(c['en'].split()[:3]) + ' ' + bl(46)
-    c['core'] = _re.sub(r'<b>(.*?)</b>', lambda m: bl(max(10, len(plain(m.group(1))) * 1.7)), c['core'])
+    c['core'] = ''
     # 구조도: 2·4번째 칸은 앞머리(콜론 앞 or 첫 낱말)만 남기고 비움
     def fb(n):
         t = plain(n)
@@ -113,13 +120,13 @@ def cell(c):
 GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 완성본의 같은 줄 4칸 공부 → 완성본 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
          '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
 def page(cells, sub, n):
-    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 한 줄 요약(✕ → ◯) → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
+    return ('<div class="page"><div class="top"><b>' + SCH + ' 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 한 줄 요약(✕ → ◯) → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
 ROWS = [('① 9월 모고 18~21번', 0), ('② 9월 모고 22~26번', 4), ('③ 9월 모고 29~32번', 8), ('④ 9월 모고 33~36번', 12), ('⑤ 9월 모고 37~40번', 16), ('⑥ 41·42번 · YBM 3과', 20)]
 def bigpage(sub, i, n):
     return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 빈칸 (크게) %s</b><span>완성본 %s면 %d번째 줄과 같은 4칸 &nbsp;|&nbsp; %d / 6</span></div>%s<div class="grid">%s</div></div>' % (sub, '앞' if n <= 3 else '뒷', (n - 1) % 3 + 1, n, GUIDE, ''.join(cell(c) for c in C[i:i + 4])))
-H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
+H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과', 2))
 if BIG: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트 빈칸 크게</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(bigpage(sub, i, k + 1) for k, (sub, i) in enumerate(ROWS)))
-FN = 'cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat')
+FN = SCH + ('cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat'))
 open(OUT + FN + '.html', 'w').write(H)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
@@ -130,5 +137,5 @@ with sync_playwright() as p:
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
-    pg.pdf(path=OUT + ('중산고1_치팅시트_빈칸크게_세로_9월모고_YBM3과.pdf' if BIG else '중산고1_치팅시트_빈칸_9월모고_YBM3과.pdf' if BLANK else '중산고1_치팅시트_9월모고_YBM3과.pdf'), prefer_css_page_size=True, print_background=True)
+    pg.pdf(path=OUT + SCH + ('_치팅시트_빈칸크게_세로_' if BIG else '_치팅시트_빈칸_' if BLANK else '_치팅시트_') + TAG + '.pdf', prefer_css_page_size=True, print_background=True)
     b.close()
