@@ -1,4 +1,4 @@
-# 중산고1 치팅 시트 A4 가로 앞뒤 1장 (24칸 = 쪽당 4×3) → out/중산고1_치팅시트_9월모고_YBM3과.pdf
+# 이번 시험 세계관(구 치팅 시트) A4 가로 앞뒤 1장 (24칸 = 쪽당 4×3) → out/중산고1_치팅시트_9월모고_YBM3과.pdf
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 JS2 = 'js2' in sys.argv
@@ -137,15 +137,16 @@ def cell(c):
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
             '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div>%s</div>') % (
         col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], synfmt(c['syn']), MEMO if BIG else '')
-GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 완성본의 같은 줄 4칸 공부 → 완성본 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
+GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> STEP 2의 같은 줄 4칸 공부 → STEP 2 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
          '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
 def page(cells, sub, n):
-    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 치팅 시트' + ((' STEP 1 핵심판' if FE else ' 핵심판') if CORE else '') + '%s %s</b><span>%s &nbsp;|&nbsp; ' + (('STEP 1 · 한 줄 요약(✕ 흔한 오해 → ◯ 딱 이것) + 흐름 + 본문 영어 표현으로 전체 그림 먼저 잡기' if FE else '한 줄 요약(✕ 흔한 오해 → ◯ 딱 이것) + 흐름만 · 시험 직전 5분용') if CORE else '한 줄 요약(✕ → ◯) → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어') + ' &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>'
-    return (FMT % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
+    STEP = 'STEP 1 세계관 잡기' if CORE else 'STEP 3 세계관 복원 (빈칸)' if BLANK else 'STEP 2 세계관 채우기'
+    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 이번 시험 세계관 · ' + STEP + '%s &nbsp;%s</b><span>한 장으로 보는 시험 범위 전체 지도 &nbsp;|&nbsp; %s &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>'
+    return (FMT % ('', sub, ('STEP 2와 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
 ROWS = [('① 9월 모고 18~21번', 0), ('② 9월 모고 22~26번', 4), ('③ 9월 모고 29~32번', 8), ('④ 9월 모고 33~36번', 12), ('⑤ 9월 모고 37~40번', 16), ('⑥ 41·42번 · YBM 3과', 20)]
 def bigpage(sub, i, n):
     return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 빈칸 (크게) %s</b><span>완성본 %s면 %d번째 줄과 같은 4칸 &nbsp;|&nbsp; %d / 6</span></div>%s<div class="grid">%s</div></div>' % (sub, '앞' if n <= 3 else '뒷', (n - 1) % 3 + 1, n, GUIDE, ''.join(cell(c) for c in C[i:i + 4])))
-H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과', 2))
+H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과', 2))
 if BIG: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트 빈칸 크게</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(bigpage(sub, i, k + 1) for k, (sub, i) in enumerate(ROWS)))
 FN = SCH + ('cheat_core' if CORE else '') + ('cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat'))
 open(OUT + FN + '.html', 'w').write(H)
@@ -158,5 +159,5 @@ with sync_playwright() as p:
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
-    pg.pdf(path=OUT + SCH + (('_치팅시트_STEP1_핵심판_' if FE else '_치팅시트_핵심판_') if CORE else '_치팅시트_빈칸크게_세로_' if BIG else '_치팅시트_빈칸_' if BLANK else '_치팅시트_') + TAG + '.pdf', prefer_css_page_size=True, print_background=True)
+    pg.pdf(path=OUT + SCH + ('_시험세계관_STEP1_세계관잡기_' if CORE else '_치팅시트_빈칸크게_세로_' if BIG else '_시험세계관_STEP3_세계관복원_빈칸_' if BLANK else '_시험세계관_STEP2_세계관채우기_') + TAG + '.pdf', prefer_css_page_size=True, print_background=True)
     b.close()
