@@ -1,36 +1,36 @@
 {
  "h1-mock-2509": [
   {
-   "title": "이번 시험 세계관 · 9월 모고 18~42번 + YBM 3과 (한 장으로 보는 시험 범위 전체 지도 · A4 가로 앞뒤 1장)",
+   "title": "이번 시험 세계관 · 9월 모고 18~42번 + YBM 3과 (한 장으로 보는 시험 범위 전체 지도)",
    "made": "2026-12-02",
    "files": [
     [
-     "STEP 1 세계관 잡기",
-     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP1_세계관잡기_9월모고_YBM3과.pdf"
+     "STEP 1 내용 세계관",
+     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP1_내용세계관_9월모고_YBM3과.pdf"
     ],
     [
-     "STEP 2 세계관 채우기",
-     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP2_세계관채우기_9월모고_YBM3과.pdf"
+     "STEP 2 문법·어휘 세계관",
+     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP2_문법어휘세계관_9월모고_YBM3과.pdf"
     ],
     [
-     "STEP 3 세계관 복원(빈칸)",
-     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP3_세계관복원_빈칸_9월모고_YBM3과.pdf"
+     "STEP 3 세계관 완성(복원, 2장)",
+     "/home/claude/srcrepo/print/js1cheat/중산고1_시험세계관_STEP3_세계관완성_9월모고_YBM3과.pdf"
     ]
    ]
   }
  ],
  "h2-mock-2609-jungsan": [
   {
-   "title": "이번 시험 세계관 · 9월 모고 19~42번 + 미래엔 4과 (한 장으로 보는 시험 범위 전체 지도 · A4 가로 앞뒤 1장)",
+   "title": "이번 시험 세계관 · 9월 모고 19~42번 + 미래엔 4과 (A4 가로 앞뒤 1장)",
    "made": "2026-12-02",
    "files": [
     [
-     "STEP 2 세계관 채우기",
-     "/home/claude/srcrepo/print/js1cheat/중산고2_시험세계관_STEP2_세계관채우기_9월모고_미래엔4과.pdf"
+     "전체 정리판",
+     "/home/claude/srcrepo/print/js1cheat/중산고2_시험세계관_전체정리_9월모고_미래엔4과.pdf"
     ],
     [
-     "STEP 3 세계관 복원(빈칸)",
-     "/home/claude/srcrepo/print/js1cheat/중산고2_시험세계관_STEP3_세계관복원_빈칸_9월모고_미래엔4과.pdf"
+     "전체 정리판(빈칸)",
+     "/home/claude/srcrepo/print/js1cheat/중산고2_시험세계관_전체정리_빈칸_9월모고_미래엔4과.pdf"
     ]
    ]
   }

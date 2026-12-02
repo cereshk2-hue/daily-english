@@ -11,6 +11,8 @@ SRC = '2026 고2 9월 모의고사 19~42번 + 미래엔(김성연) 4과 본문' 
 TAG = '9월모고_미래엔4과' if JS2 else '9월모고_YBM3과'
 BIG = 'big' in sys.argv
 CORE = 'core' in sys.argv
+GRAM = 'gram' in sys.argv
+FINAL = 'final' in sys.argv
 BLANK = 'blank' in sys.argv or BIG
 SC = 1.55 if BIG else 1.0
 OUT = '/home/claude/work/js1cheat/'; os.makedirs(OUT, exist_ok=True)
@@ -40,9 +42,13 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .hn { font-weight: 700; color: #be123c } .us { color: #999; letter-spacing: 0.4px; font-weight: 400 } .q { color: #888 } .bk { display: inline-block; border-bottom: 0.7px solid #333; height: 3.2mm; vertical-align: bottom; margin: 0 0.3mm } .nd .bk { border: none } .gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
 .voc { color: #222 }
 </style>'''
-if CORE:
+if CORE or FINAL:
     CSS = CSS.replace('.cell { font-size: 6.55pt;', '.cell { font-size: 8.4pt; line-height: 1.38;')
     CSS = CSS.replace('</style>', '.kx { margin-top: auto; font-family: "Noto Serif", serif; font-style: italic; font-size: 0.8em; line-height: 1.3; color: #333; border-top: 0.6px dashed #aaa; padding-top: 0.6mm } .kx::before { content: "본문 핵심 문장 ▸ "; font-family: "Noto Sans KR", sans-serif; font-style: normal; font-weight: 700; color: #777; font-size: 0.9em } .nn { color: #888; font-weight: 700; margin-right: 0.6mm } .fe { display: block; padding-left: 2.4mm; font-family: "Noto Serif", serif; font-style: italic; font-size: 0.82em; color: #1e3a8a; line-height: 1.2 } .flow.v { flex-direction: column; align-items: flex-start; gap: 0.2mm } .flow.v .ar { line-height: 0.9; margin-left: 2mm } .flow.v .nd { border: none; padding: 0 } .sum { margin-bottom: 0.6mm } </style>')
+if GRAM or FINAL:
+    CSS = CSS.replace('</style>', '.cell { font-size: 7.4pt; line-height: 1.32 } .one { font-size: 0.92em; font-weight: 700; color: #b91c1c; margin-bottom: 0.4mm } .lab { font-size: 0.82em; font-weight: 700; color: #666; border-bottom: 0.6px solid #ccc; margin: 0.6mm 0 0.3mm } .gs { margin-bottom: 0.9mm } .en { font-family: "Noto Serif", serif; font-size: 1.04em; line-height: 1.3 } .en u { text-decoration: none; background: #fde68a; font-weight: 700 } .gn { font-family: "Noto Sans KR", sans-serif; color: #fff; font-size: 0.72em; font-weight: 700; border-radius: 0.8mm; padding: 0 0.7mm; margin-right: 0.8mm; vertical-align: 1px } .xo { margin-top: 0.2mm } .gx { color: #6b7280; text-decoration: line-through; text-decoration-color: #e11d48 } .go { color: #111 } .go b { color: #1d4ed8 } .why { color: #b45309; font-size: 0.9em; font-weight: 700 } .vw { margin: 0.1mm 0 } </style>')
+if FINAL:
+    CSS = CSS.replace('</style>', '.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important } .bk { height: 4mm } .flow.v .nd .bk { border-bottom: 0.7px solid #333 !important } </style>')
 if BIG:
     CSS = CSS.replace('@page { size: A4 landscape; margin: 6mm 6mm 6mm 6mm }', '@page { size: A4 portrait; margin: 8mm }')
     CSS = CSS.replace('.page { width: 285mm; height: 198mm;', '.page { width: 194mm; height: 281mm;')
@@ -121,8 +127,40 @@ def cell_core(c):
     return ('<div class="cell" style="border-top:2.4px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
             '<div class="sum"><span class="x">✕ %s</span><br><span class="o">◯ %s</span><div class="se">%s</div></div><div class="flow v">%s</div><div class="kx">%s</div></div>') % (
         col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'])
+try:
+    GW = __import__('gramw2' if JS2 else 'gramw1').G
+except ModuleNotFoundError:
+    GW = {}
+def cell_gram(c):
+    col = TY[c['ty']]
+    g = GW[c['no']]
+    ss = ''.join('<div class="gs"><div class="en"><span class="gn" style="background:%s">흐름%s</span>%s</div><div class="xo"><span class="gx">%s</span> → <span class="go">%s</span></div><div class="why">왜 중요? %s</div></div>' % (col, a, b, x, o, w) for a, b, x, o, w in g['s'])
+    vv = ''.join('<div class="vw"><b>%s</b> <span class="gx">✕ %s</span> → <span class="go">◯ %s</span></div>' % v for v in g['v'])
+    return ('<div class="cell" style="border-top:2.4px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
+            '<div class="one">◯ %s</div><div class="lab">꼭 알아야 할 문장</div>%s<div class="lab">헷갈리는 어휘 · 이 글에서는 이 뜻!</div>%s</div>') % (col, col, c['no'], col, c['ty'], c['ti'], c['sum'][1], ss, vv)
+def hintph(ph, k=3):   # 영어 구: 긴 내용어 k개만 첫 글자 힌트
+    import re as _re
+    w = ph.split(' ')
+    cand = sorted([i for i, x in enumerate(w) if len(_re.sub(r'[^A-Za-z]', '', x)) >= 4 and _re.sub(r'[^a-z]', '', x.lower()) not in STOP], key=lambda i: -len(_re.sub(r'[^A-Za-z]', '', w[i])))[:k]
+    return ' '.join(hint(x) if i in cand else x for i, x in enumerate(w))
+def ublank(t):   # <u>…</u> 속 낱말 = 모두 첫 글자 힌트
+    import re as _re
+    return _re.sub(r'<u>(.*?)</u>', lambda m: '<span class="ub">' + ' '.join(hint(x) for x in m.group(1).split()) + '</span>', t)
+def cell_final(c):
+    col = TY[c['ty']]
+    fe = FE[c['no']]; g = GW[c['no']]
+    fl = ''.join(('<span class="nd"><b class="nn">%s</b>%s</span>' % ('①②③④⑤⑥⑦⑧'[i], n) if i % 2 == 0 else
+                  '<span class="nd"><b class="nn">%s</b>%s<span class="fe">%s</span></span>' % ('①②③④⑤⑥⑦⑧'[i], bl(40), fe[i])) for i, n in enumerate(c['flow']))
+    ss = ''.join('<div class="gs"><div class="en"><span class="gn" style="background:%s">흐름%s</span>%s</div><div class="xo">문법 %s &nbsp;왜? %s</div></div>' % (col, a, ublank(b), bl(30), bl(22)) for a, b, x, o, w in g['s'])
+    vv = ''.join('<div class="vw"><b>%s</b> <span class="gx">✕ %s</span> → ◯ %s</div>' % (v[0], v[1], bl(24)) for v in g['v'][:2])
+    return ('<div class="cell" style="border-top:2.4px solid %s"><div class="h"><span class="no" style="background:%s">%s</span><span class="ty" style="color:%s">%s</span><span class="ti">%s</span></div>'
+            '<div class="sum"><span class="x">✕ %s</span><br><span class="o">◯ %s</span></div><div class="lab">내용 복원 (영어 표현을 보고 빈 곳에 우리말 흐름 쓰기)</div><div class="flow v">%s</div>'
+            '<div class="lab">꼭 알아야 할 문장 복원</div>%s<div class="lab">이 글에서는 무슨 뜻?</div>%s</div>') % (
+        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], bl(44), fl, ss, vv)
 def cell(c):
+    if FINAL: return cell_final(c)
     if CORE: return cell_core(c)
+    if GRAM: return cell_gram(c)
     import copy
     c = copy.deepcopy(c); c['gram'] = c['gram'][:3]; heads = [x.split('≈')[0].strip().lower() for x in c['syn'].split('|')]
     vv = [x.strip() for x in c['voc'].split('·') if x.strip().split()[0].lower() not in heads]
@@ -137,27 +175,29 @@ def cell(c):
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
             '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div>%s</div>') % (
         col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], synfmt(c['syn']), MEMO if BIG else '')
-GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> STEP 2의 같은 줄 4칸 공부 → STEP 2 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
+GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 전체 정리판의 같은 줄 4칸 공부 → 정리판 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
          '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
+GUIDE3 = '<div class="guide"><b>3지문씩!</b> STEP 1·2에서 같은 지문 공부 → 덮고 복원 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; ◯ 한 줄 요약 · 빈 흐름(우리말) · 첫 글자 자리 낱말 + 문법 이름 + 왜 중요한지 · 이 글에서의 뜻</div>'
 def page(cells, sub, n):
-    STEP = 'STEP 1 세계관 잡기' if CORE else 'STEP 3 세계관 복원 (빈칸)' if BLANK else 'STEP 2 세계관 채우기'
-    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 이번 시험 세계관 · ' + STEP + '%s &nbsp;%s</b><span>한 장으로 보는 시험 범위 전체 지도 &nbsp;|&nbsp; %s &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>'
-    return (FMT % ('', sub, ('STEP 2와 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
+    STEP = 'STEP 3 세계관 완성 (복원)' if FINAL else 'STEP 1 내용 세계관' if CORE else 'STEP 2 문법·어휘 세계관' if GRAM else '전체 정리판 (빈칸)' if BLANK else '전체 정리판'
+    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 이번 시험 세계관 · ' + STEP + '%s &nbsp;%s</b><span>한 장으로 보는 시험 범위 전체 지도 &nbsp;|&nbsp; %s &nbsp;|&nbsp; %d / ' + ('4' if FINAL else '2') + '</span></div>%s<div class="grid">%s</div></div>'
+    return (FMT % ('', sub, ('정답 = 같은 자리의 STEP 1(내용) · STEP 2(문법·어휘)' if FINAL else '전체 정리판과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE3 if FINAL else GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
 ROWS = [('① 9월 모고 18~21번', 0), ('② 9월 모고 22~26번', 4), ('③ 9월 모고 29~32번', 8), ('④ 9월 모고 33~36번', 12), ('⑤ 9월 모고 37~40번', 16), ('⑥ 41·42번 · YBM 3과', 20)]
 def bigpage(sub, i, n):
     return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 빈칸 (크게) %s</b><span>완성본 %s면 %d번째 줄과 같은 4칸 &nbsp;|&nbsp; %d / 6</span></div>%s<div class="grid">%s</div></div>' % (sub, '앞' if n <= 3 else '뒷', (n - 1) % 3 + 1, n, GUIDE, ''.join(cell(c) for c in C[i:i + 4])))
-H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과', 2))
+H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번', 1), (page(C[12:], '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과', 2) if not GRAM or all(c['no'] in GW for c in C[12:]) else ''))
+if FINAL: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관 STEP 3</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(page(C[k*6:k*6+6], sb, k + 1) for k, sb in enumerate((['① 9월 모고 19~23번', '② 9월 모고 24~32번', '③ 9월 모고 33~38번', '④ 9월 모고 39~42번 · 미래엔 4과'] if JS2 else ['① 9월 모고 18~23번', '② 9월 모고 24~32번', '③ 9월 모고 33~38번', '④ 9월 모고 39~42번 · YBM 3과']))))
 if BIG: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트 빈칸 크게</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(bigpage(sub, i, k + 1) for k, (sub, i) in enumerate(ROWS)))
-FN = SCH + ('cheat_core' if CORE else '') + ('cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat'))
+FN = SCH + ('cheat_final' if FINAL else 'cheat_core' if CORE else 'cheat_gram' if GRAM else '') + ('cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat'))
 open(OUT + FN + '.html', 'w').write(H)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 794, 'height': 1123} if BIG else {'width': 1123, 'height': 794})
     pg.goto('file://' + OUT + FN + '.html'); pg.wait_for_timeout(2000)
     # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
-    sizes = pg.evaluate("""(()=>{const MINF=""" + ('6.4' if CORE else '7.4' if BIG else '5.2' if BLANK else '5.45') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('8.4' if CORE else '9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
+    sizes = pg.evaluate("""(()=>{const MINF=""" + ('5.6' if FINAL else '6.0' if GRAM else '6.4' if CORE else '7.4' if BIG else '5.2' if BLANK else '5.45') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('7.4' if GRAM or FINAL else '8.4' if CORE else '9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
-    pg.pdf(path=OUT + SCH + ('_시험세계관_STEP1_세계관잡기_' if CORE else '_치팅시트_빈칸크게_세로_' if BIG else '_시험세계관_STEP3_세계관복원_빈칸_' if BLANK else '_시험세계관_STEP2_세계관채우기_') + TAG + '.pdf', prefer_css_page_size=True, print_background=True)
+    pg.pdf(path=OUT + SCH + ('_시험세계관_STEP3_세계관완성_' if FINAL else '_시험세계관_STEP1_내용세계관_' if CORE else '_시험세계관_STEP2_문법어휘세계관_' if GRAM else '_치팅시트_빈칸크게_세로_' if BIG else '_시험세계관_전체정리_빈칸_' if BLANK else '_시험세계관_전체정리_') + TAG + '.pdf', prefer_css_page_size=True, print_background=True)
     b.close()
