@@ -24,6 +24,8 @@ def sections(days):   # '#' 머리 → 지문 줄 묶음
 SCH = {
  'js1': dict(data='data', fe='flowen1', gw='gramw1', a='c1', unit='/home/claude/proj/data/h1-mock-2509.js', name='중산고1', pre='sgw',
              tb='9월 모고 + YBM 3과'),
+ 'ag1': dict(mod='ag1', unit='/home/claude/proj/data/h1-donga-lee-L3.js', name='안곡고1', pre='sgw'),
+ 'ag2': dict(mod='ag2', unit='/home/claude/proj/data/h2-mock-2609-angok.js', name='안곡고2', pre='sgw'),
  'js2': dict(data='data2', fe='flowen2', gw='gramw2', a='c2', unit='/home/claude/proj/data/h2-mock-2609-jungsan.js', name='중산고2', pre='sgw',
              tb='9월 모고 + 미래엔 4과', extra='/home/claude/proj/data/h2-mirae-kim-L4.js'),
 }
@@ -46,11 +48,16 @@ def ex_fmt(core, rows, point):
 
 def build(key):
     S = SCH[key]
-    C = importlib.import_module(S['data']).C
-    FE = importlib.import_module(S['fe']).FE
-    G = importlib.import_module(S['gw']).G
-    AM = importlib.import_module(S['a']); A = AM.A; R = AM.R
+    if S.get('mod'):
+        M = importlib.import_module(S['mod']); C, FE, G, A, R = M.C, M.FE, M.G, M.A, M.R
+    else:
+        M = None
+        C = importlib.import_module(S['data']).C
+        FE = importlib.import_module(S['fe']).FE
+        G = importlib.import_module(S['gw']).G
+        AM = importlib.import_module(S['a']); A = AM.A; R = AM.R
     PK = load(S['unit']); DAYS = PK['days']; EXTRA = load(S['extra'])['days'] if S.get('extra') else []
+    UNITS = {}
     base = [d for d in DAYS if not d['id'].startswith(S['pre'])]
     SEC = sections(base)
     newdays = []
@@ -59,7 +66,21 @@ def build(key):
         passage = []; st1 = []; st2 = []; labs = []
         for c in grp:
             no = c['no']; a = A[no]; g = G[no]; fe = FE[no]
-            n, lines = passage_for(no, SEC, DAYS, EXTRA)
+            if M:   # 안곡: SRC_DAY = [day id | '단원:day id'] → 머리를 '<no>번 · 유형'(교과서는 '본문 <no>')으로 통일
+                lines = []
+                for spec in M.SRC_DAY[no]:
+                    if ':' in spec:
+                        un, di = spec.split(':')
+                        if un not in UNITS: UNITS[un] = load('/home/claude/proj/data/%s.js' % un)['days']
+                        dd = UNITS[un]
+                    else: dd, di = DAYS, spec
+                    d = [x for x in dd if x['id'] == di][0]
+                    lines += [l for l in d['passage'] if l[0] != '#']
+                n = ('본문 ' + no) if c['ty'] == '교과서' else no
+                lines = [['#', n if c['ty'] == '교과서' else '%s번 · %s' % (no, c['ty']), '']] + lines
+                if c['ty'] == '교과서': n = no
+            else:
+                n, lines = passage_for(no, SEC, DAYS, EXTRA)
             passage += lines; labs.append(no)
             ptxt = nrm(' '.join(l[1] for l in lines if l[0] != '#'))
             tag = '[%s] ' % (no + ('번' if no[0].isdigit() else ''))
@@ -126,7 +147,7 @@ def emit(S, newdays):
     print('emit', path.split('/')[-1], [d['id'] for d in newdays])
 
 if __name__ == '__main__':
-    for key in [k for k in ('js1', 'js2') if k in sys.argv] or ['js1']:
+    for key in [k for k in ('js1', 'js2', 'ag1', 'ag2') if k in sys.argv] or ['js1']:
         S, PK, nd = build(key)
         print(key, [(d['id'], d['range'], len(d['steps'][0]['items']), len(d['steps'][1]['items'])) for d in nd])
         if 'dump' in sys.argv:
