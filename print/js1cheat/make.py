@@ -2,6 +2,9 @@
 import sys, os, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import C
+BIG = 'big' in sys.argv
+BLANK = 'blank' in sys.argv or BIG
+SC = 1.55 if BIG else 1.0
 OUT = '/home/claude/work/js1cheat/'; os.makedirs(OUT, exist_ok=True)
 TY = {'목적': '#2563eb', '심경': '#db2777', '주장': '#dc2626', '함축': '#7c3aed', '요지': '#ea580c', '주제': '#0891b2', '제목': '#0d9488', '불일치': '#65a30d',
       '어법': '#b45309', '어휘': '#9333ea', '빈칸': '#be123c', '무관': '#475569', '순서': '#1d4ed8', '삽입': '#0f766e', '요약': '#a16207', '장문': '#4338ca', '교과서': '#15803d'}
@@ -29,9 +32,18 @@ body { font-family: 'Noto Sans KR', sans-serif; font-size: 6.55pt; line-height: 
 .hn { font-weight: 700; color: #be123c } .us { color: #999; letter-spacing: 0.4px; font-weight: 400 } .q { color: #888 } .bk { display: inline-block; border-bottom: 0.7px solid #333; height: 3.2mm; vertical-align: bottom; margin: 0 0.3mm } .nd .bk { border: none } .gl { padding-left: 0; list-style: none } .gl li::before { content: '· ' }
 .voc { color: #222 }
 </style>'''
+if BIG:
+    CSS = CSS.replace('@page { size: A4 landscape; margin: 6mm 6mm 6mm 6mm }', '@page { size: A4 portrait; margin: 8mm }')
+    CSS = CSS.replace('.page { width: 285mm; height: 198mm;', '.page { width: 194mm; height: 281mm;')
+    CSS = CSS.replace('grid-template-rows: repeat(3, minmax(0, 1fr)); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4mm', 'grid-template-rows: repeat(2, minmax(0, 1fr)); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm')
+    CSS = CSS.replace('.cell { font-size: 6.55pt;', '.cell { font-size: 9.2pt; line-height: 1.55;')
+    CSS = CSS.replace('</style>', '.memo { flex: 1; min-height: 12mm; border-top: 0.8px dashed #999; background: repeating-linear-gradient(transparent 0 6.4mm, #ccc 6.4mm 6.7mm); padding-top: 0.6mm; color: #888; font-size: 0.85em } </style>')
+    CSS = CSS.replace('height: 3.2mm; vertical-align: bottom;', 'height: 5.2mm; vertical-align: bottom;')
+    CSS = CSS.replace('.lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.6mm; height: 2.7mm; line-height: 2.7mm;', '.lb { flex: none; font-weight: 800; font-size: 0.92em; color: #fff; background: #111; border-radius: 0.6mm; padding: 0 0.8mm; height: 3.8mm; line-height: 3.8mm;')
+    CSS = CSS.replace('.cell { ', '.cell { padding: 2.2mm 2.6mm !important; gap: 1.6mm !important; ', 1)
+    CSS = CSS.replace('.top b { font-size: 10pt;', '.top b { font-size: 12pt;').replace('.guide { font-size: 6.6pt;', '.guide { font-size: 8pt;')
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Serif:ital,wght@1,400&display=swap" rel="stylesheet">'
-BLANK = 'blank' in sys.argv
-def bl(w): return '<span class="bk" style="min-width:%.1fmm"></span>' % w
+def bl(w): return '<span class="bk" style="min-width:%.1fmm"></span>' % (w * SC)
 STOP = set('the a an and or but of to in on at for with by from that this these those which who whom whose what when where why how is are was were be been being it its their there they them you your our we us she her he his i my me than then as not no so such can could would should will may might must have has had do does did into about after before over under more most less very only also just'.split())
 def hint(w):   # 첫 글자 + 밑줄(글자 수만큼)
     m = __import__('re').match(r'^([^A-Za-z]*)([A-Za-z][A-Za-z’\'-]*)(.*)$', w)
@@ -71,6 +83,7 @@ def blankify(c):
         h, r = x.split('≈'); out.append(h.strip() + ' ≈ ' + ' · '.join(hint(y.strip()) if ' ' not in y.strip() else hint(y.strip().split()[0]) + ' ' + ' '.join(y.strip().split()[1:]) for y in r.split('·')))
     c['syn'] = '|'.join(out)
     return c
+MEMO = '<div class="memo"><span>✎ 이 지문을 내 말로 30초 설명 (한 줄 요약 → 흐름 → 결론)</span></div>'
 def cell(c):
     import copy
     c = copy.deepcopy(c); c['gram'] = c['gram'][:3]; c['voc'] = ' · '.join(x.strip() for x in c['voc'].split('·')[:4])
@@ -82,23 +95,27 @@ def cell(c):
             '<div class="row"><span class="lb a">의미</span><div>%s</div></div>'
             '<div class="row"><span class="lb g">문법</span><ul class="gl">%s</ul></div>'
             '<div class="row"><span class="lb v">어휘</span><div class="voc">%s</div></div>'
-            '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div></div>') % (
-        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')))
+            '<div class="row"><span class="lb s">유의어</span><div class="syn">%s</div></div>%s</div>') % (
+        col, col, c['no'], col, c['ty'], c['ti'], c['sum'][0], c['sum'][1], c['en'], fl, c['key'], c['abs'], ''.join('<li>%s</li>' % g for g in c['gram']), c['voc'], ' &nbsp;|&nbsp; '.join('<b>%s</b> ≈ %s' % tuple(x.strip().split(' ≈ ', 1)) for x in c['syn'].split('|')), MEMO if BIG else '')
 GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 완성본의 같은 줄 4칸 공부 → 완성본 덮고 이 줄 채우기 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; '
          '노란 칸 = ✕가 아니라 ◯ 딱 이것! / 빈 곳 = 구조도 단계 · 숨은 뜻 / <span class="hn">e<span class="us">____</span></span> = 첫 글자 힌트 / 문법 → 뒤 = 무슨 문법?</div>')
 def page(cells, sub, n):
     return ('<div class="page"><div class="top"><b>중산고1 치팅 시트%s %s</b><span>%s &nbsp;|&nbsp; 한 줄 요약(✕ → ◯) → 구조도 → 핵심 문장 → 의미 · 문법 · 어휘 · 유의어 &nbsp;|&nbsp; %d / 2</span></div>%s<div class="grid">%s</div></div>' % (' (빈칸 · 직접 채우기)' if BLANK else '', sub, ('완성본과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else '2025 고1 9월 모의고사 18~42번 + YBM(김) 3과 본문'), n, GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
+ROWS = [('① 9월 모고 18~21번', 0), ('② 9월 모고 22~26번', 4), ('③ 9월 모고 29~32번', 8), ('④ 9월 모고 33~36번', 12), ('⑤ 9월 모고 37~40번', 16), ('⑥ 41·42번 · YBM 3과', 20)]
+def bigpage(sub, i, n):
+    return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 빈칸 (크게) %s</b><span>완성본 %s면 %d번째 줄과 같은 4칸 &nbsp;|&nbsp; %d / 6</span></div>%s<div class="grid">%s</div></div>' % (sub, '앞' if n <= 3 else '뒷', (n - 1) % 3 + 1, n, GUIDE, ''.join(cell(c) for c in C[i:i + 4])))
 H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], '① 9월 모고 18~32번', 1), page(C[12:], '② 9월 모고 33~42번 · YBM 3과', 2))
-FN = 'cheat_blank' if BLANK else 'cheat'
+if BIG: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트 빈칸 크게</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(bigpage(sub, i, k + 1) for k, (sub, i) in enumerate(ROWS)))
+FN = 'cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat')
 open(OUT + FN + '.html', 'w').write(H)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1123, 'height': 794})
+    b = p.chromium.launch(); pg = b.new_page(viewport={'width': 794, 'height': 1123} if BIG else {'width': 1123, 'height': 794})
     pg.goto('file://' + OUT + FN + '.html'); pg.wait_for_timeout(2000)
     # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
-    sizes = pg.evaluate("""(()=>{const MINF=""" + ('5.2' if BLANK else '5.7') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=6.55; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
+    sizes = pg.evaluate("""(()=>{const MINF=""" + ('7.4' if BIG else '5.2' if BLANK else '5.7') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)
-    pg.pdf(path=OUT + ('중산고1_치팅시트_빈칸_9월모고_YBM3과.pdf' if BLANK else '중산고1_치팅시트_9월모고_YBM3과.pdf'), prefer_css_page_size=True, print_background=True)
+    pg.pdf(path=OUT + ('중산고1_치팅시트_빈칸크게_세로_9월모고_YBM3과.pdf' if BIG else '중산고1_치팅시트_빈칸_9월모고_YBM3과.pdf' if BLANK else '중산고1_치팅시트_9월모고_YBM3과.pdf'), prefer_css_page_size=True, print_background=True)
     b.close()
