@@ -142,7 +142,7 @@ try:
 except ModuleNotFoundError:
     GW = {}
 try:
-    GX = {} if (AGM or JS2) else __import__('gramx1').X
+    GX = __import__('gramx_' + AGK if AGK else 'gramx2' if JS2 else 'gramx1').X
 except ModuleNotFoundError:
     GX = {}
 def cell_gram(c):
