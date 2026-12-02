@@ -52,9 +52,9 @@ C = [
       voc='correlation 상관관계 · inference 추론 · prescribe 규정하다 · subsequently 그 결과 · mortality 사망률'),
  dict(no='26', ty='불일치', ti='Roger Payne 연대기',
       core='고래 노래를 발견하고 <b>고래 보호</b>에 평생을 바친 과학자',
-      flow=['1935 출생 · 하버드 → 1961 코넬 박사', '<b>1967</b> 혹등고래 노래 발견(소통 수단)', '<b>1970</b> 앨범 Songs of the Humpback Whale → Save the Whales 운동', '<b>1971</b> Ocean Alliance 설립, 해치지 않는 연구', '100회+ 연구 항해(Odyssey 2000~2005 해양 오염)', '<b>1986</b> 상업 포경 전면 금지에 기여'],
-      key='His work helped make laws that protect marine mammals, which finally led to the global ban on commercial whaling in 1986.',
-      abs='연도 ↔ 사건 짝 맞추기가 전부! (1967 발견 / 1970 앨범 / 1971 설립)',
+      flow=['1935 출생 · 하버드 → 1961 코넬 박사', '<b>1967</b> 혹등고래 노래 발견(소통 수단)', '<b>1970</b> 앨범 Songs of the Humpback Whale → Save the Whales 운동', '<b>1971</b> Ocean Alliance 설립, 해치지 않는 연구', '100회+ 연구 항해(해양 오염)', '<b>1986</b> 상업 포경 전면 금지에 기여'],
+      key='His work helped make laws that protect marine mammals.',
+      abs='연도 ↔ 사건 짝 맞추기가 전부!',
       gram=['which became a surprise hit (계속적 관계대명사)', 'The following year = 1971'],
       voc='humpback whale 혹등고래 · found 설립하다 · commercial whaling 상업 포경 · marine mammal 해양 포유류'),
  dict(no='29', ty='어법', ti='가젤이 가축화되지 못한 이유',
@@ -87,14 +87,14 @@ C = [
       voc='put off 미루다 · overwhelming 압도적인 · accumulation 축적 · make up 보충하다 · catch up with 따라잡다'),
  dict(no='33', ty='빈칸', ti='불확실성은 상대적',
       core='숫자가 "정밀한지"는 <b>그 숫자로 무엇을 하려는지</b>에 달려 있다',
-      flow=['대중이 불확실성을 이해하기 어려운 이유: <b>의미가 상대적</b>', '예) 지구–태양 거리 1.49597 × 10⁸ km', '유효숫자 6자리 → 정밀해 보임', '다음 자리가 불확실 = 오차 > 뉴욕–시카고 거리', '해 뜨는 분 계산: 충분 ↔ 태양 근처 위성: 더 정확해야'],
+      flow=['불확실성의 의미는 <b>상대적</b>', '예) 지구–태양 거리 1.49597 × 10⁸ km', '유효숫자 6자리 → 정밀해 보임', '다음 자리가 불확실 = 오차 > 뉴욕–시카고 거리', '해 뜨는 분 계산: 충분 ↔ 태양 근처 위성: 더 정확해야'],
       key='Whether or not the quoted number is “precise” therefore depends on what I’m intending to do with it.',
       abs='precision is relative to purpose (정밀도 = 목적에 상대적)',
       gram=['Whether or not ~ depends on ~ (whether절 주어)', 'Take, for example, ~ (예를 들면)', 'what minute the sun will rise (간접의문문)'],
       voc='uncertainty 불확실성 · significant digits 유효숫자 · accuracy 정확도 · orbit 궤도를 돌다'),
  dict(no='34', ty='빈칸', ti='재생에너지 전환의 역설',
       core='재생에너지 인프라를 지으려면 <b>화석연료가 더 필요</b> — 그 비용은 계산되지 않는다',
-      flow=['Heinberg: 재생에너지 인프라 = 인류 최대 변화 프로젝트', '태양광·풍력 + 교통·농업·산업 공정까지', '<b>화석연료 없이 불가</b>(콘크리트·강철, 희귀 광물 채굴)', '재생에너지로 세게 밀수록 화석연료 더 빨리 사용', '비싸고 + 배출 감축을 방해', '건설 비용은 전환 계획에서 거의 계산 X'],
+      flow=['Heinberg: 재생에너지 인프라 = 인류 최대 변화 프로젝트', '<b>화석연료 없이 불가</b>(콘크리트·강철, 희귀 광물 채굴)', '재생에너지로 세게 밀수록 화석연료 더 빨리 사용', '비싸고 + 배출 감축을 방해', '건설 비용은 전환 계획에서 거의 계산 X'],
       key='The harder we push towards a renewable energy system, the faster we have to use fossil energy for the construction process.',
       abs='전환의 역설(transition paradox): 해결책이 문제를 키운다',
       gram=['the 비교급, the 비교급', 'minerals which must be excavated (조동사 수동)', 'is seldom counted (seldom = 거의 ~ 않다)'],
@@ -143,7 +143,7 @@ C = [
       voc='preconception 선입견 · hierarchy 위계 · profile 옆모습 · impartially 공정하게 · indifference 무관심'),
  dict(no='41·42', ty='장문', ti='“May I help you?”는 최악의 말',
       core='“May I help you?”는 고객을 <b>방어적으로</b> 만든다 → <b>편안한 환경</b>을 만들어라',
-      flow=['최악의 네 단어: 대화 유도 X, 방어적', '부정적 반응 → 판매 중단', '더 좋은 질문: 찾는 것 있나요? / 선물인가요?', '판에 박힌 말 → 무관심하게 느껴짐', '“곤경에 처해 구조가 필요하다”는 뜻 → “No, thank you”', '압박 X → 서두르지 않게, 둘러보게 두고 명함 + 가까이 대기'],
+      flow=['최악의 네 단어: 방어적 → 판매 중단', '더 좋은 질문: 찾는 것 있나요? / 선물인가요?', '“곤경에 처해 구조가 필요하다”는 뜻 → “No, thank you”', '압박 X → 서두르지 않게, 둘러보게 두고 명함 + 가까이 대기'],
       key='The approach has to promote a comfortable environment that makes customers feel there is no rush.',
       abs='제목 Why “May I Help You?” Fails · 어휘 (c) rejects → <b>implies</b>',
       gram=['the worst four words that a salesperson can utter (최상급 + that)', 'chances are (that) you would feel ~ (아마 ~일 것이다)', 'keep themselves accessible (keep + O + 형용사)'],
@@ -174,4 +174,6 @@ SYN = {'18': 'extend ≈ prolong · protract | limit ≈ constrain · curtail | 
 for c in C: c['syn'] = SYN[c['no']]
 SUM = {'18': ('단순한 불평 편지', '도서관 <b>7시 연장</b>을 정식으로 <b>요청</b>하는 편지'), '19': ('결과에 대한 실망', '<b>초조함</b>이 배역을 따낸 <b>설렘</b>으로'), '20': ('수업 전 그냥 흘려보내는 시간', '첫 10분 = 수업 전체의 <b>분위기를 정하는 시간</b>'), '21': ('내 몸의 원자는 내 것', '우주에서 <b>잠시 빌린 것</b> — 나는 <b>관리인</b>'), '22': ('원예 = 몸 운동일 뿐', '원예 = <b>몸 + 마음</b> 둘 다 건강하게'), '23': ('도구 = 감각을 대신하는 것', '도구 = 못 느끼는 것을 <b>느낄 수 있게 바꿔 주는 것</b>'), '24': ('동물실험이 의학 발전의 원인', '<b>법</b> 때문에 생긴 <b>상관관계</b>일 뿐(인과 아님)'), '26': ('고래를 연구만 한 학자', '고래 노래 발견 → 보호 운동 → <b>포경 금지</b>까지 이끈 사람'), '29': ('많이 사냥한 동물이니 가축화도 쉬움', '<b>겁 많은 기질</b>이면 절대 <b>가축화 불가</b>'), '30': ('많이 가질수록 더 나눈다', '<b>적게 가질수록 더 나눈다</b>(풍요 → 울타리)'), '31': ('좋은 일이 생기면 계속 행복', '결국 <b>원래 행복 수준</b>으로 돌아간다'), '32': ('잠을 줄이면 몸이 익숙해진다', '<b>수면 빚</b>은 반드시 갚아야 한다'), '33': ('유효숫자가 많으면 정밀하다', '정밀한지는 <b>무엇에 쓰느냐</b>에 달려 있다'), '34': ('재생에너지 = 화석연료에서 벗어나기', '재생에너지를 <b>짓는 데 화석연료가 더</b> 든다'), '35': ('AI는 최근에 생긴 발명', '<b>신화·문학</b>부터 이어진 오랜 꿈의 실현'), '36': ('더위를 견디는 거북', '더위를 <b>피하고</b> 방광에 물을 <b>저장</b>하는 거북'), '37': ('페달을 멈추면 저절로 멈춘다', '<b>마찰력</b>이 움직임 <b>반대 방향</b>으로 늦춘다'), '38': ('실수하면 처음부터 다시 하는 편집', '<b>아무 곳이나 바로</b> 찾고 고치는 비선형 편집'), '39': ('의도만 좋으면 / 결과만 좋으면 좋은 사람', '<b>의도 + 결과</b> 둘 다 있어야 좋은 사람'), '40': ('눈은 카메라처럼 본다', '눈은 <b>기대대로</b>, 카메라는 <b>있는 그대로</b>'), '41·42': ('“May I help you?” = 친절한 첫마디', '고객을 <b>방어적으로</b> 만드는 <b>최악의 말</b>'), '3과 ❶❷': ('차별 때문에 멈춘 영재', '차별 속에서도 <b>스스로 길을 낸</b> 영재'), '3과 ❸': ('차별을 참기만 한 직원', '<b>질문</b>으로 <b>차별 관행을 깬</b> 개척자'), '3과 ❹❺': ('컴퓨터가 우주 시대를 열었다', '기계보다 믿은 <b>손 계산</b>이 열었다 → <b>STEM 유산</b>')}
 for c in C: c['sum'] = SUM[c['no']]
+EN = {'18': 'Not a complaint, but a formal request to keep the library open until 7 p.m.', '19': 'Not disappointment, but nervousness turning into excitement.', '20': 'Not wasted minutes, but the minutes that set the tone for the whole class.', '21': 'Our atoms are not owned but borrowed — we are only their caretakers.', '22': 'Gardening is not just exercise for the body but therapy for the mind.', '23': 'Instruments don’t replace our senses; they make the imperceptible perceptible.', '24': 'The link is not causation but a correlation created by law.', '26': 'Not just a whale researcher, but the man behind the ban on commercial whaling.', '29': 'Being hunted often doesn’t make an animal tamable; a nervous nature makes it impossible.', '30': 'The more we have, not the more but the less we share.', '31': 'Good news doesn’t make us happy forever; we return to our baseline.', '32': 'You can’t get used to less sleep; sleep debt must be repaid.', '33': 'Precision depends not on the number of digits but on the purpose.', '34': 'Going renewable first needs more fossil fuels, not fewer.', '35': 'AI is not a recent invention but the fulfillment of an ancient dream.', '36': 'The tortoise doesn’t endure the heat; it avoids it and stores water.', '37': 'A bike doesn’t stop by itself; friction slows it from the opposite direction.', '38': 'Nonlinear editing doesn’t start over; it fixes anything, anywhere, instantly.', '39': 'Neither intentions nor results alone — a good person needs both.', '40': 'The eye sees what it expects; the camera records what is there.', '41·42': '“May I help you?” is not a kind opener but the worst one — it makes customers defensive.', '3과 ❶❷': 'Not a prodigy stopped by segregation, but one who made her own way.', '3과 ❸': 'She didn’t just endure discrimination; she ended it by asking questions.', '3과 ❹❺': 'Not computers but her hand calculations opened the space age.'}
+for c in C: c['en'] = EN[c['no']]
 assert len(C) == 24
