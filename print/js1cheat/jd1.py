@@ -1,0 +1,358 @@
+# 저동고1 이번 시험 세계관 (능률 민병천 3·4과 + 2026 고1 10월 학평 20~24·28~40) — 24칸
+#  10월 21~24·29~32는 안곡고1과 같은 시험 지문(원문 대조 일치) → ag1 데이터 그대로
+import copy, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ag1
+U = 'h1-mock-2610-jeodong'
+SRC_DAY = {}
+X = []
+def reuse(old, new):
+    i = [k for k, x in enumerate(ag1.X) if x[0]['no'] == old][0]
+    c = copy.deepcopy(ag1.X[i]); c[0]['no'] = new; X.append(c)
+def add(no, ty, ti, sm, en, flow, key, fe, gs, gv, t, a_s, a_g, a_v, r):
+    assert len(fe) == len(flow), no
+    X.append((dict(no=no, ty=ty, ti=ti, sum=sm, en=en, flow=flow, key=key), fe, {'s': gs, 'v': gv}, t, {'S': a_s, 'G': a_g, 'V': a_v}, r))
+
+SRC_DAY['3과 ❶❷'] = ['h1-ne-min-L3:d1']
+add('3과 ❶❷', '교과서', '호랑이, 한국의 오래된 상징',
+    ('호랑이는 늘 무서운 존재로만 그려졌다', '호랑이 = <b>한국 문화 속 오래된 상징</b>(긍정적이기도, 어리석기도)'),
+    'The tiger isn\'t just a scary beast — it has long been a symbol woven into Korean culture.',
+    ['Tae Keller 「When You Trap a Tiger」(2020) → 한국 문화 소개', '영감 = 할머니가 들려준 「해와 달」 → 호랑이에 대한 관심 되살리기', '옛 한국 = "호랑이의 땅", 최소 10만 년 서식', '청동기 암각화 → 전설·미술·악기까지', '동물 민담의 약 40%에 호랑이: 긍정적이기도, 어리석기도'],
+    'Tigers in Korean folktales are sometimes shown in a positive light and sometimes as foolish creatures.',
+    ['published her book When You Trap a Tiger in 2020', 'an old folktale that her halmoni (grandmother) used to tell her', 'the "Land of Tigers."', 'dates back to the rock art of the Bronze Age', 'approximately forty percent of Korean folktales about animals include a tiger'],
+    [('③', 'Long ago, tigers were <u>so</u> abundant in Korea <u>that</u> people often called the country the "Land of Tigers."', '✕ such / very ~ that', '◯ <b>so + 형용사 + that</b> = 너무 ~해서 …', '"호랑이의 땅"이라 불린 이유'),
+     ('③', '<u>It is estimated that</u> tigers lived in Korea for at least 100,000 years.', '✕ It estimates that', '◯ <b>가주어 it + 수동</b>: ~로 추정된다', '숫자(최소 10만 년)')],
+    [('abundant', '버려진(abandoned)', '풍부한(많은)'), ('feature', '특징(명사)', '~을 등장시키다(동사)'), ('revive', '검토하다(review)', '되살리다')],
+    {'kt': '오래전 한국에는 호랑이가 매우 많아서 사람들은 종종 이 나라를 \'호랑이의 땅\'이라고 불렀다.', 'k': 'Long ago, tigers were so abundant in Korea that people often called the country the "Land of Tigers."',
+     'p': ['Tigers have long been <b>part of Korean identity</b>. (오래전부터 한국 정체성의 일부)'],
+     'sy': [('abundant', 'plentiful · copious', '풍부한'), ('revive', 'restore · rekindle', '되살리다'), ('depict', 'portray · represent', '묘사하다')],
+     'c': ['숫자: 책 <b>2020</b> · 최소 <b>10만 년</b> 서식 · 동물 민담의 약 <b>40%</b>', '책의 영감 = 할머니가 들려준 「<b>해와 달</b>」(오누이와 호랑이)']},
+    [("Tigers in Korean folktales are always heroes", '늘 영웅 ✕ — 긍정적이기도 어리석기도'), ("Tigers first appeared in Korean culture in modern times", '현대에 처음 ✕ — 청동기 암각화'), ("Tae Keller's book was based on a Japanese story", '일본 이야기 ✕ — 할머니의 한국 민담')],
+    [('fill', [('so … that', 'so + 형용사 + that = 너무 ~해서 …'), ('such … that', 'such 뒤에는 명사(구)'), ('very … that', 'very는 that과 짝이 아니에요'), ('too … that', 'too의 짝은 to')]),
+     ('fill', [('It is estimated that', '가주어 it + 수동: ~로 추정된다'), ('It estimates that', 'it이 추정하는 게 아니라 "추정되는" 것'), ('It is estimating that', '수동 = be + p.p.'), ('It was estimating that', '수동 = be + p.p.')])],
+    [('tigers were so <u>abundant</u> in Korea', [('existing in large numbers', '풍부한(많은)'), ('abandoned', '버려진 — 착각'), ('dangerous', '위험한'), ('rare', '드문 — 반대')]),
+     ('Some of you may have heard Korean folktales <u>featuring</u> tigers', [('including as an important part', '~을 등장시키는'), ('looking like', '~처럼 생긴'), ('hunting', '사냥하는'), ('avoiding', '피하는')])],
+    "The tiger has long been a symbol in Korean culture, shown as both positive and foolish")
+
+SRC_DAY['3과 ❸'] = ['h1-ne-min-L3:d2']
+add('3과 ❸', '교과서', '엇갈린 감정과 상징의 부활',
+    ('옛사람들은 호랑이를 존경하기만 했다', '존경과 두려움의 <b>엇갈린 감정</b> → 사라졌다가 <b>올림픽 마스코트</b>로 부활'),
+    'People didn\'t only respect tigers; they also feared them — and the symbol was revived through the Olympics.',
+    ['곶감 이야기: 아기가 울음 그침 → 곶감을 무서운 존재로 착각해 도망', '존경(힘·용기) + 두려움(다치거나 죽음) = <b>엇갈린 감정</b>', '덜 무서워하려고 어리석은 캐릭터로?', '조선 시대 사냥 → 일제 강점기 거의 멸종 → 상징이 희미해짐', '올림픽 마스코트로 부활: 호돌이(1988) · 수호랑(2018)'],
+    'It seems that people at the time had conflicting feelings about tigers.',
+    ['the tiger mistakenly thinks the gotgam is a very scary creature', 'people at the time had conflicting feelings about tigers', 'in order to be less scared of them', 'nearly went extinct during the Japanese colonial era', 'their selection as the mascot for both Olympics hosted by Korea'],
+    [('③', 'They <u>may have made</u> tigers into foolish characters in order to be less scared of them.', '✕ may make', '◯ 과거에 대한 추측 → <b>may have p.p.</b>', '어리석은 호랑이 이야기의 이유'),
+     ('②', 'they were also scared of tigers because <u>being injured</u> or even <u>killed</u> by tigers <u>was</u> common in the past.', '✕ were / injuring', '◯ <b>동명사 주어</b>(being injured or killed) → 단수 was · 다치는 것 → <b>수동</b>', '두려움의 이유')],
+    [('conflicting', '위로하는(comforting)', '상충하는(엇갈린)'), ('extinct', '독특한(distinct)', '멸종한'), ('sacred', '겁먹은(scared)', '신성한')],
+    {'kt': '그들은 호랑이를 덜 무서워하기 위해 호랑이를 어리석은 캐릭터로 만들었을지도 모른다.', 'k': 'They may have made tigers into foolish characters in order to be less scared of them.',
+     'p': ['People <b>both respected and feared</b> tigers. (존경과 두려움 둘 다)'],
+     'sy': [('conflicting', 'contradictory · opposing', '엇갈리는'), ('decline', 'decrease · drop', '감소'), ('sacred', 'holy · revered', '신성한')],
+     'c': ['마스코트: <b>호돌이</b> = 1988 서울 하계, 시베리아 호랑이(<b>용기</b>) / <b>수호랑</b> = 2018 평창 동계, 백호(<b>신성한 수호신</b>)', '감소 원인: 조선 시대 <b>사냥</b> → 일제 강점기 <b>거의 멸종</b>']},
+    [("People in the past only respected tigers", '존경만 ✕ — 두려움도'), ("Hodori was a white tiger for the Winter Olympics", '호돌이 = 백호·동계 ✕ — 시베리아 호랑이·하계'), ("Tigers increased in number during the Joseon period", '조선 시대 증가 ✕ — 사냥으로 감소')],
+    [('fill', [('may have made', '과거에 대한 추측 → may have p.p.'), ('may make', '과거 일에 대한 추측 → may have p.p.'), ('may have make', 'have 뒤 p.p.(made)'), ('may had made', '조동사 뒤 원형 have')]),
+     ('fill', [('being injured … killed … was', '동명사 주어 → 단수 was · 수동'), ('being injured … killed … were', '동명사 주어는 단수'), ('injuring … killed … was', '사람이 "다치는" 것 → being injured'), ('being injured … killing … was', '병렬 + 수동 → killed')])],
+    [('people at the time had <u>conflicting</u> feelings about tigers', [('opposing; not in agreement', '상충하는(엇갈린)'), ('comforting', '위로하는 — 착각'), ('calm', '차분한'), ('simple', '단순한 — 반대')]),
+     ('White tigers are considered <u>sacred</u> guardians', [('holy and respected', '신성한'), ('scared', '겁먹은 — 착각'), ('ordinary', '평범한'), ('dangerous', '위험한')])],
+    "People had mixed feelings of respect and fear toward tigers, whose symbolism was revived by the Olympics")
+
+SRC_DAY['3과 ❹❺'] = ['h1-ne-min-L3:d3']
+add('3과 ❹❺', '교과서', '지금도 살아 있는 호랑이',
+    ('호랑이는 이제 한국인에게 잊힌 존재', '야생은 거의 사라졌지만 <b>문화적 의미는 여전히</b> 살아 있다'),
+    'Tigers are nearly gone from the wild, but not from Korean culture — they remain a symbol of Korea.',
+    ['K-pop 「Tiger is Coming」: 「수궁가」를 재해석 → 세계적 관심', '오늘날 북한에 야생 호랑이 몇 마리만 보고', '그러나 역사·이야기·문화적 의미는 여전히 자리', '누가 호랑이가 한국의 상징임을 부정하랴?', '2021 국립민속박물관: 호랑이 이야기를 모은 책 → 주변의 호랑이 찾아보기'],
+    'However, the history, stories, and cultural meaning of tigers still have a place among modern Korean people.',
+    ['a reinterpreted version of "Sugungga,"', 'only a few wild tigers have been reported to be living in North Korea', 'the history, stories, and cultural meaning of tigers still have a place', 'Who can deny that the tiger is a symbol of Korea?', 'published a book that collects all the stories about tigers in Korea'],
+    [('②', 'These days, only a few wild tigers <u>have been reported to be living</u> in North Korea.', '✕ have reported / has been reported', '◯ <b>수동 be reported + to be -ing</b> · 주어 tigers(복수)', '사실 확인 함정'),
+     ('④', '<u>Who can deny</u> that the tiger is a symbol of Korea?', '✕ 누가 부정하는지 묻는 질문', '◯ <b>수사의문문</b> = 아무도 부정할 수 없다(강한 긍정)', '글의 결론')],
+    [('reinterpret', '방해하다(interrupt)', '재해석하다'), ('verse', '반대(reverse)', '(노래의) 절'), ('deny', '지연하다(delay)', '부정하다')],
+    {'kt': '누가 호랑이가 한국의 상징이라는 것을 부정할 수 있겠는가?', 'k': 'Who can deny that the tiger is a symbol of Korea?',
+     'p': ['The tiger <b>remains a symbol</b> of Korea. (여전히 한국의 상징)'],
+     'sy': [('reinterpret', 'reimagine · reconstrue', '재해석하다'), ('deny', 'dispute · refute', '부정하다'), ('modern', 'contemporary · present-day', '현대의')],
+     'c': ['수사의문문 Who can deny ~? = <b>아무도 부정할 수 없다</b>(강한 긍정)', '야생 호랑이 = <b>북한</b>에 몇 마리 보고 · 책 = <b>2021</b> 국립민속박물관']},
+    [("Tigers have been forgotten by modern Koreans", '잊힘 ✕ — 여전히 자리'), ("Many wild tigers live in South Korea today", '남한에 많음 ✕ — 북한에 몇 마리 보고'), ("The K-pop song had nothing to do with traditional music", '전통과 무관 ✕ — 수궁가 재해석')],
+    [('fill', [('have been reported to be living', '수동 be reported + to be -ing · 주어 tigers(복수)'), ('have reported to be living', '호랑이가 보고한 게 아니라 "보고된" 것'), ('has been reported to be living', '주어 a few wild tigers는 복수'), ('have been reported to living', 'to 뒤 동사원형(be living)')]),
+     ('mean', [('No one can deny that the tiger is a symbol of Korea.', '수사의문문 = 강한 긍정'), ('Many people deny that the tiger is a symbol of Korea.', '반대'), ('We do not know who denies it.', '실제로 묻는 질문 ✕'), ('The tiger is no longer a symbol of Korea.', '반대')])],
+    [('a <u>reinterpreted</u> version of "Sugungga,"', [('performed or explained in a new way', '재해석된'), ('interrupted', '방해된 — 착각'), ('translated word for word', '그대로 번역된'), ('forgotten', '잊힌')]),
+     ('One <u>verse</u> of the song', [('a part of a song', '(노래의) 절'), ('the opposite side', '반대편 — reverse 착각'), ('a poem title', '시 제목'), ('a dance move', '춤 동작')])],
+    "Wild tigers are nearly gone, but tigers remain a living symbol in Korean culture")
+
+SRC_DAY['4과 ❶❷'] = ['h1-ne-min-L3:l4a']
+add('4과 ❶❷', '교과서', '자연에서 찾는 해법 · 플라스틱 먹는 밀웜',
+    ('환경 문제는 인간 기술만으로 풀 수 있다', '<b>자연이 해법</b>을 준다 — 밀웜 속 박테리아가 <b>플라스틱 분해</b>'),
+    'Solutions don\'t only come from people — bacteria inside mealworms can break down plastic.',
+    ['환경 위기: 온난화·해수면·재해·쓰레기·플라스틱 오염 = 인간이 주요 원인', '목표 달성은 어렵지만 자연이 해법을 줬을지도 → 세 분야', '플라스틱 약 50% 일회용, 재활용 10% 미만, 바다에 연 800만~1,400만 톤', '밀웜(딱정벌레 유충) 속 박테리아 → <b>플라스틱 분해</b>', '밀웜 밖에서 배양 + 분해 속도↑ → 매립지 플라스틱 제로'],
+    'Nature, however, may have provided us with solutions to these problems.',
+    ['humans are a major contributor to the destruction of nature', 'Nature, however, may have provided us with solutions', 'less than ten percent of the world\'s plastic waste has been recycled', 'These bacteria can break down plastic.', 'cultivate the bacteria outside of mealworms'],
+    [('①', '<u>With</u> the planet <u>becoming</u> warmer, sea levels are rising and natural disasters such as forest fires and floods are increasing.', '✕ became / Despite', '◯ <b>with + O + -ing</b> = ~하면서(상황·원인)', '위기의 묘사'),
+     ('⑤', 'They also want to speed up the process <u>by which</u> the bacteria break down plastic.', '✕ which / by what', '◯ <b>전치사 + 관계대명사</b>(by the process) — 뒤가 완전', '연구의 다음 단계')],
+    [('discard', '카드(card)', '버리다'), ('larva', '용암(lava)', '유충'), ('contributor', '기여자(좋은 일만)', '(원인) 제공자')],
+    {'kt': '그러나 자연은 이 문제들에 대한 해결책을 우리에게 주었을지도 모른다.', 'k': 'Nature, however, may have provided us with solutions to these problems.',
+     'p': ['<b>Nature itself</b> may hold the answers. (자연 속에 답이 있을지도)'],
+     'sy': [('discard', 'throw away · dispose of', '버리다'), ('cultivate', 'grow · culture', '배양하다'), ('contributor', 'cause · factor', '원인 제공자')],
+     'c': ['숫자: 일회용 약 <b>50%</b> · 재활용 <b>10% 미만</b> · 바다에 연 <b>800만~1,400만 톤</b>', '플라스틱을 분해하는 건 밀웜 자체가 아니라 그 <b>속의 박테리아</b>']},
+    [("Most plastic waste has been recycled", '대부분 재활용 ✕ — 10% 미만'), ("Mealworms break down plastic without any bacteria", '박테리아 없이 ✕ — 속의 박테리아가 분해'), ("Humans have little to do with environmental problems", '인간과 무관 ✕ — 주요 원인')],
+    [('fill', [('With … becoming', 'with + O + -ing(~하면서)'), ('With … became', 'with 뒤에는 분사'), ('With … become', 'with 뒤에는 분사'), ('Despite … becoming', '"~하면서"(상황·원인) → with')]),
+     ('fill', [('by which', '전치사 + 관계대명사(by the process) · 뒤가 완전'), ('which', '뒤가 완전 → 전치사가 필요'), ('by what', '선행사 process가 있어요'), ('by that', '전치사 + that ✕')])],
+    [('the items are used just once and then <u>discarded</u>', [('thrown away', '버려진'), ('checked with a card', '카드로 확인된 — 착각'), ('recycled', '재활용된'), ('sold', '팔린')]),
+     ('Mealworms are the <u>larvae</u> of a certain species of beetle', [('young insects before becoming adults', '유충'), ('hot liquid rock', '용암 — lava 착각'), ('eggs', '알'), ('adult insects', '성충 — 반대')])],
+    "Nature may offer solutions, such as bacteria in mealworms that break down plastic")
+
+SRC_DAY['4과 ❸'] = ['h1-ne-min-L3:l4b']
+add('4과 ❸', '교과서', '버드나무로 정화하는 오염된 땅',
+    ('오염된 흙은 파서 옮기면 해결', '<b>버드나무</b> = 유해 물질을 뿌리로 뽑아내는 친환경·저비용 해법'),
+    'Digging up polluted soil only moves the problem — willow trees can clean it where it is.',
+    ['채굴 등 산업 → 전 세계 토양 오염', '파서 매립지로 → 비쌈 + 문제를 옮길 뿐', '친환경·저비용 해법 = <b>버드나무</b> 심기', '넓고 발달한 뿌리 → 유해 물질 추출, 산성·중금속 흙에서도 빨리 자람', '종마다 흡수력 차이 → 가장 효과적인 나무를 더 연구'],
+    'Fortunately, there is an eco-friendly and cost-effective way to restore polluted soil — planting willow trees.',
+    ['Mining and other industries are causing soil pollution', 'it only moves the problem to another area', 'an eco-friendly and cost-effective way to restore polluted soil', 'they naturally extract a wide range of harmful materials from the soil', 'some species of willow trees are able to absorb harmful materials better than others'],
+    [('②', '<u>Although</u> polluted soil can <u>be dug up</u> and transported to a landfill, this process is expensive.', '✕ Despite / dig up', '◯ <b>Although + 절</b> · 흙이 "파내지는" → <b>수동</b>', '기존 방법의 한계'),
+     ('⑤', 'Therefore, this promising area should <u>be further explored</u> to find out <u>which</u> trees are the most effective.', '✕ further explore / that', '◯ 분야가 "탐구되는" → <b>수동</b> · <b>which</b> = 어느(간접의문)', '앞으로의 과제')],
+    [('extract', '추가(extra)', '추출하다(뽑아내다)'), ('extensive', '비싼(expensive)', '광범위한'), ('promising', '약속하는', '유망한')],
+    {'kt': '그 결과, 그것들은 흙에서 다양한 유해 물질을 자연스럽게 뽑아낸다.', 'k': 'As a result, they naturally extract a wide range of harmful materials from the soil.',
+     'p': ['Willow trees <b>clean polluted soil naturally</b>. (버드나무가 자연스럽게 정화)'],
+     'sy': [('extract', 'draw out · remove', '추출하다'), ('absorb', 'soak up · take in', '흡수하다'), ('promising', 'hopeful · encouraging', '유망한')],
+     'c': ['기존 방법(파서 매립지로) = <b>비쌈</b> + 문제를 <b>옮길 뿐</b>', '버드나무도 <b>종마다</b> 흡수력이 다름 → 가장 효과적인 종을 더 연구해야']},
+    [("Digging up polluted soil solves the problem completely", '파서 옮기면 완전 해결 ✕'), ("Willow trees grow only in clean soil", '깨끗한 흙에서만 ✕ — 산성·중금속에서도'), ("All willow species absorb harmful materials equally", '모든 종이 똑같이 ✕ — 종마다 다름')],
+    [('fill', [('Although … be dug up', 'Although + 절 · 흙이 "파내지는" 것 → 수동'), ('Despite … be dug up', 'Despite 뒤에는 명사(구)'), ('Although … dig up', '흙이 파는 게 아니라 파내지는 것'), ('Although … be digging up', '수동 = be + p.p.')]),
+     ('fill', [('be further explored … which', '분야가 "탐구되는" 것 → 수동 · which(어느 나무가)'), ('further explore … which', '분야가 "탐구되는" 것 → be p.p.'), ('be further explored … that', '"어느" 나무인지 → 의문사 which'), ('be further exploring … which', '수동 = be + p.p.')])],
+    [('they naturally <u>extract</u> a wide range of harmful materials', [('to take out', '추출하다(뽑아내다)'), ('to add extra', '더하다 — extra 착각'), ('to produce', '만들어 내다'), ('to hide', '숨기다')]),
+     ('this <u>promising</u> area should be further explored', [('likely to succeed', '유망한'), ('making a promise', '약속하는 — 글자 뜻'), ('useless', '쓸모없는 — 반대'), ('finished', '끝난')])],
+    "Willow trees offer an eco-friendly, low-cost way to clean polluted soil")
+
+SRC_DAY['4과 ❹❺'] = ['h1-ne-min-L3:l4c']
+add('4과 ❹❺', '교과서', '커피 찌꺼기로 만드는 조류 바이오 연료',
+    ('커피를 그만 마셔야 온실가스가 준다', '커피 찌꺼기에 <b>조류를 길러 바이오 연료</b>로 → 자연이 준 또 한 번의 기회'),
+    'We don\'t have to stop drinking coffee — algae grown on used grounds can become biofuel.',
+    ['세계인 30~40% 매일 커피 → 찌꺼기 매립 → 온실가스', '모두 커피를 끊게 할 순 없음 → <b>바이오 연료</b>로 바꾸기', '다른 영양분 없이 커피 찌꺼기에서 조류 재배', '하루 빛 20시간 + 어둠 4시간 → 고품질 바이오 연료(재생 가능·지속 가능)', '자연이 준 또 한 번의 기회 → 환경을 지킬 방법 더 찾기'],
+    'However, we can reduce greenhouse gas emissions by turning used coffee grounds into biofuel.',
+    ['about thirty to forty percent of people in the world drink coffee each day', 'turning used coffee grounds into biofuel', 'grow algae on old coffee grounds without adding any other nutrients', 'twenty hours of light and four hours of darkness each day', 'Mother Nature has given us one more chance'],
+    [('①', 'The coffee-making process, however, generates used coffee grounds, <u>which</u> are normally <u>sent</u> to landfills.', '✕ that / send', '◯ , which = <b>계속적 용법</b> · 찌꺼기가 "보내지는" → <b>수동</b>', '문제의 출발'),
+     ('④', 'If these algae <u>are exposed</u> to twenty hours of light and four hours of darkness each day, they eventually produce high-quality biofuel.', '✕ expose / is exposed', '◯ 조류가 빛에 "노출되는" → <b>수동</b> · 주어 algae(복수)', '조건 = 숫자 함정')],
+    [('grounds', '땅·근거', '(커피) 찌꺼기'), ('sustainable', '참을 수 있는', '지속 가능한'), ('renewable', '새것의', '재생 가능한')],
+    {'kt': '어머니 자연이 우리에게 한 번 더 기회를 준 것 같다.', 'k': 'It seems that Mother Nature has given us one more chance.',
+     'p': ['Coffee waste can become <b>clean, renewable fuel</b>. (커피 찌꺼기 → 깨끗한 재생 연료)'],
+     'sy': [('generate', 'produce · create', '만들어 내다'), ('renewable', 'replenishable · sustainable', '재생 가능한'), ('emission', 'discharge · release', '배출')],
+     'c': ['숫자: 세계인 <b>30~40%</b> 매일 커피 · 빛 <b>20</b>시간 + 어둠 <b>4</b>시간', '조류 재배에 <b>다른 영양분 추가 없음</b> — 비료를 더해야 ✕']},
+    [("We must stop everyone from drinking coffee", '커피를 끊어야 ✕ — 찌꺼기 활용'), ("Algae need extra nutrients to grow on coffee grounds", '영양분 추가 필요 ✕ — 없이 가능'), ("Used coffee grounds are harmless in landfills", '매립지에서 무해 ✕ — 온실가스')],
+    [('fill', [('which … sent', '계속적 which · 찌꺼기가 "보내지는" 것 → 수동'), ('that … sent', '콤마 뒤에는 that ✕'), ('which … send', '찌꺼기가 보내는 게 아니라 보내지는 것'), ('what … sent', '선행사 grounds가 있어요')]),
+     ('fill', [('are exposed', '조류가 빛에 "노출되는" 것 → 수동'), ('expose', '조류가 노출시키는 게 아님 → 수동'), ('is exposed', '주어 these algae는 복수'), ('are exposing', '수동 = be + p.p.')])],
+    [('generates used coffee <u>grounds</u>', [('the bits left after making coffee', '(커피) 찌꺼기'), ('reasons', '근거 — 다른 뜻'), ('land areas', '땅 — 흔한 뜻'), ('coffee beans', '원두')]),
+     ('The biofuel is renewable and <u>sustainable</u>', [('able to continue without harming the environment', '지속 가능한'), ('bearable', '참을 만한'), ('expensive', '비싼'), ('temporary', '일시적인 — 반대')])],
+    "Algae grown on used coffee grounds can produce biofuel and reduce greenhouse gases")
+
+SRC_DAY['20'] = ['q20']
+add('20', '주장', '세계 시민 정체성을 더하자',
+    ('세계 시민 = 다른 정체성을 대체', '기존 정체성 위에 <b>세계 시민 정체성을 더해야</b>'),
+    'Global citizenship doesn\'t replace our other identities; it adds a layer to them.',
+    ['아직 세계 시민이라 생각 안 할 수도 → 필요하고 가능', '역사 대부분 국민 국가 X → 국가 시민권도 나중에 더해진 것', '세계적 연결 + 공동 과제 → <b>세계 시민 정체성을 더해야</b>', '대체가 아님: 정체성 이야기는 하나가 아님', '가족·공동체·세계에 대한 의무가 있기 때문']
+    ,
+    'Given the connections between people around the world and the common challenges we face, we need to layer global citizenship on to these other identities.',
+    ['it\'s both necessary and possible to do so', 'for most of human history, nation-states didn\'t exist', 'we need to layer global citizenship on to these other identities', 'This doesn\'t mean that global citizenship replaces these other identities.', 'we have obligations to our families, those in our community, and those around the world'],
+    [('③', '<u>Given</u> the connections between people around the world and the common challenges we face, we need to layer global citizenship on to these other identities.', '✕ Given = 주어진(선물)', '◯ <b>Given + 명사 = ~을 고려하면</b>', '필자의 주장 문장'),
+     ('②', 'The rise of nation-states over the last few centuries <u>has led</u> people <u>to add</u> state citizenship to other identities', '✕ have led / adding', '◯ 주어 <b>The rise(단수)</b> → has led · <b>lead + O + to V</b>', '국가 시민권도 "더해진" 것')],
+    [('given', '주어진(선물)', '~을 고려하면'), ('layer', '눕다(lay)', '덧대다(층으로 쌓다)'), ('obligation', '기회(opportunity)', '의무')],
+    {'kt': '…우리는 이러한 다른 정체성들 위에 세계 시민 정체성을 덧대야 한다.', 'k': '... we need to layer global citizenship on to these other identities.',
+     'p': ['Add <b>global citizenship</b> to the identities we already have. (기존 정체성에 세계 시민을 더하자)'],
+     'sy': [('skeptical', 'doubtful · dubious', '회의적인'), ('obligation', 'duty · responsibility', '의무'), ('identity', 'selfhood · sense of self', '정체성')],
+     'c': ['세계 시민 정체성은 다른 정체성을 <b>대체하지 않음</b>(doesn\'t replace) — 국가 정체성을 버려라 ✕', '근거: 국가 시민권도 지난 몇 세기에 <b>더해진</b> 것 → 세계 시민도 더할 수 있음']},
+    [("Global citizenship should replace national identity", '국가 정체성 대체 ✕ — 더하기'), ("Nation-states have existed for all of human history", '인류 역사 내내 ✕ — 최근 몇 세기'), ("We have obligations only to our families", '가족에게만 ✕ — 공동체·세계에도')],
+    [('mean', [('Considering the connections and common challenges', 'Given + 명사 = ~을 고려하면'), ('Because someone gave us connections', 'give(주다)의 뜻 ✕'), ('Despite the connections and challenges', '양보 ✕'), ('Without the connections and challenges', '반대')]),
+     ('fill', [('has led … to add', '주어 The rise(단수) · lead + O + to V'), ('have led … to add', '주어는 The rise(단수) — centuries 착각'), ('has led … adding', 'lead + O + to V'), ('has leaded … to add', 'lead의 p.p.는 led')])],
+    [('<u>Given</u> the connections between people around the world', [('considering', '~을 고려하면'), ('presented as a gift', '선물로 주어진 — 흔한 뜻'), ('although', '~이긴 하지만'), ('without', '~ 없이')]),
+     ('we need to <u>layer</u> global citizenship on to these other identities', [('to add as another level', '덧대다(층으로 쌓다)'), ('to lie down', '눕다 — lay 착각'), ('to remove', '없애다 — 반대'), ('to compare', '비교하다')])],
+    "We should add global citizenship to our other identities, not replace them")
+for n in ('21', '22', '23', '24'): reuse('10월 ' + n, n); SRC_DAY[n] = ['q' + n]
+
+SRC_DAY['28'] = ['q28']
+add('28', '안내문', '학교 달력 디자인 공모전',
+    ('디지털 작품도 여러 점 낼 수 있다', '<b>학생당 1점</b>, 손으로 그린 작품만 — 월별 12명 수상'),
+    'Not digital or multiple entries — one hand-made artwork per student, with 12 winners.',
+    ['학교생활의 기억할 만한 순간을 그려 공모', '2027 학교 달력에 실림', '학생당 <b>1점</b>, 물감·파스텔 OK / <b>디지털 작품 불가</b>', '심사: 예술적 기술·창의성·콘셉트 / 월별 1명씩 12명 → 전문가용 미술 키트', '수상작 학교 웹사이트 게시 · 11월 20일까지 미술 선생님께 제출'],
+    'Entries are limited to one per student.',
+    ['Illustrate a memorable moment in your school life', 'Have your work featured in our 2027 school calendar!', 'Entries are limited to one per student.', '12 winners, one for each month', 'Submit your entry to any art teacher by November 20.'],
+    [('②', '<u>Have</u> your work <u>featured</u> in our 2027 school calendar!', '✕ featuring / to feature', '◯ <b>사역 have + O + p.p.</b>(작품이 "실리게" 하다)', '공모의 혜택'),
+     ('③', 'No digitally <u>produced</u> artworks <u>will be allowed</u>.', '✕ producing / will allow', '◯ "제작된" → <b>p.p.</b> · 작품이 "허용되는" → <b>수동</b>', '안내문 불일치 단골')],
+    [('entry', '입구', '출품작'), ('criteria', '범죄(crime)', '기준(criterion의 복수)'), ('professional-grade', '프로 선수', '전문가용(고급)')],
+    {'kt': '디지털로 제작된 작품은 허용되지 않을 것이다.', 'k': 'No digitally produced artworks will be allowed.',
+     'p': ['Only <b>one hand-made entry</b> per student is accepted. (학생당 손그림 1점만)'],
+     'sy': [('illustrate', 'depict · draw', '그리다'), ('criteria', 'standards · benchmarks', '기준'), ('display', 'exhibit · show', '전시하다')],
+     'c': ['안내문 함정: 학생당 <b>1점</b> · <b>디지털 불가</b> · 수상 <b>12명</b>(월별 1명) · 마감 <b>11월 20일</b>', '수상작 게시 = <b>학교 웹사이트</b> / 상품 = 전문가용 미술 키트']},
+    [("Students may submit as many entries as they want", '여러 점 ✕ — 1점'), ("Digital artworks are welcome", '디지털 환영 ✕ — 불가'), ("Only one winner will be chosen", '1명 ✕ — 12명')],
+    [('fill', [('Have … featured', '사역 have + O + p.p.(작품이 "실리게")'), ('Have … featuring', '작품이 "실리는" 것 → p.p.'), ('Have … to feature', 'have + O + 원형/p.p.'), ('Having … featured', '명령문 → 동사원형')]),
+     ('fill', [('produced … will be allowed', '"제작된" → p.p. · 작품이 "허용되는" → 수동'), ('producing … will be allowed', '작품이 "제작된" 것 → produced'), ('produced … will allow', '작품이 허용하는 게 아니라 허용되는 것'), ('produced … will be allowing', '수동 = be + p.p.')])],
+    [('<u>Entries</u> are limited to one per student', [('works submitted to a contest', '출품작'), ('doors or gates', '입구 — 흔한 뜻'), ('prizes', '상품'), ('judges', '심사위원')]),
+     ('The judging <u>criteria</u> are artistic skill, creativity, and concept', [('standards for judging', '기준'), ('crimes', '범죄 — 착각'), ('materials', '재료'), ('winners', '수상자')])],
+    "Each student may enter one hand-made artwork, and twelve winners will appear in the 2027 school calendar")
+for n in ('29', '30', '31', '32'): reuse('10월 ' + n, n); SRC_DAY[n] = ['q' + n]
+
+SRC_DAY['33'] = ['q33']
+add('33', '빈칸', '장소는 배경이 아니라 경험의 매개',
+    ('장소 = 경험의 수동적 배경', '공간·장소 = 모든 경험의 <b>매개</b> — 장소가 없으면 존재도 추상'),
+    'Place is not a passive backdrop but the medium of all experience.',
+    ['모든 경험은 물리적 공간에서 "일어남" → 공간과 사건은 분리 불가', '나무와 땅 = 거기서 일어난 일과 분리 불가', '공간·장소·경험의 얽힘 → 장소 = 수동적 배경이라는 생각에 도전', '공간적 틀 = 모든 경험(행동·생각·기억·감정)의 <b>매개</b>', 'Poulet: 장소 = 옷처럼 감쌈 → 장소가 없으면 존재는 추상일 뿐'],
+    'This intertwining of space, place, and experience challenges the idea of place as passive backdrop.',
+    ['makes the space inseparable from what defines it', 'The tree and the ground beneath are inseparable from what took place there.', 'challenges the idea of place as passive backdrop', 'the spatial framework is the medium of all experiences', 'Without places, beings would be only abstractions.'],
+    [('①', 'The very fact <u>that</u> all of our experiences "take place" in a physical space <u>makes</u> the space inseparable from what defines it', '✕ which / make', '◯ that = <b>동격</b>(fact의 내용) · 주어 <b>The very fact(단수)</b> → makes', '동격절 뒤 수일치 함정'),
+     ('⑤', 'Without places, beings <u>would be</u> only abstractions.', '✕ 장소가 없어도 존재는 그대로', '◯ <b>Without = If it were not for</b> → would + 원형(가정법)', '인용문의 결론')],
+    [('inseparable', '분리된(separate)', '분리할 수 없는'), ('backdrop', '뒤로 떨어짐', '배경'), ('garment', '정원(garden)', '옷')],
+    {'kt': '공간, 장소, 경험의 이러한 얽힘은 장소를 수동적 배경으로 보는 생각에 이의를 제기한다.', 'k': 'This intertwining of space, place, and experience challenges the idea of place as passive backdrop.',
+     'p': ['Place is <b>woven into every experience</b>, not just its background. (장소는 경험에 엮여 있다)'],
+     'sy': [('intertwining', 'interweaving · entanglement', '얽힘'), ('framework', 'structure · frame', '틀'), ('abstraction', 'concept · notion', '추상')],
+     'c': ['빈칸 방향: 장소 = 경험의 <b>매개</b>(medium) ◯ / 경험 밖의 배경·맥락 ✕(as commonly supposed = 흔한 생각)', 'Poulet 인용: 장소 = <b>옷</b>(변장이자 특징) → 장소가 없으면 존재는 <b>추상</b>']},
+    [("Place is just a passive background for our experiences", '수동적 배경 ✕'), ("Experiences can be fully separated from where they happen", '분리 가능 ✕ — 분리 불가'), ("Places matter only in novels", '소설에서만 ✕ — 모든 경험')],
+    [('fill', [('that … makes', '동격 that · 주어 The very fact(단수)'), ('which … makes', '동격절은 that'), ('that … make', '주어는 The very fact(단수)'), ('what … makes', '동격절은 that')]),
+     ('mean', [('If there were no places, beings would be only abstractions.', 'Without = If it were not for(가정법)'), ('Beings are abstractions even when there are places.', '반대'), ('Places would be only abstractions without beings.', '주어와 관계가 뒤바뀜'), ('Beings created places out of abstractions.', '본문과 무관')])],
+    [('makes the space <u>inseparable</u> from what defines it', [('impossible to separate', '분리할 수 없는'), ('separated', '분리된 — 반대'), ('invisible', '보이지 않는'), ('important', '중요한')]),
+     ('the idea of place as passive <u>backdrop</u>', [('background', '배경'), ('a drop of water', '물방울 — 글자 착각'), ('the main character', '주인공 — 반대'), ('a stage light', '조명')])],
+    "Place is not a passive background but the medium of all our experiences")
+
+SRC_DAY['34'] = ['q34']
+add('34', '빈칸', '모든 모델은 단순화 가정이 필요하다',
+    ('좋은 모델은 모든 수준을 다 설명해야 한다', '다른 수준을 다 설명하지 않아도 <b>한 수준에서 유용한 모델</b>을 만들 수 있다'),
+    'A useful model doesn\'t need to explain everything — it can take some things as given.',
+    ['어떤 진화 체계(예: 휴대전화)든 모델은 일부를 주어진 것으로 받아들임', '모든 모델 = 단순화 가정이 필요', '다윈·월리스: 변이·유전 원리를 모른 채 "어떻게든 일어난다"', '물리학자도 기본 입자의 질량·전하는 그냥 받아들임', '핵심: 다른 수준을 다 설명하지 않아도 <b>한 수준에서 유용한 모델</b>'],
+    'The key point is that we can build useful models at one level of analysis without a complete accounting of what\'s happening at all other levels.',
+    ['there will be some things that your model just needs to take as a given', 'all models must make simplifying assumptions', 'They just took as a given that these things happened somehow.', 'must take as a given the mass and charge of fundamental particles', 'we can build useful models at one level of analysis without a complete accounting'],
+    [('①', '<u>No matter how</u> you choose to delineate your evolutionary system of interest ..., there will be some things that your model just needs to take as a given', '✕ No matter what', '◯ <b>No matter how</b> = 어떻게 ~하든(뒤가 완전)', '양보 구문'),
+     ('③', 'When Wallace and Darwin presented their verbal model of biological evolution, there <u>was</u> little knowledge of how variation generation and inheritance <u>worked</u>.', '✕ were / works', '◯ there was + <b>단수(knowledge)</b> · 간접의문문도 과거(worked)', '예시 ①')],
+    [('delineate', '미루다(delay)', '윤곽을 정하다(규정하다)'), ('take as a given', '선물로 받다', '당연한 전제로 받아들이다'), ('accounting', '회계', '설명')],
+    {'kt': '…우리는 다른 모든 수준에서 일어나는 일을 완전히 설명하지 않고도 분석의 한 수준에서 유용한 모델을 만들 수 있다.', 'k': '... we can build useful models at one level of analysis without a complete accounting of what\'s happening at all other levels.',
+     'p': ['Models work by <b>accepting some things as given</b>. (일부는 전제로 받아들여야 모델이 된다)'],
+     'sy': [('assumption', 'premise · presupposition', '가정'), ('fundamental', 'basic · elementary', '기본적인'), ('delineate', 'define · outline', '규정하다')],
+     'c': ['빈칸 방향: 모든 수준을 설명하지 않아도 <b>유용한 모델</b> 가능 ◯ / 완벽한 설명이 필요 ✕', '예시: 다윈(유전 원리 모름) · 물리학자(질량·전하는 그대로 받아들임)']},
+    [("A model must explain every level of detail", '모든 수준 설명 필요 ✕'), ("Darwin fully understood how inheritance worked", '다윈이 유전 원리 완전 이해 ✕ — 거의 몰랐음'), ("Physicists explain why electrons have their mass", '질량의 이유 설명 ✕ — 그냥 받아들임')],
+    [('fill', [('No matter how', 'No matter how = 어떻게 ~하든(뒤가 완전)'), ('No matter what', '뒤에 목적어가 있어 what ✕ → how'), ('Whatever how', '이런 표현은 없어요'), ('No matter whom', '사람이 아니에요')]),
+     ('fill', [('was … worked', 'there was + 단수명사(knowledge) · 과거 시제 일치'), ('were … worked', 'knowledge는 단수'), ('was … works', '과거 이야기 → worked'), ('were … works', '수·시제 모두 ✕')])],
+    [('No matter how you choose to <u>delineate</u> your evolutionary system of interest', [('to define clearly; outline', '윤곽을 정하다(규정하다)'), ('to delay', '미루다 — 착각'), ('to delete', '지우다'), ('to decorate', '꾸미다')]),
+     ('your model just needs to <u>take as a given</u>', [('to accept as true without explaining', '전제로 받아들이다'), ('to receive as a gift', '선물로 받다 — 글자 뜻'), ('to prove carefully', '꼼꼼히 증명하다 — 반대'), ('to reject', '거부하다')])],
+    "Useful models can be built at one level without explaining everything at other levels")
+
+SRC_DAY['35'] = ['q35']
+add('35', '무관', '번아웃은 구조적 문제',
+    ('번아웃 = 개인의 나약함', 'WHO 인정 → 번아웃 = 조직 문화에 뿌리박힌 <b>구조적 문제</b>'),
+    'Burnout is not a personal failing but a structural issue rooted in the workplace.',
+    ['2019 WHO: 번아웃 = 직업 현상으로 인정 → 중요한 순간', '평가·조직 책임을 다시 보고, 체계적 예방으로 관심 이동', '고용주 = 개인 처방 말고 구조적 개입', '개인의 실패·회복력 문제 → <b>구조적 문제</b>(조직 문화·리더십·사회경제)', '체계적 개입·정책 변화 → 짐을 개인에게만 지우지 않음'],
+    'This reframing is essential, as it opens the door to systemic interventions and policy-level changes rather than placing the burden solely on individuals to cope or adapt.',
+    ['The recognition of burnout as an occupational phenomenon by the WHO in 2019', 'shifting attention to systemic prevention', 'adopt structural interventions rather than relying solely on individual-level remedies', 'a shift away from viewing burnout as a personal failing', 'rather than placing the burden solely on individuals to cope or adapt'],
+    [('①', 'The recognition of burnout as an occupational phenomenon by the WHO in 2019 <u>marked</u> an important moment in the discourse on workplace mental health.', '✕ marking / were marked', '◯ 주어 <b>The recognition(단수)</b>의 동사(과거)', '긴 주어의 동사 찾기'),
+     ('③', 'It invites employers <u>to adopt</u> structural interventions rather than <u>relying</u> solely on individual-level remedies.', '✕ adopting / relied', '◯ <b>invite + O + to V</b> · <b>rather than + -ing</b>', '구조적 개입')],
+    [('occupational', '차지하는(occupy)', '직업의'), ('discourse', '할인(discount)', '담론(논의)'), ('remedy', '기억(remember)', '처방(해결책)')],
+    {'kt': '그것은 번아웃을 개인의 실패로 보는 관점에서 벗어나는 전환을 알렸다.', 'k': 'It signaled a shift away from viewing burnout as a personal failing',
+     'p': ['Burnout should be fixed <b>at the organizational level</b>. (조직 차원에서 해결)'],
+     'sy': [('occupational', 'work-related · vocational', '직업의'), ('intervention', 'measure · action', '개입'), ('resilience', 'toughness · endurance', '회복력')],
+     'c': ['무관한 문장: WHO 인정 → <b>구조적 문제</b> → 체계적 개입 흐름에서 벗어난 문장 찾기', 'WHO 인정 = <b>2019</b> · 번아웃 = 직업 현상(occupational phenomenon)']},
+    [("Burnout is mainly a sign of personal weakness", '개인의 나약함 ✕'), ("The WHO denied that burnout was related to work", 'WHO가 부정 ✕ — 직업 현상으로 인정'), ("Individuals alone should deal with burnout", '개인이 혼자 ✕ — 체계적 개입')],
+    [('fill', [('marked', '주어 The recognition(단수)의 동사(과거)'), ('marking', '동사 자리예요'), ('were marked', '주어는 단수 · 인정이 순간을 "기록한" 능동'), ('to mark', '동사 자리예요')]),
+     ('fill', [('to adopt … relying', 'invite + O + to V · rather than + -ing'), ('adopting … relying', 'invite + O + to V'), ('to adopt … relied', 'rather than 뒤 형태(-ing)'), ('adopt … relying', 'invite + O + to V')])],
+    [('the <u>discourse</u> on workplace mental health', [('public discussion', '담론(논의)'), ('a discount', '할인 — 착각'), ('a course of study', '교육 과정'), ('a disease', '질병')]),
+     ('relying solely on individual-level <u>remedies</u>', [('solutions; treatments', '해결책(처방)'), ('memories', '기억 — 착각'), ('rewards', '보상'), ('rules', '규칙')])],
+    "The WHO's recognition reframed burnout as a structural issue, not a personal failing")
+
+SRC_DAY['36'] = ['q36']
+add('36', '순서', '소리는 뇌가 만든다',
+    ('소리는 공기 속에 그대로 존재한다', '분자의 흔들림이 <b>뇌에 닿아야</b> 소리 — 소리 = 심리적 개념'),
+    'Sound doesn\'t exist out there — molecules only become sound when a brain perceives them.',
+    ['모든 소리는 매질 분자를 흔드는 움직임에서 시작', '뉴턴: 빛은 무색, 색은 뇌에서 → 소리도 같음', '고막 전에는 분자의 흔들림일 뿐 → 측정은 가능해도 뇌에 닿기 전엔 소리 X', '"숲에서 나무가 쓰러지고 아무도 없으면?" → 소리 아님', '소리 = 뇌의 산물(심리적 개념) → 듣는 생물이 없으면 소리 X'],
+    'No, because sound is a psychological concept, a product of brains.',
+    ['All sound begins with some kind of motion', 'light waves are colorless; the perception of color only occurs in the brain', 'until it hits a brain, it is not sound', 'If a tree falls in the forest and no one is there to hear it', 'sound is a psychological concept, a product of brains'],
+    [('②', 'Isaac Newton noted that light waves are colorless; the perception of color only <u>occurs</u> in the brain of a living organism.', '✕ occur / is occurred', '◯ 주어 <b>the perception(단수)</b> · occur는 <b>자동사</b>(수동 ✕)', '수일치 + 자동사'),
+     ('⑤', 'That tree will disturb molecules and make a mess, but if no creature <u>hears</u> it, no bird, fox, or human, it <u>has not made</u> sound.', '✕ will hear / hear', '◯ 조건절은 <b>현재</b>(hears) · no creature = <b>단수</b> · 현재완료 has not made', '결론')],
+    [('medium', '중간 크기', '매질(전달하는 물질)'), ('gauge', '게이지 바', '측정 계기'), ('perception', '예외(exception)', '지각(인식)')],
+    {'kt': '아니다. 소리는 심리적 개념, 즉 뇌의 산물이기 때문이다.', 'k': 'No, because sound is a psychological concept, a product of brains.',
+     'p': ['Sound exists <b>only when a brain perceives it</b>. (뇌가 지각할 때만 소리)'],
+     'sy': [('perception', 'sensation · awareness', '지각'), ('disturbance', 'agitation · disruption', '흔들림(교란)'), ('psychological', 'mental · cognitive', '심리적인')],
+     'c': ['순서 단서: 정의(움직임) → 뉴턴(빛·색) → The same is true of sound → Thus(고막) → 수수께끼 → No, because', '분자의 흔들림은 계기로 <b>측정 가능</b> — 그래도 뇌에 닿기 전엔 소리가 아님']},
+    [("Sound exists even if no one hears it", '아무도 안 들어도 존재 ✕'), ("Light waves themselves contain color", '빛에 색이 있음 ✕ — 무색'), ("Molecular disturbance cannot be measured", '측정 불가 ✕ — 측정 가능')],
+    [('fill', [('occurs', '주어 the perception(단수) · occur는 자동사'), ('occur', '주어 the perception은 단수'), ('is occurred', 'occur는 자동사 → 수동 ✕'), ('occurring', '동사 자리예요')]),
+     ('fill', [('hears … has not made', '조건절은 현재 · no creature(단수) · has not made'), ('will hear … has not made', '조건 부사절은 현재로 미래를 나타내요'), ('hears … has not make', 'have + p.p.(made)'), ('hear … has not made', 'no creature는 단수')])],
+    [('disturbs molecules in air, water, steel, wood, or other <u>medium</u>', [('a substance through which something travels', '매질'), ('a middle size', '중간 크기 — 다른 뜻'), ('a fortune teller', '점쟁이'), ('a newspaper', '신문')]),
+     ('We can measure that disturbance with <u>gauges</u> and instruments', [('measuring devices', '측정 계기'), ('gates', '문'), ('gaps', '틈'), ('guesses', '추측')])],
+    "Sound is created in the brain; molecular motion is not sound until a brain perceives it")
+
+SRC_DAY['37'] = ['q37']
+add('37', '순서', '원격 협업의 인위적 이음매',
+    ('화상 회의도 대면처럼 매끄럽다', '원격에선 작업 공간과 소통 공간이 분리 → <b>인위적 이음매</b>'),
+    'Remote work isn\'t seamless — the task space and communication space are separated.',
+    ['대면 협업: 서로와 소통 단서가 다 보임 → 작업 공간 ⊂ 소통 공간', 'Ishii: 둘 사이 분리 X = 이음매 없는 소통', 'However 원격: 작업 공간이 소통 공간과 분리', '예) 화상 회의: 한 화면엔 얼굴, 다른 화면엔 문서 → 단서를 동시에 못 봄', '<b>인위적 이음매</b> → 소통 모델로 예측해야 할 영향'],
+    'So, there is an artificial seam between the communication space and task space.',
+    ['the task space is a subset of the communication space', 'seamless communication', 'the task space is often separated from the communication space', 'have the face of their collaborator on one screen, while looking at a shared document on another', 'there is an artificial seam between the communication space and task space'],
+    [('④', 'In this case, it is impossible <u>to see</u> many of the remote collaborator\'s communication cues at the same time <u>as</u> looking at the task space.', '✕ seeing / than', '◯ <b>가주어 it – 진주어 to V</b> · at the same time <b>as</b>', '원격의 문제점'),
+     ('⑤', 'This is the type of impact of remote communication technology <u>that needs</u> to be predicted through communication models.', '✕ that need / what needs', '◯ that(← the type 단수) <b>needs</b> · 주격 관계대명사', '글의 결론')],
+    [('cue', '줄(queue)', '신호(단서)'), ('subset', '일몰(sunset)', '부분 집합'), ('artificial', '예술적인(artistic)', '인위적인')],
+    {'kt': '그러나 사람들이 원격으로 일할 때는 작업 공간이 소통 공간과 분리되는 경우가 많다.', 'k': 'However, when people are working remotely, the task space is often separated from the communication space.',
+     'p': ['Remote tools <b>split</b> the work from the conversation. (원격 도구는 작업과 소통을 갈라놓는다)'],
+     'sy': [('collaborate', 'cooperate · team up', '협력하다'), ('separate', 'divide · detach', '분리하다'), ('artificial', 'man-made · unnatural', '인위적인')],
+     'c': ['순서 단서: 대면(이음매 없음, Ishii) → <b>However</b> 원격(분리) → For example 화상 회의 → In this case → So 인위적 이음매', '대면 = 작업 공간이 소통 공간의 <b>부분 집합</b>(subset) — 분리 ✕']},
+    [("Video calls are as seamless as face-to-face work", '대면만큼 매끄러움 ✕'), ("Face-to-face work separates task and communication", '대면이 분리 ✕ — 원격이 분리'), ("Remote workers can easily see all communication cues", '단서를 다 봄 ✕ — 동시에 못 봄')],
+    [('fill', [('to see … as', '가주어 it – 진주어 to V · at the same time as'), ('seeing … as', 'it is impossible + to V'), ('to see … than', 'at the same time as'), ('see … as', '진주어는 to V')]),
+     ('fill', [('that needs', '선행사 the type(단수) · 주격 관계대명사'), ('that need', '선행사(the type)는 단수'), ('what needs', '선행사가 있으니 that'), ('that needing', '관계절에는 동사')])],
+    [('the range of different communication <u>cues</u> being used', [('signals that guide understanding', '신호(단서)'), ('lines of people waiting', '줄 — queue 착각'), ('questions', '질문'), ('mistakes', '실수')]),
+     ('there is an <u>artificial</u> seam', [('man-made; not natural', '인위적인'), ('artistic', '예술적인 — 착각'), ('natural', '자연스러운 — 반대'), ('invisible', '보이지 않는')])],
+    "Remote communication separates the task space from the communication space, creating an artificial seam")
+
+SRC_DAY['38'] = ['q38']
+add('38', '삽입', '착각적 진실 효과',
+    ('진실인 말만 반복될수록 믿게 된다', '참이든 거짓이든 <b>반복될수록 더 참처럼</b> 들린다'),
+    'It isn\'t truth that makes us believe — repetition makes any statement sound true.',
+    ['1977 Hasher·Goldstein: 대학생에게 상식 문장 60개의 참·거짓 확신도', '2주 간격으로 3번 평가', '20개만 매번 반복, 40개는 새 문장', '반복 vs 비반복 문장의 진실 평가 비교 → 놀라운 결과', '참·거짓과 상관없이 <b>반복될수록 믿음↑</b> = 착각적 진실 효과'],
+    'In other words, the more often you hear a statement, the more \'true\' it sounds.',
+    ['asked a group of college students how certain they were', 'three times, at two-week intervals', 'only twenty of the statements were repeated each time; the other forty were new', 'compared the \'truth-ratings\' of the repeated versus non-repeated statements', 'belief in the truth of the claim went up as a function of repetition'],
+    [('①', 'psychologists Lynn Hasher and David Goldstein asked a group of college students <u>how certain they were</u> that sixty general-knowledge trivia-like statements were either true or false.', '✕ how certain were they', '◯ <b>간접의문문</b> = 의문사(+형용사) + 주어 + 동사', '실험 설계'),
+     ('⑤', '<u>Regardless of</u> whether the statement was true or false, belief in the truth of the claim <u>went</u> up as a function of repetition.', '✕ Regardless / going', '◯ <b>regardless of</b> + 명사절 · 주어 belief의 동사(과거)', '실험 결과')],
+    [('interval', '인터뷰', '간격'), ('illusory', '설명적인(illustrative)', '착각의(환상의)'), ('as a function of', '기능으로서', '~에 따라(~에 비례해)')],
+    {'kt': '다시 말해, 어떤 진술을 더 자주 들을수록 그것은 더 \'참\'처럼 들린다.', 'k': 'In other words, the more often you hear a statement, the more \'true\' it sounds.',
+     'p': ['<b>Repetition</b>, not truth, increases belief. (진실이 아니라 반복이 믿음을 키운다)'],
+     'sy': [('evaluate', 'assess · appraise', '평가하다'), ('astonishing', 'astounding · startling', '놀라운'), ('illusory', 'deceptive · false', '착각의')],
+     'c': ['숫자: <b>1977</b> · 문장 <b>60</b>개 · <b>2주</b> 간격 <b>3번</b> · 반복 <b>20</b>개 / 새 문장 <b>40</b>개', '효과는 <b>참·거짓과 상관없이</b>(regardless) — 참인 문장에서만 ✕']},
+    [("Only true statements become more believable with repetition", '참인 문장만 ✕ — 상관없이'), ("All sixty statements were repeated each time", '60개 모두 반복 ✕ — 20개만'), ("Repetition made students doubt the statements", '반복 → 의심 ✕ — 믿음↑')],
+    [('fill', [('how certain they were', '간접의문문 = 의문사(+형용사) + 주어 + 동사'), ('how certain were they', '간접의문문은 도치 ✕'), ('how they were certain', 'how certain은 붙어 다녀요'), ('what certain they were', '정도를 묻는 말 → how')]),
+     ('fill', [('Regardless of … went', 'regardless of + 명사절 · 주어 belief의 동사(과거)'), ('Regardless … went', 'regardless 뒤에 of가 필요해요'), ('Regardless of … going', '동사 자리예요'), ('Regardless of … gone', '동사 자리 → went')])],
+    [('three times, at two-week <u>intervals</u>', [('periods of time between events', '간격'), ('interviews', '인터뷰 — 착각'), ('lessons', '수업'), ('tests', '시험')]),
+     ('This became known as the <u>illusory</u> truth effect', [('based on a false impression', '착각의'), ('illustrative', '설명적인 — 착각'), ('real', '진짜의 — 반대'), ('important', '중요한')])],
+    "Repeated statements seem more true, whether they are true or false")
+
+SRC_DAY['39'] = ['q39']
+add('39', '삽입', '잠수부와 압력의 균형',
+    ('물속에서는 압력을 막을 방법이 없다', '외부·내부 압력을 <b>같게</b> → 수심에 맞는 압력으로 호흡 기체 공급'),
+    'We don\'t feel air pressure because it\'s balanced — divers need the same balance underwater.',
+    ['지표면의 몸 = 1㎡당 16~18톤의 공기 압력', '안 느끼는 이유 = 외부 압력 = 폐·체내 공간의 내부 압력', '잠수할 때 대기압 + 물의 압력', '외부·내부 압력을 <b>같게</b> → 주변 수압과 같은 압력으로 공기 공급', '수압은 깊이에 비례(10m마다 1bar) → 10m = 2bar'],
+    '... it is necessary to maintain the condition of equal external and internal pressure.',
+    ['16-18 tons per square meter of its body surface', 'external pressure is balanced by internal pressure in the lungs', 'in addition to atmospheric pressure, the pressure of the water also acts', 'supplied to the diver under pressure equal to the pressure applied by the surrounding water', 'It increases by 1 bar for every 10 meters.'],
+    [('④', 'When <u>submerged</u> underwater, to avoid <u>feeling</u> the pressure of the surrounding environment, it is necessary to maintain the condition of equal external and internal pressure.', '✕ submerging / to feel', '◯ When (one is) submerged — 잠기는 것 → <b>p.p.</b> · <b>avoid + -ing</b>', '해결 원리'),
+     ('⑤', 'It follows that a diver at a depth of 10 meters <u>experiences</u> a pressure of 2 bar', '✕ experience / experiencing', '◯ 주어 <b>a diver(단수)</b>의 현재 동사', '숫자(10m = 2bar)')],
+    [('submerge', '잠수함', '물속에 잠기게 하다'), ('cavity', '충치(만)', '(몸속) 빈 공간'), ('proportionally', '비율 없이', '비례하여')],
+    {'kt': '수압은 깊이에 비례하여 증가한다.', 'k': 'Water pressure increases proportionally with depth.',
+     'p': ['Divers must <b>match inner and outer pressure</b>. (안팎의 압력을 맞춰야)'],
+     'sy': [('constant', 'steady · continuous', '일정한'), ('submerge', 'immerse · plunge', '잠기게 하다'), ('proportionally', 'correspondingly · relatively', '비례하여')],
+     'c': ['숫자: 지표 1㎡당 <b>16~18톤</b> · 수압 <b>10m마다 1bar</b> · 10m 깊이 = <b>2bar</b>', '압력을 못 느끼는 이유 = 압력이 없어서 ✕ → 안팎이 <b>균형</b>']},
+    [("We feel strong air pressure all the time", '항상 강하게 느낌 ✕ — 균형이라 못 느낌'), ("Water pressure stays the same at every depth", '깊이와 무관 ✕ — 비례 증가'), ("At 10 meters, a diver feels no extra pressure", '10m에서 추가 압력 없음 ✕ — 2bar')],
+    [('fill', [('submerged … feeling', 'When (one is) submerged — 잠기는 것 → p.p. · avoid + -ing'), ('submerging … feeling', '몸이 "잠기는" 것 → p.p.'), ('submerged … to feel', 'avoid 뒤에는 -ing'), ('submerge … feeling', '접속사 when 뒤 분사')]),
+     ('fill', [('experiences', '주어 a diver(단수)의 현재 동사'), ('experience', '주어 a diver는 단수'), ('experiencing', '동사 자리예요'), ('is experienced', '잠수부가 "겪는" 능동')])],
+    [('When <u>submerged</u> underwater', [('placed below the surface of water', '물속에 잠긴'), ('a submarine', '잠수함 — 명사 착각'), ('floating on top', '물 위에 뜬 — 반대'), ('frozen', '언')]),
+     ('internal pressure in the lungs and air <u>cavities</u> of the body', [('empty spaces inside', '빈 공간'), ('holes in teeth only', '충치만 — 일부 뜻'), ('muscles', '근육'), ('bones', '뼈')])],
+    "Divers must keep internal and external pressure equal, since water pressure rises with depth")
+
+SRC_DAY['40'] = ['q40']
+add('40', '요약', '미역취의 화학 경보',
+    ('미역취는 늘 친족에게만 신호한다', '평화로우면 <b>친족에게만</b> 은밀히, 위험하면 <b>모두에게</b> 크게 — 보내는 쪽에도 이득'),
+    'Goldenrods don\'t always whisper to kin — under threat they broadcast to all, which helps the sender too.',
+    ['평화로운 곳의 미역취: 공격받으면 <b>가까운 친족만</b> 알아듣는 매우 구체적인 화학 경보', '적대적인 곳: 친족이 아닌 <b>모든</b> 미역취가 알아듣는 신호', '암호 같은 속삭임 대신 확성기로 방송하는 셈', '처음 확인: 받는 식물 + <b>보내는 쪽</b>에도 이득', '힘들 때 혼자 남으면 X → 짝짓기·꽃가루 매개자를 끌 상대가 없음'],
+    'It is the first time research has confirmed that these chemical communications are beneficial not only to the plant receiving them but also to the sender.',
+    ['incredibly specific — comprehensible only to their close kin', 'easily understood by all the goldenrod in the area', 'broadcast the threat over loudspeaker', 'beneficial not only to the plant receiving them but also to the sender', 'you do not want to be left standing in a field alone'],
+    [('①', 'goldenrods <u>that live</u> in peaceful areas without much threat from predators <u>will issue</u> chemical alarm calls that are incredibly specific', '✕ that lives / will issuing', '◯ 선행사 <b>goldenrods(복수)</b> → live · 주어 goldenrods의 동사 will issue', '긴 주어 구조'),
+     ('④', 'these chemical communications are beneficial <u>not only</u> to the plant <u>receiving</u> them <u>but also</u> to the sender.', '✕ received / and also', '◯ <b>not only A but also B</b> · 식물이 "받는" 능동 → <b>receiving</b>', '요약문 핵심(보내는 쪽 이득)')],
+    [('kin', '왕(king)', '친족'), ('hostile', '병원(hospital)', '적대적인'), ('comprehensible', '포괄적인(comprehensive)', '이해할 수 있는')],
+    {'kt': '정말로 힘든 시기에는 들판에 홀로 남겨지고 싶지 않을 것이다.', 'k': 'When times are truly tough, you do not want to be left standing in a field alone.',
+     'p': ['Under threat, goldenrods <b>share warnings widely</b> — and benefit themselves. (위험할수록 널리 알리고 스스로도 이득)'],
+     'sy': [('hostile', 'dangerous · unfriendly', '적대적인'), ('comprehensible', 'intelligible · understandable', '이해할 수 있는'), ('beneficial', 'advantageous · favorable', '이로운')],
+     'c': ['요약문 방향: 평화 → <b>친족 전용</b> 신호 / 적대적 → <b>모두가 이해</b>하는 신호 (반대로 바꾼 선지 주의)', '보내는 쪽의 이득 = 혼자 남지 않음 → <b>짝짓기·꽃가루 매개자</b>']},
+    [("Goldenrods always signal only to their close kin", '항상 친족에게만 ✕ — 위험하면 모두에게'), ("Chemical alarms benefit only the receiving plants", '받는 쪽만 ✕ — 보내는 쪽도'), ("Goldenrods in hostile areas use secret codes", '적대적 지역은 암호 ✕ — 모두가 이해')],
+    [('fill', [('that live … will issue', '선행사 goldenrods(복수) · 주어 goldenrods의 동사 will issue'), ('that lives … will issue', '선행사 goldenrods는 복수'), ('that live … will issuing', '조동사 뒤 동사원형'), ('what live … will issue', '선행사가 있으니 that')]),
+     ('fill', [('not only … receiving … but also', 'not only A but also B · 식물이 "받는" 능동 → -ing'), ('not only … received … but also', '식물이 받는 능동 → receiving'), ('not only … receiving … and also', '짝은 but also'), ('not … receiving … but also', 'not only A but also B')])],
+    [('comprehensible only to their close <u>kin</u>', [('family members; relatives', '친족'), ('a king', '왕 — 착각'), ('enemies', '적 — 반대'), ('neighbors', '이웃')]),
+     ('goldenrods in more <u>hostile</u> territory', [('unfriendly and dangerous', '적대적인'), ('related to hospitals', '병원의 — 착각'), ('peaceful', '평화로운 — 반대'), ('crowded', '붐비는')])],
+    "Goldenrods signal only to kin in safe places but warn everyone when threatened")
+
+C = [x[0] for x in X]; FE = {x[0]['no']: x[1] for x in X}; G = {x[0]['no']: x[2] for x in X}; T = {x[0]['no']: x[3] for x in X}
+A = {x[0]['no']: x[4] for x in X}; R = {x[0]['no']: x[5] for x in X}
+SCHOOL = '저동고1'; SRCLINE = '능률(민병천) 3·4과 본문 + 2026 고1 10월 학평 20~24·28~40번'; TAG = '능률34과_10월모고'
+SUB1 = '① 3·4과 본문 · 10월 모고 20~24번'; SUB2 = '② 10월 모고 28~40번'

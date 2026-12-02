@@ -11,7 +11,7 @@ SRC = '2026 고2 9월 모의고사 19~42번 + 미래엔(김성연) 4과 본문' 
 TAG = '9월모고_미래엔4과' if JS2 else '9월모고_YBM3과'
 SUB1 = '① 9월 모고 19~32번' if JS2 else '① 9월 모고 18~32번'
 SUB2 = '② 9월 모고 33~42번 · 미래엔 4과' if JS2 else '② 9월 모고 33~42번 · YBM 3과'
-AGK = 'ag1' if 'ag1' in sys.argv else 'ag2' if 'ag2' in sys.argv else None
+AGK = ([a for a in sys.argv[1:] if a in ('ag1', 'ag2', 'jd1', 'dj2')] + [None])[0]
 AGM = None
 if AGK:   # 12/2 안곡고: 한 모듈에 C·FE·G·T 모두
     AGM = __import__(AGK); C = AGM.C
@@ -179,6 +179,9 @@ def cell_top(c):
             '<div class="lab">핵심 문장 (변형·서술형 1순위)</div><div class="tk">%s</div><div class="kt">%s</div><div class="lab">바꿔 말하기 (선지에는 이렇게 나와요)</div>%s'
             '<div class="lab">고급 유의어</div>%s<div class="lab w">조심! 1등급이 갈리는 곳</div>%s</div>') % (
         col, col, c['no'], col, c['ty'], c['ti'], t['k'], t['kt'], ''.join('<div class="tp">%s</div>' % x for x in t['p']), sy, ''.join('<div class="tc">%s</div>' % x for x in t['c']))
+WIDE = 'wide' in sys.argv
+if WIDE:
+    CSS = CSS.replace('</style>', '.grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; grid-template-rows: repeat(2, minmax(0, 1fr)) !important; gap: 2.2mm !important } .cell { padding: 1.8mm 2.2mm !important; gap: 0.9mm !important } </style>')
 def cell(c):
     if TOP: return cell_top(c)
     if FINAL: return cell_final(c)
@@ -203,12 +206,13 @@ GUIDE = ('<div class="guide"><b>한 줄(4칸)씩!</b> 전체 정리판의 같은
 GUIDE3 = '<div class="guide"><b>3지문씩!</b> STEP 1·2에서 같은 지문 공부 → 덮고 복원 → 펼쳐서 빨간 펜으로 맞추기 → 다음 줄 &nbsp;|&nbsp; ◯ 한 줄 요약 · 빈 흐름(우리말) · 첫 글자 자리 낱말 + 문법 이름 + 왜 중요한지 · 이 글에서의 뜻</div>'
 def page(cells, sub, n):
     STEP = 'STEP 3 1등급 세계관' if TOP else 'STEP 3 세계관 완성 (복원)' if FINAL else 'STEP 1 내용 세계관' if CORE else 'STEP 2 문법·어휘 세계관' if GRAM else '전체 정리판 (빈칸)' if BLANK else '전체 정리판'
-    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 이번 시험 세계관 · ' + STEP + '%s &nbsp;%s</b><span>한 장으로 보는 시험 범위 전체 지도 &nbsp;|&nbsp; %s &nbsp;|&nbsp; %d / ' + ('4' if FINAL else '2') + '</span></div>%s<div class="grid">%s</div></div>'
+    FMT = '<div class="page"><div class="top"><b>' + SCH + ' 이번 시험 세계관 · ' + STEP + '%s &nbsp;%s</b><span>' + ('두 장으로' if WIDE else '한 장으로') + ' 보는 시험 범위 전체 지도 &nbsp;|&nbsp; %s &nbsp;|&nbsp; %d / ' + ('4' if FINAL or WIDE else '2') + '</span></div>%s<div class="grid">%s</div></div>'
     return (FMT % ('', sub, ('정답 = 같은 자리의 STEP 1(내용) · STEP 2(문법·어휘)' if FINAL else '전체 정리판과 칸 배치가 같아요 · 줄마다 공부 → 덮고 채우기 → 맞추기' if BLANK else SRC), n, GUIDE3 if FINAL else GUIDE if BLANK else '', ''.join(cell(c) for c in cells)))
 ROWS = [('① 9월 모고 18~21번', 0), ('② 9월 모고 22~26번', 4), ('③ 9월 모고 29~32번', 8), ('④ 9월 모고 33~36번', 12), ('⑤ 9월 모고 37~40번', 16), ('⑥ 41·42번 · YBM 3과', 20)]
 def bigpage(sub, i, n):
     return ('<div class="page"><div class="top"><b>중산고1 치팅 시트 빈칸 (크게) %s</b><span>완성본 %s면 %d번째 줄과 같은 4칸 &nbsp;|&nbsp; %d / 6</span></div>%s<div class="grid">%s</div></div>' % (sub, '앞' if n <= 3 else '뒷', (n - 1) % 3 + 1, n, GUIDE, ''.join(cell(c) for c in C[i:i + 4])))
 H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관</title>%s%s</head><body>%s%s</body></html>' % (FONTS, CSS, page(C[:12], SUB1, 1), (page(C[12:], SUB2, 2) if not (GRAM or TOP) or all(c['no'] in (TW if TOP else GW) for c in C[12:]) else ''))
+if WIDE: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(page(C[k*6:k*6+6], '%s ~ %s' % ('①②③④'[k] + ' ' + C[k*6]['no'], C[min(k*6+5, len(C)-1)]['no']), k + 1) for k in range((len(C)+5)//6)))
 if FINAL: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>' + SCH + ' 이번 시험 세계관 STEP 3</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(page(C[k*6:k*6+6], sb, k + 1) for k, sb in enumerate((['① 9월 모고 19~23번', '② 9월 모고 24~32번', '③ 9월 모고 33~38번', '④ 9월 모고 39~42번 · 미래엔 4과'] if JS2 else ['① 9월 모고 18~23번', '② 9월 모고 24~32번', '③ 9월 모고 33~38번', '④ 9월 모고 39~42번 · YBM 3과']))))
 if BIG: H = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>중산고1 치팅 시트 빈칸 크게</title>%s%s</head><body>%s</body></html>' % (FONTS, CSS, ''.join(bigpage(sub, i, k + 1) for k, (sub, i) in enumerate(ROWS)))
 FN = SCH + ('cheat_top' if TOP else 'cheat_final' if FINAL else 'cheat_core' if CORE else 'cheat_gram' if GRAM else '') + ('cheat_big' if BIG else ('cheat_blank' if BLANK else 'cheat'))
@@ -218,7 +222,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 794, 'height': 1123} if BIG else {'width': 1123, 'height': 794})
     pg.goto('file://' + OUT + FN + '.html'); pg.wait_for_timeout(2000)
     # 칸마다 넘치면 글자를 조금씩 줄임(최소 5.7pt), 그래도 넘치면 경고
-    sizes = pg.evaluate("""(()=>{const MINF=""" + ('6.0' if TOP else '5.6' if FINAL else '6.0' if GRAM else '6.4' if CORE else '7.4' if BIG else '5.2' if BLANK else '5.45') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('7.6' if TOP else '7.4' if GRAM or FINAL else '8.4' if CORE else '9.2' if BIG else '6.55') + """; while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
+    sizes = pg.evaluate("""(()=>{const MINF=""" + ('7.6' if WIDE else '6.0' if TOP else '5.6' if FINAL else '6.0' if GRAM else '6.4' if CORE else '7.4' if BIG else '5.2' if BLANK else '5.45') + """; return [...document.querySelectorAll('.cell')].map(c=>{let f=""" + ('10.5' if WIDE else '7.6' if TOP else '7.4' if GRAM or FINAL else '8.4' if CORE else '9.2' if BIG else '6.55') + """;""" + (" c.style.fontSize=f+'pt';" if WIDE else '') + """ while(c.scrollHeight>c.clientHeight+0.5 && f>MINF){f-=0.05; c.style.fontSize=f+'pt';} return Math.round(f*100)/100})})()""")
     print('font', sizes)
     over = pg.evaluate("[...document.querySelectorAll('.cell')].map((c,i)=>[i, c.scrollHeight - c.clientHeight]).filter(x=>x[1]>1)")
     print('overflow', over)

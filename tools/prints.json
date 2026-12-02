@@ -108,5 +108,45 @@
     ]
    ]
   }
+ ],
+ "h1-mock-2610-jeodong": [
+  {
+   "title": "이번 시험 세계관 · 능률 3·4과 + 10월 모고 20~24·28~40번 (두 장으로 보는 시험 범위 전체 지도)",
+   "made": "2026-12-02",
+   "files": [
+    [
+     "STEP 1 내용 세계관",
+     "/home/claude/srcrepo/print/js1cheat/저동고1_시험세계관_STEP1_내용세계관_능률34과_10월모고.pdf"
+    ],
+    [
+     "STEP 2 문법·어휘 세계관",
+     "/home/claude/srcrepo/print/js1cheat/저동고1_시험세계관_STEP2_문법어휘세계관_능률34과_10월모고.pdf"
+    ],
+    [
+     "STEP 3 1등급 세계관(핵심 문장·바꿔 말하기·유의어·조심)",
+     "/home/claude/srcrepo/print/js1cheat/저동고1_시험세계관_STEP3_1등급세계관_능률34과_10월모고.pdf"
+    ]
+   ]
+  }
+ ],
+ "h2-ne-oh-L3": [
+  {
+   "title": "이번 시험 세계관 · 능률 3·4과 + 10월 모고 20~24·29~42번 (두 장으로 보는 시험 범위 전체 지도)",
+   "made": "2026-12-02",
+   "files": [
+    [
+     "STEP 1 내용 세계관",
+     "/home/claude/srcrepo/print/js1cheat/대진고2_시험세계관_STEP1_내용세계관_능률34과_10월모고.pdf"
+    ],
+    [
+     "STEP 2 문법·어휘 세계관",
+     "/home/claude/srcrepo/print/js1cheat/대진고2_시험세계관_STEP2_문법어휘세계관_능률34과_10월모고.pdf"
+    ],
+    [
+     "STEP 3 1등급 세계관(핵심 문장·바꿔 말하기·유의어·조심)",
+     "/home/claude/srcrepo/print/js1cheat/대진고2_시험세계관_STEP3_1등급세계관_능률34과_10월모고.pdf"
+    ]
+   ]
+  }
  ]
 }

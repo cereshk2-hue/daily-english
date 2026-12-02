@@ -26,6 +26,8 @@ SCH = {
              tb='9월 모고 + YBM 3과'),
  'ag1': dict(mod='ag1', unit='/home/claude/proj/data/h1-donga-lee-L3.js', name='안곡고1', pre='sgw'),
  'ag2': dict(mod='ag2', unit='/home/claude/proj/data/h2-mock-2609-angok.js', name='안곡고2', pre='sgw'),
+ 'jd1': dict(mod='jd1', unit='/home/claude/proj/data/h1-mock-2610-jeodong.js', name='저동고1', pre='sgw'),
+ 'dj2': dict(mod='dj2', unit='/home/claude/proj/data/h2-ne-oh-L3.js', name='대진고2', pre='sgw'),
  'js2': dict(data='data2', fe='flowen2', gw='gramw2', a='c2', unit='/home/claude/proj/data/h2-mock-2609-jungsan.js', name='중산고2', pre='sgw',
              tb='9월 모고 + 미래엔 4과', extra='/home/claude/proj/data/h2-mirae-kim-L4.js'),
 }
@@ -147,7 +149,7 @@ def emit(S, newdays):
     print('emit', path.split('/')[-1], [d['id'] for d in newdays])
 
 if __name__ == '__main__':
-    for key in [k for k in ('js1', 'js2', 'ag1', 'ag2') if k in sys.argv] or ['js1']:
+    for key in [k for k in ('js1', 'js2', 'ag1', 'ag2', 'jd1', 'dj2') if k in sys.argv] or ['js1']:
         S, PK, nd = build(key)
         print(key, [(d['id'], d['range'], len(d['steps'][0]['items']), len(d['steps'][1]['items'])) for d in nd])
         if 'dump' in sys.argv:
