@@ -1,0 +1,64 @@
+{
+ "h1-mock-2509": [
+  {
+   "title": "치팅 시트 · 9월 모고 18~42번 + YBM 3과 (A4 가로 앞뒤 1장)",
+   "made": "2026-12-02",
+   "files": [
+    [
+     "완성본",
+     "/home/claude/srcrepo/print/js1cheat/중산고1_치팅시트_9월모고_YBM3과.pdf"
+    ],
+    [
+     "빈칸(학생용)",
+     "/home/claude/srcrepo/print/js1cheat/중산고1_치팅시트_빈칸_9월모고_YBM3과.pdf"
+    ]
+   ]
+  }
+ ],
+ "h2-mock-2609-jungsan": [
+  {
+   "title": "치팅 시트 · 9월 모고 19~42번 + 미래엔 4과 (A4 가로 앞뒤 1장)",
+   "made": "2026-12-02",
+   "files": [
+    [
+     "완성본",
+     "/home/claude/srcrepo/print/js1cheat/중산고2_치팅시트_9월모고_미래엔4과.pdf"
+    ],
+    [
+     "빈칸(학생용)",
+     "/home/claude/srcrepo/print/js1cheat/중산고2_치팅시트_빈칸_9월모고_미래엔4과.pdf"
+    ]
+   ]
+  }
+ ],
+ "m1-donga-yoon-L6": [
+  {
+   "title": "5~7과 문법 영작 워크시트 1차 (학교 프린트)",
+   "made": "2026-11-30",
+   "files": [
+    [
+     "워크시트",
+     "/home/claude/srcrepo/out/m1gw/중산중1_5-7과_문법영작_워크시트.pdf"
+    ],
+    [
+     "해설지(컬러)",
+     "/home/claude/srcrepo/out/m1gw/중산중1_5-7과_문법영작_해설지.pdf"
+    ]
+   ]
+  },
+  {
+   "title": "5~7과 문법 영작 워크시트 2차 (프린트 전 문장)",
+   "made": "2026-11-30",
+   "files": [
+    [
+     "워크시트",
+     "/home/claude/srcrepo/out/m1gw/중산중1_5-7과_문법영작_워크시트_2차.pdf"
+    ],
+    [
+     "해설지(컬러)",
+     "/home/claude/srcrepo/out/m1gw/중산중1_5-7과_문법영작_해설지_2차.pdf"
+    ]
+   ]
+  }
+ ]
+}
