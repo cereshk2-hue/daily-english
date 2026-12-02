@@ -92,6 +92,19 @@ for n in range(1, 30):
 assert sum(i['pts'] for i in itz) == 100 and all(sum(b['pts'] for b in i['blanks']) == i['pts'] for i in itz if 'blanks' in i)
 tests.append({'id': 'm2jb-yz', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 중산중 대비 중2 2026년 2학기 기말고사 대비 (7·8과) · 29문항', 'short': '중산중 대비 기말', 'school': '중산중 2학년', 'minutes': 45,
               'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 중산중 대비 · 중2 2026년 2학기 기말고사 대비 · 영어)로 풀고, 여기엔 답만 입력해요. 서술형 2·14·23·27번은 직접 써요(우리말 해석은 정해 둔 답과 다르면 선생님이 확인).', 'items': itz})
+# 12/2 최상위 공략 7과(01)·8과(01) — 15문항(7점×10 + 6점×5), 친절한 해설 (ex78a.py), 맨 끝
+from ex78a import SET as S78A
+for sid, (ttl, key, typ, dot, exd, six) in S78A.items():
+    its = []
+    for n in range(1, 16):
+        core, notes, point = exd[n]; lab = ['· '] * 5 if n in dot else [c + ' ' for c in C]
+        assert len(notes) == 5
+        its.append({'n': n, 'src': typ[n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': key[n] - 1,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 6 if n in six else 7, 'words': [], 'kos': []})
+    assert sum(i['pts'] for i in its) == 100
+    lno = ttl.split('.')[0]
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중2 영어 %s · 15문항' % ttl, 'short': '최상위 %s과(01)' % lno, 'school': '중산중 2학년', 'minutes': 30,
+                  'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M2JB-TESTS.*?/\* /M2JB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
