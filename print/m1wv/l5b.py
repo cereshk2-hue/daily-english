@@ -68,7 +68,7 @@ R, nhl = '<div>', 0
 for pid in ('L5a', 'L5b'):
     for sp, en, ko in D[pid]:
         if en in ('❶', '❷', '❸', '❹'): R += '</div><div class="grp"><div class="sec">%s</div>' % en; continue
-        if en in SIDE: R += '</div><div class="grp"><div class="who">%s <span class="wk">%s</span><span class="clue">%s</span></div>' % (E(en), E(ko), SIDE[en]); continue
+        if en in SIDE: R += ('' if R.endswith('</div>') and R.rstrip().endswith('❸</div>') or R.endswith('❷</div>') else '</div><div class="grp">') + '<div class="who">%s <span class="wk">%s</span><span class="clue">%s</span></div>' % (E(en), E(ko), SIDE[en]); continue
         if '|' in en and 'Height' in en:
             c = [x.strip() for x in en.split('|')]
             R += '<tr><td>%s</td>%s</tr>' % (E(c[0]), ''.join('<td>%s</td>' % E(x.split(':', 1)[1].strip()) for x in c[1:])); continue
@@ -77,9 +77,30 @@ for pid in ('L5a', 'L5b'):
 assert nhl == len(HL_R), nhl
 R += '</div>'
 R = re.sub(r'(<tr>.*</tr>)', r'<table class="sus"><tr><th>용의자</th><th>키</th><th>머리</th><th>언어</th><th>눈</th></tr>\1</table>', R, flags=re.S)
-R += ('<div class="box sum"><div class="bt">범인 추리 · 문법 콕</div>'
+R += ('<div class="box sum"><div class="bt">범인 추리</div>'
       '<div class="kok"><span>범인</span><div><b>Larry Johnson</b> — 173cm(170보다 조금 큼) · 긴 갈색 머리 · 영어만 · 파란 눈. (Tim 182 너무 큼·초록 눈 / Andres 검은 머리·스페인어 / Luca 회색·스페인어)</div></div>'
-      '<div class="kok"><span>문법</span><div><b>비교급</b> a little taller than · faster than / <b>최상급</b> the smallest one / <b>There was</b>+단수 · <b>There were</b>+복수 / <b>과거진행</b> was looking · was standing / <b>with</b>+특징</div></div></div>')
+      '</div>')
+
+
+# 12/3 선생님: 본문 맨 아래 '꼭 외워야 하는 문장'(주요 문법) 따로
+MUST = [
+ ("There were four eyewitnesses.", [("There were", 'g')], "There were + 복수"),
+ ("I was looking at the Monalisa, and someone threw a cake at the painting.", [("was looking", 'g'), ("threw", 'g')], "과거진행 was + -ing · throw-threw"),
+ ("I'm about 170 cm tall, and he was a little taller than me.", [("a little taller than", 'g')], "a little + 비교급 + than"),
+ ("An old man with gray hair was running away, and something fell off his head.", [("with gray hair", 'g'), ("was running", 'g')], "with + 특징 · 과거진행"),
+ ("He was faster than me.", [("faster than", 'g')], "비교급 -er + than"),
+ ("There was also a wheelchair near the painting, and I found a cake box next to the wheelchair.", [("There was", 'g')], "There was + 단수"),
+ ("I spoke to him in Spanish, but he didn't understand me.", [("didn't understand", 'g')], "didn't + 동사원형"),
+ ("We had a lot of different cakes, but he just wanted the smallest one.", [("the smallest one", 'g')], "최상급 the + -est"),
+ ("We sold only one cake that day, so I remember him clearly.", [("so I", 'g'), ("clearly", 'g')], "so 그래서 · 동사 꾸미는 부사 clearly"),
+]
+ALLR = ' '.join(r[1] for pid in ('L5a', 'L5b') for r in D[pid])
+KOR = {r[1]: r[2] for pid in ('L5a', 'L5b') for r in D[pid]}
+mu = ''
+for i, (en, hl, tag) in enumerate(MUST, 1):
+    assert en in KOR, en
+    mu += '<li><div class="en">%s</div><div class="ko">%s <span class="tg">%s</span></div></li>' % (mark(en, hl), E(KOR[en]), tag)
+R += '<div class="box must"><div class="bt">★ 꼭 외워야 하는 문장 (주요 문법)</div><ol>' + mu + '</ol></div>'
 CSS = '''<style>
 @page { size: A4 portrait; margin: 8mm 9mm }
 * { box-sizing: border-box; margin: 0; padding: 0 }
@@ -99,7 +120,7 @@ b.k { background: #fde68a; font-weight: 700 } b.v { background: #d1fae5; font-we
 .sec { font-weight: 800; font-size: 11pt; color: #0f766e; margin: 1.6mm 0 0.4mm; border-bottom: 1px solid #0f766e }
 .who { font-weight: 800; font-size: 9.6pt; margin: 1.6mm 0 0.6mm; background: #f1f5f9; border-radius: 1mm; padding: 0.4mm 1.4mm; break-after: avoid } .who .wk { font-weight: 400; font-size: 7.4pt; color: #6b7280; margin-left: 1mm } .clue { display: block; font-weight: 700; font-size: 8.2pt; color: #be123c }
 .sus { border-collapse: collapse; width: 100%; font-size: 8.4pt; margin: 1mm 0 2mm; break-inside: avoid } .sus th, .sus td { border: 0.6px solid #999; padding: 0.4mm 1mm; text-align: center } .sus th { background: #f1f5f9 } .sus td:first-child { text-align: left; white-space: nowrap }
-.grp { break-inside: avoid } .legend { font-size: 7.6pt; color: #444; margin-bottom: 1.4mm } .legend b { padding: 0 1mm }
+.grp { break-inside: avoid } .p2 .en { font-size: 9.6pt } .p2 .who { margin: 1mm 0 0.4mm } .p2 .sec { margin: 1mm 0 0.2mm } .p2 .ko { font-size: 7.2pt } .p2 .ln { margin: 0.45mm 0 } .must { border: 1.8px solid #be123c; background: #fff7f7 } .must .bt { color: #be123c } .must ol { margin: 0 0 0 4.4mm } .must li { margin: 0.5mm 0 } .must .en { font-size: 9.4pt; line-height: 1.22 } .must .ko { font-size: 6.9pt; line-height: 1.25 } .box.must { column-span: all; break-inside: avoid; padding: 1.2mm 2mm; margin-top: 1mm } .must ol { columns: 2; column-gap: 5mm } .must li { break-inside: avoid } .tg { color: #b45309; font-weight: 700 } .legend { font-size: 7.6pt; color: #444; margin-bottom: 1.4mm } .legend b { padding: 0 1mm }
 </style>'''
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">'
 SUB = '중산중1 · 동아(윤정미) 5과 Who Threw a Cake at the Monalisa?'
@@ -107,7 +128,7 @@ doc = ('<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</he
   '<div class="page"><div class="top"><b>5과 대화문 — 원문으로 읽고, 표현 콕!</b><span>' + SUB + '</span></div>'
   '<div class="guide"><b>이렇게 공부해요</b> ① 대화를 소리 내어 끝까지 읽기 ② 작은 해석은 막힐 때만 보기 ③ <b class="k">노란 표현</b>을 가리고 말해 보기 ④ <b>콕</b>에서 시험 포인트 확인</div>'
   '<div class="cols">' + F + TB + '</div></div>'
-  '<div class="page"><div class="top"><b>5과 본문 — 원문으로 읽고, 단서·문법 콕!</b><span>' + SUB + '</span></div>'
+  '<div class="page p2"><div class="top"><b>5과 본문 — 원문으로 읽고, 단서·문법 콕!</b><span>' + SUB + '</span></div>'
   '<div class="guide"><b>이렇게 공부해요</b> ① 본문을 처음부터 끝까지 소리 내어 읽기 ② <b class="g">노란 칠</b> = 문법, <b class="c">빨간 밑줄</b> = 범인 단서 ③ 목격자마다 단서 1개 말해 보기 ④ 마지막 표로 범인 찾기</div>'
   '<div class="cols">' + R + '</div></div></body></html>')
 OUT = '/home/claude/out/m1wv/'; os.makedirs(OUT, exist_ok=True)
