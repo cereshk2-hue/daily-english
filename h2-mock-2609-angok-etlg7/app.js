@@ -1784,7 +1784,7 @@
       var name = String(r[0] || ''), prog = String(r[1] || ''), m = /(\d+)점(?:\s*\((\d+)\/(\d+)\))?/.exec(String(r[2] || '')), end = +r[3] || 0;
       if (!m || !end || !/^(완료|오답 학습 남음)$/.test(prog)) return;
       var pct = +m[1], c = m[2] != null ? +m[2] : null, tt = m[3] != null ? +m[3] : null;
-      var t = TESTS.filter(function (x) { return 'Wrap-up ' + x.short === name; })[0];
+      var t = TESTS.filter(function (x) { return [x.short].concat(x.alias || []).some(function (a) { return 'Wrap-up ' + a === name; }); })[0]; /* 12/3 이름을 바꾼 시험(alias = 예전 short)도 다른 기기 제출 기록 연결 */
       if (t) { var ts = TST(t); if (ts.first || (ts.remote && ts.remote.at >= end) || end < resetAt(t)) return;
         ts.remote = { pct: pct, c: c, tt: tt, at: end }; changed = true; return; }
       var d = P.days.filter(function (x) { return x.name === name; })[0]; if (!d) return;
