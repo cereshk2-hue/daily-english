@@ -1420,7 +1420,7 @@
         var ok = q.a.some(function (a) { return norm(a) === v; });
         inp.disabled = true; inp.classList.add(ok ? 'right' : 'wrong'); this.querySelector('button').disabled = true;
         var bl = $('#blank'); bl.textContent = q.a[0]; bl.classList.add('ok');
-        answer(ok, q.ex, ok ? '' : '정답: <b class="en">' + E(q.a.join(' / ')) + '</b>');
+        answer(ok, q.ex, ok ? '' : '정답: <b class="en">' + E(q.a.map(function (x) { return x.replace(/\.$/, ''); }).filter(function (x, i, A) { return A.indexOf(x) === i; }).join(' / ')) + '</b>');
       });
     }
     if (q.t === 'error') card.querySelectorAll('.mark').forEach(function (b) { b.onclick = confirmTap(card, '.mark', b, function () {
