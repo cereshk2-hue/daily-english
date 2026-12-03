@@ -198,11 +198,20 @@ h2 { font: 400 24px/1.2 var(--f-display); margin: 0; text-wrap: balance }
 .opt:disabled { cursor: default }
 .opt.right { border-color: var(--ok); background: var(--ok-soft) }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft) }
+.opt.picked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent) inset } .mark.picked { background: var(--accent); color: #fff } .mark.picked sup { color: #fff }
 .tfbtn { font: 400 30px var(--f-display); padding: 14px }
 .mark { border: 0; background: var(--accent-soft); color: var(--ink); border-radius: 8px; padding: 1px 6px; margin: 0 1px; font: inherit; line-height: 1.5 }
 .mark sup { color: var(--accent); font-weight: 700; font-size: .7em; margin-right: 2px }
 .mark.right { background: var(--ok-soft); outline: 2px solid var(--ok) }
 .mark.wrong { background: var(--bad-soft); outline: 2px solid var(--bad) }
+.huntbar { display: flex; justify-content: space-between; align-items: center; margin: 0 0 4px; font-size: 15px } .huntbar span { font-weight: 800; color: var(--accent) }
+.prompt.hunt { line-height: 2.1 } .hw { border: 0; background: none; font: inherit; color: var(--ink); padding: 1px 2px; margin: 0 -1px; border-radius: 6px }
+.hw.on { background: var(--accent-soft); outline: 2px solid var(--accent) } .hw.right { background: var(--ok-soft); outline: 2px solid var(--ok) } .hw.wrong { background: var(--bad-soft); text-decoration: line-through }
+.hw.miss { background: #fff1db; outline: 2px dashed #e08a00 } .hw sup { font-size: .65em; font-weight: 800; color: var(--accent); margin-right: 1px } .hw:disabled { opacity: 1; color: var(--ink) }
+.hfixh { margin: 10px 0 6px; font-size: 14px } .hfix { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; flex-wrap: wrap } .hfix .no { font-weight: 800; color: var(--accent); width: 1.4em }
+.hfix .wr { text-decoration: line-through; color: var(--bad) } .hfix input { flex: 1; min-width: 9em; font-size: 16px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink) }
+.hfix input.right { border-color: var(--ok); background: var(--ok-soft) } .hfix input.wrong { border-color: var(--bad); background: var(--bad-soft) }
+.hfull { margin-top: 6px } .hfull p { margin: 4px 0 0 }
 .fix { color: var(--ok); font-weight: 700 }
 .typein { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap }
 .typein input { flex: 1 1 180px; min-width: 0; font: 500 18px var(--f-body); padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink) }
@@ -263,6 +272,25 @@ h2 { font: 400 24px/1.2 var(--f-display); margin: 0; text-wrap: balance }
 .tbl td { padding: 9px 4px; border-bottom: 1px solid var(--line) }
 .tbl td:last-child { text-align: right; font-weight: 600; white-space: nowrap }
 .tbl tr.low td:last-child { color: var(--bad) }
+/* 결과 카드 색: 신뢰감 있는 남색(점수·맞은 유형) + 차분한 버건디(틀린 유형) — 성적표 느낌 */
+.tres { --tg: #1f3a68; --tg-soft: #e9eef7; --to: #a8323a; --to-soft: #f7e8e9; --track: #e6eaf1 }
+@media (prefers-color-scheme: dark) { .tres { --tg: #8fb0ea; --tg-soft: #1e2a40; --to: #ef8a90; --to-soft: #3a1f22; --track: #2a3346 } }
+.tsum { display: flex; align-items: center; gap: 16px }
+.donut { --p: 0; flex: none; width: 104px; height: 104px; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--tg) calc(var(--p) * 1%), var(--track) 0) }
+.donut span { width: 78px; height: 78px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; align-content: center; font-size: 13px; color: var(--muted); line-height: 1.1 }
+.donut b { font: 800 32px/1 var(--f-display); color: var(--tg); letter-spacing: -.02em }
+.tsum-name { font: 800 20px/1.25 var(--f-display) }
+.tsum-t { font-weight: 600; font-size: 14.5px }
+.ttypes { display: flex; flex-wrap: wrap; gap: 6px }
+.ttypes span { font-size: 13px; padding: 3px 9px; border-radius: 999px; background: var(--tg-soft); color: var(--tg) }
+.ttypes span.no { background: var(--to-soft); color: var(--to) }
+.ttypes b { font-variant-numeric: tabular-nums }
+.ttypes small { font-size: 11.5px; opacity: .85 }
+.twrong { margin: 0; font-size: 14px }
+.twrong { padding: 8px 12px; border-radius: 10px; background: var(--to-soft); color: var(--ink) }
+.twrong b { color: var(--to); margin-right: 6px }
+.twrong.ok { background: var(--tg-soft) } .twrong.ok b { color: var(--tg) }
 .rcard { background: var(--surface); border: 2px solid var(--plank); border-radius: 18px; padding: 16px; display: grid; gap: 12px; box-shadow: var(--shadow) }
 .rc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px }
 .rc-name { font: 400 26px/1.15 var(--f-display) }
@@ -391,6 +419,7 @@ h2 { font-size: 19px }
 .badge { flex: none; font-size: 12px; font-weight: 800; border-radius: 99px; padding: 4px 10px; white-space: nowrap }
 .drow.done .badge { background: var(--ok-soft); color: var(--ok) } .drow.now .badge { background: var(--accent-soft); color: var(--accent) }
 .drow.rev .badge { background: var(--bad-soft); color: var(--bad) } .drow.wait .badge { background: var(--plank-empty); color: var(--muted) }
+.drow.prev .dn, .drow.prev .badge { background: var(--ok-soft); color: var(--ok) }
 .mini { height: 4px; border-radius: 9px; background: var(--accent-soft); margin-top: 7px; overflow: hidden } .mini i { display: block; height: 100%; background: var(--accent); border-radius: 9px }
 /* 약한 유형 띠 */
 .weakstrip { background: var(--bad-soft); border-radius: 16px; padding: 14px; display: flex; gap: 12px; align-items: center }
@@ -433,6 +462,7 @@ h2 { font-size: 19px }
 .opt { border-radius: 14px; border-width: 1.5px; display: flex; align-items: center; gap: 12px; padding: 13px 14px }
 .opt:not(.tfbtn)::before { counter-increment: o; content: counter(o, upper-alpha); flex: none; width: 28px; height: 28px; border-radius: 8px; background: var(--plank-empty); display: grid; place-items: center; font: 800 13px var(--f-body); color: var(--muted) }
 .opts.two .opt { justify-content: center }
+.opt > .ot { flex: 1; min-width: 0 } /* 선택지 속 <u>·<b>가 flex 칸으로 쪼개지지 않게 (11/13) */
 .opts.num .opt:not(.tfbtn)::before { content: counter(o); border-radius: 50% }
 .opt.right::before { background: var(--ok); color: #fff } .opt.wrong::before { background: var(--bad); color: #fff }
 .tfbtn { justify-content: center }
@@ -481,6 +511,10 @@ h2 { font-size: 19px }
 
 /* Wrap-up 시험 (P.tests) */
 .bnav.four { grid-template-columns: repeat(4, 1fr) }
+.bnav.five { grid-template-columns: repeat(5, 1fr) }
+.bnav.five button { font-size: 10.5px }
+.bnav.six { grid-template-columns: repeat(6, 1fr); align-items: start } .bnav.six button { font-size: 10px; line-height: 1.2; word-break: keep-all; padding: 2px 1px }
+.bnav.seven { grid-template-columns: repeat(7, 1fr); align-items: start } .bnav.seven button { font-size: 9.5px; line-height: 1.2; word-break: keep-all; padding: 2px 0 } .bnav.seven svg { width: 20px; height: 20px }
 .examwrap { padding-bottom: 40px }
 .wq { font-size: 15.5px; line-height: 1.6; text-align: left }
 .prompt .wq { font-size: 15.5px }
@@ -529,12 +563,17 @@ details.wctx summary { cursor: pointer; color: var(--accent); font-weight: 700 }
 .omrsheet { padding: 6px 14px }
 .orow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line) }
 .orow:last-child { border-bottom: 0 }
+.sq { padding: 14px 0 4px; border-top: 2px solid var(--line) } .omrsheet .sq:first-child { border-top: 0 }
+.sqstem { margin: 0 0 6px; font-weight: 600; line-height: 1.55 } .sqopts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px }
+.sqopts li { display: flex; gap: 6px; line-height: 1.5; font-size: 15px } .sqn { flex: none; font-weight: 700 } .wsum b { white-space: nowrap }
 .orow.w { align-items: flex-start }
 .onum { flex: none; width: 2.4em; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px }
+.onum small { display: block; font-size: .62em; font-weight: 700; color: var(--muted); letter-spacing: -.02em }
 .obub { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
 .bub { height: 40px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 19px; line-height: 1; padding: 0 }
 .bub.sel { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
-.orow .wins { flex: 1; margin: 0 }
+.bub.was:not(.sel) { color: var(--muted); text-decoration: line-through; border-style: dashed }
+.orow .wins { flex: 1; margin: 0; min-width: 0; grid-template-columns: minmax(0, 1fr) }
 .wko { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 2px }
 .wwords { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 13.5px; align-items: center }
 .wwords > b { margin-right: 2px }
