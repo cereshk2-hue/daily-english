@@ -11,6 +11,10 @@ SCHOOL = {  # 단원 → 학교·학년 (진도표 검색용 · 모르는 단원
 def test_label(t):
     # 진도표 시험 칸 머리: (종류, 작은 글씨) — 여기만 고치면 진도표 이름이 바뀜(Code.gs 다시 붙일 필요 없음)
     ti = re.sub(r'\s+', ' ', t.get('title', '') or t.get('short', ''))
+    pf = str(t.get('id', '')).split('-')[0]
+    if ti.startswith('족보') or (pf.endswith('jb') and pf != 'jb'):   # 12/3 족보 OMR은 '족보'로 묶고 과 번호가 보이게(예전엔 '[영어문법 공략]'이 '문법'으로 빠지고 5·6·7과 칸 이름이 똑같았음)
+        sh = re.sub(r'^족보\s*', '', re.sub(r'\s+', ' ', t.get('short', '') or ti)).strip()
+        return '족보', sh[:14]
     kinds = [('끝판왕', '끝판왕'), ('비밀노트', '비밀노트'), ('실전기출', '실전기출'), ('Wrap-up', 'Wrap-up'), ('변형기출', '변형기출'), ('기출 마무리', '기출마무리'), ('기출 선별', '기출선별'), ('기출 변형', '기출변형'), ('최종 점검', '최종점검'), ('실전 변형', '실전변형'), ('실전 문제', '실전문제'), ('문법', '문법')]
     kind = next((k for w, k in kinds if w.lower() in ti.lower()), '')
     m = re.search(r'(\d{4})\s*기출', ti)
@@ -21,7 +25,9 @@ def test_label(t):
     sub = re.sub(r'\(([^)]*)\)', r'\1', sub).replace('번', '').replace(' · ', ' ').strip()
     return kind or '시험', sub[:14]
 def day_label(d):
-    r = str(d.get('range', ''))
+    r = str(d.get('range', '')).replace('어법·어휘 한 판', '어법어휘')
+    m = re.match(r'^모의고사 (어법어휘|문장 순서) · (\d+월) (.+?)번$', r)
+    if m: return '모고 %s %s %s' % ('순서' if m.group(1) == '문장 순서' else m.group(1), m.group(2), m.group(3))   # 9월 30 · 10월 30 구분   # 11/26 대진고 모고 어법·어휘 한 판 (12자 넘어도 자르지 않음)
     r = re.sub(r'^실전 어휘 뚫기\s*\d+\s*·\s*', '어휘 ', r); r = re.sub(r'^내용 꿰뚫기\s*\d*\s*·\s*', '꿰뚫기 ', r); r = re.sub(r'^끝판왕 어휘 심화\s*\d*\s*·\s*', '심화 ', r)
     r = re.sub(r'^YBM\s*', 'YBM', r).replace(' · ', ' ').replace('번', '').replace('Lesson ', 'L').replace('본문 ', '본문')
     return re.sub(r'\s+', ' ', r).strip()[:12]
