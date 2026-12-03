@@ -11,6 +11,7 @@ SCHOOL = {  # 단원 → 학교·학년 (진도표 검색용 · 모르는 단원
 def test_label(t):
     # 진도표 시험 칸 머리: (종류, 작은 글씨) — 여기만 고치면 진도표 이름이 바뀜(Code.gs 다시 붙일 필요 없음)
     ti = re.sub(r'\s+', ' ', t.get('title', '') or t.get('short', ''))
+    if t.get('pmKind'): return t['pmKind'], t.get('pmLabel', '')   # 12/3 데이터가 직접 정한 진도표 칸 이름
     pf = str(t.get('id', '')).split('-')[0]
     if ti.startswith('족보') or (pf.endswith('jb') and pf != 'jb'):   # 12/3 족보 OMR은 '족보'로 묶고 과 번호가 보이게(예전엔 '[영어문법 공략]'이 '문법'으로 빠지고 5·6·7과 칸 이름이 똑같았음)
         if t.get('jbLabel'): return '족보', t['jbLabel']   # gen/jbnames: 자세한 이름 그대로

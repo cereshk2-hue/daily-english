@@ -105,6 +105,24 @@ for sid, (ttl, key, typ, dot, exd, six) in S78A.items():
     lno = ttl.split('.')[0]
     tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중2 영어 %s · 15문항' % ttl, 'short': '최상위 %s과(01)' % lno, 'school': '중산중 2학년', 'minutes': 30,
                   'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
+# 12/3 학교 프린트 단원평가 7과·8과 확인문제 (exdp.py) — 25문항(선택 17×4 + 서술 8×4), 맨 끝
+from exdp import SET as SDP
+for sid, S in SDP.items():
+    its = []
+    for n in range(1, 26):
+        core, notes, point = S['EX'][n]
+        if n in S['W']:
+            bl = [{'label': lab, 'pts': pt, 'ans': ans, 'chk': [], **({'review': True} if rv else {})} for lab, ans, rv, pt in S['W'][n]]
+            its.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': S['typ'][n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in bl), 'ctx': '', 'blanks': bl, 'model': S['model'][n],
+                        'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
+            continue
+        assert len(notes) == 5, (sid, n)
+        its.append({'n': n, 'src': S['typ'][n], 'stem': '%d번' % n, 'body': '', 'opts': list(C), 'en': False, 'ans': S['key'][n] - 1,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(c + ' ' + x for c, x in zip(C, notes)), point), 'ctx': '', 'pts': 4, 'words': [], 'kos': []})
+    assert len(its) == 25 and sum(i['pts'] for i in its) == 100 and len(S['key']) + len(S['W']) == 25
+    ws = ' · '.join(str(n) for n in sorted(S['W']))
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '학교 프린트 확인문제 · 단원평가 %s · 25문항' % S['ttl'], 'short': '학교 단원평가 %s' % S['ttl'].split(' ')[0], 'school': '중산중 2학년', 'minutes': 40, 'pmKind': '학교 프린트', 'pmLabel': '단원평가 %s' % S['ttl'],
+                  'note': '문제는 학교 학습노트의 단원평가 %s 쪽(종이)으로 다시 풀고, 여기엔 답만 입력해요. 서술형 %s번은 직접 써요. 틀린 번호만 알려 주고, 한 번 더 푼 뒤 해설이 열려요.' % (S['ttl'].split(' ')[0], ws), 'items': its})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M2JB-TESTS.*?/\* /M2JB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
