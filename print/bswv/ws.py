@@ -5,7 +5,7 @@
 import sys, os, re, html
 from bs4 import BeautifulSoup
 OUT = '/home/claude/out/bswv/'
-SRC = {'7': 'l7.html', '8': 'l8.html'}
+SRC = {'7': 'l7.html', '8': 'l8.html', 'ex': 'lex.html'}
 def blank(word):
     m = re.match(r"^([A-Za-z])([A-Za-z'’\-]*)([^A-Za-z]*)$", word)
     if not m: return '<span class="bw" style="min-width:%.1fmm"></span>' % (2.4 * len(word) + 3)
@@ -35,11 +35,22 @@ for no in sys.argv[1:] or ['7', '8']:
         en = li.select_one('.en').decode_contents(); ko = li.select_one('.ko'); tg = ko.select_one('.tg').get_text(); ko.select_one('.tg').decompose()
         items.append('<li><div class="mk">%s<!-- %s --></div><div class="en">%s</div><div class="wl"></div><div class="wl"></div></li>' % (ko.get_text().strip(), tg, en))
     must.decompose()
+    if no == 'ex':   # 빈칸이 들어가면 줄이 높아져 2쪽(지문 3·4)이 넘침 → 지문 4를 새 쪽으로
+        import copy
+        pgs = s.select('.page'); p2_ = pgs[1]; np_ = copy.copy(p2_); p2_.insert_after(np_)
+        c2, cn = p2_.select_one('.cols'), np_.select_one('.cols')
+        kids2 = [k for k in c2.children if getattr(k, 'name', None)]; kidsn = [k for k in cn.children if getattr(k, 'name', None)]
+        at = next(i for i, k in enumerate(kids2) if 'Reading Material 4' in k.get_text())
+        for k in kids2[at:]: k.decompose()
+        for k in kidsn[:at]: k.decompose()
+    for pg_ in s.select('.page'):   # ★칸만 있던 쪽(외부지문)은 비었으니 뺌
+        c_ = pg_.select_one('.cols')
+        if c_ is not None and not c_.get_text(strip=True): pg_.decompose()
     sub = s.select('.top span')[0].get_text()
-    CH = int(os.environ.get('CH', '6'))
+    CH = int(os.environ.get('CH', '7' if no == 'ex' else '6'))
     for i in range(0, len(items), CH):
-        p3 = BeautifulSoup('<div class="page p3"><div class="top"><b>%s과 ★ 꼭 외울 문장 — 빈칸 + 통째로 쓰기%s</b><span>%s</span></div>'
-                       '<div class="guide"><b>이렇게 풀어요</b> ① 우리말을 보고 빈칸 채우기(첫 글자 힌트) ② 아래 두 줄에 문장 전체를 보지 않고 써 보기 ③ 원문판으로 채점</div><ol class="m3" start="%d">%s</ol></div>' % (no, ' (%d)' % (i // CH + 1) if len(items) > CH else '', sub, i + 1, ''.join(items[i:i + CH])), 'html.parser')
+        p3 = BeautifulSoup('<div class="page p3"><div class="top"><b>%s★ 꼭 외울 문장 — 빈칸 + 통째로 쓰기%s</b><span>%s</span></div>'
+                       '<div class="guide"><b>이렇게 풀어요</b> ① 우리말을 보고 빈칸 채우기(첫 글자 힌트) ② 아래 두 줄에 문장 전체를 보지 않고 써 보기 ③ 원문판으로 채점</div><ol class="m3" start="%d">%s</ol></div>' % ('외부지문 ' if no == 'ex' else no + '과 ', ' (%d)' % (i // CH + 1) if len(items) > CH else '', sub, i + 1, ''.join(items[i:i + CH])), 'html.parser')
         s.body.append(p3)
     css = s.new_tag('style')
     css.string = ('.bw { display: inline-block; border-bottom: 1px solid #111; height: 1.15em; vertical-align: -0.15em; margin: 0 0.4mm; position: relative }'
@@ -55,6 +66,6 @@ for no in sys.argv[1:] or ['7', '8']:
         br = p.chromium.launch(); pg = br.new_page(viewport={'width': 794, 'height': 1123})
         pg.goto('file://' + path); pg.wait_for_timeout(1500)
         over = pg.evaluate("[...document.querySelectorAll('.cols, .p3')].map(c=>{var r=c.getBoundingClientRect();var m=0;[...c.querySelectorAll('*')].forEach(e=>{var q=e.getBoundingClientRect();m=Math.max(m,q.right-r.right,q.bottom-r.bottom)});return Math.round(m)})")
-        pdf = OUT + '발산중2_%s과_빈칸채우기_워크시트.pdf' % no
+        pdf = OUT + ('발산중2_외부지문1-4_빈칸채우기_워크시트.pdf' if no == 'ex' else '발산중2_%s과_빈칸채우기_워크시트.pdf' % no)
         pg.pdf(path=pdf, prefer_css_page_size=True, print_background=True); br.close()
     print(no, '빈칸 낱말', n, 'overflow', over)

@@ -112,6 +112,72 @@ L['8'] = dict(
   ("The first team to finish the race wins.", [("to finish", 'g'), ("wins", 'g')], "to부정사(형용사적) · 주어 team → wins"),
   ("This wild journey is not only exciting but also meaningful.", [("not only exciting but also meaningful", 'g')], "not only A but also B"),
  ])
+L['ex'] = dict(
+ title='외부지문 1~4 (발산중 프린트)', dlg=(), body=('ex1', 'ex2', 'ex3', 'ex4'), split='Reading Material 3 · 외부지문 (발산중 프린트)', mustpage=True,
+ SEC={'Reading Material 1 · 나라별 대화 방식 (스포츠 비유)': '일본 = 볼링(차례를 기다림, 끼어들지 않음) · 미국 = 농구(머뭇거리면 끼어듦) · 이탈리아 = 럭비(손짓, 자주 끊음 = 관심의 표시)',
+      'Reading Material 2 · 우주 비행사의 사인 보험': '1960년대 우주 = 매우 위험 · 보험사가 생명 보험 거절 → 사인을 친구에게 → 발사일 소인 → 가족에게(사인 형태의 보험) · 무사 귀환'},
+ HEAD={'The Great Bear and the Little Bear': '칼리스토(사냥 여신 도우미) + 제우스 → 아르카스 · 제우스 아내가 곰으로 → 아들이 쏘려 함 → 제우스가 둘 다 하늘에',
+       'Lady Jane Grey, the Nine-Day Queen': '헨리 8세 이혼 → 개신교 국가 · 에드워드 6세(15세 사망) → 개신교도 제인 지명 · 가톨릭 메리가 군대 → 9일 만에 폐위 · 17세 처형'},
+ HL_R={
+  "Every country has its own unique": [("its own unique conversation style", 'c')], "You can compare the different styles to sports.": [("compare the different styles to sports", 'v')],
+  "Japanese conversations are like bowling.": [("like bowling", 'c')], "Each person waits for their turn": [("Each person waits", 'g'), ("just like", 'v')],
+  "Even if there are long pauses": [("Even if", 'g'), ("never break in", 'c')], "On the other hand, American conversations": [("On the other hand", 'v'), ("like basketball", 'c')],
+  "When someone hesitates, another person interrupts.": [("When someone hesitates", 'g'), ("interrupts", 'c')], "It's like when basketball players steal": [("steal the ball", 'v')],
+  "Italian conversations are like rugby.": [("like rugby", 'c')], "Just like rugby players, Italians use": [("use a lot of hand gestures", 'c'), ("interrupt others frequently", 'c')],
+  "Interestingly, Italians tend to take": [("tend to take", 'g'), ("interruptions as a sign of interest", 'c'), ("rather than", 'g')],
+  "The next time you talk with foreign friends": [("The next time", 'g'), ("remember that", 'g'), ("try to match", 'g')],
+  "In the 1960s, going to space was": [("going to space was", 'g'), ("a new venture", 'v')], "It was incredibly dangerous.": [("incredibly dangerous", 'c')],
+  "Many of the young men who wanted": [("Many of the young men who wanted", 'g'), ("had families", 'g')], "Besides worrying about training": [("Besides worrying", 'g'), ("were worried about", 'g')],
+  "They wanted to make sure if they died": [("would be taken care of", 'g')], "However, insurance companies did not want": [("did not want to give", 'g'), ("life insurance policies", 'c')],
+  "It was simply too risky.": [("too risky", 'c')], "The astronauts decided to use a creative way": [("decided to use", 'g'), ("a creative way to get money", 'g')],
+  "They signed thousands of autographs": [("thousands of autographs", 'c')], "They knew that people liked to collect": [("knew that", 'g'), ("liked to collect", 'g')],
+  "They gave the autographs to their friends.": [("gave the autographs to their friends", 'g')], "On the day of the launch, the friends took": [("to have the envelopes stamped", 'g'), ("with the date", 'c')],
+  "Then, the envelopes were given": [("were given", 'g')], "It was life insurance in the form of autographs.": [("life insurance in the form of autographs", 'c')],
+  "If the astronauts did not return": [("If", 'g'), ("could sell them", 'c')], "Thankfully, however, life insurance autographs were not needed.": [("were not needed", 'g')],
+  "They walked on the moon and came home safely.": [("came home safely", 'c')], "They probably signed tens of thousands": [("tens of thousands", 'v'), ("for free", 'c')],
+  "Every night, we can see the Great Bear": [("in the north sky", 'c')], "How did the bears end up among the stars?": [("end up", 'v')],
+  "There is a sad story behind these stars.": [("a sad story", 'c')], "According to a Greek myth": [("According to", 'v'), ("called Callisto", 'g'), ("whose job was to help", 'g')],
+  "Callisto was so beautiful that Zeus": [("so beautiful that", 'g'), ("fell in love with", 'v'), ("even though", 'g')], "From them, Arcas was born.": [("was born", 'g')],
+  "As Arcas grew, the anger": [("As", 'g')], "One day, she happened to see Callisto": [("happened to see", 'g')],
+  "She thought this was the perfect moment": [("to get back at", 'g'), ("for stealing", 'g')], "So she turned Callisto into an ugly bear.": [("turned Callisto into an ugly bear", 'c')],
+  "Arcas grew up to be a strong hunter.": [("grew up to be", 'g')], "One day while hunting in the forest": [("while hunting", 'g'), ("ran into", 'v')],
+  "How happy she was to see her son!": [("How happy she was", 'g')], "But Arcas didn't recognize his mother": [("didn't recognize", 'c'), ("got ready to shoot", 'g')],
+  "At that moment, Zeus happened to see them.": [("happened to see", 'g')], "To save the woman he loved": [("To save", 'g'), ("the woman he loved", 'g'), ("turned Arcas into a bear, too", 'c')],
+  "He placed both of them up in the night sky.": [("both of them", 'v')], "If you ever see the Great Bear": [("remember this sad story and wish them happiness", 'c')],
+  "Wouldn't it be great to be a queen or king?": [("Wouldn't it be great to be", 'g')], "Although many people wish for this": [("Although", 'g'), ("not always great", 'c')],
+  "Take the example of Lady Jane Grey": [("for only nine days", 'c')], "During Jane's lifetime, England was not stable.": [("not stable", 'c')],
+  "Powerful families fought one another over religion.": [("fought one another over religion", 'c')], "Jane's great uncle was King Henry VIII.": [("great uncle", 'v')],
+  "Henry wanted to divorce his first wife.": [("wanted to divorce", 'g')], "The Catholic religion did not allow this.": [("did not allow", 'g')],
+  "So Henry rejected the Catholic religion.": [("rejected", 'v')], "He made England a Protestant nation.": [("made England a Protestant nation", 'g')],
+  "Henry's only son, Edward VI, was raised Protestant.": [("was raised", 'g')], "When Henry died, Edward became king.": [("When Henry died", 'g')],
+  "Edward was often sick, and he died": [("at the age of fifteen", 'c')], "In his will, he nominated Jane": [("nominated Jane as his successor", 'c')],
+  "One reason for this was that Mary": [("was that", 'g'), ("while", 'g')], "Jane was named queen instead of Mary.": [("was named queen", 'g'), ("instead of", 'v')],
+  "However, Mary had a lot of support": [("a lot of support from powerful Catholic families", 'c')], "She was able to raise a large army.": [("was able to raise", 'g')],
+  "Jane's supporters left her out of fear.": [("out of fear", 'v')], "Jane was quickly abandoned in nine days": [("was quickly abandoned", 'g'), ("was proclaimed", 'g')],
+  "At first, Mary did not want to harm Jane.": [("did not want to harm", 'g')], "But Jane's father fought against": [("fought against Queen Mary's army", 'c')],
+  "Mary had no choice but to execute": [("had no choice but to execute", 'g')], "Jane was only seventeen years old.": [("only seventeen", 'c')]},
+ LEG='<b class="c">빨간 밑줄</b> = 내용 핵심, <b class="v">초록</b> = 표현',
+ MUST=[
+  ("Each person waits for their turn, just like bowlers.", [("Each person waits", 'g')], "each + 단수 동사"),
+  ("Even if there are long pauses during conversation, others never break in.", [("Even if", 'g')], "even if 비록 ~일지라도"),
+  ("Interestingly, Italians tend to take interruptions as a sign of interest in the conversation rather than a lack of thoughtfulness.", [("tend to take", 'g'), ("interruptions as a sign", 'g'), ("rather than", 'g')], "tend to · take A as B · A rather than B"),
+  ("The next time you talk with foreign friends, remember that they have their ways of \"playing ball\" and try to match them.", [("The next time", 'g'), ("remember that", 'g')], "the next time + 주어 + 동사 · 명령문"),
+  ("In the 1960s, going to space was a new venture.", [("going to space was", 'g')], "동명사 주어 + 단수 동사"),
+  ("Besides worrying about training, they were worried about their wives and children.", [("Besides worrying", 'g')], "besides + 동명사"),
+  ("They wanted to make sure if they died, their families would be taken care of.", [("would be taken care of", 'g')], "수동태 be taken care of"),
+  ("On the day of the launch, the friends took them to the post office to have the envelopes stamped with the date.", [("to have the envelopes stamped", 'g')], "have + 목적어 + p.p."),
+  ("If the astronauts did not return from the moon, their families could sell them.", [("did not return", 'g'), ("could sell", 'g')], "If + 과거 → could"),
+  ("According to a Greek myth, there was a beautiful woman called Callisto whose job was to help the hunting goddess.", [("called Callisto", 'g'), ("whose job", 'g')], "과거분사 수식 · 관계대명사 whose"),
+  ("Callisto was so beautiful that Zeus, the king of the gods, fell in love with her even though he had a wife.", [("so beautiful that", 'g'), ("even though", 'g')], "so ~ that · even though"),
+  ("Arcas grew up to be a strong hunter.", [("grew up to be", 'g')], "to부정사(결과)"),
+  ("How happy she was to see her son!", [("How happy she was", 'g')], "감탄문 How + 형용사 + 주어 + 동사"),
+  ("To save the woman he loved, Zeus turned Arcas into a bear, too.", [("To save", 'g'), ("turned Arcas into", 'g')], "to부정사(목적) · turn A into B"),
+  ("Wouldn't it be great to be a queen or king?", [("Wouldn't it be great to be", 'g')], "가주어 it 의문문"),
+  ("Although many people wish for this, it is not always great.", [("Although", 'g'), ("not always", 'g')], "although · 부분부정 not always"),
+  ("He made England a Protestant nation.", [("made England a Protestant nation", 'g')], "make + 목적어 + 명사"),
+  ("One reason for this was that Mary, his half-sister, was Catholic, while Jane was a Protestant.", [("was that", 'g'), ("while", 'g')], "보어 that절 · while 반면에"),
+  ("Mary had no choice but to execute Jane and her father.", [("had no choice but to execute", 'g')], "have no choice but to ~할 수밖에 없다"),
+ ])
 LN = sys.argv[1] if len(sys.argv) > 1 else '7'
 cfg = L[LN]
 def dlg(pid):
@@ -152,7 +218,11 @@ if cfg['body']:
         if pid == cfg.get('dextra'):
             R += '\x01'
         for sp, en, ko in D[pid]:
-            if sp == '#': R += '</div><div class="grp"><div class="sec">%s</div>' % E(en); last = 'sec'; continue
+            if sp == '#':
+                if en == cfg.get('split'): R += '</div>' + '\x00' + '<div>'
+                R += '</div><div class="grp"><div class="sec">%s</div>' % E(en); last = 'sec'
+                if en in cfg.get('SEC', {}): R += '<div class="who"><span class="clue">%s</span></div>' % cfg['SEC'][en]
+                continue
             if en in MK:
                 if en == cfg.get('split'): R += '</div>' + '\x00' + '<div>'; last = ''
                 R += '</div><div class="grp"><div class="sec">%s</div>' % en; last = 'sec'
@@ -172,13 +242,13 @@ if cfg['body']:
         X = '<div class="box">' + X[len('</div>'):] + '</div>'
         F += X
     assert hit == set(cfg['HL_R']), set(cfg['HL_R']) - hit
-    R += must()
-FS = {'7': (11.2, 10.1), '8': (11.0, 10.8)}[LN]
+    R += ('</div>\x00<div>' if cfg.get('mustpage') else '') + must()
+FS = {'7': (11.2, 10.1), '8': (11.0, 10.8), 'ex': (10.6, 10.0)}[LN]
 if len(sys.argv) > 3: FS = (float(sys.argv[2]), float(sys.argv[3]))
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'wv.css')).read().replace('FS1', str(FS[0])).replace('FS2', str(FS[1]))
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">'
 SUB = '발산중2 · 비상(황종배) ' + cfg['title']
-no = cfg['title'][:2]
+no = '외부지문' if LN == 'ex' else cfg['title'][:2]
 pages = ''
 if cfg['dlg']:
     pages += ('<div class="page"><div class="top"><b>' + no + ' 대화문 — 원문으로 읽고, 표현 콕!</b><span>' + SUB + '</span></div>'
@@ -194,7 +264,7 @@ if cfg['body']:
         pages += ('<div class="page p2"><div class="top"><b>' + no + ' 본문 (이어서)</b><span>' + SUB + '</span></div><div class="cols">' + part + '</div></div>')
 doc = '<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body>' + pages + '</body></html>'
 OUT = '/home/claude/out/bswv/'; os.makedirs(OUT, exist_ok=True)
-name = '발산중2_시험세계관_비상%s과_원문판.pdf' % LN
+name = '발산중2_시험세계관_외부지문1-4_원문판.pdf' if LN == 'ex' else '발산중2_시험세계관_비상%s과_원문판.pdf' % LN
 open(OUT + 'l%s.html' % LN, 'w', encoding='utf-8').write(doc)
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
