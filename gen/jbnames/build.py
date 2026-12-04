@@ -18,8 +18,8 @@ def name(t):
         full = '족보 [%s] %s과 %s%s · %s' % (kind, ln, title.strip(), ' (%s)' % part if part else '', q)
         lab = '[%s] %s과%s' % (kind, ln, ' (%s)' % part if part else '')
         return full, lab
-    m = re.match(r'족보 OMR · \[학교별 족보\] (\S+) 대비 중\d 2026년 2학기 기말고사 대비 \(([^)]+)\) · \d+문항$', ti)
-    if m: return '족보 [학교별 족보] %s 대비 2학기 기말 (%s) · %s' % (m.group(1), m.group(2), q), '[학교별] %s 기말 대비' % m.group(1)
+    m = re.match(r'족보 OMR · \[학교별 족보\] (\S+) 대비 중\d 2026년 2학기 기말고사 대비 (?:(\d)회 )?\(([^)]+)\) · \d+문항$', ti)
+    if m: return '족보 [학교별 족보] %s 대비 2학기 기말%s (%s) · %s' % (m.group(1), ' %s회' % m.group(2) if m.group(2) else '', m.group(3), q), '[학교별] %s 기말 대비%s' % (m.group(1), ' %s회' % m.group(2) if m.group(2) else '')
     m = re.match(r'족보 OMR · (\d+)과 (.+?) \((\d+)\) \d+문항$', ti)
     if m: return '족보 %s과 %s (%s) · %s' % (m.group(1), m.group(2), m.group(3), q), '%s과 (%s)' % (m.group(1), m.group(3))
     m = re.match(r'족보 (\d+)과 유사문제 \(보충\) \d+문항$', ti)

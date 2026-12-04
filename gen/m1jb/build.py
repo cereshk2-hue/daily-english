@@ -175,6 +175,9 @@ tests.insert([t['id'] for t in tests].index('m1jb-7b') + 1, {'id': 'm1jb-7d', 'k
 import exyz   # 12/3 2학기 기말 예상문제(중산중 대비 30문항 · 5·6·7과) — 맨 끝
 tests.append({'id': 'm1jb-yz', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 중산중 대비 중1 2026년 2학기 기말고사 대비 (5·6·7과) · 30문항', 'short': '중산중 대비 기말', 'school': '중산중 1학년', 'minutes': 45,
     'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 중산중 대비 · 중1 2026년 2학기 기말고사 대비 · 영어)로 풀고, 여기엔 답만 입력해요. 7·18·23번은 2개 골라요. 서술형 14·28·29·30번은 직접 써요(28번 순서는 D-B-A-C처럼 써도 돼요).', 'items': _mk(exyz, 30)})
+import exyz2   # 12/4 예상문제 2회(중산중 대비 29문항 · 7·8과) — 1회 바로 뒤
+tests.append({'id': 'm1jb-yz2', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 중산중 대비 중1 2026년 2학기 기말고사 대비 2회 (7·8과) · 29문항', 'short': '중산중 대비 기말 2회', 'school': '중산중 1학년', 'minutes': 45,
+    'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 중산중 대비 · 중1 2026년 2학기 기말고사 대비 2회 · 영어)로 풀고, 여기엔 답만 입력해요. 6·8·10·20번은 2개 골라요. 서술형 3·7·13·15·29번은 직접 써요(15번은 이름을 쉼표로: 지현, 태호처럼).', 'items': _mk(exyz2, 29)})
 src = open(path, encoding='utf-8').read()
 ids = [t['id'] for t in tests]
 _old = re.search(r'/\* M1JB-TESTS.*?/\* /M1JB-TESTS \*/\n?', src, flags=re.S)   # 11/28: 제자리에서 바꿈(실전기출 탭 순서 유지)
