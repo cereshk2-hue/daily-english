@@ -723,7 +723,8 @@
   }
   /* 12/3 t.screen: 문제·지문을 화면에 보여 주는 실전 시험(안곡고2 모의고사 최종점검). 문항 {stem, body(HTML), opts} → 답 버튼 위에 표시 */
   function sqHTML(t, it) {
-    if (!t.screen || isW(it)) return '';
+    if (!t.screen) return '';
+    if (isW(it)) return '<div class="sq"><p class="sqstem"><b>' + it.n + '.</b> ' + it.stem + '</p>' + (it.body || '') + '</div>'; /* 12/4 화면 시험의 서술형: 문제·지문만(답은 아래 칸에) */
     return '<div class="sq"><p class="sqstem"><b>' + it.n + '.</b> ' + it.stem + '</p>' + (it.body || '') +
       '<ol class="sqopts">' + it.opts.map(function (x, i) { return '<li><span class="sqn">' + CIRC[i] + '</span><span' + (it.en ? ' class="en"' : '') + '>' + x + '</span></li>'; }).join('') + '</ol></div>';
   }
@@ -738,7 +739,7 @@
       : (t.items.some(isM) ? '<b>모두</b>라고 적힌 번호는 정답을 <b>모두</b> 눌러요 (다시 누르면 취소). ' : '') + (t.screen ? '지문과 문제를 화면에서 읽고 문제 아래 번호를 눌러 답을 골라요. 고른 답은 바로 저장돼요. <b>제출하기</b>를 누르면 점수가 선생님께 전달되고, <b>틀린 번호만</b> 알려 줘요. 틀린 문제를 <b>한 번 더</b> 풀어 본 뒤에 정답과 해설이 열려요.' : t.retry ? '문제는 종이 시험지로 풀고, 여기에는 <b>답만</b> 입력해요. 고른 답은 바로 저장돼요. <b>제출하기</b>를 누르면 점수가 선생님께 전달되고, <b>틀린 번호만</b> 알려 줘요. 틀린 문제를 <b>한 번 더</b> 풀어 본 뒤에 정답과 해설이 열려요.'
         : '문제는 종이 시험지로 풀고, 여기에는 <b>답만</b> 입력해요. 고른 답은 바로 저장돼요. 다 입력하고 <b>제출하기</b>를 누르면 점수가 선생님께 전달되고, 해설이 나와요. 틀린 문제는 해설을 보고 시험지에 정리해요.')) + '</p>';
     h += '<section class="card omrsheet">' + t.items.map(function (it, k) {
-      if (isW(it)) return '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + it.blanks.map(function (bl, b) {
+      if (isW(it)) return sqHTML(t, it) + '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + it.blanks.map(function (bl, b) {
         return '<label class="win">' + (bl.label ? '<b>' + bl.label + '</b>' : '') + '<input class="en" data-tw="' + k + '_' + b + '" value="' + E(a[k + '_' + b] || '') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + E(it.n) + (bl.label ? ' ' + bl.label : '') + ' 답 쓰기"></label>'; }).join('') + '</div></div>';
       return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub">' + [0, 1, 2, 3, 4].map(function (i) {
         return '<button class="bub' + (picked(a[k], i) ? ' sel' : '') + '" data-tq="' + k + ':' + i + '" aria-label="' + it.n + '번 ' + (i + 1) + '번" aria-pressed="' + picked(a[k], i) + '">' + CIRC[i] + '</button>'; }).join('') + '</div></div>';
@@ -797,7 +798,7 @@
       '<p class="note" style="margin:0">정답은 아직 안 알려 줘요. ' + (t.screen ? '아래 문제들을 <b>다시 읽고</b> 답을 골라요. ' : '시험지에서 이 문제들을 <b>다시 풀고</b> 답을 골라요. ') + (last ? '<b>이번이 마지막 기회</b>예요. 채점하면 정답과 해설이 열려요.' : '기회가 ' + rt.left + '번 남았어요.') + ' 줄 그은 번호는 앞에서 골랐다가 틀린 답이에요.' + (rt.wrong.some(function (k) { return isW(t.items[k]); }) ? ' 서술형은 틀린 빈칸만 다시 써요.' : '') + '</p></section>';
     h += '<section class="card omrsheet">' + rt.wrong.map(function (k) {
       var it = t.items[k], old = rt.a[k];
-      if (isW(it)) return '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + badB(k).map(function (b) { var bl = it.blanks[b];
+      if (isW(it)) return sqHTML(t, it) + '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + badB(k).map(function (b) { var bl = it.blanks[b];
         return '<label class="win">' + (bl.label ? '<b>' + bl.label + '</b>' : '') + '<input class="en" data-rw="' + k + '_' + b + '" value="' + E(na[k + '_' + b] || '') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="다시 쓰기"></label>' +
           '<small class="note" style="display:block;text-decoration:line-through">앞에서 쓴 답: ' + E(rt.a[k + '_' + b] || '(빈칸)') + '</small>'; }).join('') + '</div></div>';
       return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub">' + [0, 1, 2, 3, 4].map(function (i) {
