@@ -24,6 +24,8 @@ def name(t):
     if m: return '족보 %s과 %s (%s) · %s' % (m.group(1), m.group(2), m.group(3), q), '%s과 (%s)' % (m.group(1), m.group(3))
     m = re.match(r'족보 (\d+)과 유사문제 \(보충\) \d+문항$', ti)
     if m: return '족보 %s과 유사문제 (보충) · %s' % (m.group(1), q), '%s과 유사문제 (보충)' % m.group(1)
+    m = re.match(r'족보 예상문제 유사문제 \(([^)]+)\) \d+문항$', ti)
+    if m: return '족보 예상문제 유사문제 (%s) · %s' % (m.group(1), q), '예상문제 유사문제 (%s)' % m.group(1)
     m = re.match(r'작년 기출 형식 모의고사 \(([^)]+)\) \d+문항$', ti)
     if m: return '족보 작년 기출 형식 모의고사 (%s) · %s' % (m.group(1), q), '작년 기출 모의고사 (%s)' % m.group(1)
     raise SystemExit('이름 규칙 없음: ' + ti)
