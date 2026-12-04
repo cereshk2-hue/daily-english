@@ -123,6 +123,20 @@ for sid, S in SDP.items():
     ws = ' · '.join(str(n) for n in sorted(S['W']))
     tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '학교 프린트 확인문제 · 단원평가 %s · 25문항' % S['ttl'], 'short': '학교 단원평가 %s' % S['ttl'].split(' ')[0], 'school': '중산중 2학년', 'minutes': 40, 'pmKind': '학교 프린트', 'pmLabel': '단원평가 %s' % S['ttl'],
                   'note': '문제는 학교 학습노트의 단원평가 %s 쪽(종이)으로 다시 풀고, 여기엔 답만 입력해요. 서술형 %s번은 직접 써요. 틀린 번호만 알려 주고, 한 번 더 푼 뒤 해설이 열려요.' % (S['ttl'].split(' ')[0], ws), 'items': its})
+# 12/4 최상위 공략 7과(02)·8과(02) — 15문항(7점×10 + 6점×5), 친절한 해설 (ex78d.py), 7과 6번은 정답 3개
+from ex78d import SET as S78D
+for sid, (ttl, key, typ, dot, exd, six) in S78D.items():
+    its = []
+    for n in range(1, 16):
+        core, notes, point = exd[n]; lab = ['· '] * 5 if n in dot else [c + ' ' for c in C]
+        assert len(notes) == 5
+        multi = isinstance(key[n], list); A = [x - 1 for x in key[n]] if multi else key[n] - 1
+        its.append({'n': n, 'src': typ[n], 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                    'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(l + x for l, x in zip(lab, notes)), point), 'ctx': '', 'pts': 6 if n in six else 7, 'words': [], 'kos': []})
+    assert sum(i['pts'] for i in its) == 100
+    lno = ttl.split('.')[0]
+    tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중2 영어 %s · 15문항' % ttl, 'short': '최상위 %s과(02)' % lno, 'school': '중산중 2학년', 'minutes': 30,
+                  'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중2 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
 src = open(path, encoding='utf-8').read()
 src = re.sub(r'/\* M2JB-TESTS.*?/\* /M2JB-TESTS \*/\n?', '', src, flags=re.S)
 ids = [t['id'] for t in tests]
