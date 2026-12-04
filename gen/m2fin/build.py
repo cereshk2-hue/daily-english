@@ -105,7 +105,7 @@ if 'pdf' in sys.argv:
         for i, it in enumerate(EX[k]):
             core, notes, point = it['ex']
             ex += '<div class="ai"><span class="h">%d. 정답 %s</span> <small>[%s · %s점]</small><br><span class="k">핵심 ▶</span> %s<br>%s<br><span class="p">포인트 ▶</span> %s</div>' % (
-                i + 1, C[it['ans']], E(it['src']), PTS[i], E(core), '<br>'.join(E(x) for x in notes), E(point))
+                i + 1, C[it['ans']], E(it['src']), PTS[i], E(core), '<br>'.join(E((C[j] + ' ' + x) if x[:1] in '✔✘' else x) for j, x in enumerate(notes)), E(point))
         for w in WR[k]:
             core, notes, point = w['ex']
             ex += '<div class="ai"><span class="h">%s 모범 답안</span> %s<br><span class="k">핵심 ▶</span> %s<br>%s<br><span class="p">포인트 ▶</span> %s</div>' % (w['n'], E(w['model']), E(core), '<br>'.join(E(x) for x in notes), E(point))
