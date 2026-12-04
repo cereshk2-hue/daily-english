@@ -3,6 +3,7 @@
 import json, subprocess, html, os, sys
 P = json.loads(subprocess.check_output(['node', '-e', "global.window={};require('/home/claude/proj/data/m2-visang-hwang-L7.js');process.stdout.write(JSON.stringify(window.PKG))"]))
 D = {d['id']: d['passage'] for d in P['days']}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from bs8dlg import DX; D.update(DX)   # 12/4 8과 대화문(HWP 자료, 앱엔 아직 없음)
 E = lambda s: html.escape(s, quote=False)
 def mark(en, hl):
     h = E(en)
@@ -78,7 +79,44 @@ L['7'] = dict(
   ("It is fun to enjoy the food with good people.", [("It is fun to enjoy", 'g')], "가주어 it"),
  ])
 L['8'] = dict(
- title='8과 The Last Wild Race', dlg=(), body=('d3', 'd4'),
+ title='8과 The Last Wild Race', dlg=('v8a', 'v8b'), body=('d3', 'd4'), dsplit='8과 Listen & Number 2-2',
+ HL_C={
+  "I can't believe the year is almost over.": [("I can't believe", 'v'), ("almost over", 'v')], "Me, too. But I'm excited about": [("excited about", 'g')],
+  "We are coming to school early": [("to prepare for", 'g')], "Yeah, don't forget to bring balloons.": [("don't forget to bring", 'k')], "Don't worry, I won't.": [("I won't.", 'k')],
+  "Ms. Park, can my friends and I use": [("can my friends and I use", 'k'), ("the music room", 'c')], "We are going to practice": [("practice for the class musical", 'c')],
+  "You can use it, but don't forget to turn off": [("don't forget to turn off the lights", 'k'), ("when you leave", 'g')], "We won't. Thank you, Ms. Park.": [("We won't.", 'k')],
+  "I'm going to the library to borrow": [("to borrow", 'g')], "Oh, then can you return these books": [("can you return", 'v')],
+  "Don't forget to take your library card.": [("Don't forget to take", 'k'), ("your library card", 'c')], "I won't. Thank you.": [("I won't.", 'k')],
+  "Is this your bag for the ski camp": [("the ski camp tomorrow", 'c')], "Yes, Dad. I finished packing.": [("finished packing", 'g')],
+  "This is your first ski camp, right?": [("your first ski camp", 'c')], "Yeah, I'm so excited.": [("excited", 'g')], "How's the weather tomorrow?": [("How's the weather", 'v')],
+  "It's going to be sunny, so I packed": [("so I packed", 'g')], "Good, and don't forget to put on sunscreen": [("don't forget to put on sunscreen", 'k')],
+  "Don't worry, Dad. I won't.": [("I won't.", 'k')], "Welcome to Animal World.": [("Welcome to", 'v')], "Hello. Is it okay to feed the animals?": [("Is it okay to feed", 'k')],
+  "Yes, you can feed the rabbits": [("Yes, you can", 'k'), ("at the Rabbit House", 'c')], "You can buy their food at the shop": [("at the shop in the Rabbit House", 'c')],
+  "Excuse me, is it okay to eat snacks in the library?": [("is it okay to eat", 'k')], "You can't eat in the study room": [("You can't eat in the study room", 'k'), ("you can eat in the cafe", 'c')],
+  "It's on the second floor.": [("on the second floor", 'c'), ("around the corner", 'v')], "Minsu, did you bring your jump rope today?": [("jump rope", 'v')],
+  "Is it okay to borrow your jump rope?": [("Is it okay to borrow", 'k'), ("forgot to bring", 'g')], "Sure. But bring it back to me": [("bring it back", 'v'), ("before my P.E. class", 'c')],
+  "Dad, there is a tennis match this Friday": [("there is", 'g'), ("this Friday", 'c')], "My favorite player, Sunny Kim. Is it okay to go": [("Is it okay to go and watch", 'k')],
+  "Sure. When does it start?": [("When does it start?", 'g')], "It starts at 2 p.m.": [("at 2 p.m.", 'c')], "You know that you need to be quiet": [("You know that", 'g'), ("need to be quiet", 'c')],
+  "Sarah, you should clean your room.": [("you should clean", 'v')], "Okay, Dad. I'll clean it after I finish reading": [("after I finish reading", 'g')],
+  "Don't forget to open the window before you start.": [("Don't forget to open the window", 'k'), ("before you start", 'g')], "I won't, don't worry.": [("I won't", 'k')],
+  "Excuse me, is it okay to have snacks in here?": [("is it okay to have snacks", 'k')], "No, it's not. You can't eat food in here.": [("No, it's not.", 'k')],
+  "I see. Then, is it okay to drink water": [("is it okay to drink water", 'k')], "Yes, it's okay.": [("Yes, it's okay.", 'k')]},
+ KOK={
+  '8과 Listen & Number 1-1': "해야 할 일 알려 주기 <b>Don't forget to + 동사원형</b> → <b>I won't.</b> · 내일 학급 파티 준비 → 풍선 가져오기",
+  '8과 Listen & Number 1-2': "허락 구하기 can I ~?(점심시간 음악실) → 학급 뮤지컬 연습 · 나갈 때 <b>불 끄는 것 잊지 마</b> → <b>We won't.</b>",
+  '8과 Listen & Number 1-3': "책 빌리러 도서관(to borrow) → 엄마 책 반납 부탁 · <b>Don't forget to take your library card.</b>",
+  '8과 Watch & Talk 1': "Kate 첫 스키 캠프 · 짐 다 쌈(finish + -ing) · 맑음 → 선글라스 · <b>don't forget to put on sunscreen</b> → I won't.",
+  '8과 Listen & Number 2-1': "허가 요청 <b>Is it okay to + 동사원형?</b> → <b>Yes, you can</b> · 토끼 집에서 먹이 주기, 먹이는 토끼 집 상점",
+  '8과 Listen & Number 2-2': "도서관 간식 → 스터디룸 ✘ 카페 ✔(2층, 계단은 모퉁이 돌아서) · 거절 <b>You can't ~</b>",
+  '8과 Listen & Number 2-3': "줄넘기 빌려도 돼?(forgot to bring mine) → Sure · 체육 수업 전에 돌려주기(<b>bring it back</b>)",
+  '8과 Watch & Talk 2': "금요일 테니스 경기(Sunny Kim) · <b>Is it okay to go and watch it?</b> → Sure · 오후 2시 · 경기 중 조용히(<b>You know that ~, right?</b>)",
+  '8과 Wrap Up 1': "방 청소는 책 다 읽은 후 · 시작 전에 <b>창문 열기 잊지 마</b> → I won't.",
+  '8과 Wrap Up 2': "간식 ✘(<b>No, it's not.</b>) · 물 ✔(<b>Yes, it's okay.</b>)",
+ },
+ SUMC=('<tr><th>해야 할 일 알려 주기</th><td><b>Don\'t forget to ~.</b> = Remember to ~. / Make sure to ~. → I won\'t.</td></tr>'
+       '<tr><th>허가 요청</th><td><b>Is it okay to ~?</b> = Can[May] I ~? / Do you mind if I ~?</td></tr>'
+       '<tr><th>답하기</th><td>Yes, it\'s okay. / Yes, you can. — No, it\'s not okay. / No, you can\'t.</td></tr>',
+       "Don't forget to ~.에는 <b>I won't.</b>(= I won't forget) · Is it okay to + <b>동사원형</b>"),
  SEC={'❶': '칠레 남부 파타고니아 · 지구의 마지막 야생 지역 · 전 세계 팀 · 힘 + 팀워크'},
  HEAD={'What Is the Race Like?': '코스 500km 이상 · 매년 바뀜 · 하루 전에 공개 · 걷기·자전거·보트 · 자연 보호(불·쓰레기 ✘)',
        'What Are the Rules of the Race?': '4인 팀 = 남녀 최소 1명씩 · 건강 증명 · 로프·지도·응급 처치 테스트 · 모든 체크포인트 · 먼저 끝낸 팀 승리',
