@@ -1,0 +1,25 @@
+<style>
+@page { size: A4 portrait; margin: 8mm 9mm }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: 'Noto Sans KR', sans-serif; color: #111 }
+.page { width: 192mm; height: 280mm; overflow: hidden; page-break-after: always; display: flex; flex-direction: column }
+.page:last-child { page-break-after: auto }
+.top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111; padding-bottom: 1mm; margin-bottom: 1.6mm } .top b { font-size: 13pt } .top span { font-size: 7.5pt; color: #555 }
+.guide { font-size: 8pt; background: #fff7ed; border: 0.8px solid #f59e0b; border-radius: 1mm; padding: 0.8mm 2mm; margin-bottom: 2mm }
+.cols { column-count: 2; column-gap: 4mm; height: 252mm; column-fill: auto }
+.box { break-inside: avoid; border: 1.1px solid #333; border-radius: 1.4mm; padding: 1.6mm 2mm; margin-bottom: 2.4mm }
+.bt { font-weight: 800; font-size: 9.5pt; border-bottom: 0.6px dashed #999; padding-bottom: 0.6mm; margin-bottom: 1mm; color: #1d4ed8 }
+.ln { display: flex; gap: 1.4mm; margin: 0.8mm 0 } .sp { flex: none; min-width: 4mm; font-weight: 800; font-size: 8.6pt; white-space: nowrap }
+.en { font-family: 'Noto Serif', serif; font-size: FS1pt; line-height: 1.3 } .ko { font-size: 7.6pt; color: #6b7280; line-height: 1.28 }
+.p2 .en { font-size: FS2pt } .p2 .ko { font-size: 7.3pt } .p2 .ln { margin: 0.5mm 0 }
+b.k, b.g { background: #fde68a; font-weight: 700 } b.v { background: #d1fae5; font-weight: 700 } b.c { text-decoration: underline 1.6px #dc2626; text-underline-offset: 2px; font-weight: 700 }
+.kok { font-size: 8.4pt; line-height: 1.4; margin-top: 1.2mm; display: flex; gap: 1.2mm } .kok span { flex: none; background: #be123c; color: #fff; font-weight: 800; border-radius: 0.6mm; padding: 0 1mm; height: 4mm; line-height: 4mm; font-size: 7.6pt; margin-top: 0.3mm }
+.sum table { border-collapse: collapse; width: 100%; font-size: 8.4pt } .sum th, .sum td { border: 0.6px solid #aaa; padding: 0.5mm 1.2mm; text-align: left } .sum th { background: #f1f5f9; white-space: nowrap }
+.sec { font-weight: 800; font-size: 11pt; color: #0f766e; margin: 1mm 0 0.2mm; border-bottom: 1px solid #0f766e }
+.who, .ch { font-weight: 800; font-size: 9.4pt; margin: 1mm 0 0.4mm; background: #f1f5f9; border-radius: 1mm; padding: 0.4mm 1.4mm } .ch { background: #ecfdf5; color: #065f46 } .wk { font-weight: 400; font-size: 7.4pt; color: #6b7280; margin-left: 1mm }
+.clue { display: block; font-weight: 700; font-size: 8.2pt; color: #be123c }
+.grp { break-inside: avoid } .must { border: 1.8px solid #be123c; background: #fff7f7 } .must .bt { color: #be123c } .must ol { margin: 0 0 0 4.4mm; columns: 2; column-gap: 5mm } .must li { margin: 0.5mm 0; break-inside: avoid }
+.must .en { font-size: 9.4pt; line-height: 1.22 } .must .ko { font-size: 6.9pt; line-height: 1.25 } .box.must { column-span: all; padding: 1.2mm 2mm; margin-top: 1mm } .tg { color: #b45309; font-weight: 700 }
+.p2 .grp { break-inside: auto } .who, .sec { break-after: avoid } .p2 .cols { column-fill: balance }
+.sec + .who { background: #fff1f2 }.box.must.inl { column-span: none } .must.inl ol { columns: 1 }
+</style>
