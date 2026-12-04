@@ -204,15 +204,15 @@ if 'pdf' in sys.argv:
             body = E(parts[0]) + ''.join(' <b class="slot">( %s )</b> %s' % (C[i], E(p)) for i, p in enumerate(parts[1:])) + ' <b class="slot">( %s )</b>' % C[len(parts) - 1]
             q += '<div class="ins"><b>%d</b> 주어진 문장이 들어갈 곳은? <div class="given">%s</div><div class="ib">%s</div></div>' % (n, E(ls[gv]), body)
             a += '<div class="ai"><b>%d 삽입 %s</b> <span class="why">%s</span></div>' % (n, C[gv - 1], E(cl))
-    CSS = '''<style>@page{size:A4;margin:9mm 10mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Sans KR',sans-serif;color:#111;font-size:9.2pt}
+    CSS = '''<style>@page{size:A4;margin:9mm 10mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Noto Sans KR',sans-serif;color:#111;font-size:10.2pt}
 .top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #111;padding-bottom:1mm;margin-bottom:2mm}.top b{font-size:13pt}.top span{font-size:7.6pt;color:#555}
 .guide{font-size:8pt;background:#fff7ed;border:.8px solid #f59e0b;border-radius:1mm;padding:.8mm 2mm;margin-bottom:2mm}
-.cols{column-count:2;column-gap:5mm}.sec{font-weight:800;color:#0f766e;border-bottom:1px solid #0f766e;margin:2mm 0 1mm;font-size:10pt;break-after:avoid}
-.tf{font-family:'Noto Serif',serif;font-size:9.3pt;line-height:1.3;margin:.6mm 0;break-inside:avoid;padding-right:12mm;position:relative}.tf b{font-family:'Noto Sans KR';color:#1d4ed8;margin-right:1mm}
-.box{position:absolute;right:0;top:0;font-family:'Noto Sans KR';font-size:8pt;border:.7px solid #888;border-radius:1mm;padding:0 1mm;color:#555}
-.ins{break-inside:avoid;margin:1.2mm 0;border:1px solid #333;border-radius:1.4mm;padding:1.4mm 2mm}.ins>b{color:#be123c}.given{font-family:'Noto Serif',serif;border:1px dashed #be123c;background:#fff7f7;padding:.8mm 1.5mm;margin:1mm 0;font-weight:700}
-.ib{font-family:'Noto Serif',serif;line-height:1.38}.slot{font-family:'Noto Sans KR';color:#be123c}
-.page{page-break-before:always}.ah{font-weight:800;color:#0f766e;margin:1.6mm 0 .6mm;font-size:9.4pt;break-after:avoid}.ai{font-size:7.9pt;line-height:1.3;margin:.4mm 0;break-inside:avoid}.ai b{color:#1d4ed8}.ev{font-family:'Noto Serif',serif;background:#fde68a}.why{color:#be123c}
+.cols{column-count:2;column-gap:5mm}.sec{font-weight:800;color:#0f766e;border-bottom:1px solid #0f766e;margin:2mm 0 1mm;font-size:11pt;break-after:avoid}
+.tf{font-family:'Noto Serif',serif;font-size:10.6pt;line-height:1.35;margin:.8mm 0;break-inside:avoid;padding-right:14mm;position:relative}.tf b{font-family:'Noto Sans KR';color:#1d4ed8;margin-right:1mm}
+.box{position:absolute;right:0;top:0;font-family:'Noto Sans KR';font-size:9pt;border:.7px solid #888;border-radius:1mm;padding:0 1mm;color:#555}
+.ins{break-inside:avoid;margin:1.2mm 0;border:1px solid #333;border-radius:1.4mm;padding:1.4mm 2mm}.ins>b{color:#be123c}.given{font-size:10.6pt;font-family:'Noto Serif',serif;border:1px dashed #be123c;background:#fff7f7;padding:.8mm 1.5mm;margin:1mm 0;font-weight:700}
+.ib{font-family:'Noto Serif',serif;font-size:10.6pt;line-height:1.42}.slot{font-family:'Noto Sans KR';color:#be123c}
+.page{page-break-before:always}.ah{font-weight:800;color:#0f766e;margin:1.6mm 0 .6mm;font-size:9.4pt;break-after:avoid}.ai{font-size:9pt;line-height:1.35;margin:.4mm 0;break-inside:avoid}.ai b{color:#1d4ed8}.ev{font-family:'Noto Serif',serif;background:#fde68a}.why{color:#be123c}
 </style>'''
     FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">'
     doc = ('<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body>'
