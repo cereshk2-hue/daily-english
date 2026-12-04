@@ -31,9 +31,9 @@ def tests():
             its.append({'kind': 'write', 'n': w['n'], 'src': w['src'], 'stem': w['stem'] or '빈칸에 들어갈 말을 &lt;조건&gt;에 맞게 쓰시오. [3.0점]', 'body': body, 'pts': w['pts'], 'ctx': '', 'blanks': bl, 'model': w['model'],
                         'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
         tot = round(sum(x['pts'] for x in its), 1); assert tot == 100.0, tot
-        out.append({'id': 'jsfin-%d' % k, 'kind': 'exam', 'retry': 1, 'screen': True, 'title': '최종 적중예상 %d회 · 지난 정기시험 모양 (선택형 23 + 논술형 3)' % k, 'short': '적중예상 %d회' % k,
-                    'school': '중산고 1학년', 'minutes': 50, 'pmKind': '적중예상', 'pmLabel': '최종 적중예상 %d회 (9월 모고 + YBM 3과)' % k,
-                    'note': '지난 2학기 1차 정기시험과 같은 모양·배점이에요(선택형 90 + 논술형 10). 범위: 2025 고1 9월 학평 18~24·26·29~42번 + YBM 3과 본문. 화면에서 지문을 읽고 풀어요. 논술형은 선생님이 확인해요.',
+        out.append({'id': 'jsfin-%d' % k, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 최종 적중예상 %d회 · 지난 정기시험 모양 (선택형 23 + 논술형 3)' % k, 'short': '적중예상 %d회' % k,
+                    'school': '중산고 1학년', 'minutes': 50, 'pmKind': '적중예상 OMR', 'pmLabel': '최종 적중예상 %d회 (9월 모고 + YBM 3과)' % k,
+                    'note': '지난 2학기 1차 정기시험과 같은 모양·배점이에요(선택형 90 + 논술형 10). 범위: 2025 고1 9월 학평 18~24·26·29~42번 + YBM 3과 본문. 문제는 종이 시험지로 풀고, 여기엔 답만 입력해요(논술형은 답을 그대로 적기). 논술형 일부는 선생님이 확인해요.',
                     'items': its})
     return out
 T = tests()
@@ -92,7 +92,7 @@ if 'pdf' in sys.argv:
             qs += '<div class="q">%s%s<div class="pas">%s</div><div class="wr">%s</div></div>' % (g, st, w['body'], lines)
         head = ('<div class="hd"><div class="s">2026학년도 2학기 2차 정기시험 대비 · 최종 적중예상 %d회</div><div class="r"><span>( 1 )학년</span><span class="t">공통영어2</span><span>범위: 9월 학평 18~24·26·29~42 + YBM 3과</span></div></div>'
                 '<div class="ins">◦ 지난 2학기 1차 정기시험과 같은 모양·같은 배점입니다. ◦ 선택형 ( 23 )문항 / 논술형 ( 3 )문항 총 ( 26 )문항 · 50분 ◦ 문항에 따라 배점이 다르니 끝의 배점을 참고하시오. '
-                '◦ 앱(데일리 잉글리시)에서도 같은 문제를 풀 수 있어요: 실전기출 → 최종 적중예상 %d회</div>') % (k, k)
+                '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 최종 적중예상 %d회 OMR에 답을 입력하시오.</div>') % (k, k)
         ft = '<div class="ft"><span>무단 복제 및 배포 금지</span><span>공통영어2 · 1학년 · 중산고 대비 적중예상 %d회</span></div>' % k
         doc = '<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body>' + ft + head + '<div class="cols">' + qs + '</div></body></html>'
         # 정답·해설

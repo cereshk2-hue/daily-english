@@ -21,7 +21,7 @@ try:
                     for bb,bl in enumerate(it['blanks']): pg.fill('[data-tw="%d_%d"]'%(k,bb), wv.get((k,bb), bl['ans'][-1]))
                 else:
                     for a in wrong.get(k, L(it['ans'])): pg.locator('#tq%d .bub'%k).nth(a).click()
-        go(pg); chk(pg.locator('.sq').count()==26, TID+' 화면 문제 25 (%d)'%pg.locator('.sq').count()); chk('Roger Payne' in pg.inner_text('#app') or 'Katherine' in pg.inner_text('#app'), TID+' 본문 표시'); fill(pg); pg.click('#tsubmit'); pg.wait_for_timeout(900)
+        go(pg); chk(pg.locator('.sq').count()==0, TID+' OMR(지문 없음)'); fill(pg); pg.click('#tsubmit'); pg.wait_for_timeout(900)
         chk(pg.locator('.tres').count()==1 and '100' in pg.inner_text('.donut'), TID+' A 100')
         rows=json.loads(pg.evaluate("localStorage.getItem('daily:outbox')||'[]'")); chk(any(r['day']=='Wrap-up '+t['short'] for r in rows), TID+' 시트 '+t['short'])
         wk=[k for k,i in enumerate(I) if i.get('kind')=='write' and not any(bl.get('review') for bl in i['blanks'])][0]
