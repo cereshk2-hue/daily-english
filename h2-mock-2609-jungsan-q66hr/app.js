@@ -382,6 +382,7 @@
       return q;
     };
     if (step.type === 'vocab') return gen0(step).map(function (q) { var w = step.items.filter(function (x) { return x[0] === q.key; })[0]; q = lab(q, w); var v = vocabEv(d, w); if (v.length) { q.ev = v; q.evLabel = '본문에서는 이렇게 쓰였어요'; } return q; });
+    if (step.type === 'fixs' && step.one) return shuffle(step.items.slice()).map(function (it) { var q = gen0({ type: 'fixs', title: step.title, items: [it] })[0]; q.one = 1; q.items[0].no = ''; q.key = it.s.split(' ').slice(0, 5).join(' ') + '…'; return q; }); /* 12/5 한 문장씩 카드 */
     if (step.type === 'fixs') return gen0(step); /* 11/28 문장 고쳐 쓰기: 25문장이 한 카드(라운드 진행) */
     var idx = step.items.map(function (_, i) { return i; });
     if (step.type !== 'order' && step.type !== 'gate') idx = shuffle(idx);
@@ -1295,9 +1296,10 @@
   function fixsHTML(q) {
     gateCSS();
     if (!document.getElementById('fxcss')) { var c = document.createElement('style'); c.id = 'fxcss'; c.textContent = '.fxrow{border:1px solid var(--line);border-radius:12px;padding:9px 10px;margin:0 0 9px;background:var(--surface)}.fxq{font-size:15px;line-height:1.55;margin:0 0 6px}.fxq b{color:var(--accent);margin-right:6px}.fxa{display:flex;gap:6px;align-items:flex-start}.fxa textarea{flex:1;font:inherit;font-size:15px;line-height:1.5;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:2.6em}.fxa textarea:disabled{opacity:.45}.fxo{flex:none;font:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--surface);color:var(--ink);cursor:pointer}.fxo[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}.fxprev{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;text-decoration:line-through}.fxrow.ok{border-color:var(--ok)}.fxrow.no{border-color:var(--bad)}.fxans{font-size:14px;line-height:1.55;margin-top:4px}'; document.head.appendChild(c); }
-    var bar = q.round === 1 ? '<b>1차 · 전체 ' + q.n + '문장</b><span>틀린 문장은 3번 더</span>' : '<b>다시 도전 ' + (q.round - 1) + ' / 3</b><span>틀린 ' + q.todo.length + '문장만</span>';
+    var bar = q.one ? (q.round === 1 ? '<b>틀린 곳이 있으면 고치고, 없으면 ○</b><span>틀리면 3번 더</span>' : '<b>다시 도전 ' + (q.round - 1) + ' / 3</b><span>정답은 아직 비밀</span>') :
+      q.round === 1 ? '<b>1차 · 전체 ' + q.n + '문장</b><span>틀린 문장은 3번 더</span>' : '<b>다시 도전 ' + (q.round - 1) + ' / 3</b><span>틀린 ' + q.todo.length + '문장만</span>';
     return '<div class="gatebar' + (q.round > 1 ? ' bad' : '') + '">' + bar + '</div>' +
-      '<div class="guide" style="margin:0 0 8px">각 문장에서 어법이나 어휘가 틀린 부분을 <b>모두</b> 찾아 칸 안의 문장을 바르게 고쳐 쓰세요. 맞는 문장이면 <b>○</b>를 누르세요. 채점하면 <b>틀린 번호만</b> 알려 주고, 틀린 문장은 3번 더 풀 수 있어요. 정답은 끝나면 나와요.</div>' +
+      (q.one ? '' : '<div class="guide" style="margin:0 0 8px">각 문장에서 어법이나 어휘가 틀린 부분을 <b>모두</b> 찾아 칸 안의 문장을 바르게 고쳐 쓰세요. 맞는 문장이면 <b>○</b>를 누르세요. 채점하면 <b>틀린 번호만</b> 알려 주고, 틀린 문장은 3번 더 풀 수 있어요. 정답은 끝나면 나와요.</div>') +
       (q.msg ? '<div class="gmsg bad">' + q.msg + '</div>' : '') +
       q.todo.map(function (i) { var it = q.items[i], lv = q.last[i], pre = lv && lv !== 'O' ? lv : it.s;
         return '<div class="fxrow" data-r="' + i + '"><div class="fxq en"><b>' + it.no + '</b>' + E(it.s) + '</div><div class="fxa"><textarea class="en" data-x="' + i + '" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' + E(pre) + '</textarea>' +
@@ -1312,10 +1314,10 @@
       if (RS.answered) return;
       var wrong = [];
       q.todo.forEach(function (i) { var v = O[i] ? 'O' : card.querySelector('[data-x="' + i + '"]').value.trim(); q.last[i] = v; if (fxOk(q.items[i], v)) q.okk[i] = q.round; else wrong.push(i); });
-      if (q.round === 1) q.firstOk = q.n - wrong.length;
+      if (q.round === 1) q.firstOk = q.n - wrong.length; if (q.round === 1 && q.one) q.first0 = q.last[0];
       if (wrong.length && q.round < 4) {
         q.todo = wrong; q.round++;
-        q.msg = '<b>틀린 문장 ' + wrong.length + '개</b> · ' + wrong.map(function (i) { return q.items[i].no + '번'; }).join(', ') + ' — 정답은 아직 비밀! 다시 고쳐 쓰세요. (남은 기회 ' + (5 - q.round) + '번)';
+        q.msg = q.one ? '<b>아직 틀렸어요</b> — 정답은 비밀! 다시 고쳐 보세요. (남은 기회 ' + (5 - q.round) + '번)' : '<b>틀린 문장 ' + wrong.length + '개</b> · ' + wrong.map(function (i) { return q.items[i].no + '번'; }).join(', ') + ' — 정답은 아직 비밀! 다시 고쳐 쓰세요. (남은 기회 ' + (5 - q.round) + '번)';
         saveRun(); redraw(); return;
       }
       q.phase = 'done'; q.got = q.firstOk; q.msg = '';
@@ -1326,6 +1328,10 @@
       var lines = ever.map(function (i) { var it = q.items[i]; return it.no + ') ' + (it.a ? it.a[0] : '○ 맞는 문장') + (it.ex ? '  · ' + it.ex : '') + (q.okk[i] ? '  (' + q.okk[i] + '차에 고침)' : '  ✗ 내 답: ' + (q.last[i] === 'O' ? '○' : q.last[i] || '(안 씀)')); });
       var tbl = '<div class="fxans">' + q.items.map(function (it, i) { var st = q.okk[i] === 1 ? '✔' : q.okk[i] ? '△ ' + q.okk[i] + '차' : '✗';
         return '<div class="fxrow ' + (q.okk[i] === 1 ? 'ok' : 'no') + '"><div class="fxq en"><b>' + it.no + '</b>' + st + ' ' + E(it.a ? it.a[0] : it.s + '  (○ 맞는 문장)') + '</div>' + (it.ex && q.okk[i] !== 1 ? '<small class="note">' + E(it.ex) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+      if (q.one) { var it1 = q.items[0], ok1 = q.okk[0], my = q.last[0];
+        if (gb) gb.innerHTML = '<b>정답과 해설</b><span>' + (ok1 === 1 ? '처음에 맞힘 ✔' : ok1 ? ok1 + '차에 고침' : '끝까지 틀림') + '</span>';
+        answer(ok1 === 1, '정답 ▶ ' + (it1.a ? it1.a[0] : '○ 맞는 문장 (틀린 곳 없음)') + (it1.ex ? '\n해설 ▶ ' + it1.ex : '') + (ok1 === 1 ? '' : '\n처음 쓴 답 ▶ ' + (q.first0 === 'O' ? '○' : q.first0 || '(안 씀)')),
+          ok1 === 1 ? '처음에 맞혔어요!' : ok1 ? ok1 + '차에 고쳤어요 · 첫 시도가 틀려서 오답으로 기록돼요' : '끝까지 틀렸어요 · 정답을 꼭 확인!'); return; }
       answer(q.firstOk === q.n, lines.join('\n') || '모두 처음에 맞혔어요!', '1차 <b>' + q.firstOk + ' / ' + q.n + '</b>' + (ever.length ? ' · 다시 도전으로 고친 문장 ' + ever.filter(function (i) { return q.okk[i]; }).length + '개 · 끝까지 틀림 ' + ever.filter(function (i) { return !q.okk[i]; }).length + '개' : ' · 만점!') + tbl);
     };
   }
