@@ -94,20 +94,21 @@ b.g { background: #fde68a; font-weight: 700 } b.v { background: #d1fae5; font-we
 .kok { font-size: 8.4pt; line-height: 1.42; margin-top: 1.1mm; display: flex; gap: 1.2mm; break-inside: avoid } .kok span { flex: none; background: #be123c; color: #fff; font-weight: 800; border-radius: 0.6mm; padding: 0 1mm; height: 4mm; line-height: 4mm; font-size: 7.6pt; margin-top: 0.3mm }
 .kok + .kok span { background: #6b21a8 }
 </style>'''
-cards = ''.join(card(c) for c in data.C)
-doc = ('<!doctype html><html><head><meta charset="utf-8">' + CSS + '</head><body>'
-       '<div class="hd"><b>중산고1 시험 세계관 · 원문판</b><span>2025 고1 9월 모의고사 18~24·26·29~42번 + YBM(김) 3과 본문 ❶~❺ · 24지문</span></div>'
+ONLY = 'ybm' in sys.argv   # 12/5 선생님: "본문만" → YBM 3과 교과서 본문만
+cards = ''.join(card(c) for c in data.C if (not ONLY or '과' in c['no']))
+HD = ('<div class="hd"><b>중산고1 시험 세계관 · 원문판 (교과서 본문)</b><span>YBM(김) 3과 Katherine Johnson 본문 ❶~❺</span></div>' if ONLY else '<div class="hd"><b>중산고1 시험 세계관 · 원문판</b><span>2025 고1 9월 모의고사 18~24·26·29~42번 + YBM(김) 3과 본문 ❶~❺ · 24지문</span></div>')
+doc = ('<!doctype html><html><head><meta charset="utf-8">' + CSS + '</head><body>' + HD +
        '<div class="guide">읽는 법 ▶ 지문마다 <b>한 줄로</b>(무슨 글인지) 먼저 → 원문을 읽다가 막히면 바로 아래 작은 해석 → '
        '<b style="background:#fffbeb;border-left:2px solid #f59e0b;padding:0 1mm">밑줄 친 문장 = 핵심 문장</b>(주제·정답 근거) · '
        '<b class="g" style="background:#fde68a">노랑 = 시험에 나오는 문법</b> · <b style="background:#d1fae5">초록 = 헷갈리는 어휘</b> · '
        '<span style="background:#be123c;color:#fff;padding:0 1mm;border-radius:0.6mm">콕</span> = 이 글의 포인트 · <span style="background:#6b21a8;color:#fff;padding:0 1mm;border-radius:0.6mm">조심</span> = 오답 함정</div>'
        '<div class="cols">' + cards + '</div></body></html>')
 os.makedirs('/home/claude/out/js1wv', exist_ok=True)
-hp = '/home/claude/out/js1wv/js1wv.html'; open(hp, 'w', encoding='utf-8').write(doc)
+hp = '/home/claude/out/js1wv/js1wv%s.html' % ('_ybm' if ONLY else ''); open(hp, 'w', encoding='utf-8').write(doc)
 for l in LOG: print('LOG', l)
 if 'pdf' in sys.argv:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(); pg.goto('file://' + hp); pg.wait_for_timeout(800)
-        pg.pdf(path='/home/claude/out/js1wv/중산고1_시험세계관_원문판_9월모고_YBM3과.pdf', prefer_css_page_size=True, print_background=True); b.close()
+        pg.pdf(path='/home/claude/out/js1wv/' + ('중산고1_시험세계관_원문판_YBM3과_교과서본문.pdf' if ONLY else '중산고1_시험세계관_원문판_9월모고_YBM3과.pdf'), prefer_css_page_size=True, print_background=True); b.close()
     print('pdf ok')
