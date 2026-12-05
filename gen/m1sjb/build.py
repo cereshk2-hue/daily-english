@@ -102,7 +102,7 @@ _its = []
 for n in range(1, 30):
     core, notes, point = _Y.EX[n]
     if n in _Y.W:
-        _its.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': _Y.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in _Y.W[n]['blanks']), 'ctx': '', 'blanks': _Y.W[n]['blanks'], 'model': _Y.W[n]['model'],
+        _its.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': _Y.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in _Y.W[n]['blanks']), 'ctx': '', 'blanks': _Y.W[n]['blanks'], 'model': _Y.W[n]['model'], 'anyOrder': bool(_Y.W[n].get('anyOrder')),
                      'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)}); continue
     a = _Y.KEY[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
     assert len(notes) == 5, n

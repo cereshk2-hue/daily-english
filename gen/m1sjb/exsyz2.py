@@ -18,12 +18,12 @@ def V(*xs):
     return out
 W = {
  13: {'blanks': [{'label': '', 'pts': 5, 'ans': ['is faster than'], 'chk': []}], 'model': 'is faster than'},
- 19: {'blanks': [{'label': '(1)', 'pts': 3, 'ans': ['ⓒ have', 'ⓒ → have', 'ⓒ, have', 'ⓒ: have', 'c have', 'c → have', 'c, have', '(c) have', 'ⓒ has → have', 'ⓒ has have'], 'chk': [], 'review': True},
-                 {'label': '(2)', 'pts': 3, 'ans': ['ⓔ said to', 'ⓔ → said to', 'ⓔ, said to', 'ⓔ: said to', 'e said to', 'e → said to', 'e, said to', '(e) said to', 'ⓔ said to El', 'ⓔ → said to El', 'ⓔ said → said to'], 'chk': [], 'review': True}],
+ 19: {'anyOrder': True, 'blanks': [{'label': '(1)', 'pts': 3, 'ans': ['ⓒ have', 'ⓒ → have', 'ⓒ, have', 'ⓒ: have', 'c have', 'c → have', 'c, have', '(c) have', 'ⓒ has → have', 'ⓒ has have'], 'chk': [], 'review': True},
+                 {'label': '(2)', 'pts': 3, 'ans': ['ⓔ said to', 'ⓔ → said to', 'ⓔ, said to', 'ⓔ: said to', 'e said to', 'e → said to', 'e, said to', '(e) said to', 'ⓔ said to El', 'ⓔ → said to El', 'ⓔ said → said to', 'ⓔ said El → said to El'], 'chk': [], 'review': True}],
       'model': '(1) ⓒ have (2) ⓔ said to'},
  23: {'blanks': [{'label': '', 'pts': 8, 'ans': V('we should keep an eye on them and their homes', 'We should keep an eye on them and their homes', 'We should keep an eye on them and their homes.'), 'chk': [], 'review': True}],
       'model': 'We should keep an eye on them and their homes'},
- 28: {'blanks': [{'label': '1.', 'pts': 3, 'ans': ['ⓑ interesting', 'ⓑ → interesting', 'ⓑ, interesting', 'ⓑ: interesting', 'b interesting', 'b → interesting', 'b, interesting', '(b) interesting'], 'chk': [], 'review': True},
+ 28: {'anyOrder': True, 'blanks': [{'label': '1.', 'pts': 3, 'ans': ['ⓑ interesting', 'ⓑ → interesting', 'ⓑ, interesting', 'ⓑ: interesting', 'b interesting', 'b → interesting', 'b, interesting', '(b) interesting'], 'chk': [], 'review': True},
                  {'label': '2.', 'pts': 3, 'ans': ['ⓔ learn', 'ⓔ → learn', 'ⓔ, learn', 'ⓔ: learn', 'e learn', 'e → learn', 'e, learn', '(e) learn'], 'chk': [], 'review': True}],
       'model': '1. ⓑ interesting 2. ⓔ learn'},
 }

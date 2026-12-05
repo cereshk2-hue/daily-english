@@ -25,7 +25,7 @@ try:
             else:
                 for a in wrong.get(k+1, L(it['ans'])): pg.locator('#tq%d .bub'%k).nth(a).click()
     go(pg); chk(pg.locator('.orow.w input').count()==6,'서술형 칸 6')
-    fill(pg,{},{('서술형 19',0):'c → have',('서술형 23',0):'We should keep an eye on them and their homes.',('서술형 28',1):'e learn'})
+    fill(pg,{},{('서술형 19',0):'e said to',('서술형 19',1):'ⓒ → have',('서술형 23',0):'We should keep an eye on them and their homes.',('서술형 28',1):'e learn'})
     pg.click('#tsubmit'); pg.wait_for_timeout(800); chk(pg.locator('.tres').count()==1 and '100' in pg.inner_text('.donut'),'A 100 (다른 표기 인정)')
     rows=json.loads(pg.evaluate("localStorage.getItem('daily:outbox')||'[]'")); chk(any(r['day']=='Wrap-up '+t['short'] for r in rows),'시트 이름 '+t['short'])
     pg=start(b,'검수둘'); go(pg); fill(pg,{26:[0]},{('서술형 13',0):'is fast than'})
