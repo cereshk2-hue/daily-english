@@ -22,7 +22,7 @@ C = '①②③④⑤'; CL = 'ⓐⓑⓒⓓⓔ'
 N = lambda i, w: '%s <u>%s</u>' % (C[i], w)
 M = lambda i, w: '%s <u>%s</u>' % (CL[i], w)
 P = lambda *ps: ''.join('<p>%s</p>' % p for p in ps)
-BL = '<span class="blank"></span>'
+BL = '_' * 18   # 12/5 CSS에 기대지 않는 글자 밑줄(보관함·뷰어 어디서나 보이게)
 def X(core, notes, point): return (core, notes, point)
 def nums(parts):   # [문장, 문장, …] 앞에 ①~⑤ 붙일 위치는 (i, text) 튜플
     return P(' '.join(('%s %s' % (C[p[0]], p[1])) if isinstance(p, tuple) else p for p in parts))

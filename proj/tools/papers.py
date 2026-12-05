@@ -168,8 +168,8 @@ for uid, folder, P in sorted(units, key=lambda x: (x[0][0] != 'm', x[0])):
         key = '%s__%s' % (uid, t['id'])
         nw = sum(1 for it in t['items'] if it.get('kind') == 'write')
         cnt = '%d문항' % len(t['items']) + (' (서술형 %d)' % nw if nw else '')
-        rows.append('<tr><td><b>%s</b><small>%s</small></td><td>%s</td><td class="d">%s</td><td class="b"><a href="pdf/%s-q.pdf" target="_blank">시험지</a><a class="a" href="pdf/%s-a.pdf" target="_blank">정답·해설</a></td></tr>' % (
-            E(t['title']), E(' · %s분' % t['minutes'] if t.get('minutes') else ''), cnt, E(mf[key]['made'] or ''), E(key), E(key)))
+        rows.append('<tr><td><b>%s</b><small>%s</small></td><td>%s</td><td class="d">%s</td><td class="b"><a href="pdf/%s" target="_blank">시험지</a><a class="a" href="pdf/%s" target="_blank">정답·해설</a></td></tr>' % (
+            E(t['title']), E(' · %s분' % t['minutes'] if t.get('minutes') else ''), cnt, E(mf[key]['made'] or ''), E(key + '-q.pdf?v=' + mf[key]['hash']), E(key + '-a.pdf?v=' + mf[key]['hash'])))
     days = [d for d in P['days']]
     dl = ''.join('<li><b>%s</b> %s</li>' % (E(d['name']), E(d.get('range', ''))) for d in days)
     g = grade_of(uid); sc = P.get('school', '')

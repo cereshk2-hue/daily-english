@@ -15,7 +15,7 @@ N = lambda i, w: '%s <u>%s</u>' % (C[i], w)
 M = lambda i, w: '%s <u>%s</u>' % (CL[i], w)
 BXW = lambda a, b: '<span class="bx">%s / %s</span>' % (a, b)
 P = lambda *ps: ''.join('<p>%s</p>' % p for p in ps)
-BL = '<span class="blank"></span>'
+BL = '_' * 18   # 12/5 CSS에 기대지 않는 글자 밑줄(보관함·뷰어 어디서나 보이게)
 def X(core, notes, point): return (core, notes, point)
 def nums(parts): return P(' '.join(('%s %s' % (C[p[0]], p[1])) if isinstance(p, tuple) else p for p in parts))
 def insbody(sent, parts): return '<div class="given">%s</div>' % sent + P(' '.join(('( %s )' % x) if x in C else x for x in parts))

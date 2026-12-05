@@ -14,7 +14,7 @@ C = '①②③④⑤'; CL = 'ⓐⓑⓒⓓⓔ'
 N = lambda i, w: '%s <u>%s</u>' % (C[i], w)
 M = lambda i, w: '%s <u>%s</u>' % (CL[i], w)
 P = lambda *ps: ''.join('<p>%s</p>' % p for p in ps)
-BL = '<span class="blank"></span>'
+BL = '_' * 18   # 12/5 CSS에 기대지 않는 글자 밑줄(보관함·뷰어 어디서나 보이게)
 ORD = ['(A) - (C) - (B)', '(B) - (A) - (C)', '(B) - (C) - (A)', '(C) - (A) - (B)', '(C) - (B) - (A)']
 def ordbody(given, A, B, Cc): return '<div class="given">%s</div><div class="ord"><p>(A) %s</p><p>(B) %s</p><p>(C) %s</p></div>' % (given, A, B, Cc)
 def insbody(sent, parts):   # parts: [문장, ①, 문장, ② …] → ( ① )
