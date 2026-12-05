@@ -96,9 +96,26 @@ for sid, (ttl, key, typ, dot, exd, six) in S456.items():
     lno = ttl.split('.')[0]
     tests.append({'id': sid, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [최상위 공략] 중1 영어 %s · 15문항' % ttl, 'short': '최상위 %s과 (01)' % lno, 'school': '심학중 1학년', 'minutes': 30,
                   'note': '문제는 종이 족보(족보닷컴 최상위 공략 · 중1 영어 · %s)로 풀고, 여기엔 답만 입력해요.' % ttl, 'items': its})
+# 12/5 학교별 족보 심학중 대비 2회 (exsyz2.py) — 서술형 포함, 친절한 해설
+import exsyz2 as _Y
+_its = []
+for n in range(1, 30):
+    core, notes, point = _Y.EX[n]
+    if n in _Y.W:
+        _its.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': _Y.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in _Y.W[n]['blanks']), 'ctx': '', 'blanks': _Y.W[n]['blanks'], 'model': _Y.W[n]['model'],
+                     'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)}); continue
+    a = _Y.KEY[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1
+    assert len(notes) == 5, n
+    _its.append({'n': n, 'src': _Y.TYP[n], 'stem': '%d번%s' % (n, ' (%d개 고르기)' % len(A) if multi else ''), 'body': '', 'opts': list(C), 'en': False, 'ans': A,
+                 'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join(c + ' ' + x for c, x in zip(C, notes)), point), 'ctx': '', 'pts': _Y.MCP, 'words': [], 'kos': []})
+assert sum(i['pts'] for i in _its) == 100 and len(_its) == 29
+tests.append({'id': 'm1sjb-yz2', 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · [학교별 족보] 심학중 대비 중1 2026년 2학기 기말고사 대비 2회 (4·5·6과) · 29문항', 'short': '심학중 대비 기말 2회', 'school': '심학중 1학년', 'minutes': 45,
+    'note': '문제는 종이 족보(족보닷컴 학교별 족보 · 2026년 예상 심학중학교(경기 파주시) 1-2 기말 영어 · 천재 소영순 · Q 2회)로 풀고, 여기엔 답만 입력해요. 26번은 2개 골라요. 서술형 13·19·23·28번은 직접 써요(19번은 (1) ⓒ have (2) ⓔ said to처럼 기호 + 고친 말 / 28번도 같은 방식).', 'items': _its})
 src = open(path, encoding='utf-8').read()
-src = re.sub(r'/\* M1SJB-TESTS.*?/\* /M1SJB-TESTS \*/\n?', '', src, flags=re.S)
+_old = re.search(r'/\* M1SJB-TESTS.*?/\* /M1SJB-TESTS \*/\n?', src, flags=re.S)   # 12/5: 제자리에서 바꿈(탭 순서·JB-NAMES 뒤로 밀리지 않게)
+_pre, _post = (src[:_old.start()], src[_old.end():]) if _old else (src, '')
+src = _pre
 ids = [t['id'] for t in tests]
-src = src.rstrip('\n') + '\n/* M1SJB-TESTS: 족보 OMR 답만 입력 (gen/m1sjb/build.py 로 만듦 · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return %s.indexOf(t.id) < 0; }).concat(%s);\n/* /M1SJB-TESTS */\n' % (json.dumps(ids), json.dumps(tests, ensure_ascii=False))
+src = src.rstrip('\n') + '\n/* M1SJB-TESTS: 족보 OMR 답만 입력 (gen/m1sjb/build.py 로 만듦 · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return %s.indexOf(t.id) < 0; }).concat(%s);\n/* /M1SJB-TESTS */\n' % (json.dumps(ids), json.dumps(tests, ensure_ascii=False)) + _post
 open(path, 'w', encoding='utf-8').write(src)
-print([(t['id'], len(t['items']), ''.join(C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
+print([(t['id'], len(t['items']), ''.join('W' if 'ans' not in i else C[i['ans']] if not isinstance(i['ans'], list) else '[' + ''.join(C[x] for x in i['ans']) + ']' for i in t['items'])) for t in tests])
