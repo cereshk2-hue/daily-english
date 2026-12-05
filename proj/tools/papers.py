@@ -29,6 +29,9 @@ body { font-family: 'Noto Sans KR', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', s
 .wbox, .wgiven, .wsum, .wcond { border: 1px solid #999; padding: 5px 7px; margin: 5px 0; font-weight: 400 }
 .wbox p { margin: 0 0 3px } .wgiven { border-width: 1.5px } .wsum { border-style: dashed } .wcond { font-size: 9pt; border-color: #bbb }
 .wblank { display: inline-block; min-width: 5em; border-bottom: 1px solid #111; height: 1em }
+.blank { display: inline-block; min-width: 9em; border-bottom: 1px solid #111; height: 1em; vertical-align: baseline }
+.bx { border: 1px solid #111; padding: 0 3px } .given, .box, .cond { border: 1px solid #999; padding: 5px 7px; margin: 5px 0; font-weight: 400 } .given p, .box p { margin: 0 0 3px }
+.ord p { margin: 2px 0; padding-left: 2em; text-indent: -2em } .dl { margin: 1px 0 }
 .wcols { font-size: 8.5pt; color: #555 } .pt { font-weight: 400; color: #555 } .gap { font-weight: 700 } .tag { font-weight: 700 }
 .exam-box { border: 1px solid #999; padding: 5px 7px; margin: 5px 0 }
 .opts { margin: 4px 0 0; padding: 0; list-style: none } .opts li { padding-left: 1.4em; text-indent: -1.4em; margin: 1px 0 }
