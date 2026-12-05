@@ -1,5 +1,5 @@
 # 12/5 중산중1·중산중2·심학중1·발산중2 [난이도 상] 틀린 문장 개수 찾기 20문항 × 2회 → 앱 OMR + 시험지·정답해설 PDF
-# 사용: python3 build.py 1|2|3|4 [emit] [pdf]
+# 사용: python3 build.py 1|2|3|4|5 [emit] [pdf]   (5 = 중산중1 3·4회, bank5, 블록 GCNT34-TESTS)
 # 문장 재료 = bank1/bank2 (바른·틀린 짝 120개). 1회에서 틀린 문장으로 낸 60개는 2회에서 바른 문장으로, 1회 바른 60개는 2회에서 틀린 문장으로 → 두 회차 문장 겹침 0
 import sys, os, json, re, random, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,9 +12,12 @@ CFG = {'1': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt',
                  topics='가주어 It(for/of) · call A B · 현재완료 · -thing+형용사 · 8과 본문 구문'),
        '3': dict(path='/home/claude/proj/data/m1-chunjae-so-L6.js', pre='m1scnt', school='심학중 1학년', scope='천재(소영순) 4·5·6과 문법', file='심학중1',
                  topics='동명사 · 과거시제 · 비교급·최상급 · to부정사 부사적 · 등위접속사 · 종속접속사(that·when·because·after)'),
+       '5': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt', school='중산중 1학년', scope='동아(윤정미) 5·6·7과 문법', file='중산중1', off=2, mark='GCNT34',
+                 topics='There is/are · 비교급·최상급 · to부정사(명사적·부사적) · 접속사 that · 시간 부사절'),
        '4': dict(path='/home/claude/proj/data/m2-visang-hwang-L7.js', pre='bscnt', school='발산중 2학년', scope='비상(황종배) 7·8과 문법', file='발산중2',
                  topics='so ~ that·too ~ to·enough to · 가주어 It · not only A but also B·as well as·both/either/neither · 간접의문문')}[G]
 C = '①②③④⑤'; CL = 'ⓐⓑⓒⓓⓔⓕ'
+OFF = CFG.get('off', 0); MARK = CFG.get('mark', 'GCNT')
 NAME = {'There': 'There is/are', '비교': '비교급·최상급', 'to명사': 'to부정사 명사적·동명사', 'that': '접속사 that', 'to부사': 'to부정사 부사적', '시간절': '시간 부사절',
         '가주어': '가주어 It', 'callAB': 'call A B', '현재완료': '현재완료', 'thing형용사': '-thing + 형용사', '본문구문': '8과 본문 구문', '동명사': '동명사', '과거': '과거시제', '등위': '등위접속사', '종속': '종속접속사',
         'so that': 'so~that·too~to·enough', '상관접속사': 'not only~but also·both·either·neither', '간접의문': '간접의문문'}
@@ -67,7 +70,7 @@ def item(n, pick):
     return dict(n=n, k=k, body=body, lines=lines, notes=notes, wrong=wrong, tops=tops)
 def tests():
     out = []
-    for s, items in enumerate(SETS, 1):
+    for s, items in enumerate(SETS, 1 + OFF):
         its = []
         for n, pick in enumerate(items, 1):
             it = item(n, pick)
@@ -85,10 +88,10 @@ T = tests()
 for t in T: print(t['id'], ''.join(C[x['ans']] for x in t['items']))
 if 'emit' in sys.argv:
     path = CFG['path']; src = open(path, encoding='utf-8').read()
-    src = re.sub(r'\n?/\* GCNT-TESTS.*?/\* /GCNT-TESTS \*/\n?', '\n', src, flags=re.S).rstrip('\n') + '\n'
+    src = re.sub(r'\n?/\* %s-TESTS.*?/\* /%s-TESTS \*/\n?' % (MARK, MARK), '\n', src, flags=re.S).rstrip('\n') + '\n'
     ids = json.dumps([t['id'] for t in T])
-    blk = ('/* GCNT-TESTS: 12/5 [난이도 상] 틀린 문장 개수 1·2회 (gen/gcount/build.py · 손으로 고치지 말 것) */\n'
-           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return %s.indexOf(t.id)<0;}).concat(N);})();\n/* /GCNT-TESTS */\n') % (json.dumps(T, ensure_ascii=False), ids)
+    blk = ('/* %s-TESTS: 12/5 [난이도 상] 틀린 문장 개수 %d·%d회 (gen/gcount/build.py %s · 손으로 고치지 말 것) */\n'
+           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return %s.indexOf(t.id)<0;}).concat(N);})();\n/* /%s-TESTS */\n') % (MARK, 1 + OFF, 2 + OFF, G, json.dumps(T, ensure_ascii=False), ids, MARK)
     m = re.search(r'\n/\* JB-NAMES', src)
     src = src[:m.start()] + '\n' + blk.rstrip('\n') + src[m.start():] if m else src + blk
     open(path, 'w', encoding='utf-8').write(src)
@@ -111,7 +114,7 @@ table{border-collapse:collapse;width:100%;margin:2mm 0 4mm}td,th{border:1px soli
     E = lambda s: html.escape(s, quote=False)
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page()
-        for s, items in enumerate(SETS, 1):
+        for s, items in enumerate(SETS, 1 + OFF):
             its = [item(n, pk) for n, pk in enumerate(items, 1)]
             head = ('<div class="hd"><div class="s">%s · 2학기 기말 대비 · 족보 [난이도 상]</div><div class="t">틀린 문장 개수 찾기 %d회</div></div>'
                     '<div class="ins">◦ 범위: %s ◦ 20문항 × 5점 · 30분 ◦ 문항마다 ⓐ~ⓕ 6문장 중 어법상 틀린 문장의 개수를 고르시오. ◦ 다 풀면 앱 실전기출 → 틀린 문장 개수 %d회 OMR에 답을 입력하시오.</div>') % (CFG['file'], s, CFG['topics'], s)
