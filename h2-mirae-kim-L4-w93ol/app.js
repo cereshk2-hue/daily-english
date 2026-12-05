@@ -605,6 +605,19 @@
   function listTab(t) { return isBoss(t) ? 'boss' : isBimi(t) ? 'bimi' : isExam(t) ? 'exam' : 'test'; }
   function hasW(t) { return t.items.some(isW); }
   function wnorm(s) { return norm(String(s || '').replace(/[“”]/g, '"')).replace(/[.\s]+$/, ''); }
+  /* 12/5 서술형 채점 키: 대소문자·문장부호·따옴표·하이픈·화살표·원문자(ⓐ→a)·축약형(don't→do not) 차이는 같은 답으로 봄 → '선생님 확인' 없이 바로 점수에 포함 */
+  function wkey(s) {
+    s = String(s || '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/[“”]/g, '"')
+      .replace(/[ⓐ-ⓩ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x24d0 + 97); })
+      .replace(/[Ⓐ-Ⓩ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x24b6 + 97); })
+      .replace(/\bcan't\b/g, 'can not').replace(/\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\bshan't\b/g, 'shall not').replace(/n't\b/g, ' not')
+      .replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/'d\b/g, ' would').replace(/\blet's\b/g, 'let us')
+      .replace(/\b(it|he|she|that|what|there|who|here|where|how)'s\b/g, '$1 is')
+      .replace(/(->|=>|→|⇒|·|…)/g, ' ').replace(/[-–—_\/]/g, ' ').replace(/[.,!?;:"'()\[\]{}<>~]/g, ' ');
+    return s.replace(/\s+/g, ' ').trim();
+  }
+  function wsame(x, v) { var a = wkey(x), b = wkey(v); return !!b && (a === b || a.replace(/ /g, '') === b.replace(/ /g, '')); }
+  function wmatch(bl, v) { return bl.ans.some(function (x) { return wsame(x, v); }) || (bl.chk || []).some(function (x) { return wsame(x, v); }); }
   function testQ(t, k, b) {
     var it = t.items[k];
     if (isW(it)) { var bl = it.blanks[b];
@@ -621,16 +634,19 @@
     t.items.forEach(function (it, k) {
       r.max += it.pts;
       if (!isW(it)) { r.mcN++; if (sameAns(it, a[k])) { r.c++; r.score += it.pts; } else r.wrong.push(k); return; }
-      var bad = false;
-      it.blanks.forEach(function (bl, b) {
-        var v = wnorm(a[k + '_' + b]), st = !v ? 'no' : bl.ans.some(function (x) { return wnorm(x) === v; }) ? 'ok' : (bl.review || (bl.chk || []).some(function (x) { return wnorm(x) === v; })) ? 'chk' : 'no';
-        r.wb[k + '_' + b] = st; if (st === 'ok') r.score += bl.pts; else bad = true;
+      var bad = false, used = {};
+      it.blanks.forEach(function (bl, b) { /* 12/5 맞으면 ok, 아니면 no — '확인 필요'(점수 보류) 없음. it.anyOrder: (1)(2) 칸 순서를 바꿔 써도 인정 */
+        var v = a[k + '_' + b], st = 'no', hit = -1;
+        if (wkey(v)) { if (it.anyOrder) { it.blanks.forEach(function (b2, j) { if (hit < 0 && !used[j] && wmatch(b2, v)) hit = j; }); } else if (wmatch(bl, v)) hit = b; }
+        if (hit >= 0) { used[hit] = 1; st = 'ok'; }
+        r.wb[k + '_' + b] = st; if (st === 'ok') r.score += it.anyOrder ? it.blanks[hit].pts : bl.pts; else bad = true;
       });
       if (bad) r.wrong.push(k);
     });
     return r;
   }
-  function recScore(t, rec) { return rec.score != null ? rec.score : rec.c * (t.items[0].pts || 5); }
+  function regr(t, rec) { if (rec && rec.a && hasW(t)) { var g = grade(t, rec.a); rec.score = g.score; rec.max = g.max; rec.wb = g.wb; rec.wrong = g.wrong; rec.c = g.c; } return rec; } /* 12/5 예전 제출(서술형 '확인 필요')도 새 채점으로 다시 계산 */
+  function recScore(t, rec) { regr(t, rec); return rec.score != null ? rec.score : rec.c * (t.items[0].pts || 5); }
   function recMax(t, rec) { return rec.max != null ? rec.max : t.items.reduce(function (n, it) { return n + it.pts; }, 0); }
   function noteKeys(t, k) { var it = t.items[k]; return isW(it) ? it.blanks.map(function (bl, b) { return bl.note ? b : -1; }).filter(function (b) { return b >= 0; }) : [null]; }
   function testLeft(t) { return []; } /* 11/1: Wrap-up은 종이로 풀고 시험지에 오답을 정리 → 오답 노트에 담지 않는다 */
