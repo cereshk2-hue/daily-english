@@ -12,6 +12,11 @@ def solve(pg):
     elif t in('order','scramble'):
         for j in range(q.get('need') or len(q['pool'])): pg.locator('#pool .chip[data-j="%d"]'%j).click()
         pg.click('#chk')
+    elif t=='fixs':
+        for i,it in enumerate(q['items']):
+            if it['a'] is None: pg.click('[data-o="%d"]'%i)
+            else: pg.fill('[data-x="%d"]'%i, it['a'][0])
+        pg.click('#fxchk'); pg.wait_for_timeout(500); pg.screenshot(path=SH+'fixs.png',full_page=True)
     elif t=='hunt':
         for i,w in enumerate(q['toks']):
             if w.get('e') is not None: pg.locator('.hw[data-h="%d"]'%i).click()
