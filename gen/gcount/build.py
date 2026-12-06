@@ -1,5 +1,5 @@
 # 12/5 중산중1·중산중2·심학중1·발산중2 [난이도 상] 틀린 문장 개수 찾기 20문항 × 2회 → 앱 OMR + 시험지·정답해설 PDF
-# 사용: python3 build.py 1|2|3|4|5 [emit] [pdf]   (5 = 중산중1 3·4회, bank5, 블록 GCNT34-TESTS)
+# 사용: python3 build.py 1|2|3|4|5|6|7 [emit] [pdf]   (5 = 중산중1 3·4회 bank5 / 6 = 중산중2 3·4회 bank6 / 7 = 중산중1 5·6회 bank7)
 # 문장 재료 = bank1/bank2 (바른·틀린 짝 120개). 1회에서 틀린 문장으로 낸 60개는 2회에서 바른 문장으로, 1회 바른 60개는 2회에서 틀린 문장으로 → 두 회차 문장 겹침 0
 import sys, os, json, re, random, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +14,10 @@ CFG = {'1': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt',
                  topics='동명사 · 과거시제 · 비교급·최상급 · to부정사 부사적 · 등위접속사 · 종속접속사(that·when·because·after)'),
        '5': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt', school='중산중 1학년', scope='동아(윤정미) 5·6·7과 문법', file='중산중1', off=2, mark='GCNT34',
                  topics='There is/are · 비교급·최상급 · to부정사(명사적·부사적) · 접속사 that · 시간 부사절'),
+       '6': dict(path='/home/claude/proj/data/m2-donga-yoon-L7.js', pre='m2cnt', school='중산중 2학년', scope='동아(윤정미) 7·8과 문법', file='중산중2', off=2, mark='M2GCNT34',
+                 topics='가주어 It(for/of) · call A B · 현재완료 · -thing+형용사 · 8과 본문 구문'),
+       '7': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt', school='중산중 1학년', scope='동아(윤정미) 5·6·7과 문법', file='중산중1', off=4, mark='GCNT56',
+                 topics='There is/are · 비교급·최상급 · to부정사(명사적·부사적) · 접속사 that · 시간 부사절'),
        '4': dict(path='/home/claude/proj/data/m2-visang-hwang-L7.js', pre='bscnt', school='발산중 2학년', scope='비상(황종배) 7·8과 문법', file='발산중2',
                  topics='so ~ that·too ~ to·enough to · 가주어 It · not only A but also B·as well as·both/either/neither · 간접의문문')}[G]
 C = '①②③④⑤'; CL = 'ⓐⓑⓒⓓⓔⓕ'
@@ -22,7 +26,7 @@ NAME = {'There': 'There is/are', '비교': '비교급·최상급', 'to명사': '
         '가주어': '가주어 It', 'callAB': 'call A B', '현재완료': '현재완료', 'thing형용사': '-thing + 형용사', '본문구문': '8과 본문 구문', '동명사': '동명사', '과거': '과거시제', '등위': '등위접속사', '종속': '종속접속사',
         'so that': 'so~that·too~to·enough', '상관접속사': 'not only~but also·both·either·neither', '간접의문': '간접의문문'}
 def make_sets():
-    rnd = random.Random(int(G) * 1000 + 7)
+    SEED = int(CFG.get('seed', G)); rnd = random.Random(SEED * 1000 + 7)
     idx = list(range(len(B)))
     # 1회 틀린 60개: 주제마다 절반
     by = {}
@@ -34,8 +38,8 @@ def make_sets():
     R1 = [i for i in idx if i not in W1]
     sets = []
     for k, (W, R) in enumerate([(W1, R1), (R1, W1)]):
-        r2 = random.Random(int(G) * 100 + k * 17 + 3)
-        for tries in range(2000):
+        r2 = random.Random(SEED * 100 + k * 17 + 3)
+        for tries in range(20000):
             ans = [1, 2, 3, 4, 5] * 4; r2.shuffle(ans)
             w, rr = W[:], R[:]; r2.shuffle(w); r2.shuffle(rr)
             items, ok = [], True
