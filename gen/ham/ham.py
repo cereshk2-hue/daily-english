@@ -39,8 +39,14 @@ LBL = {'js1': lambda s: s, 'js1b': lambda s: s, 'js2': lambda s: '미래엔 4과
 IT = []
 for n, (src, ph, opts, ans, notes, core, point) in enumerate(I, 1):
     assert len(opts) == 5 and len(set(opts)) == 5 and len(notes) == 5 and notes[ans].startswith('✔') and sum(x.startswith('✔') for x in notes) == 1, (n, src)
-    ex = '핵심 ▶ %s\n선지별 ▶\n%s\n포인트 ▶ 바꿔 말하기: %s' % (core, '\n'.join('%s %s' % (C[i], x) for i, x in enumerate(notes)), point)
-    IT.append(dict(n=n, src=LBL(src), body=body(src, ph), opts=opts, ans=ans, notes=notes, core=core, point=point, ex=ex))
+    tx = text_of(src); i0 = tx.index(ph)
+    sa = max(tx.rfind('. ', 0, i0), tx.rfind('? ', 0, i0), tx.rfind('! ', 0, i0), tx.rfind('” ', 0, i0)); sa = 0 if sa < 0 else sa + 2
+    mm = re.search(r'[.!?](\s|$)', tx[i0 + len(ph):]); sb = i0 + len(ph) + (mm.end() if mm else len(tx) - i0 - len(ph))
+    sent = tx[sa:sb].strip().replace(ph, '[' + opts[ans].rstrip('.') + ']')
+    tr = (getattr(importlib.import_module('items2'), 'TR', {}).get(G, {}) or {}).get(src)
+    ex = ('정답 ▶ %s %s\n빈칸 문장 ▶ %s%s\n원문 ▶ %s\n핵심 ▶ %s\n선지별 ▶\n%s\n포인트 ▶ 바꿔 말하기: %s'
+          % (C[ans], opts[ans], sent, ('\n해석 ▶ ' + tr) if tr else '', ph, core, '\n'.join('%s %s — %s' % (C[i], opts[i], x) for i, x in enumerate(notes)), point))
+    IT.append(dict(n=n, src=LBL(src), body=body(src, ph), opts=opts, ans=ans, notes=notes, core=core, point=point, ex=ex, sent=sent, tr=tr))
 key = [x['ans'] for x in IT]
 assert len(IT) == 15 and all(key.count(j) == 3 for j in range(5)) and all(key[i] != key[i + 1] for i in range(14)), key
 print(CFG['tid'], ''.join(C[a] for a in key))
@@ -74,8 +80,8 @@ def paper(keyp=False):
     for x in IT:
         ex = ''
         if keyp:
-            ex = ('<div class="ex"><p><span class="ans">정답 %s</span></p><p><span class="st">핵심</span> %s</p><p><span class="st">선지별</span></p>%s<p><span class="st">포인트</span> 바꿔 말하기 — %s</p></div>'
-                  % (C[x['ans']], html.escape(x['core']), ''.join('<p class="%s">%s %s</p>' % ('ok' if v.startswith('✔') else '', C[i], html.escape(v)) for i, v in enumerate(x['notes'])), html.escape(x['point'])))
+            ex = ('<div class="ex"><p><span class="ans">정답 %s</span></p>%s<p><span class="st">핵심</span> %s</p><p><span class="st">선지별</span></p>%s<p><span class="st">포인트</span> 바꿔 말하기 — %s</p></div>'
+                  % (C[x['ans']], ('<p><span class="st">해석</span> ' + html.escape(x['tr']) + '</p>') if x['tr'] else '', html.escape(x['core']), ''.join('<p class="%s">%s %s</p>' % ('ok' if v.startswith('✔') else '', C[i], html.escape(v)) for i, v in enumerate(x['notes'])), html.escape(x['point'])))
         qs.append('<div class="q"><p class="stem"><span class="no">%d</span>다음 빈칸에 들어갈 말로 가장 적절한 것은? <span class="pt">[%d점]</span> <span class="src">(%s)</span></p><p class="pass">%s</p><ul>%s</ul>%s</div>'
                   % (x['n'], PTS[x['n'] - 1], x['src'], x['body'], ''.join('<li>%s %s</li>' % (C[i], html.escape(o)) for i, o in enumerate(x['opts'])), ex))
     top = '<div class="tip">빠른 정답 ▶ ' + ' · '.join('%d %s' % (x['n'], C[x['ans']]) for x in IT) + '</div>' if keyp else tip
