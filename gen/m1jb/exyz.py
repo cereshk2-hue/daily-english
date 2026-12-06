@@ -10,14 +10,18 @@ TYP = {1: '5과 어법 개수', 2: '5과 알 수 없는 것', 3: '5과 요약 �
        20: '6과 글의 순서', 21: '7과 빈칸', 22: '문장 전환 어법(모두)', 23: '7과 어색한 대화(모두)', 24: '7과 요약 (A)(B)', 25: '7과 빈칸',
        26: '7과 답할 수 없는 질문', 27: 'to부정사 쓰임', 28: '서술형 · 대화 순서', 29: '서술형 · to부정사(목적)', 30: '서술형 · want to be'}
 DOT = (8, 11, 22)
-W = {
- 14: {'blanks': [{'label': '', 'pts': 4, 'ans': ["I'm sorry"], 'chk': ['I am sorry', 'Im sorry', 'Sorry'], 'review': True}], 'model': "I'm sorry"},
+W = {   # 12/6 선생님: 서술형 디렉션 자세히 + 정확히 자동 채점(선생님 확인 없이 점수에 포함) → dir(앱 답안지에 보임), review 뺌, words = 조건 단어 수
+ 14: {'blanks': [{'label': '', 'pts': 4, 'ans': ["I'm sorry"], 'chk': [], 'words': 2}], 'model': "I'm sorry",
+      'dir': "<b>쓰는 법</b> 대화 (A)와 (B)의 빈칸에 <b>똑같이</b> 들어갈 말을 <b>두 단어</b>로 써요.<br>· 축약형(예: I'm, don't)은 <b>한 단어</b>로 세요 · 세 단어 이상이면 0점<br>· 철자와 아포스트로피(')까지 정확히 · 첫 글자 대문자·쉼표·마침표는 점수와 상관없어요"},
  28: {'blanks': [{'label': '순서', 'pts': 4, 'ans': ['(D)-(B)-(A)-(C)', '(D) - (B) - (A) - (C)', 'D-B-A-C', 'D - B - A - C', 'DBAC', '(D)(B)(A)(C)', 'D B A C', '(D) (B) (A) (C)', 'D, B, A, C', '(D), (B), (A), (C)', 'D→B→A→C', '(D)→(B)→(A)→(C)', 'D>B>A>C', 'd-b-a-c'],
-                  'chk': []}], 'model': '(D) - (B) - (A) - (C)'},
+                  'chk': []}], 'model': '(D) - (B) - (A) - (C)',
+      'dir': "<b>쓰는 법</b> 대화 (A)~(D)를 순서대로 <b>기호 네 개</b>로 써요. 예: (B)-(A)-(D)-(C)<br>· 괄호·하이픈·띄어쓰기는 있어도 없어도 같아요 (BADC처럼 써도 돼요) · 네 개 모두 맞아야 4점"},
  29: {'blanks': [{'label': '(a)', 'pts': 4, 'ans': ['to grow taller'], 'chk': []},
-                 {'label': '(b)', 'pts': 4, 'ans': ['to grow a small plant at home'], 'chk': []}], 'model': '(a) to grow taller (b) to grow a small plant at home'},
- 30: {'blanks': [{'label': 'A', 'pts': 6, 'ans': ['She wants to be an airplane engineer.', 'Lucy wants to be an airplane engineer.'], 'chk': [], 'review': True}],
-      'model': 'She wants to be an airplane engineer.'},
+                 {'label': '(b)', 'pts': 4, 'ans': ['to grow a small plant at home'], 'chk': []}], 'model': '(a) to grow taller (b) to grow a small plant at home',
+      'dir': "<b>쓰는 법</b> (a)·(b) 칸에 빈칸에 들어갈 말만 써요 (문장 전체 ✘).<br>· <b>&lt;단어&gt;에 있는 단어만</b> 그대로: a, at, grow, home, plant, small, taller, to (같은 단어 여러 번 사용 가능, <b>형태 바꾸기 ✘</b>)<br>· 어법·단어 순서까지 정확해야 해요 · 칸마다 4점, 한 칸 안에서 하나라도 틀리면 그 칸은 0점"},
+ 30: {'blanks': [{'label': 'A', 'pts': 6, 'ans': ['She wants to be an airplane engineer.', 'Lucy wants to be an airplane engineer.'], 'chk': [], 'words': 7}],
+      'model': 'She wants to be an airplane engineer.',
+      'dir': "<b>쓰는 법</b> Q: What does Lucy want to be in the future? 에 대한 대답 A를 <b>완전한 영어 문장</b>으로 써요.<br>· <b>want to be</b> 구문 사용 · 주어부터 끝까지 정확히 <b>7단어</b> (6단어·8단어면 0점)<br>· 주어와 동사의 형태, 철자까지 정확히 · 첫 글자 대문자·마침표는 점수와 상관없어요 · 6점 (부분 점수 없음)"},
 }
 EX = {
  1: ("ⓐ~ⓔ를 하나씩 확인 → 틀린 것 ⓒ·ⓓ·ⓔ = 3개",

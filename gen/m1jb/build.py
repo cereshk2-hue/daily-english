@@ -157,7 +157,7 @@ def _mk(mod, N):
     for n in range(1, N + 1):
         core, notes, point = mod.EX[n]
         if n in mod.W:
-            out.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': mod.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in mod.W[n]['blanks']), 'ctx': '', 'blanks': mod.W[n]['blanks'], 'model': mod.W[n]['model'],
+            out.append({'kind': 'write', 'n': '서술형 %d' % n, 'src': mod.TYP[n], 'stem': '%d번 (서술형)' % n, 'body': '', 'pts': sum(b['pts'] for b in mod.W[n]['blanks']), 'ctx': '', 'blanks': mod.W[n]['blanks'], 'model': mod.W[n]['model'], **({'dir': mod.W[n]['dir']} if 'dir' in mod.W[n] else {}),
                         'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
             continue
         a = mod.KEY[n]; multi = isinstance(a, list); A = [x - 1 for x in a] if multi else a - 1

@@ -64,6 +64,11 @@ for d in sorted(os.listdir(REPO)):
         cur[P['id']] = {'book': P.get('school', ''), 'school': SCHOOL.get(P['id'], ''), 'unit': P.get('unit', ''), 'title': P.get('title', ''), 'folder': d,
                         'days': [[x['id'], x['name'], x.get('range', ''), day_label(x)] + ([al] if (al := sorted(r for r in olddays.get((P['id'], x['id']), ()) if nz(r) != nz(x.get('range', '')) and nz(r) not in {nz(y.get('range', '')) for y in P['days']})) else []) for x in P['days']],
                         'tests': [['w:' + t['id'], t.get('short', ''), t.get('title', '')] + list(test_label(t)) + ([dict(P.get('testReset') or [])[t['id']]] if t['id'] in dict(P.get('testReset') or []) else []) for t in P.get('tests', [])]}  # 11/18 리셋 시각(ms) → 진도표가 그 전 기록을 뺌
+        # 12/6 2차 응시(P.testRound [[id, ms, n]]): 'N차' 칸을 원래 칸 바로 뒤에 따로 (기록 제목 = 원래 제목 + ' (N차)')
+        for rid, rms, rn in (P.get('testRound') or []):
+            ts = cur[P['id']]['tests']; i = next(k for k, x in enumerate(ts) if x[0] == 'w:' + rid)
+            o = ts[i]; lab = list(o[3:5]) if len(o) >= 5 else ['', '']
+            ts.insert(i + int(rn) - 1, ['w:%s@%s' % (rid, rn), o[1] + ' (%s차)' % rn, o[2] + ' (%s차)' % rn, lab[0], (lab[1] + ' %s차' % rn).strip()])
 # 지금 보드에 없는 예전 단원은 지도에서 빼서(이름 그대로 따로 묶임) 혼동 없게
 uk = {k: v for k, v in uk.items() if v in cur}
 out = os.path.join(REPO, BOARD, 'progress-map.json')
