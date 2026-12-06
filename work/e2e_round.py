@@ -22,7 +22,7 @@ try:
     m0=[k for k,i in enumerate(I) if i.get('kind')!='write' and not isinstance(i['ans'],list)][:5]
     fill({k:[(I[k]['ans']+1)%5] for k in m0}); pg.click('#tsubmit'); pg.wait_for_timeout(900)
     # 이걸 1차로 만들기(라운드 전 제출처럼)
-    pg.evaluate("(R)=>{var k='daily:'+PKG.id+':검수이차',S=JSON.parse(localStorage.getItem(k));var st=S.tests['m1jb-yz'];st.round=1;st.first.at=R-60000;st.first.started=R-120000;localStorage.setItem(k,JSON.stringify(S));}", R)
+    pg.evaluate("(R)=>{var k='daily:'+PKG.id+':검수이차',S=JSON.parse(localStorage.getItem(k));var st=S.tests['m1jb-yz'];delete st.roundSeen;st.first.at=R-60000;st.first.started=R-120000;localStorage.setItem(k,JSON.stringify(S));}", R)
     pg.reload(); pg.wait_for_timeout(800); pg.locator('[data-tab="exam"]').click(); pg.wait_for_timeout(400)
     card=pg.locator('.card.day',has_text='중산중 대비 중1 2026년 2학기 기말고사 대비 (5·6·7과)').first.inner_text()
     chk('1차' in card and '2차' in card and '아직 안 풀었어요' in card, '카드 1차 점수 + 2차 대기: '+card.replace('\n',' ')[:120])
@@ -42,6 +42,11 @@ try:
     chk('1차' in card and '2차' in card and '96점' in card, '카드 1차·2차 둘 다: '+card.replace('\n',' ')[:140])
     # 다른 시험(2회)은 그대로 1차 표시 없음
     c2=pg.locator('.card.day',has_text='2학기 기말고사 대비 2회').first.inner_text(); chk('1차' not in c2 and '2차' not in c2, '2회 카드 영향 없음')
+    pg2=b.new_context(viewport={'width':390,'height':844}).new_page(); pg2.add_init_script("window.SHEET_URL='http://127.0.0.1:9/x'"); pg2.goto('http://localhost:%s/?test'%port); pg2.evaluate("localStorage.removeItem('daily:outbox')"); pg2.reload(); pg2.wait_for_timeout(500)
+    if pg2.locator('#nm').count(): pg2.fill('#nm','검수처음'); pg2.click('#nameform button'); pg2.wait_for_timeout(700)
+    pg=pg2; go(); fill(); pg.click('#tsubmit'); pg.wait_for_timeout(900)
+    rows=json.loads(pg.evaluate("localStorage.getItem('daily:outbox')||'[]'")); mine=[r for r in rows if r['name']=='검수처음']
+    chk(mine and mine[-1]['day']=='Wrap-up '+t['short'], '처음 보는 학생 = 꼬리표 없는 1차 '+str([r['day'][-10:] for r in mine]))
     chk(not errs,'js '+str(errs)); b.close()
 finally: srv.terminate()
 print('OK',len(ok),'BAD',bad)

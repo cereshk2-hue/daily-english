@@ -582,18 +582,19 @@
   /* 12/6 2차 응시: P.testRound = [[시험 id, 시각(ms), 회차]] → 그 전 제출(1차)은 지우지 않고 st.rounds에 점수로 남기고, 처음부터 다시 '첫 제출'.
      새 제출은 시트에 '… (2차)' 줄로 따로 가서 선생님이 1차·2차 점수를 둘 다 봄 (진도표도 2차 칸이 따로 생김: progress_map) */
   function roundOf(t) { var r = (P.testRound || []).filter(function (x) { return x[0] === t.id; }); return r.length ? r[r.length - 1] : null; }
-  function curRound(t) { var r = roundOf(t); return r ? +r[2] : 1; }
+  /* 12/6 회차는 학생마다: 이전 회차 기록(st.rounds)이 있으면 그다음 회차, 처음 보는 학생은 그냥 1차(꼬리표 없음) */
+  function curRound(t) { var st = S.tests && S.tests[t.id]; return st && st.rounds && st.rounds.length ? st.rounds.length + 1 : 1; }
   function roundTag(t) { var n = curRound(t); return n > 1 ? ' (' + n + '차)' : ''; }
   function TST(t) {
     S.tests = S.tests || {};
     var st = S.tests[t.id], r = resetAt(t), rd = roundOf(t);
-    if (st && rd && (st.round || 1) < +rd[2]) {
-      var rs = st.rounds || (st.rounds = []), pn = st.round || 1;
+    if (st && rd && (st.roundSeen || 0) < +rd[1]) {
+      var rs = st.rounds || (st.rounds = []), pn = rs.length + 1;
       if (st.first && st.first.at < +rd[1]) { rs.push({ n: pn, pct: pctOf(recScore(t, st.first), recMax(t, st.first)), at: st.first.at }); st.first = null; st.tries = []; delete st.rt; }
       else if (!st.first && st.remote && (st.remote.at || 0) < +rd[1]) { rs.push({ n: pn, pct: st.remote.pct, at: st.remote.at, remote: true }); }
       if (st.remote && (st.remote.at || 0) < +rd[1]) delete st.remote;
       if (st.draft && (st.draft.started || 0) < +rd[1]) st.draft = null;
-      st.round = +rd[2]; save();
+      st.roundSeen = +rd[1]; save();
     }
     if (st && r && (st.resetAt || 0) < r) {
       if (st.first && st.first.at < r) { st.first = null; st.tries = []; }
@@ -601,7 +602,7 @@
       if (st.remote && (st.remote.at || 0) < r) delete st.remote;
       st.resetAt = r; save();
     }
-    return st || (S.tests[t.id] = { draft: null, first: null, tries: [], resetAt: r || undefined, round: rd ? +rd[2] : undefined });
+    return st || (S.tests[t.id] = { draft: null, first: null, tries: [], resetAt: r || undefined, roundSeen: rd ? +rd[1] : undefined });
   }
   function testDay(t) { return TD.filter(function (x) { return x.test === t; })[0]; }
   function isW(it) { return it.kind === 'write'; }
@@ -1825,6 +1826,9 @@
       var pct = +m[1], c = m[2] != null ? +m[2] : null, tt = m[3] != null ? +m[3] : null;
       var rm = /^(.*) \((\d+)차\)$/.exec(name), rn = rm ? +rm[2] : 1, bn = rm ? rm[1] : name;
       var t = TESTS.filter(function (x) { return [x.short].concat(x.alias || []).some(function (a) { return 'Wrap-up ' + a === bn; }); })[0]; /* 12/3 이름을 바꾼 시험(alias = 예전 short)도 다른 기기 제출 기록 연결 */
+      var rdx = t && roundOf(t);
+      if (t && rn === 1 && rdx && end < +rdx[1]) { var t1 = TST(t), r1 = t1.rounds || (t1.rounds = []); /* 2차 응시 전에 다른 기기에서 낸 1차 → 1차 점수로 */
+        if (!r1.some(function (x) { return x.n === 1; })) { r1.unshift({ n: 1, pct: pct, at: end, remote: true }); if (t1.remote && t1.remote.at < +rdx[1]) delete t1.remote; changed = true; } return; }
       if (t && rn < curRound(t)) { var tr = TST(t), rr = tr.rounds || (tr.rounds = []); if (!rr.some(function (x) { return x.n === rn; })) { rr.push({ n: rn, pct: pct, at: end, remote: true }); rr.sort(function (p, q) { return p.n - q.n; }); changed = true; } return; }
       if (t && rn > curRound(t)) return;
       if (t) { var ts = TST(t); if (ts.first || (ts.remote && ts.remote.at >= end) || end < resetAt(t) || (roundOf(t) && end < +roundOf(t)[1])) return;
