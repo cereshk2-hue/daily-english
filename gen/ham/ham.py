@@ -2,7 +2,7 @@
 #  python3 ham.py js1|js2|ag1|jd1 [emit] [pdf]   /  python3 ham.py purge  (예전 '바꿔 말한 정답 빈칸' js1bl·ag1bl·jd1bl·js2bl-1·2 삭제)
 import json, re, subprocess, sys, os, html, importlib
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.insert(0, H + '/../blank')
-DATA = {'js1': 'h1-mock-2509', 'js2': 'h2-mock-2609-jungsan', 'ag1': 'h1-donga-lee-L3', 'jd1': 'h1-mock-2610-jeodong'}
+DATA = {'js1': 'h1-mock-2509', 'js1b': 'h1-mock-2509', 'js2': 'h2-mock-2609-jungsan', 'ag1': 'h1-donga-lee-L3', 'jd1': 'h1-mock-2610-jeodong'}
 if sys.argv[1] == 'purge':
     for g, mk in (('js1', 'BL-JS1-TESTS'), ('ag1', 'BL-AG1-TESTS'), ('jd1', 'BL-JD1-TESTS'), ('js2', 'JS2BL-TESTS')):
         p = '/home/claude/proj/data/%s.js' % DATA[g]; s = open(p, encoding='utf-8').read()
@@ -12,10 +12,11 @@ if sys.argv[1] == 'purge':
     sys.exit()
 G = sys.argv[1]
 CFG = {'js1': dict(tid='js1ham', school='중산고 1학년', name='중산고1', sub='2025 고1 9월 학평 + YBM(김) 3과', grade='1학년'),
+       'js1b': dict(tid='js1ham2', school='중산고 1학년', name='중산고1 2회', sub='2025 고1 9월 학평 + YBM(김) 3과', grade='1학년'),
        'js2': dict(tid='js2ham', school='중산고 2학년', name='중산고2', sub='2026 고2 9월 학평 + 미래엔 4과', grade='2학년'),
        'ag1': dict(tid='ag1ham', school='안곡고 1학년', name='안곡고1', sub='동아(이병민) 3·4과 + 2026 고1 9·10월 학평', grade='1학년'),
        'jd1': dict(tid='jd1ham', school='저동고 1학년', name='저동고1', sub='능률(민병천) 3·4과 + 2026 고1 10월 학평', grade='1학년')}[G]
-I = getattr(importlib.import_module('items2'), G.upper())
+I = importlib.import_module('items3').JS1B if G == 'js1b' else getattr(importlib.import_module('items2'), G.upper())
 PTS = [7] * 10 + [6] * 5
 C = '①②③④⑤'
 PATH = '/home/claude/proj/data/%s.js' % DATA[G]
@@ -27,14 +28,14 @@ if G == 'js2':
 else:
     D = days(PATH)
     if G == 'jd1': D.update({'min:' + k: v for k, v in days('/home/claude/proj/data/h1-ne-min-L3.js').items()})
-    RNG = {t[0]: (t[1], t[2], t[3]) for t in importlib.import_module('items_' + G).I}
+    RNG = importlib.import_module('items3').RNG if G == 'js1b' else {t[0]: (t[1], t[2], t[3]) for t in importlib.import_module('items_' + G).I}
     def text_of(src):
         d, a, b = RNG[src]; return ' '.join(r[1] for r in D[d][a:b + 1] if r[0] != '#' and not re.fullmatch(r'\s*[❶-❿]\s*', r[1]))
 def body(src, ph):
     t = text_of(src); assert t.count(ph) == 1, (src, ph, t.count(ph))
     h = html.escape(t, quote=False); e = html.escape(ph, quote=False); assert h.count(e) == 1
     return h.replace(e, '<span class="bl">' + '&nbsp;' * 30 + '</span>')
-LBL = {'js1': lambda s: s, 'js2': lambda s: '미래엔 4과 ' + '❶❷❸❹❺❻❼❽'[int(s[2]) - 1] if s.startswith('4-') else '2026 고2 9월 %s번' % ('41~42' if s == '41' else s), 'ag1': lambda s: s, 'jd1': lambda s: ('능률 ' + s) if '과' in s else s}[G]
+LBL = {'js1': lambda s: s, 'js1b': lambda s: s, 'js2': lambda s: '미래엔 4과 ' + '❶❷❸❹❺❻❼❽'[int(s[2]) - 1] if s.startswith('4-') else '2026 고2 9월 %s번' % ('41~42' if s == '41' else s), 'ag1': lambda s: s, 'jd1': lambda s: ('능률 ' + s) if '과' in s else s}[G]
 IT = []
 for n, (src, ph, opts, ans, notes, core, point) in enumerate(I, 1):
     assert len(opts) == 5 and len(set(opts)) == 5 and len(notes) == 5 and notes[ans].startswith('✔') and sum(x.startswith('✔') for x in notes) == 1, (n, src)
