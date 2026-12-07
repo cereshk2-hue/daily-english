@@ -7,7 +7,7 @@ def load(u):
     js = "global.window={};require('/home/claude/proj/data/%s.js');process.stdout.write(JSON.stringify(window.PKG.tests))" % u
     return json.loads(subprocess.check_output(['node', '-e', js]))
 def isjb(t):
-    if re.search(r'cnt-\d+$|^m1dlgp-|fin-\d+$|^bsex-', t['id']): return False   # 12/5 틀린 문장 개수(gcount)는 족보 이름 규칙 밖 — short 그대로
+    if re.search(r'cnt-\d+$|^m1dlgp-|fin-\d+$|^bsex-|^m2tw-', t['id']): return False   # 12/5 틀린 문장 개수(gcount)는 족보 이름 규칙 밖 — short 그대로
     pf = t['id'].split('-')[0]
     return (t.get('title') or '').startswith('족보') or (pf.endswith('jb') and pf != 'jb')
 def name(t):
