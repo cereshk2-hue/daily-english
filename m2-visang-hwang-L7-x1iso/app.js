@@ -611,8 +611,12 @@
   function inAns(it, i) { return isM(it) ? it.ans.indexOf(i) >= 0 : i === it.ans; }
   function picked(v, i) { return Array.isArray(v) ? v.indexOf(i) >= 0 : v === i; }
   function sameAns(it, v) { return isM(it) ? Array.isArray(v) && v.slice().sort().join() === it.ans.slice().sort().join() : v === it.ans; }
-  function ansTxt(v) { return v == null || (Array.isArray(v) && !v.length) ? '안 씀' : Array.isArray(v) ? v.slice().sort().map(function (i) { return CIRC[i]; }).join('') : CIRC[v]; }
+  function ansTxt(v, it) { var L = function (i) { return it ? oLab(it, i) : CIRC[i]; }; return v == null || (Array.isArray(v) && !v.length) ? '안 씀' : Array.isArray(v) ? v.slice().sort().map(L).join('') : L(v); }
   function isBoss(t) { return t.kind === 'boss'; } /* 11/2 요약문 끝판왕 챌린지: 아래 '끝판왕' 탭에 따로 (주말 도전) */
+  /* 12/7 T/F 문항(opts ['T','F'] 등 2지): OMR 칸을 선택지 수만큼, 번호 대신 T/F 글자로 */
+  function nOpt(it) { var n = (it.opts || []).length; return n >= 2 && n < 5 ? n : 5; }
+  function oLab(it, i) { return nOpt(it) < 5 && /^(T|F|O|X)$/.test(it.opts[i]) ? it.opts[i] : CIRC[i]; }
+  function oIdx(it) { var r = []; for (var i = 0; i < nOpt(it); i++) r.push(i); return r; }
   function isExam(t) { return t.kind === 'exam'; } /* 11/25 심학중1 실전기출(다른 학교 기출 25문항 세트): 아래 '실전기출' 탭에 따로 */
   function isBimi(t) { return t.kind === 'bimi'; } /* 11/11 중산고1 비밀노트 변형문제: 아래 '비밀노트 변형문제' 탭에 따로 (종이 시험지 + 답안지) */
   function tlOf(t) { return isBoss(t) ? '끝판왕' : isBimi(t) ? '비밀노트 변형문제' : isExam(t) ? (P.examTitle || '실전기출') : TL; }
@@ -744,7 +748,7 @@
   }
   function expHTML(it, my, wrong) { /* 정답 이유 · 선택지 해석 · 단어 뜻 · 문장 해석 (시험지에 옮겨 적기) */
     var o = it.okos || [];
-    return '<p class="wex"><b>정답 ' + ansTxt(it.ans) + '</b> ' + E(it.ex) + '</p>' +
+    return '<p class="wex"><b>정답 ' + ansTxt(it.ans, it) + '</b> ' + E(it.ex) + '</p>' +
       '<ol class="wopts">' + it.opts.map(function (x, i) { return '<li class="' + (inAns(it, i) ? 'right' : picked(my, i) ? 'wrong' : '') + '"><span>' + CIRC[i] + '</span><span><span' + (it.en ? ' class="en"' : '') + '>' + x + '</span>' + (o[i] && strip(x) !== o[i] ? '<small class="wko">' + E(o[i]) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>' +
       ((it.words || []).length ? '<div class="wwords"><b>단어</b>' + it.words.map(function (w) { return '<span><i class="en">' + E(w[0]) + '</i> ' + E(w[1]) + '</span>'; }).join('') + '</div>' : '') +
       ((it.kos || []).length ? '<details class="wkos"' + (wrong ? ' open' : '') + '><summary>문장 해석 (' + it.kos.length + '문장)</summary>' + it.kos.map(function (p) { return '<p><span class="en">' + E(p[0]) + '</span><small>' + E(p[1]) + '</small></p>'; }).join('') + '</details>' : '');
@@ -775,8 +779,8 @@
     h += '<section class="card omrsheet">' + t.items.map(function (it, k) {
       if (isW(it)) return sqHTML(t, it) + '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + (it.dir ? '<div class="wdir">' + it.dir + '</div>' : '') + it.blanks.map(function (bl, b) {
         return '<label class="win">' + (bl.label ? '<b>' + bl.label + '</b>' : '') + '<input class="en" data-tw="' + k + '_' + b + '" value="' + E(a[k + '_' + b] || '') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="' + E(it.n) + (bl.label ? ' ' + bl.label : '') + ' 답 쓰기"></label>'; }).join('') + '</div></div>';
-      return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub">' + [0, 1, 2, 3, 4].map(function (i) {
-        return '<button class="bub' + (picked(a[k], i) ? ' sel' : '') + '" data-tq="' + k + ':' + i + '" aria-label="' + it.n + '번 ' + (i + 1) + '번" aria-pressed="' + picked(a[k], i) + '">' + CIRC[i] + '</button>'; }).join('') + '</div></div>';
+      return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub' + (nOpt(it) < 5 ? ' tf' : '') + '">' + oIdx(it).map(function (i) {
+        return '<button class="bub' + (picked(a[k], i) ? ' sel' : '') + '" data-tq="' + k + ':' + i + '" aria-label="' + it.n + '번 ' + oLab(it, i) + '" aria-pressed="' + picked(a[k], i) + '">' + oLab(it, i) + '</button>'; }).join('') + '</div></div>';
     }).join('') + '</section>' +
       '<p class="note" id="tleft" style="margin:0" hidden></p><button class="btn plank" id="tsubmit" style="width:100%">' + (dr.retake ? '채점하기 (연습)' : '제출하기') + '</button></div>';
     app.innerHTML = h;
@@ -835,9 +839,9 @@
       if (isW(it)) return sqHTML(t, it) + '<div class="orow w" id="tq' + k + '"><span class="onum">' + it.n.replace('서술형 ', '서') + '</span><div class="wins">' + (it.dir ? '<div class="wdir">' + it.dir + '</div>' : '') + badB(k).map(function (b) { var bl = it.blanks[b];
         return '<label class="win">' + (bl.label ? '<b>' + bl.label + '</b>' : '') + '<input class="en" data-rw="' + k + '_' + b + '" value="' + E(na[k + '_' + b] || '') + '" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="다시 쓰기"></label>' +
           '<small class="note" style="display:block;text-decoration:line-through">앞에서 쓴 답: ' + E(rt.a[k + '_' + b] || '(빈칸)') + '</small>'; }).join('') + '</div></div>';
-      return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub">' + [0, 1, 2, 3, 4].map(function (i) {
+      return sqHTML(t, it) + '<div class="orow' + (isM(it) ? ' multi' : '') + '" id="tq' + k + '"><span class="onum">' + it.n + (isM(it) ? '<small>모두</small>' : '') + '</span><div class="obub' + (nOpt(it) < 5 ? ' tf' : '') + '">' + oIdx(it).map(function (i) {
         var was = !isM(it) && picked(old, i);
-        return '<button class="bub' + (picked(na[k], i) ? ' sel' : '') + (was ? ' was' : '') + '" data-rq="' + k + ':' + i + '" aria-label="' + it.n + '번 ' + (i + 1) + '번' + (was ? ' (앞에서 틀린 답)' : '') + '" aria-pressed="' + picked(na[k], i) + '">' + CIRC[i] + '</button>'; }).join('') + '</div></div>';
+        return '<button class="bub' + (picked(na[k], i) ? ' sel' : '') + (was ? ' was' : '') + '" data-rq="' + k + ':' + i + '" aria-label="' + it.n + '번 ' + oLab(it, i) + (was ? ' (앞에서 틀린 답)' : '') + '" aria-pressed="' + picked(na[k], i) + '">' + oLab(it, i) + '</button>'; }).join('') + '</div></div>';
     }).join('') + '</section><p class="note" id="tleft" style="margin:0" hidden></p><button class="btn plank" id="rsubmit" style="width:100%">' + (last ? '채점하고 해설 보기' : '다시 채점하기') + '</button></div>';
     app.innerHTML = h;
     var armed = false;
@@ -910,7 +914,7 @@
           '<p class="wex"><b>모범 답안</b> <span class="en">' + E(it.model) + '</span>\n' + E(it.ex) + '</p></div></details>';
       }
       var my = rec.a[k], ok = sameAns(it, my), rf = RT && RT.fixed[k];
-      return '<details class="card wres' + (ok ? ' ok' : ' no') + '"' + (ok ? '' : ' open') + '><summary><span class="wmark">' + (ok ? '✔' : '✗') + '</span><b>' + it.n + '번</b> <span class="note">내 답 ' + ansTxt(my) + (RT && !ok ? ' → ' + (rf ? '다시 풀어 맞힘 ✔' : '다시 고른 답 ' + ansTxt(RT.a[k]) + ' ✗') : '') + ' · 정답 ' + ansTxt(it.ans) + '</span></summary>' +
+      return '<details class="card wres' + (ok ? ' ok' : ' no') + '"' + (ok ? '' : ' open') + '><summary><span class="wmark">' + (ok ? '✔' : '✗') + '</span><b>' + it.n + '번</b> <span class="note">내 답 ' + ansTxt(my, it) + (RT && !ok ? ' → ' + (rf ? '다시 풀어 맞힘 ✔' : '다시 고른 답 ' + ansTxt(RT.a[k], it) + ' ✗') : '') + ' · 정답 ' + ansTxt(it.ans, it) + '</span></summary>' +
         '<div class="wq">' + expHTML(it, my, !ok) + '<details class="wctx"><summary>문제 보기</summary><div class="wq-stem">' + it.stem + '</div>' + (it.ctx ? it.ctx : '') + it.body + '</details></div></details>';
     }).join('') + '</div>';
     app.innerHTML = h;
