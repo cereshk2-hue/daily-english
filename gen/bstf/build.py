@@ -45,7 +45,7 @@ def page(k, t, x, L, keyp):
             rows.append('<tr><td class="n">%d</td><td>%s</td><td class="tf"><span class="bx">T</span><span class="bx">F</span></td></tr>' % (i, html.escape(s)))
     key = '<div class="key">빠른 정답 ▶ %s</div>' % ' '.join('%d %s' % (i, 'T' if b else 'F') for i, (s, b, *_) in enumerate(L, 1)) if keyp else ''
     return ('<div class="pg%s"><div class="hd"><b>외부지문 T/F %s%s</b><span>%s</span></div>%s<div class="psg">%s</div>%s<table>%s</table></div>'
-            % (' k' if keyp else '', t, ' · 정답과 근거' if keyp else '', '발산중 2학년 · 기말 대비' if keyp else '발산중 2학년 · 2학기 기말 대비 · ____반 ____번 이름 ________', key, '' if keyp else html.escape(getattr(common, x)), '' if keyp else '<p class="dir">글의 내용과 일치하면 T, 일치하지 않으면 F에 표시하시오. (OMR 답안: T = ①, F = ②)</p>', ''.join(rows)))
+            % (' k' if keyp else '', t, ' · 정답과 근거' if keyp else '', '발산중 2학년 · 기말 대비' if keyp else '발산중 2학년 · 2학기 기말 대비 · ____반 ____번 이름 ________', key, '' if keyp else html.escape(getattr(common, x)), '' if keyp else '<p class="dir">글의 내용과 일치하면 T, 일치하지 않으면 F에 표시하시오.</p>', ''.join(rows)))
 OUT = '/home/claude/out/bstf'
 if 'pdf' in sys.argv or 'html' in sys.argv:
     os.makedirs(OUT, exist_ok=True)
