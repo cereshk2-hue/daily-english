@@ -1,9 +1,9 @@
 # 12/8 중산중1·2 Wrap-up (종이 OMR 고난도 유형 위주) 공통 — 원문 대조·도우미
 import re, json, subprocess
 def _days(U): return json.loads(subprocess.check_output(['node', '-e', "global.window={};require('/home/claude/proj/data/%s.js');process.stdout.write(JSON.stringify(window.PKG.days))" % U]))
-D1 = {d['id']: d for d in _days('m1-donga-yoon-L6')}; D2 = {d['id']: d for d in _days('m2-donga-yoon-L7')}
+D1 = {d['id']: d for d in _days('m1-donga-yoon-L6')}; D2 = {d['id']: d for d in _days('m2-donga-yoon-L7')}; D3 = {d['id']: d for d in _days('m1-chunjae-so-L6')}
 def lines(D, i): return [(r[0], r[1]) for r in D[i]['passage']]
-SRC = re.sub(r'\s+', ' ', ' '.join(r[1] for D in (D1, D2) for d in D.values() for r in (d.get('passage') or []) if isinstance(r, list) and len(r) > 1))
+SRC = re.sub(r'\s+', ' ', ' '.join(r[1] for D in (D1, D2, D3) for d in D.values() for r in (d.get('passage') or []) if isinstance(r, list) and len(r) > 1))
 C = '①②③④⑤'
 def chk(*ss):
     for s in ss:
