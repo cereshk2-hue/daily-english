@@ -132,14 +132,15 @@ rows = ''.join('<tr><td class="en"><span class="trap">✘</span> %s</td><td clas
 P.append(top('중산중2 시험 직전 꼭 보고 갈 프린트 ⑤ 틀린 문장 → 바른 문장', '시험 보러 가기 전에 소리 내어 한 번씩') +
  '<h2>자주 틀리는 문장 18개 — 왼쪽 ✘ 보고 오른쪽 ✔로 고쳐 읽기</h2><table><tr><th style="width:42%">✘ 이렇게 쓰면 틀림</th><th style="width:42%">✔ 바른 문장</th><th>이유</th></tr>' + rows + '</table>' +
  '<div class="box"><b>시험장에서 마지막 3가지</b><br>① 밑줄·빈칸 문제는 <b>바로 앞뒤 문장</b>이 근거 (more confused · Not really · You left the path)<br>② 개수형은 문장마다 <b>✔/✘ 표시</b>하고 세기<br>③ 내용 일치는 <b>숫자·요일·계절·누가</b>를 바꿔치기한 선지부터 지우기 (spring · last day · November 1·2 · end of February · right shoe)</div>')
-out = '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join('<div class="pg">%s</div>' % p for p in P))
-import os
-OUT = '/home/claude/out/js2last'; os.makedirs(OUT, exist_ok=True)
-open(OUT + '/last.html', 'w', encoding='utf-8').write(out)
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b = p.chromium.launch(); pg = b.new_page(); pg.goto('file://' + OUT + '/last.html'); pg.wait_for_timeout(400)
-    pg.pdf(path=OUT + '/중산중2_시험직전_꼭보고갈_통합프린트.pdf', format='A4', print_background=True, display_header_footer=True, header_template='<div></div>',
-           footer_template='<div style="width:100%;text-align:center;font-size:7.5pt">중산중2 시험 직전 통합 프린트 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin={'top': '9mm', 'bottom': '11mm', 'left': '10mm', 'right': '10mm'})
-    b.close()
-print('ok')
+if __name__ == '__main__':
+    out = '<!doctype html><html><head><meta charset="utf-8"><style>%s</style></head><body>%s</body></html>' % (CSS, ''.join('<div class="pg">%s</div>' % p for p in P))
+    import os
+    OUT = '/home/claude/out/js2last'; os.makedirs(OUT, exist_ok=True)
+    open(OUT + '/last.html', 'w', encoding='utf-8').write(out)
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b = p.chromium.launch(); pg = b.new_page(); pg.goto('file://' + OUT + '/last.html'); pg.wait_for_timeout(400)
+        pg.pdf(path=OUT + '/중산중2_시험직전_꼭보고갈_통합프린트.pdf', format='A4', print_background=True, display_header_footer=True, header_template='<div></div>',
+               footer_template='<div style="width:100%;text-align:center;font-size:7.5pt">중산중2 시험 직전 통합 프린트 · <span class="pageNumber"></span>/<span class="totalPages"></span></div>', margin={'top': '9mm', 'bottom': '11mm', 'left': '10mm', 'right': '10mm'})
+        b.close()
+    print('ok')

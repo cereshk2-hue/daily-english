@@ -1,8 +1,8 @@
 # 12/8 중산중1·2 T/F (대화문 포함) — 종이 + OMR.  python3 build.py [emit] [pdf]
 import json, re, sys, os, html, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-import items1, items2
-UNITS = [('m1-donga-yoon-L6', 'jtf1', '중산중1', '중산중 1학년', items1.SETS), ('m2-donga-yoon-L7', 'jtf2', '중산중2', '중산중 2학년', items2.SETS)]
+import items1, items2, items3
+UNITS = [('m1-donga-yoon-L6', 'jtf1', '중산중1', '중산중 1학년', items1.SETS), ('m2-donga-yoon-L7', 'jtf2', '중산중2', '중산중 2학년', items2.SETS), ('m1-chunjae-so-L6', 'jtf3', '심학중1', '심학중 1학년', items3.SETS)]
 def pts(n): b = 100 // n; return [b + 1 if i < 100 - b * n else b for i in range(n)]
 def days(U):
     return {d['id']: d for d in json.loads(subprocess.check_output(['node', '-e', "global.window={};require('/home/claude/proj/data/%s.js');process.stdout.write(JSON.stringify(window.PKG.days))" % U]))}
@@ -13,6 +13,8 @@ def label(h):
     if m: return '[Listen Up] ' + m.group(1)
     m = re.search(r'Review · Listening (\d) · (.*)', h)
     if m: return '[Review %s] %s' % m.groups()
+    m = re.search(r'클립 · (.*)', h)
+    if m: return '[Clip] ' + m.group(1)
     if '외부지문' in h: return '[외부지문] 고양국제꽃박람회'
     return h.split(' · ', 1)[-1]
 def srcText(D, ids): return re.sub(r'\s+', ' ', ' '.join(r[1] for i in ids for r in D[i]['passage']) + ' ' + ' '.join((r[0] + ' ' + r[1]) for i in ids for r in D[i]['passage']))
@@ -42,7 +44,7 @@ def psg_html(D, ids):
     h = []; long = sum(len(r[1].split()) for i in ids for r in D[i]['passage']) > 230
     for i in ids:
         for sp, tx, *_ in D[i]['passage']:
-            if sp == '#': h.append('<p class="lb">%s</p>' % html.escape(label(tx)) if ('대화' in tx or 'Listen' in tx or 'Review' in tx or '외부' in tx) else '<p class="lb">%s</p>' % html.escape(tx.split(' · ', 1)[-1]))
+            if sp == '#': h.append('<p class="lb">%s</p>' % html.escape(label(tx)) if ('대화' in tx or '클립' in tx or 'Listen' in tx or 'Review' in tx or '외부' in tx) else '<p class="lb">%s</p>' % html.escape(tx.split(' · ', 1)[-1]))
             elif ' | ' in tx: h.append('<table><tr>%s</tr></table>' % ''.join('<td>%s</td>' % html.escape(c) for c in tx.split(' | ')))
             elif re.fullmatch(r'[❶-❿]', tx.strip()): h.append('<p class="lb">%s</p>' % tx)
             elif sp: h.append('<p><span class="sp">%s</span>%s</p>' % (html.escape(sp), html.escape(tx)))

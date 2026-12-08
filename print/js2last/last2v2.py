@@ -1,0 +1,40 @@
+# 12/8 중산중2 시험 직전 프린트 v2 — 대화·본문 전체 + '이런 뜻 아니야' + 쓰면서 외우기
+import last
+from lastlib2 import *
+D = days('m2-donga-yoon-L7'); P = []; WR = []; S = '중산중2 시험 직전'
+def nm(t): return t.split(' ', 1)[1].split(' 전체')[0]
+def L_dlg(t, sub, ids, hl, ctx, W, R):
+    check_hl(D, ids, hl); WR.append((nm(t), R, 0)); return top('%s %s' % (S, t), sub) + dlg(D, ids, hl, ctx) + warn(W)
+def L_body(t, sub, ids, hl, W, R, extra=''):
+    check_hl(D, ids, hl); WR.append((nm(t), R, 1)); return top('%s %s' % (S, t), sub) + body(D, ids, hl) + extra + warn(W)
+P.append(L_dlg('① 6과 대화문 전체', '종류 묻기 · 추천하기 — 형광펜 = 시험 표현', ['kk6a', 'kk6b'],
+ [('What kinds of books do you usually read?', '①'), ('can you recommend a good sci-fi novel', '②'), ('How about The Time Machine?', '③'), ('something else', '④'), ("I'll give it a try", '⑤'), ('I strongly recommend it.', '⑥'), ("You'll love this one", ''), ('What kinds of books are you looking for', '⑦'), ('volunteer work', ''), ('loses his love for music', '⑧'), ('touching story', '⑨'), ("why don't you try tandoori chicken?", '⑩')],
+ {'대화 1': ('', '종류 묻기 → 추천 요청 → The Time Machine'), '대화 2': ('', '평소 사과 탄산 → 다른 것 → 체리 탄산 추천'), '대화 3': ('', '액션 영화 · 스파이더맨 → 강력 추천'), '대화 4': ('', '모든 종류의 잡지 → 과학 → Teen\'s Science'), '대화 5': ('', '에세이 숙제 → 슈바이처 말고 다른 사람 → 오드리 헵번(아이들 봉사)'), 'Listen Up': ('', '음악에 대한 애정을 잃은 피아니스트 → 작은 마을 → 아이들 가르치며 되찾음'), 'Listening 1': ('', 'Amy 이탈리아 · Tom 인도 → 탄두리 치킨'), 'Listening 2': ('', '둘 다 SF 영화 → Travel to the Future')},
+ [('①', 'What kinds of ~?', '어떤 친절한 ~?', '어떤 종류의 ~? (종류 묻기)'), ('②', 'Can you recommend ~?', '추천할 수 있니? (능력)', '~ 추천해 줄래? (추천 요청)'), ('③', 'How about ~?', '~는 어떻게 지내?', '~는 어때? (추천)'), ('④', 'something else', '어떤 것 또', '다른 것'), ('⑤', "I'll give it a try", '시도를 줄게', '한번 먹어(해) 볼게'),
+  ('⑥', 'I strongly recommend it.', '강하게 기억해', '강력 추천해'), ('⑦', 'look for', '보다', '찾다'), ('⑧', 'loses his love for music', '애인을 잃다', '음악에 대한 애정을 잃다'), ('⑨', 'touching', '만지는', '감동적인'), ('⑩', "Why don't you try ~?", '왜 안 먹어?', '~ 먹어 보는 게 어때? (추천)')],
+ [('What kinds of books do you usually read?', '어떤 종류의 책을 주로 읽니?'), ('Can you recommend a good sci-fi novel for me?', '좋은 SF 소설 추천해 줄래?'), ('How about The Time Machine?', '타임머신은 어때?'), ("I'll give it a try.", '한번 해 볼게'), ('I strongly recommend it.', '강력 추천해')]))
+P.append(L_dlg('② 7과 대화문 전체', '선호 묻기 · 답하기 — 형광펜 = 시험 표현', ['kk7a', 'kk7b'],
+ [('Which do you like more?', '①'), ('What about you?', '②'), ('Which of the two do you like better?', ''), ('much better', '③'), ('Which do you like better, the T-shirt or the cap?', ''), ('Which do you like more, the red flowers or the yellow flowers?', ''), ('What a surprise!', '④'), ('participating', '⑤'), ('until then', '⑥'), ('go for a boat ride', ''), ("don't miss", '⑦'), ('for free', '⑧'), ('I like studying at home more than at the library.', '⑨'), ('Not at all.', '⑩'), ("I'll take it.", '⑪')],
+ {'대화 1': ('', '소녀는 페이스 페인팅이 더 좋지만 → 같이 VR 게임'), '대화 2': ('', '매운 음식 좋아함 → 떡볶이 훨씬 더'), '대화 3': ('', '티셔츠 — 축제 그림이 있어서'), '대화 4': ('', '노란 꽃 — 좋아하는 색'), '대화 5': ('', '불꽃놀이 7시(중국·이탈리아·미국 + 한국) → 그때까지 보트 타기'), 'Listen Up': ('', '인도 요리사 Kumar · 요리 수업 · 레시피 책 무료'), 'Listening 1': ('', '월요일 시험 → 주말 내내 집에서 공부'), 'Listening 2': ('', '할머니 선물 → 크지만 가벼운 가방 → 산다')},
+ [('①', 'Which do you like more?', '어느 것을 많이 좋아해?', '둘 중 어느 게 더 좋아? (선호)'), ('②', 'What about you?', '너에 대해 뭐?', '너는? (같은 질문)'), ('③', 'much better', '많이 좋은', '훨씬 더 (much = 비교급 강조)'), ('④', 'What a surprise!', '무슨 놀라움이야?', '이게 웬일이야! (뜻밖의 만남)'),
+  ('⑤', 'participate', '파티하다', '참가하다'), ('⑥', 'until then', '그 후로', '그때(7시)까지'), ('⑦', "don't miss", '그리워하지 마', '놓치지 마'), ('⑧', 'for free', '자유롭게', '무료로'), ('⑨', 'A more than B', 'B보다 A가 많다', 'B보다 A를 더 좋아한다 (집 > 도서관)'),
+  ('⑩', 'Not at all.', '전혀 아니야 → 무거워', '전혀요 (무겁지 않아요)'), ('⑪', "I'll take it.", '가져갈게', '이걸로 살게요')],
+ [('Which do you like more, the red flowers or the yellow flowers?', '빨간 꽃과 노란 꽃 중 어느 게 더 좋아?'), ('I like the yellow flowers more.', '노란 꽃이 더 좋아'), ('Which of the two do you like better?', '둘 중 어느 게 더 좋아?'), ('I like tteokbokki much better.', '떡볶이가 훨씬 더 좋아'), ("Let's do something together until then.", '그때까지 같이 뭐 하자')]))
+P.append(L_body("③ 7과 본문 전체 — Let's Enjoy Festivals! + 외부지문", '스페인 Fallas · 스웨덴 Midsummer · 멕시코 Day of the Dead · 알래스카 Fur Rondy · 고양 꽃박람회', ['d1', 'd2', 'exgy'],
+ [('takes place', '①'), ('giant wooden statues', ''), ('Surprisingly', ''), ('symbolizes', '②'), ('To celebrate the longest day of the year', '③'), ('hardly sets', '④'), ('once a year', ''), ('set up altars', '⑤'), ('dress up like skeletons', '⑥'), ('one of the biggest winter festivals in the world', '⑦'), ('Is it possible to do so?', '⑧'), ('Not really', '⑨'), ("it doesn't matter", '⑩'), ('is held', '⑪'), ('popular with people of all ages', '⑫'), ('It is wonderful to see flowers', '')],
+ [('①', 'take place', '장소를 차지하다', '열리다, 개최되다'), ('②', 'symbolize', '심벌즈를 치다', '상징하다 (작별 + 새 출발)'), ('③', 'To celebrate ~', '기념하는 것은', '~을 기념하기 위해 (목적)'), ('④', 'hardly sets', '힘들게 진다', '거의 지지 않는다 → 밤새 축제'), ('⑤', 'set up altars', '제단을 세워 두다(설치 끝)', '제단을 차리다'),
+  ('⑥', 'dress up like ~', '~을 좋아하게 옷 입다', '~처럼 차려입다'), ('⑦', 'one of the biggest ~s', '가장 큰 하나의', '가장 큰 ~ 중 하나 (+복수)'), ('⑧', 'Is it possible to do so?', '그것은 그렇게 해도 돼?', '(순록보다 빨리 달리는 게) 가능할까?'), ('⑨', 'Not really', '진짜 아니야?', '꼭 그렇지는 않다 (불가능)'), ('⑩', "it doesn't matter", '물질이 아니다', '상관없다'),
+  ('⑪', 'is held', '잡혀 있다', '열린다 (수동태)'), ('⑫', 'popular with ~', '~와 함께 인기 있는', '~에게 인기 있는')],
+ [('This festival takes place from March 15 to 19.', '열리다'), ('Burning them symbolizes saying goodbye to old things and hello to a new start.', '동명사 주어 → symbolizes'), ('They believe it is important to remember dead people.', '가주어 it'), ('At the end of February, people in Alaska hold the Fur Rondy festival, one of the biggest winter festivals in the world.', 'one of the 최상급 + 복수')]))
+P.append(L_body('④ 8과 본문 전체 — Time Travel', '❶ 사무실 → ❷ 출발 · 규칙 → ❸ 정글 → ❹ 티라노 · 길 이탈 → ❺ 귀환 → ❻ 바뀐 현재 · 죽은 나비', ['d3', 'd4'],
+ [('the founder', '①'), ("I've always wanted to see a dinosaur.", '②'), ('follow his instructions', '③'), ('by accident', '④'), ('something unthinkable', '⑤'), ('covered in fog', '⑥'), ("I don't want you to do anything foolish.", '⑦'), ('such a huge thing', '⑧'), ("Don't panic", '⑨'), ('so terrified that he left the path', '⑩'), ('put all of us in danger', '⑪'), ('stared at', '⑫'), ('except the big sign', '⑬'), ('He got more confused.', '⑭'), ("it can't be", '⑮'), ('a small dead butterfly', '')],
+ [('①', 'founder', '찾은 사람(find)', '설립자 (found 설립하다)'), ('②', "I've always wanted to ~", '항상 원했었는데 이젠 아니다', '늘 ~하고 싶었다 (지금도 · 현재완료)'), ('③', 'follow instructions', '강사를 따라가다', '지시를 따르다'), ('④', 'by accident', '사고로', '실수로, 우연히'),
+  ('⑤', 'something unthinkable', '생각하지 않는 것', '상상도 못할 일 (-thing + 형용사)'), ('⑥', 'covered in fog', '안개 속에 숨은', '안개로 뒤덮인'), ('⑦', 'want you to ~', '나는 너를 원하지 않는다', '네가 ~하지 않길 바란다 (want + 목적어 + to)'), ('⑧', 'such a huge thing', '그런 거대한 것들', '그렇게 거대한 것'),
+  ('⑨', "Don't panic", '팬에게 가지 마', '당황하지 마'), ('⑩', 'so terrified that ~', '너무 무서워서 ~ 못했다', '너무 무서워서 (그 결과) ~했다'), ('⑪', 'put ~ in danger', '위험에 두고 오다', '~을 위험에 빠뜨리다'), ('⑫', 'stare at', '별을 보다', '빤히 쳐다보다'),
+  ('⑬', 'except ~', '기대하다(expect)', '~을 제외하고 (간판만 바뀜)'), ('⑭', 'got more confused', '더 많이 얻었다', '더 혼란스러워졌다'), ('⑮', "it can't be", '그것은 될 수 없다', '그럴 리가 없어 (부정·충격)')],
+ [("I've always wanted to see a dinosaur. Is it possible?", '늘 공룡을 보고 싶었어요. 가능한가요?||현재완료 · 가주어 X'), ("I don't want you to do anything foolish.", 'want + 목적어 + to'), ('A little change here can cause something unthinkable in the future.', '-thing + 형용사'), ('He was so terrified that he left the path by accident.', 'so ~ that')]))
+def wpage(part, n):
+    return top('%s %s 쓰면서 외우자 (%d/2)' % (S, n, part + 1), '뜻을 가리고 영어로 두 번씩 — 다 쓰면 소리 내어 한 번') + ''.join(writeS(D, R, '%s — 핵심 문장' % t) if b else write(R, '%s — 주요 표현' % t) for t, R, b in WR[part * 2:part * 2 + 2])
+P.append(wpage(0, '⑤')); P.append(wpage(1, '⑥'))
+P.append(last.P[3].replace('꼭 보고 갈 프린트 ④', '⑦')); P.append(last.P[4].replace('꼭 보고 갈 프린트 ⑤', '⑧'))
+render(P, '중산중2_시험직전_꼭보고갈_통합프린트', '중산중2 시험 직전 통합 프린트'); print('ok')
