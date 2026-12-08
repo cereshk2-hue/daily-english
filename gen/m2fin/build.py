@@ -3,6 +3,7 @@
 import json, re, sys, os, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from spec import EX, WR, PTS, C, D, Q
+import spec3  # 12/8 3회 추가 (EX[3], WR[3])
 path = '/home/claude/proj/data/m2-donga-yoon-L7.js'
 def exs(e, labs):
     core, notes, point = e
@@ -10,7 +11,7 @@ def exs(e, labs):
 CTXB = {}   # 같은 지문 뒤 문항이 앱에서 지문을 다시 보이도록
 def tests():
     out = []
-    for k in (1, 2):
+    for k in (1, 2, 3):
         its, last, end = [], '', 0
         for i, it in enumerate(EX[k]):
             n = i + 1
@@ -41,8 +42,8 @@ for t in T: print(t['id'], len(t['items']), '문항', sum(1 for x in t['items'] 
 if 'emit' in sys.argv:
     src = open(path, encoding='utf-8').read()
     src = re.sub(r'\n?/\* M2FIN-TESTS.*?/\* /M2FIN-TESTS \*/\n?', '\n', src, flags=re.S).rstrip('\n') + '\n'
-    blk = ('/* M2FIN-TESTS: 12/4 중산중2 기말 적중예상 1·2회 (gen/m2fin/build.py · 손으로 고치지 말 것) */\n'
-           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return ["m2fin-1","m2fin-2"].indexOf(t.id)<0;}).concat(N);})();\n/* /M2FIN-TESTS */\n') % json.dumps(T, ensure_ascii=False)
+    blk = ('/* M2FIN-TESTS: 12/4 중산중2 기말 적중예상 1·2·3회 (gen/m2fin/build.py · 손으로 고치지 말 것) */\n'
+           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return ["m2fin-1","m2fin-2","m2fin-3"].indexOf(t.id)<0;}).concat(N);})();\n/* /M2FIN-TESTS */\n') % json.dumps(T, ensure_ascii=False)
     # JB-NAMES 블록이 있으면 그 앞에(이름 블록은 맨 끝 유지)
     m = re.search(r'\n/\* JB-NAMES', src)
     src = src[:m.start()] + '\n' + blk.rstrip('\n') + src[m.start():] if m else src + blk
@@ -77,7 +78,7 @@ if 'pdf' in sys.argv:
         if max(len(x) for x in o) <= 12: return '<div class="ops2">' + ''.join('<div class="op">%s %s</div>' % (C[i], x) for i, x in enumerate(o)) + '</div>'
         cls = 'op' if it['en'] else 'op ko'
         return ''.join('<div class="%s">%s %s</div>' % (cls, C[i], x) for i, x in enumerate(o))
-    for k in (1, 2):
+    for k in (1, 2, 3):
         qs = ''
         for i, it in enumerate(EX[k]):
             n = i + 1
