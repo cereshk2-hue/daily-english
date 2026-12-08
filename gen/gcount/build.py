@@ -1,5 +1,5 @@
 # 12/5 중산중1·중산중2·심학중1·발산중2 [난이도 상] 틀린 문장 개수 찾기 20문항 × 2회 → 앱 OMR + 시험지·정답해설 PDF
-# 사용: python3 build.py 1|2|3|4|5|6|7 [emit] [pdf]   (5 = 중산중1 3·4회 bank5 / 6 = 중산중2 3·4회 bank6 / 7 = 중산중1 5·6회 bank7)
+# 사용: python3 build.py 1|2|3|4|5|6|7|8 [emit] [pdf]   (8 = 심학중1 3회 bank8, 1회만)   (5 = 중산중1 3·4회 bank5 / 6 = 중산중2 3·4회 bank6 / 7 = 중산중1 5·6회 bank7)
 # 문장 재료 = bank1/bank2 (바른·틀린 짝 120개). 1회에서 틀린 문장으로 낸 60개는 2회에서 바른 문장으로, 1회 바른 60개는 2회에서 틀린 문장으로 → 두 회차 문장 겹침 0
 import sys, os, json, re, random, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +18,8 @@ CFG = {'1': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt',
                  topics='가주어 It(for/of) · call A B · 현재완료 · -thing+형용사 · 8과 본문 구문'),
        '7': dict(path='/home/claude/proj/data/m1-donga-yoon-L6.js', pre='m1cnt', school='중산중 1학년', scope='동아(윤정미) 5·6·7과 문법', file='중산중1', off=4, mark='GCNT56',
                  topics='There is/are · 비교급·최상급 · to부정사(명사적·부사적) · 접속사 that · 시간 부사절'),
+       '8': dict(path='/home/claude/proj/data/m1-chunjae-so-L6.js', pre='m1scnt', school='심학중 1학년', scope='천재(소영순) 4·5·6과 문법', file='심학중1', off=2, mark='M1SGCNT3', only=1,
+                 topics='동명사 · 과거시제 · 비교급·최상급 · to부정사 부사적 · 등위접속사 · 종속접속사(that·when·because·after·before)'),
        '4': dict(path='/home/claude/proj/data/m2-visang-hwang-L7.js', pre='bscnt', school='발산중 2학년', scope='비상(황종배) 7·8과 문법', file='발산중2',
                  topics='so ~ that·too ~ to·enough to · 가주어 It · not only A but also B·as well as·both/either/neither · 간접의문문')}[G]
 C = '①②③④⑤'; CL = 'ⓐⓑⓒⓓⓔⓕ'
@@ -61,6 +63,7 @@ def make_sets():
     assert not (s1 & s2) and len(s1) == len(s2) == 120
     return sets
 SETS = make_sets()
+if CFG.get('only'): SETS = SETS[:CFG['only']]
 def item(n, pick):
     lines = []; notes = []; wrong = []
     for j, (i, isw) in enumerate(pick):
