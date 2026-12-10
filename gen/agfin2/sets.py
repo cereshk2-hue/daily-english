@@ -220,9 +220,11 @@ I.append(free(src('ax6', '요약'), '다음 글의 내용을 한 문장으로 �
 H[2] = I
 WR[2] = []
 
+from sets3 import H3
+H[3] = H3; WR[3] = []; PTSK[3] = PTS + [5.0, 5.0]
 EX = {}
-for k, seed in ((1, 11), (2, 23)):
-    pos = assign(H[k][:22], seed); assert pos, k
+for k, seed in ((1, 11), (2, 23), (3, 37)):
+    pos = assign(H[k] if k == 3 else H[k][:22], seed); assert pos, k
     if k == 2: pos = pos + [2, 3]   # 23 ③ · 24 ④ (앞 22문항 정답 그대로)
     out = []
     for i, (it, p) in enumerate(zip(H[k], pos)):

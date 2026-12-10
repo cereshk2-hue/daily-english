@@ -11,7 +11,7 @@ def exs(e, labs):
 CTXB = {}   # 같은 지문 뒤 문항이 앱에서 지문을 다시 보이도록
 def tests():
     out = []
-    for k in (1, 2):
+    for k in (1, 2, 3):
         its, last, end = [], '', 0
         for i, it in enumerate(EX[k]):
             n = i + 1
@@ -32,9 +32,9 @@ def tests():
             its.append({'kind': 'write', 'n': w['n'], 'src': w.get('src', ''), 'stem': w['stem'] or '빈칸에 들어갈 말을 &lt;조건&gt;에 맞게 쓰시오. [3.0점]', 'body': body, 'pts': w['pts'], 'ctx': '', 'blanks': bl, 'model': w['model'],
                         'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
         tot = round(sum(x['pts'] for x in its), 1); assert tot == 100.0, tot
-        out.append({'id': 'agx-%d' % k, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 안곡고 2학년 영어Ⅱ 2학기 2차(기말) 정기시험 적중예상 %d회 · 변형 지문 · 2학기 1차(10/1) 시험지 출제 공식 (%s · 난이도 상 섞음) · 천재(조수경) 5과 + 2026 고2 9월 24·29·30·34·38·41~42 + 10월 23·24·31·33·37·41~42 + 고3 6월 24·35·40·41~42 + 추가지문 1~6' % (k, '선택형 22 + 논술형 2' if k == 1 else '선택형 24 · 논술형 없음'), 'short': '기말 적중예상 %d회 (변형)' % k,
-                    'school': '안곡고 2학년', 'minutes': 50, 'pmKind': '적중예상 OMR', 'pmLabel': '기말 적중예상 %d회 (변형 지문 · 10/1 시험 출제 공식)' % k,
-                    'note': ('10/1 2학기 1차 시험지를 6월 학평 원본과 대조해 찾은 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 번호별 배점 동일 · 선택형 90 + 논술형 10 · 난이도 상 섞음).' if k == 1 else '10/1 2학기 1차 시험지 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 난이도 상 섞음). 이번 2차는 논술형이 없어서 선택형 24문항 100점이에요(1~22번 배점은 10/1 시험과 같고 23·24번 5.0점).') + ' 이번 시험은 지문 변형이 많다고 해서 지문은 모두 바꿔 쓴 변형 지문이에요. 문제는 종이 시험지로 풀고, 여기엔 답만 입력해요(논술형은 완성한 부분을 그대로 적기).',
+        out.append({'id': 'agx-%d' % k, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 안곡고 2학년 영어Ⅱ 2학기 2차(기말) 정기시험 적중예상 %d회 · 변형 지문 · 2학기 1차(10/1) 시험지 출제 공식 (%s · 난이도 상 섞음) · 천재(조수경) 5과 + 2026 고2 9월 24·29·30·34·38·41~42 + 10월 23·24·31·33·37·41~42 + 고3 6월 24·35·40·41~42 + 추가지문 1~6' % (k, '선택형 22 + 논술형 2' if k == 1 else ('선택형 24 · 논술형 없음' if k == 2 else '선택형 24 · 논술형 없음 · 1·2회보다 두 단계 어렵게')), 'short': ('기말 적중예상 %d회 (변형)' % k) if k < 3 else '기말 적중예상 3회 (변형 · 난이도 상)',
+                    'school': '안곡고 2학년', 'minutes': 50, 'pmKind': '적중예상 OMR', 'pmLabel': ('기말 적중예상 %d회 (변형 지문 · 10/1 시험 출제 공식)' % k) + (' · 난이도 상' if k == 3 else ''),
+                    'note': ('10/1 2학기 1차 시험지를 6월 학평 원본과 대조해 찾은 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 번호별 배점 동일 · 선택형 90 + 논술형 10 · 난이도 상 섞음).' if k == 1 else '10/1 2학기 1차 시험지 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 난이도 상 섞음). 이번 2차는 논술형이 없어서 선택형 24문항 100점이에요(1~22번 배점은 10/1 시험과 같고 23·24번 5.0점).' + (' 3회는 1·2회보다 두 단계 어렵게(선지를 촘촘하게 · 어법 개수/모두 고르기 · 일치 모두 고르기) 만들었어요.' if k == 3 else '')) + ' 이번 시험은 지문 변형이 많다고 해서 지문은 모두 바꿔 쓴 변형 지문이에요. 문제는 종이 시험지로 풀고, 여기엔 답만 입력해요(논술형은 완성한 부분을 그대로 적기).',
                     'items': its})
     return out
 T = tests()
@@ -43,7 +43,7 @@ if 'emit' in sys.argv:
     src = open(path, encoding='utf-8').read()
     src = re.sub(r'\n?/\* AGX-TESTS.*?/\* /AGX-TESTS \*/\n?', '\n', src, flags=re.S).rstrip('\n') + '\n'
     blk = ('/* AGX-TESTS: 12/10 안곡고2 기말 적중예상 1·2회 변형 지문 (gen/agfin2/build.py · 손으로 고치지 말 것) */\n'
-           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return ["agx-1","agx-2"].indexOf(t.id)<0;}).concat(N);})();\n/* /AGX-TESTS */\n') % json.dumps(T, ensure_ascii=False)
+           '(function(){var P=window.PKG,N=%s;P.tests=(P.tests||[]).filter(function(t){return ["agx-1","agx-2","agx-3"].indexOf(t.id)<0;}).concat(N);})();\n/* /AGX-TESTS */\n') % json.dumps(T, ensure_ascii=False)
     # JB-NAMES 블록이 있으면 그 앞에(이름 블록은 맨 끝 유지)
     m = re.search(r'\n/\* JB-NAMES', src)
     src = src[:m.start()] + '\n' + blk.rstrip('\n') + src[m.start():] if m else src + blk
@@ -83,7 +83,7 @@ if 'pdf' in sys.argv:
         if max(len(x) for x in o) <= 12: return '<div class="ops2">' + ''.join('<div class="fo"><b>%s</b><span>%s</span></div>' % (C[i], x) for i, x in enumerate(o)) + '</div>'
         cls = 'fo' if it['en'] else 'fo ko'
         return ''.join('<div class="%s"><b>%s</b><span>%s</span></div>' % (cls, C[i], x) for i, x in enumerate(o))
-    for k in (1, 2):
+    for k in (1, 2, 3):
         qs = ''
         for i, it in enumerate(EX[k]):
             n = i + 1
@@ -98,9 +98,9 @@ if 'pdf' in sys.argv:
             lines = ''.join('<div>%s <div class="ln"></div></div>' % E(lab or '→') for lab, *_ in w['blanks'])
             st = '<div class="stem"><b>【%s】</b> %s</div>' % (w['n'], w['stem'])
             qs += '<div class="q">%s%s<div class="pas">%s</div><div class="wr">%s</div></div>' % (g, st, w['body'], lines)
-        head = ('<div class="hd"><div class="s">2026학년도 안곡고등학교 2학기 2차 정기시험 대비 · 적중예상 %d회 (변형 지문)</div><div class="r"><span>( 2 )학년</span><span class="t">영어Ⅱ</span><span>천재 5과 + 9·10월 학평 · 고3 6월 · 추가지문</span></div></div>'
+        head = ('<div class="hd"><div class="s">2026학년도 안곡고등학교 2학기 2차 정기시험 대비 · 적중예상 %d회 (변형 지문%s)</div><div class="r"><span>( 2 )학년</span><span class="t">영어Ⅱ</span><span>천재 5과 + 9·10월 학평 · 고3 6월 · 추가지문</span></div></div>'
                 '<div class="ins">◦ 2학기 1차(10/1) 정기시험 출제 공식대로 만들었습니다. 지문은 모두 바꿔 쓴 변형 지문입니다. ◦ %s · 총 100점 ◦ 문항에 따라 배점이 다르니 끝의 배점을 참고하시오. '
-                '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 기말 적중예상 %d회 (변형) OMR에 답을 입력하시오.</div>') % (k, '선택형 ( 22 )문항 90점 / 논술형 ( 2 )문항 10점' if k == 1 else '선택형 ( 24 )문항 100점 (2차 지필은 논술형 없음)', k)
+                '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 기말 적중예상 %d회 (변형) OMR에 답을 입력하시오.</div>') % (k, ' · 난이도 상' if k == 3 else '', '선택형 ( 22 )문항 90점 / 논술형 ( 2 )문항 10점' if k == 1 else '선택형 ( 24 )문항 100점 (2차 지필은 논술형 없음)', k)
         ft = '<div class="ft"><span>무단 복제 및 배포 금지</span><span>영어Ⅱ · 2학년 · 안곡고 대비 적중예상 %d회</span></div>' % k
         import re as _re
         qs = _re.sub(r'([①②③④⑤ⓐⓑⓒⓓⓔⓕ])', r'<span class="cn">\1</span>', qs)
