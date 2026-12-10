@@ -560,6 +560,8 @@ details.wctx summary { cursor: pointer; color: var(--accent); font-weight: 700 }
 .win b { flex: none; font-size: 14px }
 .win input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink) }
 .win input:focus { border-color: var(--accent); outline: none }
+.wdir { font-size: 13px; line-height: 1.55; background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; color: var(--ink) }
+.wdir b { color: var(--accent) }
 .wmine { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; font-size: 14.5px }
 .wmine li { padding: 6px 10px; border-radius: 8px; background: var(--bad-soft) }
 .wmine li.ok { background: var(--ok-soft) } .wmine li.chk { background: var(--plank-soft) }
@@ -574,6 +576,7 @@ details.wctx summary { cursor: pointer; color: var(--accent); font-weight: 700 }
 .onum { flex: none; width: 2.4em; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px }
 .onum small { display: block; font-size: .62em; font-weight: 700; color: var(--muted); letter-spacing: -.02em }
 .obub { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px }
+.obub.tf { grid-template-columns: repeat(2, 1fr); max-width: 240px } .obub.tf .bub { font-weight: 700; font-size: 1.05rem }
 .bub { height: 40px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font-size: 19px; line-height: 1; padding: 0 }
 .bub.sel { background: var(--accent); border-color: var(--accent); color: var(--on-accent) }
 .bub.was:not(.sel) { color: var(--muted); text-decoration: line-through; border-style: dashed }
@@ -595,8 +598,8 @@ details.wkos small { display: block; color: var(--muted); font-size: 13px }
 
 <div id="app"></div>
 
-<script src="data/h2-mock-2609-angok.js?v=512e1ab5"></script>
+<script src="data/h2-mock-2609-angok.js?v=2da8d740"></script>
 <script src="../config.js" data-cfg="1"></script>
-<script src="app.js?v=2a4741b2"></script>
+<script src="app.js?v=1db69585"></script>
 </body>
 </html>
