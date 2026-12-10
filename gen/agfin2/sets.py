@@ -5,6 +5,7 @@ CONDW = '<div class="cond">&lt;조건&gt; ◦ &lt;보기&gt;의 단어(구)만�
 CONDF = '<div class="cond">&lt;조건&gt; ◦ 본문에서 찾아 각각 한 단어로 쓸 것 ◦ 본문의 형태 그대로 쓸 것</div>'
 def blank(k, old, rep=None): return P(T(k, (old, rep if rep is not None else BL)))
 H = {}
+PTSK = {1: PTS, 2: PTS + [5.0, 5.0]}
 # ═════════ 1회 ═════════
 I = []
 I.append(free(src('ax2', '요지'), STEM['yoji'], P(T('ax2')), [
@@ -210,22 +211,19 @@ I.append(free(src('q24', '요약'), STEM['sum3'], P(T('q24')) + SUMB('Attention 
  'intentionally …… conscious …… questioning', 'accidentally …… conscious …… questioning', 'intentionally …… ignorant …… passive', 'intentionally …… conscious …… loyal', 'randomly …… proud …… passive'],
  ['✔ intentionally built / become aware / critical users', '✘ (A) accidentally ✘', '✘ (B) ignorant (C) passive ✘', '✘ (C) loyal ≠ critical', '✘ (A)(B)(C) 모두 ✘'],
  'intentionally built … become aware of how scattered their attention is … more critical users', '원래 제목 → 요약 (A)(B)(C) [상](10/1 22번)', hard=True))
+# 12/10 19:14 선생님: 안곡고2 2차(기말)는 논술형 없음 → 2회만 논술 2문항을 선택형 23·24번(각 5.0점)으로 바꿈(1회는 그대로)
+I.append(ins(src('e4', '삽입'), 'e4', 4, 0, '옛 관점(아동기 중심·성인기 안정·노년 쇠퇴) → this rigid view를 plasticity가 반박', '원래 빈칸 → 삽입 [상]: this rigid view가 가리킬 문장이 바로 앞에 있어야 함', hard=True))
+I.append(free(src('ax6', '요약'), '다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것은?', P(T('ax6')) + SUMB('Clean water is water that meets (A) ________ standards, and because water serves so many purposes, these safety limits (B) ________ depending on how it will be used.'), [
+ 'specific …… differ', 'visual …… differ', 'specific …… stay the same', 'flexible …… disappear', 'visual …… stay the same'],
+ ['✔ a certain set of criteria(정해진 기준) / different safety limits', '✘ (A) 보기만 깨끗한 게 아님', '✘ (B) one size fits all 불가', '✘ (A)(B)', '✘ (A)(B)'],
+ 'Water quality depends on meeting a certain set of criteria … set different "safety limits" for water depending on how it will be used', '원래 삽입 → 요약 (A)(B)'))
 H[2] = I
-WR[2] = [
- dict(n='논술형 1', pts=6.0, src=src('e4', '요약 영작'), stem='다음 글을 읽고, &lt;보기&gt;의 단어(구)를 이용하여 요약문을 &lt;조건&gt;에 맞게 완성하시오. [총 6.0점]',
-      body=P(T('e4')) + SUMB('Plasticity shows that development is (A) ____________________, and that people are (B) ____________________.') + BOX(['across', 'capable of', 'not', 'childhood', 'active agents', 'limited to', 'growth', 'but', 'the entire lifespan', 'continues']) + '<div class="cond">&lt;조건&gt; ◦ &lt;보기&gt;의 단어(구)만을 모두 한 번씩 사용할 것 ◦ 단어의 형태를 바꾸지 말 것 ◦ (A)는 10단어, (B)는 5단어로 쓸 것</div>',
-      blanks=[('(A) [4.0점]', ['not limited to childhood but continues across the entire lifespan'], False, 4.0), ('(B) [2.0점]', ['active agents capable of growth'], False, 2.0)],
-      model='(A) not limited to childhood but continues across the entire lifespan (B) active agents capable of growth',
-      ex=('not A but B · 발달은 평생 계속 + 사람 = 능동적 주체', ['(A) Earlier views: mostly in childhood ↔ development goes on across the whole lifespan', '(B) not just passive receivers … but active agents who can grow'], '원래 빈칸 → 보기 배열 요약 영작(10/1 논술 1 · (A)4 + (B)2)')),
- dict(n='논술형 2', pts=4.0, src=src('ax6', '요약 빈칸'), stem='다음 글을 읽고, 요약문의 빈칸 (A)~(D)에 들어갈 말을 &lt;조건&gt;에 맞게 쓰시오. [총 4.0점, 각 1.0점]',
-      body=P(T('ax6')) + SUMB('Clean water is not just water that (A) ________ fine; it must meet benchmarks. Because water is used for so many (B) ________ purposes, one rule cannot fit everyone: water cooling a power plant does not (C) ________ to be as clean as tap water. So safety limits are set (D) ________ on how the water will be used.') + CONDF,
-      blanks=[('(A)', ['looks'], False, 1.0), ('(B)', ['different'], False, 1.0), ('(C)', ['need'], False, 1.0), ('(D)', ['depending'], False, 1.0)],
-      model='(A) looks (B) different (C) need (D) depending',
-      ex=('깨끗한 물 = 보기만이 아니라 기준 충족 · 용도마다 다른 안전 기준', ['(A) it looks like an ordinary glass of water', '(B) so many different purposes', '(C) does not need to be as clean', '(D) depending on how it will be used'], '원래 삽입 → 요약문 빈칸 본문 단어(10/1 논술 2)')),
-]
+WR[2] = []
+
 EX = {}
 for k, seed in ((1, 11), (2, 23)):
-    pos = assign(H[k], seed); assert pos, k
+    pos = assign(H[k][:22], seed); assert pos, k
+    if k == 2: pos = pos + [2, 3]   # 23 ③ · 24 ④ (앞 22문항 정답 그대로)
     out = []
     for i, (it, p) in enumerate(zip(H[k], pos)):
         body, o, n, core, point = it['build'](p)
@@ -236,6 +234,6 @@ for k, seed in ((1, 11), (2, 23)):
         out.append(d)
     EX[k] = out
     a = [x['ans'] for x in out]
-    assert len(a) == 22 and all(4 <= a.count(j) <= 5 for j in range(5)) and not any(a[i] == a[i + 1] for i in range(21))
-    assert round(sum(w['pts'] for w in WR[k]), 1) == 10.0
+    assert len(a) == len(H[k]) and all(4 <= a.count(j) <= 5 for j in range(5)) and not any(a[i] == a[i + 1] for i in range(len(a) - 1))
+    assert round(sum(w['pts'] for w in WR[k]), 1) == (10.0 if k == 1 else 0)
     print(k, '회', ''.join(C[x] for x in a), [a.count(j) for j in range(5)], '상', sum(1 for x in H[k] if x['hard']))

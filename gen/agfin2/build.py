@@ -2,7 +2,7 @@
 # 사용: python3 build.py [emit] [pdf]
 import json, re, sys, os, html, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sets import EX, WR
+from sets import EX, WR, PTSK
 from spec import C, PTS
 path = '/home/claude/proj/data/h2-mock-2609-angok.js'
 def exs(e, labs):
@@ -19,8 +19,8 @@ def tests():
             body = it['body'] or (last if n <= end else '')
             dot = it['ex'][1][0][:1] in 'ⓐⓑⓒⓓⓔⓕⓖ'
             labs = ['· '] * 5 if dot else [c + ' ' for c in C]
-            its.append({'n': n, 'src': it['src'], 'stem': '%s [%s점]' % (it['stem'], PTS[i]), 'body': ('<div class="wbox">%s</div>' % body) if body else '', 'opts': it['opts'], 'en': it['en'], 'ans': it['ans'],
-                        'ex': exs(it['ex'], labs), 'ctx': '', 'pts': PTS[i], 'words': [], 'kos': []})
+            its.append({'n': n, 'src': it['src'], 'stem': '%s [%s점]' % (it['stem'], PTSK[k][i]), 'body': ('<div class="wbox">%s</div>' % body) if body else '', 'opts': it['opts'], 'en': it['en'], 'ans': it['ans'],
+                        'ex': exs(it['ex'], labs), 'ctx': '', 'pts': PTSK[k][i], 'words': [], 'kos': []})
         for w in WR[k]:
             body = w['body']
             bl = []
@@ -32,9 +32,9 @@ def tests():
             its.append({'kind': 'write', 'n': w['n'], 'src': w.get('src', ''), 'stem': w['stem'] or '빈칸에 들어갈 말을 &lt;조건&gt;에 맞게 쓰시오. [3.0점]', 'body': body, 'pts': w['pts'], 'ctx': '', 'blanks': bl, 'model': w['model'],
                         'ex': '핵심 ▶ %s\n%s\n포인트 ▶ %s' % (core, '\n'.join('· ' + x for x in notes), point)})
         tot = round(sum(x['pts'] for x in its), 1); assert tot == 100.0, tot
-        out.append({'id': 'agx-%d' % k, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 안곡고 2학년 영어Ⅱ 2학기 2차(기말) 정기시험 적중예상 %d회 · 변형 지문 · 2학기 1차(10/1) 시험지 출제 공식 (선택형 22 + 논술형 2 · 난이도 상 섞음) · 천재(조수경) 5과 + 2026 고2 9월 24·29·30·34·38·41~42 + 10월 23·24·31·33·37·41~42 + 고3 6월 24·35·40·41~42 + 추가지문 1~6' % k, 'short': '기말 적중예상 %d회 (변형)' % k,
+        out.append({'id': 'agx-%d' % k, 'kind': 'exam', 'retry': 1, 'title': '족보 OMR · 안곡고 2학년 영어Ⅱ 2학기 2차(기말) 정기시험 적중예상 %d회 · 변형 지문 · 2학기 1차(10/1) 시험지 출제 공식 (%s · 난이도 상 섞음) · 천재(조수경) 5과 + 2026 고2 9월 24·29·30·34·38·41~42 + 10월 23·24·31·33·37·41~42 + 고3 6월 24·35·40·41~42 + 추가지문 1~6' % (k, '선택형 22 + 논술형 2' if k == 1 else '선택형 24 · 논술형 없음'), 'short': '기말 적중예상 %d회 (변형)' % k,
                     'school': '안곡고 2학년', 'minutes': 50, 'pmKind': '적중예상 OMR', 'pmLabel': '기말 적중예상 %d회 (변형 지문 · 10/1 시험 출제 공식)' % k,
-                    'note': '10/1 2학기 1차 시험지를 6월 학평 원본과 대조해 찾은 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 번호별 배점 동일 · 선택형 90 + 논술형 10 · 난이도 상 섞음). 이번 시험은 지문 변형이 많다고 해서 지문은 모두 바꿔 쓴 변형 지문이에요. 문제는 종이 시험지로 풀고, 여기엔 답만 입력해요(논술형은 완성한 부분을 그대로 적기).',
+                    'note': ('10/1 2학기 1차 시험지를 6월 학평 원본과 대조해 찾은 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 번호별 배점 동일 · 선택형 90 + 논술형 10 · 난이도 상 섞음).' if k == 1 else '10/1 2학기 1차 시험지 출제 공식대로 만들었어요(모의 지문은 원래와 다른 유형 · 난이도 상 섞음). 이번 2차는 논술형이 없어서 선택형 24문항 100점이에요(1~22번 배점은 10/1 시험과 같고 23·24번 5.0점).') + ' 이번 시험은 지문 변형이 많다고 해서 지문은 모두 바꿔 쓴 변형 지문이에요. 문제는 종이 시험지로 풀고, 여기엔 답만 입력해요(논술형은 완성한 부분을 그대로 적기).',
                     'items': its})
     return out
 T = tests()
@@ -92,15 +92,15 @@ if 'pdf' in sys.argv:
             if it.get('grp') and n == 3:
                 qs += '<div class="q long">%s<div class="pas" style="border:1px solid #333;padding:1.5mm 2mm">%s</div></div>' % (g, it['body']); b = ''
             elif g: qs += g
-            qs += '<div class="q"><div class="stem"><b class="n">%d.</b> %s [%s점]</div>%s%s</div>' % (n, it['stem'], PTS[i], b, opts_html(it))
+            qs += '<div class="q"><div class="stem"><b class="n">%d.</b> %s [%s점]</div>%s%s</div>' % (n, it['stem'], PTSK[k][i], b, opts_html(it))
         for w in WR[k]:
             g = '<div class="grp">%s</div>' % w['grp'] if w.get('grp') else ''
             lines = ''.join('<div>%s <div class="ln"></div></div>' % E(lab or '→') for lab, *_ in w['blanks'])
             st = '<div class="stem"><b>【%s】</b> %s</div>' % (w['n'], w['stem'])
             qs += '<div class="q">%s%s<div class="pas">%s</div><div class="wr">%s</div></div>' % (g, st, w['body'], lines)
         head = ('<div class="hd"><div class="s">2026학년도 안곡고등학교 2학기 2차 정기시험 대비 · 적중예상 %d회 (변형 지문)</div><div class="r"><span>( 2 )학년</span><span class="t">영어Ⅱ</span><span>천재 5과 + 9·10월 학평 · 고3 6월 · 추가지문</span></div></div>'
-                '<div class="ins">◦ 2학기 1차(10/1) 정기시험과 같은 모양·같은 배점입니다. 지문은 모두 바꿔 쓴 변형 지문입니다. ◦ 선택형 ( 22 )문항 90점 / 논술형 ( 2 )문항 10점 · 총 100점 ◦ 문항에 따라 배점이 다르니 끝의 배점을 참고하시오. '
-                '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 기말 적중예상 %d회 (변형) OMR에 답을 입력하시오.</div>') % (k, k)
+                '<div class="ins">◦ 2학기 1차(10/1) 정기시험 출제 공식대로 만들었습니다. 지문은 모두 바꿔 쓴 변형 지문입니다. ◦ %s · 총 100점 ◦ 문항에 따라 배점이 다르니 끝의 배점을 참고하시오. '
+                '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 기말 적중예상 %d회 (변형) OMR에 답을 입력하시오.</div>') % (k, '선택형 ( 22 )문항 90점 / 논술형 ( 2 )문항 10점' if k == 1 else '선택형 ( 24 )문항 100점 (2차 지필은 논술형 없음)', k)
         ft = '<div class="ft"><span>무단 복제 및 배포 금지</span><span>영어Ⅱ · 2학년 · 안곡고 대비 적중예상 %d회</span></div>' % k
         import re as _re
         qs = _re.sub(r'([①②③④⑤ⓐⓑⓒⓓⓔⓕ])', r'<span class="cn">\1</span>', qs)
@@ -109,12 +109,12 @@ if 'pdf' in sys.argv:
         rows = ''.join('<td>%d</td>' % (i + 1) for i in range(23)); ans = ''.join('<td><b>%s</b></td>' % C[it['ans']] for it in EX[k])
         tbl = '<table><tr><th>번호</th>%s</tr><tr><th>정답</th>%s</tr></table>' % (rows[:12 * 11], ans[:12 * 17]) if False else ''
         t1 = '<table><tr><th>번호</th>' + ''.join('<td>%d</td>' % n for n in range(1, 12)) + '</tr><tr><th>정답</th>' + ''.join('<td><b>%s</b></td>' % C[EX[k][n - 1]['ans']] for n in range(1, 12)) + '</tr></table>'
-        t2 = '<table><tr><th>번호</th>' + ''.join('<td>%d</td>' % n for n in range(12, 23)) + '</tr><tr><th>정답</th>' + ''.join('<td><b>%s</b></td>' % C[EX[k][n - 1]['ans']] for n in range(12, 23)) + '</tr></table>'
+        t2 = '<table><tr><th>번호</th>' + ''.join('<td>%d</td>' % n for n in range(12, len(EX[k]) + 1)) + '</tr><tr><th>정답</th>' + ''.join('<td><b>%s</b></td>' % C[EX[k][n - 1]['ans']] for n in range(12, len(EX[k]) + 1)) + '</tr></table>'
         ex = ''
         for i, it in enumerate(EX[k]):
             core, notes, point = it['ex']
             ex += '<div class="ai"><span class="h">%d. 정답 %s</span> <small>[%s · %s점]</small><br><span class="k">핵심 ▶</span> %s<br>%s<br><span class="p">포인트 ▶</span> %s</div>' % (
-                i + 1, C[it['ans']], E(it['src']), PTS[i], E(core), '<br>'.join(E((C[j] + ' ' + x) if x[:1] in '✔✘' else x) for j, x in enumerate(notes)), E(point))
+                i + 1, C[it['ans']], E(it['src']), PTSK[k][i], E(core), '<br>'.join(E((C[j] + ' ' + x) if x[:1] in '✔✘' else x) for j, x in enumerate(notes)), E(point))
         for w in WR[k]:
             core, notes, point = w['ex']
             ex += '<div class="ai"><span class="h">%s 모범 답안</span> %s<br><span class="k">핵심 ▶</span> %s<br>%s<br><span class="p">포인트 ▶</span> %s</div>' % (w['n'], E(w['model']), E(core), '<br>'.join(E(x) for x in notes), E(point))
