@@ -2,6 +2,15 @@
 # ① 모의 지문은 원래 유형과 다른 유형(원래 빈칸·순서·삽입은 정답 채운 원문) ② 영어 선지·바꿔 말하기 ③ 교과서 장문 3문항(제목·지칭/답할 수 없는 질문·바꿔 쓴 글 일치만 고르기) + 어법 ⓐ~ⓖ 옳은 것만 + 우리말→영작
 # ④ 논술: 마지막 문장 영작(보기+본문 1단어) · 빈칸 영작(보기, 변형 X) · 지문 재작성 + (A)(B) 영작. 배점 = 10/15 시험과 번호별 동일. [상] = 난이도 상
 from spec import D, L, J, S, C, P, BL, X, BOX, ordbody, insbody
+import random as _rnd
+from spec import BOX as _BOX
+def BOX(ws):   # 12/10 선생님: 보기가 이미 정답 순서로 놓이면 안 됨 → 정답 순서의 이웃 두 덩이가 붙어 나오지 않게 섞기(고정 시드)
+    r = _rnd.Random('|'.join(ws))
+    nxt = {(ws[i], ws[i + 1]) for i in range(len(ws) - 1)}
+    for _ in range(5000):
+        o = ws[:]; r.shuffle(o)
+        if o[0] != ws[0] and not any((o[i], o[i + 1]) in nxt for i in range(len(o) - 1)): return _BOX(o)
+    raise ValueError(ws)
 ORD = ['(A) - (C) - (B)', '(B) - (A) - (C)', '(B) - (C) - (A)', '(C) - (A) - (B)', '(C) - (B) - (A)']
 CL7 = 'ⓐⓑⓒⓓⓔⓕⓖ'
 N = lambda i, w: '%s <u>%s</u>' % (C[i], w)

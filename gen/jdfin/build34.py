@@ -56,7 +56,7 @@ if 'pdf' in sys.argv:
 .hd{text-align:center;border-bottom:2px solid #111;padding-bottom:1.5mm;margin-bottom:2mm}.hd .s{font-family:'Noto Sans KR';font-size:10pt;font-weight:700}.hd .t{font-family:'Noto Sans KR';font-size:20pt;font-weight:800;letter-spacing:1mm}
 .hd .r{display:flex;justify-content:space-between;font-family:'Noto Sans KR';font-size:9.5pt;font-weight:700}
 .ins{border:1px solid #333;padding:1.5mm 3mm;font-family:'Noto Sans KR';font-size:8.6pt;line-height:1.55;margin-bottom:2.5mm}
-.cols{column-count:2;column-gap:7mm;column-rule:1px solid #222}.q{break-inside:avoid;margin:0 0 4mm}.q.long{break-inside:auto}
+.cols{column-count:2;column-gap:7mm;column-rule:1px solid #222}.q{break-inside:avoid;margin:0 0 4mm}.q.long{break-inside:avoid}
 .grp{font-family:'Noto Sans KR';font-weight:800;font-size:9.8pt;margin:1mm 0 1.5mm;break-after:avoid}
 .stem{font-family:'Noto Sans KR';font-size:9.8pt;margin-bottom:1.2mm;line-height:1.45}.stem b.n{font-size:12pt;margin-right:1.5mm;font-style:italic}
 .pas{border:none;padding:0 1mm;text-align:justify;margin-bottom:1.5mm}.pas p{text-indent:3mm;margin:.4mm 0}
@@ -70,23 +70,26 @@ if 'pdf' in sys.argv:
 .ft{display:none;justify-content:space-between;font-family:'Noto Sans KR';font-size:8pt;color:#333}
 .akey{font-family:'Noto Sans KR'}.akey table{border-collapse:collapse;width:100%;margin:2mm 0 4mm}.akey td,.akey th{border:1px solid #444;text-align:center;padding:1mm;font-size:9.5pt}
 .ai{break-inside:avoid;margin:0 0 2.6mm;font-family:'Noto Sans KR';font-size:8.8pt;line-height:1.5}.ai .h{font-weight:800;color:#1d4ed8}.ai .k{color:#be123c}.ai .p{color:#0f766e}
+.cn{font-family:'Noto Sans KR',sans-serif;font-weight:400}.fo{display:flex;align-items:baseline;margin:.6mm 0 .6mm 1mm;text-indent:0;line-height:1.4}.fo>b{font-weight:400;flex:0 0 5.5mm}.fo.ko{font-family:'Noto Sans KR';font-size:9.4pt}
+.ops2 .fo{margin-left:0}.opn{word-spacing:4mm}.sum{text-align:left!important}
+.fo,.ops2,.opn{break-before:avoid}.stem{break-after:avoid}
 </style>'''
     FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif+KR:wght@400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">'
     E = lambda s: html.escape(s, quote=False)
     def opts_html(it):
         o = it['opts']
         if all(len(x) == 1 for x in o):
-            return '<div class="op" style="margin-left:2mm;letter-spacing:.5mm">' + '&nbsp;&nbsp;&nbsp;&nbsp;'.join(C[i] if x == C[i] else '%s %s' % (C[i], x) for i, x in enumerate(o)) + '</div>'
-        if max(len(x) for x in o) <= 12: return '<div class="ops2">' + ''.join('<div class="op">%s %s</div>' % (C[i], x) for i, x in enumerate(o)) + '</div>'
-        cls = 'op' if it['en'] else 'op ko'
-        return ''.join('<div class="%s">%s %s</div>' % (cls, C[i], x) for i, x in enumerate(o))
+            return '<div class="op opn" style="margin-left:2mm;text-indent:0;white-space:nowrap">' + ' '.join(C[i] if x == C[i] else '%s %s' % (C[i], x) for i, x in enumerate(o)) + '</div>'
+        if max(len(x) for x in o) <= 12: return '<div class="ops2">' + ''.join('<div class="fo"><b>%s</b><span>%s</span></div>' % (C[i], x) for i, x in enumerate(o)) + '</div>'
+        cls = 'fo' if it['en'] else 'fo ko'
+        return ''.join('<div class="%s"><b>%s</b><span>%s</span></div>' % (cls, C[i], x) for i, x in enumerate(o))
     for k in (3, 4):
         qs = ''
         for i, it in enumerate(EX[k]):
             n = i + 1
             g = '<div class="grp">%s</div>' % it['grp'] if it.get('grp') else ''
             b = '<div class="pas">%s</div>' % it['body'] if it['body'] else ''
-            if it.get('grp'):
+            if it.get('grp') and not it['body'] == '':
                 qs += '<div class="q long">%s<div class="pas" style="border:1px solid #333;padding:1.5mm 2mm">%s</div></div>' % (g, it['body']); b = ''
             qs += '<div class="q"><div class="stem"><b class="n">%d.</b> %s [%s점]</div>%s%s</div>' % (n, it['stem'], PTS[i], b, opts_html(it))
         for w in WR[k]:
@@ -98,6 +101,8 @@ if 'pdf' in sys.argv:
                 '<div class="ins">◦ 2학기 1차(10/15) 정기시험과 같은 모양·같은 배점입니다. ◦ 선택형 ( 20 )문항 80점 / 논술형 ( 4 )문항 20점 · 총 100점 ◦ 문항에 따라 배점이 다르니 끝의 배점을 참고하시오. '
                 '◦ 다 풀면 앱(데일리 잉글리시) 실전기출 → 최종 적중예상 %d회 OMR에 답을 입력하시오.</div>') % (k, k)
         ft = '<div class="ft"><span>무단 복제 및 배포 금지</span><span>공통영어2 · 1학년 · 저동고 대비 적중예상 %d회</span></div>' % k
+        import re as _re
+        qs = _re.sub(r'([①②③④⑤ⓐⓑⓒⓓⓔⓕⓖ])', r'<span class="cn">\1</span>', qs)
         doc = '<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body>' + ft + head + '<div class="cols">' + qs + '</div></body></html>'
         # 정답·해설
         rows = ''.join('<td>%d</td>' % (i + 1) for i in range(23)); ans = ''.join('<td><b>%s</b></td>' % C[it['ans']] for it in EX[k])
