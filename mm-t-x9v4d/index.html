@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>미니모의고사 선생님 보드</title>
+<script>window.MMP=new Promise((r,j)=>{window.MMR=(a,e)=>a?r(a):j(e)})</script>
+<script src="../firebase-config.js"></script>
+<script type="module" src="../mm-fb.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 미니모의고사 앱과 같은 노랑·검정·빨강. 선생님이 수업 중 한눈에 보는 현황판 */
+:root{color-scheme:light dark;--bg:light-dark(#ffe600,#17160c);--paper:light-dark(#fff,#24231a);--ink:light-dark(#111,#fff6c2);--mute:light-dark(#5b5b55,#b9b49a);--line:light-dark(#111,#4a4732);--rule:light-dark(#e6e1c4,#3a3826);--red:light-dark(#e3212b,#ff5a5f);--blue:light-dark(#1d64d8,#79a8ff);--ok:light-dark(#11893b,#4fd08f);--org:light-dark(#d97800,#ffb347);--soft:light-dark(#fff6b3,#302e1f);--hl:light-dark(#111,#ffe600)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--paper);padding:0 14px;cursor:pointer;font-weight:700}
+button.pri{background:var(--hl);color:var(--bg);border-color:var(--hl)}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4}
+input,select{min-height:42px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:6px 10px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+.muted{color:var(--mute)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{padding:20px 0 14px;border-bottom:3px solid var(--hl)}
+header h1{font-size:clamp(24px,3.6vw,36px);font-weight:900;letter-spacing:-.02em}header h1 span{color:var(--red)}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+nav button{border-radius:99px}nav button[aria-selected=true]{background:var(--hl);color:var(--bg)}
+.card{background:var(--paper);border:2px solid var(--line);box-shadow:4px 4px 0 var(--hl);border-radius:16px;padding:clamp(16px,2.4vw,26px);margin:20px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.kpi{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.kpi b{display:block;font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.1}.kpi span{font-size:14px;color:var(--mute)}
+.kpi.live b{color:var(--blue)}.kpi.ok b{color:var(--ok)}.kpi.no b{color:var(--red)}
+table{width:100%;border-collapse:collapse}th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;padding:6px 8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap;background:var(--soft)}
+.b.live{background:var(--blue);color:#fff;animation:pulse 1.6s infinite}.b.ok{background:var(--ok);color:#fff}.b.no{background:var(--red);color:#fff}.b.wr{background:var(--org);color:#fff}.b.off{opacity:.6}
+@keyframes pulse{50%{opacity:.65}}
+.sc .p{color:var(--ok);font-weight:900}.sc .f{color:var(--red);font-weight:700}
+.code{font:700 20px/1 ui-monospace,monospace;letter-spacing:.08em}
+.note{padding:12px 16px;border-radius:12px;background:var(--soft);margin:12px 0}
+.bar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;width:90px;display:inline-block;vertical-align:middle;margin-left:6px}.bar i{display:block;height:100%;background:var(--blue)}
+#login{max-width:460px;margin:60px auto;text-align:center}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><h1>미니모의고사 <span>선생님 보드</span></h1>
+<div class="row sm"><span id="mode" class="muted">연결 중…</span><span id="me"></span><button id="bout" hidden>로그아웃</button></div></div>
+<nav id="nav" hidden>
+<button data-tab="now" aria-selected="true">실시간 현황</button>
+<button data-tab="wrong">학생별 오답</button>
+<button data-tab="stu">학생 관리</button>
+</nav></div></header>
+
+<main class="wrap">
+<div id="login" class="card" hidden><h2>선생님 로그인</h2><p class="muted">구글 계정으로 들어가요. 보안 규칙에 등록된 선생님 계정만 학생 기록을 볼 수 있어요.</p><button class="pri" id="bin" style="min-height:52px;width:100%;margin-top:10px">구글로 로그인</button><p id="lerr" style="color:var(--red);font-weight:700"></p></div>
+
+<section id="t-now" hidden>
+<div class="row" style="margin-top:18px"><label class="row">날짜 <input type="date" id="date"></label><span class="sm muted" id="upd"></span></div>
+<div class="kpis"><div class="kpi live"><b id="k-live">0</b><span>지금 시험 중</span></div><div class="kpi ok"><b id="k-pass">0</b><span>어휘 통과</span></div><div class="kpi no"><b id="k-retry">0</b><span>재도전 중</span></div><div class="kpi"><b id="k-none">0</b><span>아직 시작 안 함</span></div></div>
+<div class="card"><table class="stack"><thead><tr><th>학생</th><th>학년</th><th>상태</th><th>범위</th><th>어휘 점수 흐름</th><th class="n">응시</th><th class="n">오늘 오답</th><th>모의고사</th><th class="n">최근 활동</th></tr></thead><tbody id="nowb"></tbody></table>
+<p class="sm muted" style="margin:12px 0 0">‘지금 시험 중’은 최근 3분 안에 문제를 풀고 있는 학생이에요. 화면은 자동으로 바뀌어요.</p></div>
+</section>
+
+<section id="t-wrong" hidden>
+<div class="card"><div class="row"><label class="row">학생 <select id="ws"></select></label><label class="row">학년 <select id="wg"><option value="g1">고1</option><option value="g2">고2</option><option value="g3">고3</option></select></label><button id="wload" class="pri">불러오기</button><button id="wcopy">목록 복사</button><span class="sm muted" id="wmsg"></span></div>
+<div id="wout"></div></div>
+</section>
+
+<section id="t-stu" hidden>
+<div class="card"><h2 style="font-size:20px">학생 등록</h2>
+<form id="addf" class="row" style="margin-top:12px"><input id="an" placeholder="이름 (같은 이름이 있으면 김민지2 처럼)" maxlength="20" style="flex:1 1 240px" required><select id="ag"><option value="g1">고1</option><option value="g2">고2</option><option value="g3">고3</option></select><button class="pri">등록하고 코드 만들기</button></form>
+<div id="newcode"></div></div>
+<div class="card"><table class="stack"><thead><tr><th>이름</th><th>학년</th><th>학생 코드</th><th>상태</th><th>관리</th></tr></thead><tbody id="stub"></tbody></table></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hm=t=>{if(!t)return '';const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const GN={g1:'고1',g2:'고2',g3:'고3'};
+let API=null,STU=[],DAYS=[],LIVE=[],unDays=null,ask={};
+
+function tab(n){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.tab===n);for(const s of ['now','wrong','stu'])$('#t-'+s).hidden=s!==n}
+
+/* ---------- 실시간 현황 ---------- */
+function status(d,l,isToday){
+  const fresh=isToday&&l&&Date.now()-l.t<180000&&l.stage==='시험 중';
+  if(fresh)return {k:0,html:`<span class="b live">시험 중 ${esc(l.i)}/${esc(l.n)}</span><span class="bar"><i style="width:${l.n?Math.round(l.i/l.n*100):0}%"></i></span>${l.mode==='wrong'?' <span class="sm muted">징검다리</span>':''}`};
+  if(!d||!d.set||!d.set.length)return {k:4,html:'<span class="b off">아직</span>'};
+  if(!d.passed)return {k:1,html:'<span class="b no">재도전 중</span>'};
+  if(!d.written)return {k:2,html:'<span class="b wr">오답 쓰기</span>'};
+  if(!(d.mock&&d.mock.done))return {k:2,html:'<span class="b wr">모의고사 중</span>'};
+  return {k:3,html:'<span class="b ok">완료</span>'};
+}
+function renderNow(){
+  const date=$('#date').value,isToday=date===ymd(new Date());
+  const lv={};for(const l of LIVE)lv[l.sid]=l;
+  const byS={};for(const d of DAYS)(byS[d.sid]=byS[d.sid]||[]).push(d);
+  const rows=[];
+  for(const s of STU.filter(s=>s.active!==false)){
+    const ds=byS[s.sid]||[null];
+    for(const d of ds){
+      const l=lv[s.sid]&&(!d||lv[s.sid].grade===d.grade)?lv[s.sid]:null,st=status(d,l,isToday);
+      rows.push({s,d,l,st,t:Math.max(d&&d.u||0,l&&l.t||0)});
+    }
+  }
+  rows.sort((a,b)=>a.st.k-b.st.k||b.t-a.t||a.s.name.localeCompare(b.s.name));
+  let live=0,pass=0,retry=0,none=0;
+  for(const r of rows){if(r.st.k===0)live++;if(r.d&&r.d.passed)pass++;else if(r.d&&r.d.set&&r.d.set.length)retry++;else none++}
+  $('#k-live').textContent=live;$('#k-pass').textContent=pass;$('#k-retry').textContent=retry;$('#k-none').textContent=none;
+  $('#nowb').innerHTML=rows.length?rows.map(({s,d,st,t})=>{
+    const at=d&&d.attempts||[],ws=new Set(at.flatMap(a=>a.wrong||[])).size;
+    const mock=d&&d.mock&&d.mock.done?(d.mock.score!=null?`${esc(d.mock.score)}/${esc(d.mock.total)}`:'풀이 완료'):'';
+    const rng=d&&d.r?(esc(d.r)+'회'+(d.sec&&d.sec!=='all'?' · '+esc(d.sec)+'번':'')):'';
+    return `<tr><td data-l="학생"><b>${esc(s.name)}</b></td><td data-l="학년">${esc(GN[d?d.grade:s.grade]||'')}</td><td data-l="상태">${st.html}</td><td data-l="범위">${rng}</td>
+    <td data-l="점수 흐름" class="sc">${at.map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')}</td><td data-l="응시" class="n">${at.length?at.length+'번':''}</td><td data-l="오늘 오답" class="n">${at.length?ws+'개':''}</td><td data-l="모의고사">${mock}</td><td data-l="최근 활동" class="n">${t?hm(t):''}</td></tr>`}).join('')
+    :'<tr><td colspan="9" class="muted">등록된 학생이 없어요. ‘학생 관리’에서 먼저 등록하세요.</td></tr>';
+  $('#upd').textContent='업데이트 '+hm(Date.now());
+}
+function watchDate(){if(unDays)unDays();DAYS=[];unDays=API.onDaysByDate($('#date').value,d=>{DAYS=d;renderNow()},fail)}
+
+/* ---------- 학생별 오답 ---------- */
+let lastWrong=[];
+async function loadWrong(){
+  const sid=$('#ws').value,g=$('#wg').value;if(!sid)return;$('#wmsg').textContent='불러오는 중…';
+  try{
+    const [w,days]=await Promise.all([API.getWrong(sid,g),API.getDays(sid,g)]);
+    lastWrong=Object.values(w).sort((a,b)=>(a.mastered-b.mastered)||(b.cnt-a.cnt)||String(b.last).localeCompare(String(a.last)));
+    const open=lastWrong.filter(x=>!x.mastered).length;
+    days.sort((a,b)=>b.date.localeCompare(a.date));
+    $('#wout').innerHTML=`<div class="note"><b>${esc(sid)}</b> · ${esc(GN[g])} · 남은 오답 <b style="color:var(--red)">${open}개</b> · 외운 단어 ${lastWrong.length-open}개 · 학습한 날 ${days.length}일</div>
+    <h3 style="font-size:18px;margin:16px 0 6px">누적 오답</h3>
+    ${lastWrong.length?`<table class="stack"><thead><tr><th>단어</th><th>뜻</th><th class="n">회차</th><th class="n">틀린 횟수</th><th class="n">최근</th><th>상태</th></tr></thead><tbody>${lastWrong.map(x=>`<tr><td data-l="단어"><b>${esc(x.en)}</b></td><td data-l="뜻">${esc(x.ko)}</td><td data-l="회차" class="n">${esc(x.r)}회</td><td data-l="틀린 횟수" class="n" style="color:var(--red);font-weight:700">${esc(x.cnt)}</td><td data-l="최근" class="n">${esc(String(x.last||'').slice(5))}</td><td data-l="상태">${x.mastered?'<span class="b ok">외움</span>':`<span class="b">${esc(x.streak||0)}/3</span>`}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">오답이 없어요.</p>'}
+    <h3 style="font-size:18px;margin:22px 0 6px">날짜별 기록</h3>
+    ${days.length?`<table class="stack"><thead><tr><th>날짜</th><th class="n">회차</th><th>점수 흐름</th><th>오답 쓰기</th><th>모의고사</th></tr></thead><tbody>${days.map(d=>`<tr><td data-l="날짜">${esc(d.date)}</td><td data-l="회차" class="n">${esc(d.r)}회</td><td data-l="점수" class="sc">${(d.attempts||[]).map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')||'<span class="muted">응시 중 끊김</span>'}</td><td data-l="오답 쓰기">${d.written?'✓':'–'}</td><td data-l="모의고사">${d.mock&&d.mock.done?(d.mock.score!=null?esc(d.mock.score)+'/'+esc(d.mock.total):'풀이 완료'):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">기록이 없어요.</p>'}`;
+    $('#wmsg').textContent='';
+  }catch(e){fail(e)}
+}
+
+/* ---------- 학생 관리 ---------- */
+function renderStu(){
+  const cur=$('#ws').value;
+  $('#ws').innerHTML=STU.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(s=>`<option value="${esc(s.sid)}">${esc(s.name)}</option>`).join('');
+  if(cur)$('#ws').value=cur;
+  $('#stub').innerHTML=STU.length?STU.slice().sort((a,b)=>(a.grade||'').localeCompare(b.grade||'')||a.name.localeCompare(b.name)).map(s=>`<tr><td data-l="이름"><b>${esc(s.name)}</b></td>
+  <td data-l="학년"><select data-gr="${esc(s.sid)}" style="min-height:36px">${Object.entries(GN).map(([k,v])=>`<option value="${k}" ${s.grade===k?'selected':''}>${v}</option>`).join('')}</select></td>
+  <td data-l="학생 코드" class="code">${esc(s.code)}</td><td data-l="상태">${s.active===false?'<span class="b no">중지</span>':'<span class="b ok">사용 중</span>'}</td>
+  <td data-l="관리"><div class="row"><button data-rc="${esc(s.sid)}">코드 재발급</button><button data-ac="${esc(s.sid)}">${s.active===false?'다시 사용':'중지'}</button><button data-rm="${esc(s.sid)}" class="${ask['rm'+s.sid]?'red':''}">${ask['rm'+s.sid]?'정말 삭제':'삭제'}</button></div></td></tr>`).join('')
+  :'<tr><td colspan="5" class="muted">아직 등록된 학생이 없어요.</td></tr>';
+}
+function showCode(name,code,again){$('#newcode').innerHTML=`<div class="note"><b>${esc(name)}</b> 학생 코드${again?' (새로 발급)':''}: <span class="code" style="font-size:28px">${esc(code)}</span><br><span class="sm">이 이름과 코드를 학생에게 알려 주세요.${again?' 예전 코드로 들어와 있던 기기는 자동으로 로그아웃돼요.':''}</span></div>`}
+
+function fail(e){console.warn(e);const m=/permission/i.test(e&&(e.code||e.message)||'')?'이 계정은 선생님으로 등록되지 않았어요. FIREBASE_SETUP.md 5단계(보안 규칙의 선생님 이메일)를 확인하세요.':'연결 문제가 생겼어요. 새로고침해 주세요.';$('#mode').textContent=m;$('#mode').style.color='var(--red)'}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  try{
+    if(t.dataset.tab)return tab(t.dataset.tab);
+    if(t.id==='bin'){$('#lerr').textContent='';try{await API.tLogin();start()}catch(x){$('#lerr').textContent='로그인하지 못했어요. 팝업 차단을 확인해 주세요.'}return}
+    if(t.id==='bout'){await API.tLogout();location.reload();return}
+    if(t.id==='wload')return loadWrong();
+    if(t.id==='wcopy'){const txt=lastWrong.filter(x=>!x.mastered).map(x=>`${x.en}\t${x.ko}\t${x.cnt}`).join('\n');try{await navigator.clipboard.writeText(txt);$('#wmsg').textContent='복사했어요 (단어 · 뜻 · 틀린 횟수)'}catch(x){$('#wmsg').textContent='복사하지 못했어요'}return}
+    if(t.dataset.rc){const code=await API.resetCode(t.dataset.rc);showCode(t.dataset.rc,code,true);window.scrollTo({top:0});return}
+    if(t.dataset.ac){const s=STU.find(x=>x.sid===t.dataset.ac);await API.setActive(s.sid,s.active===false);return}
+    if(t.dataset.rm){const k='rm'+t.dataset.rm;if(!ask[k]){ask={[k]:1};renderStu();setTimeout(()=>{ask={};renderStu()},4000);return}ask={};await API.removeStudent(t.dataset.rm);return}
+  }catch(x){fail(x)}
+});
+document.addEventListener('change',async e=>{if(e.target.dataset.gr){try{await API.setGrade(e.target.dataset.gr,e.target.value)}catch(x){fail(x)}}if(e.target.id==='date')watchDate()});
+$('#addf').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('#an').value.trim();
+  try{const code=await API.addStudent(n,$('#ag').value);showCode(n,code);$('#an').value=''}
+  catch(x){$('#newcode').innerHTML=`<div class="note" style="color:var(--red);font-weight:700">${x.code==='exists'?'같은 이름이 이미 있어요. 김민지2 처럼 구분해 주세요.':x.code==='format'?'이름은 20자 이내, / . # $ [ ] 와 __ 는 쓸 수 없어요.':'등록하지 못했어요.'}</div>`;if(!x.code)fail(x)}
+});
+
+let started=false;
+function start(){
+  if(started)return;started=true;
+  $('#login').hidden=true;$('#nav').hidden=false;$('#bout').hidden=API.mode==='demo';tab('now');
+  $('#date').value=ymd(new Date());
+  API.onStudents(s=>{STU=s;renderStu();renderNow()},fail);
+  API.onLive(l=>{LIVE=l;renderNow()},fail);
+  watchDate();
+  setInterval(renderNow,30000); /* '지금 시험 중' 3분 기준을 다시 계산 */
+}
+(async()=>{
+  try{API=await window.MMP}catch(e){$('#mode').textContent='Firebase에 연결하지 못했어요.';return}
+  $('#mode').textContent=API.mode==='demo'?'데모 모드 · 이 기기 기록만 보여요':'';
+  const who=await API.tSession();
+  if(who){$('#me').textContent=API.mode==='demo'?'':who;start()}else $('#login').hidden=false;
+})();
+}
+</script>
+</body>
+</html>

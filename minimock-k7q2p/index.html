@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미니모의고사 어휘 관문</title>
+<meta name="robots" content="noindex,nofollow">
+<script>window.MMP=new Promise((r,j)=>{window.MMR=(a,e)=>a?r(a):j(e)})</script>
+<script src="../firebase-config.js"></script>
+<script type="module" src="../mm-fb.js"></script>
+<meta name="claude:search" content="고1·고2·고3 미니모의고사 전에 보는 영어 어휘 테스트 앱. 단어 뜻을 4지선다로 제한 시간 안에 풀고 75점을 넘기면 틀린 단어만, 못 넘기면 전체를 다시 보며 90점까지 반복하고, 통과하면 틀린 단어와 뜻을 세 번씩 쓴 뒤 모의고사로 넘어간다. 1–24회 회차별 단어장에서 출제되고, 오답은 날짜별로 쌓여 오답노트와 학습 기록에서 다시 볼 수 있다. 빨간 펜 채점 느낌의 단어장 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 미니모의고사 문제집처럼 밝고 단호한 데일리 루틴 (노랑 바탕, 검정 굵은 글씨, 빨강 포인트)
+   IDEA: 빨간 펜으로 채점하는 단어 시험지 + 통과 도장
+   PICTURE: 관문 3단계(어휘 → 오답 쓰기 → 모의고사)와 크게 동그라미 친 점수
+   COLOUR/TYPE: 흰 종이, 남색 잉크, 빨간 펜 한 가지. Noto Sans KR 900 제목 + 본문
+   LAYOUT: 상단 탭, 오늘 학습이 곧 첫 화면 */
+:root{color-scheme:light dark;--bg:light-dark(#ffe600,#17160c);--paper:light-dark(#fff,#24231a);--ink:light-dark(#111,#fff6c2);--mute:light-dark(#5b5b55,#b9b49a);--line:light-dark(#111,#4a4732);--red:light-dark(#e3212b,#ff5a5f);--blue:light-dark(#1d64d8,#79a8ff);--ok:light-dark(#11893b,#4fd08f);--soft:light-dark(#fff6b3,#302e1f);--hl:light-dark(#111,#ffe600);--rule:light-dark(#e6e1c4,#3a3826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body,h1,h2,h3,p,li,dd{word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px;cursor:pointer;font-weight:500}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+button.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 12px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px)}
+.muted{color:var(--mute)}.sm{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--bg);color:var(--ink);padding:22px 0 14px;border-bottom:3px solid var(--hl)}
+header h1{font-weight:900;font-size:clamp(26px,4.4vw,40px);letter-spacing:-.02em}
+header h1 .gname{color:var(--red)}
+header p{margin:4px 0 14px;font-size:15px;font-weight:500}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:2px solid var(--hl);border-radius:99px;background:var(--paper);color:var(--ink);flex:none;font-weight:700}
+nav button[aria-selected=true]{background:var(--hl);color:var(--bg)}
+header .grades{display:flex;gap:6px;margin:2px 0 12px}
+header .grades button{min-height:38px;padding:0 16px;border-radius:99px;background:var(--paper);color:var(--gc);border:2px solid var(--gc);font-weight:900}
+header .grades button[data-g=g1]{--gc:var(--red)}header .grades button[data-g=g2]{--gc:var(--ok)}header .grades button[data-g=g3]{--gc:var(--blue)}
+header .grades button[aria-pressed=true]{background:var(--gc);color:#fff}
+#store{font-size:13px;float:right;margin-top:6px;font-weight:500}
+#who{float:right;clear:right;margin:6px 0 0 12px;font-size:14px}
+@media(max-width:600px){#store{float:none;display:block;margin:0 0 4px}#who{float:none;display:block;margin:0 0 6px}}
+.login{max-width:420px;margin:28px auto}.login label{display:block;font-weight:700;margin:12px 0 6px}.login input{width:100%;font-size:20px}.login .err{color:var(--red);font-weight:700;min-height:1.5em;margin:10px 0 0}
+</style>
+<header><div class="wrap">
+<span id="store">저장소 연결 중…</span>
+<span id="who" hidden><b id="whoname"></b> <button id="blogout" class="sm" style="min-height:34px;padding:0 12px">로그아웃</button></span>
+<h1>미니모의고사 어휘 관문 · <span class="gname">고1</span></h1>
+<div class="grades" role="group" aria-label="학년"><button data-g="g1">고1</button><button data-g="g2">고2</button><button data-g="g3">고3</button></div>
+<p>어휘 90점 통과 → 오답 3번 쓰기 → 미니모의고사</p>
+<p id="gwarn" hidden style="margin:0 0 10px;font-size:14px">시험 중이에요. 학년을 바꾸면 이번 시험은 사라져요. 바꾸려면 한 번 더 누르세요.</p>
+<nav role="tablist" id="nav" hidden>
+<button data-tab="today" aria-selected="true">오늘 학습</button>
+<button data-tab="wrong">오답노트 <span id="wc"></span></button>
+<button data-tab="log">학습 기록</button>
+<button data-tab="words">단어장</button>
+</nav></div></header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 18px}
+.st{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:14px}
+.st b{display:block;font-size:16px}
+.st.on{border-color:var(--ink);box-shadow:4px 4px 0 var(--hl)}
+.st b::first-letter{color:var(--red)}.st:nth-child(2) b::first-letter{color:#f08a00}.st:nth-child(3) b::first-letter{color:var(--blue)}
+.st.done{border-color:var(--ok);color:var(--ok)}
+.card{background:var(--paper);border:2px solid var(--line);box-shadow:4px 4px 0 var(--hl);border-radius:16px;padding:clamp(18px,3vw,30px);margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q{font-size:clamp(30px,6vw,48px);font-weight:900;margin:6px 0 18px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;min-height:54px;font-size:17px;font-family:"Gowun Dodum","Noto Sans KR",sans-serif}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--paper))}
+.opts button.wrongp{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.tbar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden;margin:4px 0 0}.tbar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;animation:tdown linear forwards}.tbar.late i{background:var(--red)}@keyframes tdown{to{transform:scaleX(0)}}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:150px;height:150px;border:5px solid var(--red);border-radius:50% 46% 52% 48%;display:grid;place-items:center;color:var(--red);font-weight:900;font-size:52px;transform:rotate(-6deg);font-family:"Gowun Dodum",sans-serif}
+.ring.pass{animation:stamp .4s ease-out}
+@keyframes stamp{from{transform:scale(1.6) rotate(-14deg);opacity:0}to{transform:rotate(-6deg);opacity:1}}
+.res{text-align:center;padding-block:clamp(28px,5vw,48px)}
+.res .big{font-size:clamp(88px,20vw,150px);font-weight:900;line-height:1;margin:10px 0 4px;letter-spacing:-.03em}
+.res .big small{font-size:.3em;margin-left:4px;font-weight:700}
+.res.no .big{color:var(--red)}.res.ok .big{color:var(--ok)}
+.res .cnt{font-size:18px;margin:0}
+.res .verdict{font-size:clamp(20px,3.4vw,26px);font-weight:900;margin:18px 0 0}
+.res.no .verdict{color:var(--red)}
+.res .go{margin-top:22px;min-height:56px;padding:0 32px;font-size:18px}
+.capbtn{margin-top:12px;background:transparent;border-style:dashed}
+#cap{position:fixed;inset:0;z-index:50;background:rgba(10,14,24,.94);display:grid;place-items:center;padding:16px;overflow:auto}
+#cap[hidden]{display:none}
+.cc{width:min(380px,100%);background:#fff;color:#16213a;border-radius:20px;overflow:hidden;font-family:"Noto Sans KR",sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.cc .hd{background:#ffe600;color:#111;padding:16px 20px;border-bottom:2px solid #111}.cc .hd b{display:block;font-size:18px;font-weight:900}.cc .hd span{font-size:13px;font-weight:500}
+.cc .bd{padding:18px 20px 20px;position:relative}
+.cc .nm{font-size:22px;font-weight:900;margin:0}.cc .tm{font-size:14px;color:#5d6680;margin:2px 0 0}
+.cc .sc{font-size:96px;font-weight:900;line-height:1;margin:14px 0 2px;letter-spacing:-.03em}.cc .sc small{font-size:30px}
+.cc .stp{position:absolute;right:18px;top:60px;border:4px solid currentColor;border-radius:50%;width:96px;height:96px;display:grid;place-items:center;font-weight:900;font-size:22px;transform:rotate(-12deg);line-height:1.1;text-align:center}
+.cc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}.cc dt{color:#5d6680}.cc dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cc .ft{border-top:1.5px dashed #dfe3ec;padding:10px 20px;font-size:12px;color:#5d6680;display:flex;justify-content:space-between}
+.capbar{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}.capbar p{color:#fff;font-size:14px;margin:0;width:100%;text-align:center}
+.res .bridge{max-width:520px;margin:12px auto 0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:16px}
+.olist{margin:0;padding:0;list-style:none;counter-reset:n;border-top:2px solid var(--ink)}
+.olist li{counter-increment:n;display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1.3fr);gap:12px;padding:12px 4px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);align-items:baseline}
+.olist li::before{content:counter(n);color:var(--mute);font-size:14px;text-align:right}
+.olist b{font-size:20px;overflow-wrap:anywhere}.olist span{font-size:17px;font-family:"Gowun Dodum","Noto Sans KR",sans-serif}
+@media(max-width:600px){.olist li{grid-template-columns:2em minmax(0,1fr)}.olist span{grid-column:2}}
+.go2{margin-top:18px;min-height:56px;width:100%;font-size:17px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;background:var(--soft)}
+.tag.r{background:var(--red);color:#fff}.tag.g{background:var(--ok);color:#fff}
+.wlist{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.wlist li{display:flex;gap:12px;padding:8px 12px;border-radius:10px;background:var(--soft);flex-wrap:wrap}
+.wlist b{font-weight:700;min-width:8em}
+.wr{border-top:1.5px dashed var(--line);padding:14px 0}
+.wr h3{font-size:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.wr h3 span{font-weight:400;font-size:16px;color:var(--mute);font-family:"Gowun Dodum",sans-serif}
+.lines{display:grid;gap:6px;margin-top:8px}
+.ln{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1fr) 28px;gap:8px;align-items:center}
+.ln .ck{color:var(--ok);font-weight:900;text-align:center}
+.hand label{display:flex;align-items:center;gap:8px;min-height:44px}
+.hand input{width:22px;height:22px;min-height:0}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.score{grid-template-columns:1fr;justify-items:start}.ln{grid-template-columns:22px minmax(0,1fr) 22px}.ln input:nth-of-type(2){grid-column:2}}
+</style>
+<section id="login" class="wrap" hidden><div class="card login"><h2>들어가기</h2><p class="muted sm" style="margin:6px 0 0">선생님께 받은 이름과 6자리 학생 코드를 넣으세요.</p>
+<form id="lform"><label for="lname">이름</label><input id="lname" autocomplete="off" maxlength="20" required>
+<label for="lcode">학생 코드 (6자리)</label><input id="lcode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required>
+<p class="err" id="lerr"></p><button class="pri" style="width:100%;min-height:52px;font-size:18px">들어가기</button></form></div></section>
+<main class="wrap" id="app" hidden>
+<section id="tab-today">
+<div class="steps" id="steps"></div>
+<div id="stage"><div class="card muted">불러오는 중…</div></div>
+</section>
+
+<section id="tab-wrong" hidden>
+<div class="card" style="margin-top:22px">
+<div class="row" style="justify-content:space-between"><h2>누적 오답노트</h2>
+<div class="row"><select id="wsort"><option value="cnt">많이 틀린 순</option><option value="new">최근 순</option><option value="abc">알파벳 순</option></select>
+<label class="row sm"><input type="checkbox" id="wshowm" style="width:20px;min-height:0"> 외운 단어도 보기</label></div></div>
+<p class="muted sm">매일 테스트에서 틀린 단어가 여기에 쌓이고, 다음 테스트에 최대 5개씩 다시 출제됩니다. 3번 연속 맞히면 ‘외움’으로 넘어가요.</p>
+<div id="wtable"></div>
+</div>
+</section>
+
+<section id="tab-log" hidden>
+<div class="card" style="margin-top:22px"><h2>학습 기록</h2><div id="logv"></div></div>
+</section>
+
+<section id="tab-words" hidden>
+<div class="card" style="margin-top:22px">
+<h2><span class="gname">고1</span> 미니모의고사 단어장</h2>
+<p class="muted sm" id="wstat"></p>
+<div class="row" style="margin:10px 0"><select id="br"></select><input id="bq" type="search" placeholder="단어나 뜻 검색" style="flex:1 1 200px"></div>
+<div id="btable"></div>
+</div>
+</section>
+</main>
+<div id="cap" hidden role="dialog" aria-label="선생님께 보낼 결과 화면"><div>
+<div class="cc" id="cc"></div>
+<div class="capbar"><p>이 화면을 캡쳐해서 선생님께 보내세요</p><input id="capname" placeholder="이름" style="width:140px;min-height:44px"><button id="capx">닫기</button></div>
+</div></div>
+
+<script>
+{
+const PASS=90,BRIDGE=75;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s||'').toLowerCase().replace(/[\s~·.()\[\]'’]/g,'');
+
+let API=null,ME=null;
+let WORDS=[],BYID=new Map(),ROUNDS=[],WRONG={},DAYS={};
+let T=null,RES=false,confirmOut=false;
+/* 학년: 고1은 기존 기록 그대로(접두어 없음), 고3은 g3_ 접두어로 따로 저장 */
+const GRADES={g1:'고1',g2:'고2',g3:'고3'};
+let GR=(()=>{const h=location.hash.slice(1);if(GRADES[h])return h;try{const g=JSON.parse(localStorage.getItem('vg1:grade'));if(GRADES[g])return g}catch(e){}return 'g1'})();
+const P=GR+'_',GN=GRADES[GR];
+for(const el of document.querySelectorAll('.gname'))el.textContent=GN;
+for(const b of document.querySelectorAll('.grades button'))b.setAttribute('aria-pressed',b.dataset.g===GR);
+document.title='미니모의고사 어휘 관문 · '+GN;
+
+/* ---------- 저장소: Firebase(또는 데모) + 이 기기 사본 ----------
+   공용 패드를 위해 이 기기 사본도 학생별로 따로 둔다 (u:이름) */
+const LS={get(k){try{return JSON.parse(localStorage.getItem('vg1:'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('vg1:'+k,JSON.stringify(v))}catch(e){}}};
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+const UK=()=>'u:'+(ME?ME.sid:'-');
+const setStore=t=>{const el=$('#store');if(el)el.textContent=t};
+const SAVED=()=>API&&API.mode==='demo'?'데모 모드 · 이 기기에만 저장':'저장됨';
+async function putU(id,val){
+  val.u=Date.now();const all=LS.get(UK())||{};all[id]=val;LS.set(UK(),all);
+  if(!API||!ME)return;
+  const v=JSON.parse(JSON.stringify(val));
+  try{
+    if(id.startsWith(P+'d_'))await withTO(API.putDay(ME.sid,GR,id.slice(P.length+2),v),10000);
+    else if(id.startsWith(P+'w_'))return queueW(id.slice(P.length+2),v);
+    setStore(SAVED());
+  }catch(e){console.warn(e);setStore('이 기기에 저장됨 · 인터넷 연결되면 다시 보내요')}
+}
+/* 오답은 한 시험에서 바뀐 것을 모아 한 번에 보낸다 (Firestore 쓰기 횟수 절약) */
+let WQ={},wTimer=null,wWait=null;
+function queueW(k,v){WQ[k]=v;if(!wWait)wWait=new Promise(res=>{wTimer=setTimeout(async()=>{const m=WQ;WQ={};wWait=null;
+  try{await withTO(API.putWrongs(ME.sid,GR,m),10000);setStore(SAVED())}catch(e){console.warn(e);setStore('이 기기에 저장됨 · 인터넷 연결되면 다시 보내요')}res()},0)});return wWait}
+function mergeIn(id,v){const box=id.startsWith(P+'w_')?WRONG:id.startsWith(P+'d_')?DAYS:null;if(!box)return false;const cur=box[id];if(!cur||(v.u||0)>(cur.u||0)){box[id]={...v};return true}return false}
+async function loadUser(){
+  WRONG={};DAYS={};
+  const all=LS.get(UK())||{};for(const k in all)mergeIn(k,all[k]);
+  for(const ms of [8000,25000]){
+    try{const r=await withTO(API.load(ME.sid,GR),ms);
+      for(const d in r.days)mergeIn(P+'d_'+d,r.days[d]);
+      for(const k in r.wrong)mergeIn(P+'w_'+k,r.wrong[k]);
+      setStore(SAVED());return}
+    catch(e){console.warn(e);setStore('기록 다시 불러오는 중…')}
+  }
+  setStore('이 기기 기록으로 진행 중');
+}
+/* 선생님 보드 실시간 현황 */
+let liveAt=0;
+function live(extra,force){
+  if(!API||!ME)return;const now=Date.now();if(!force&&now-liveAt<20000)return;liveAt=now;
+  const d=DAYS[dayKey()],last=d&&d.attempts[d.attempts.length-1],st=['대기','시험','오답 쓰기','모의고사','완료'][stageOf()];
+  const o={stage:T?'시험 중':st,r:d?d.r:0,score:last?last.score:null,tries:d?d.attempts.length:0,i:T?T.i:0,n:T?T.qs.length:0,mode:T?T.mode:'',...(extra||{})};
+  API.live(ME.sid,GR,o).catch(e=>console.warn(e));
+}
+async function loadWords(){
+  const res=await fetch('words-'+GR+'.json');const rd=res.body?.getReader();let got=0,chunks=[];
+  if(rd){for(;;){const {done,value}=await rd.read();if(done)break;chunks.push(value);got+=value.length;const el=$('#loadp');if(el)el.textContent=`단어장 불러오는 중… ${Math.round(got/1024)} KB / 약 ${({g1:350,g2:337,g3:430})[GR]} KB`}}
+  const txt=rd?new TextDecoder().decode(await new Blob(chunks).arrayBuffer()):await res.text();
+  WORDS=JSON.parse(txt).map(([r,s,q,en,ko])=>({r,s,q,en,ko,id:r+'|'+en}));
+  for(const w of WORDS)BYID.set(w.id,w);
+  ROUNDS=[...new Set(WORDS.map(w=>w.r))].sort((a,b)=>a-b);
+}
+const dayKey=()=>P+'d_'+today();
+const todayDoc=()=>DAYS[dayKey()]||(DAYS[dayKey()]={date:today(),r:0,sec:'all',set:[],attempts:[],passed:false,written:false,mock:null});
+const saveDay=()=>putU(dayKey(),todayDoc());
+const get=id=>BYID.get(id)||Object.values(WRONG).find(x=>x.id===id)||{en:id.split('|')[1]||id,ko:'',r:0};
+const nextRound=()=>{const done=Object.values(DAYS).filter(d=>d.passed&&d.r).map(d=>d.r);const m=done.length?Math.max(...done):0;return ROUNDS.includes(m+1)?m+1:ROUNDS[0]};
+
+/* ---------- 시험 세트 ---------- */
+function makeQs(ids){
+  return shuf(ids).map(id=>{
+    const w=get(id);if(!w.ko)return null;
+    let pool=WORDS.filter(x=>x.r===w.r&&x.ko!==w.ko);if(pool.length<3)pool=WORDS.filter(x=>x.ko!==w.ko);
+    return {id,en:w.en,ko:w.ko,r:w.r,opts:shuf([w.ko,...shuf(pool).slice(0,3).map(x=>x.ko)])};
+  }).filter(Boolean);
+}
+function newSet(r,sec,n){
+  const pool=WORDS.filter(w=>w.r===r&&(sec==='all'||w.s===sec)).map(w=>w.id);
+  const review=Object.values(WRONG).filter(w=>!w.mastered&&!pool.includes(w.id)).sort((a,b)=>b.cnt-a.cnt).slice(0,5).map(w=>w.id);
+  const fresh=n>=pool.length?shuf(pool):shuf(pool).slice(0,Math.max(0,n-review.length));
+  return [...fresh,...review];
+}
+
+/* ---------- 오늘 학습 ---------- */
+function stageOf(){const d=DAYS[dayKey()];if(!d||!d.set.length)return 0;if(!d.passed)return 1;if(!d.written)return 2;return d.mock&&d.mock.done?4:3}
+function renderSteps(){
+  const s=stageOf(),at=s<=1?0:s===2?1:2,L=[['1. 어휘 테스트',`${PASS}점 넘을 때까지 반복`],['2. 오답 3번 쓰기','단어 + 뜻'],['3. 미니모의고사','어휘 통과 후 시작']];
+  $('#steps').innerHTML=L.map((x,i)=>{const dn=i<at||s===4;return `<div class="st ${dn?'done':i===at?'on':''}"><b>${dn?'✓ ':''}${x[0]}</b>${x[1]}</div>`}).join('');
+}
+function render(){
+  renderSteps();renderWrongCount();
+  const s=stageOf(),el=$('#stage');
+  if(!WORDS.length){el.innerHTML='<div class="card muted" id="loadp">단어장 불러오는 중…</div>';return}
+  if(T)return renderQ();
+  const d=todayDoc(),last=d.attempts[d.attempts.length-1];
+  if(s===0){
+    const nr=nextRound(),rv=Object.values(WRONG).filter(w=>!w.mastered).length;
+    el.innerHTML=`<div class="card"><h2>오늘의 어휘 테스트</h2>
+    <p class="muted">미니모의고사 전에 반드시 통과해야 해요. <b style="color:var(--red)">${PASS}점</b>이 될 때까지 다시 봅니다. ${BRIDGE}점을 넘기면 <b>틀린 단어만</b> 다시 보는 징검다리가 열려요.</p>
+    <div class="row" style="margin:16px 0">
+    <label>회차 <select id="rg">${ROUNDS.map(r=>`<option value="${r}" ${r===nr?'selected':''}>${r}회</option>`).join('')}</select></label>
+    <label>구간 <select id="sc"><option value="all">전체 (01–12번)</option><option value="01-06">01–06번</option><option value="07-12">07–12번</option></select></label>
+    <label>문항 수 <select id="nq">${[20,30,50].map(n=>`<option ${n===(LS.get('nq')||20)?'selected':''}>${n}</option>`).join('')}<option value="9999">전부</option></select></label>
+    <label>제한 시간 <select id="sec">${[5,6,7,8].map(n=>`<option value="${n}" ${n===(LS.get('sec2')||6)?'selected':''}>${n}초</option>`).join('')}</select></label></div>
+    <p class="sm muted">숙어·구(띄어쓰기 있는 표현)는 2초 더 줘요. 시간이 지나면 오답으로 처리돼요.</p>
+    <p class="sm muted" id="poolinfo"></p>
+    <p class="sm muted">${rv?`누적 오답 중 ${Math.min(5,rv)}개가 복습 문제로 함께 나와요.`:'아직 누적 오답이 없어요.'}</p>
+    <button class="pri" id="bstart">테스트 시작</button></div>`;
+    poolInfo();return;
+  }
+  if(s===1&&!last){
+    el.innerHTML=`<div class="card"><span class="tag">${d.r}회 · ${d.set.length}문항</span><h2 style="margin:8px 0">오늘 시험이 중간에 끊겼어요</h2>
+    <p class="muted">처음부터 다시 봅니다. 같은 단어 세트예요.</p><button class="pri" id="bretry">테스트 시작</button></div>`;return;
+  }
+  if(s===1||(s===2&&RES)){
+    const pass=last.score>=PASS,N=last.N||last.n,c=last.c??(last.n-last.wrong.length),bridge=!pass&&last.score>=BRIDGE;
+    let need=0;while(Math.round((c+need)/N*100)<PASS)need++;
+    el.innerHTML=`<div class="card res ${pass?'ok':'no'}">
+    <p class="sm muted" style="margin:0">${d.r}회 어휘 테스트 · ${d.attempts.length}번째 결과</p>
+    <div class="big">${last.score}<small>점</small></div>
+    <p class="cnt">${last.mode==='wrong'?`오답 재시험 ${last.n}개 중 <b>${last.n-last.wrong.length}개</b> 맞힘 → `:''}${N}단어 중 <b>${c}개</b> 맞음 · 통과 기준 ${PASS}점</p>
+    <p class="verdict">${pass?'통과! 오답 쓰기로 넘어갑니다.':`${PASS}점 미만입니다. 다시 도전해야 합니다.`}</p>
+    ${pass?'':bridge?`<p class="bridge"><b>징검다리 도전</b> ${BRIDGE}점을 넘었으니 <b>틀린 ${last.wrong.length}개만</b> 다시 봐요. 그중 <b>${need}개</b>만 더 맞히면 ${PASS}점 통과!</p>`
+      :`<p class="muted" style="margin:4px 0 0">${BRIDGE}점 미만이라 같은 ${N}단어 전체를 다시 봅니다. ${BRIDGE}점을 넘기면 다음부터는 틀린 단어만 다시 봐요.</p>`}
+    <button class="${pass?'pri':bridge?'pri':'red'} go" id="${pass?'bres':'bretry'}">${pass?'오답 3번 쓰기 시작':bridge?`틀린 ${last.wrong.length}개만 다시 도전`:'전체 다시 도전'}</button>
+    <div><button class="capbtn" id="bcap">📸 선생님께 보낼 화면</button></div>
+    </div>
+    ${last.wrong.length?`<div class="card"><h3 style="font-size:18px">이번에 틀린 단어 ${last.wrong.length}개</h3><ul class="wlist">${last.wrong.map(id=>{const w=get(id);return `<li><b>${esc(w.en)}</b><span>${esc(w.ko)}</span></li>`}).join('')}</ul></div>`:''}`;
+    return;
+  }
+  if(s===2){
+    const ws=[...new Set(d.attempts.flatMap(a=>a.wrong))];
+    if(!ws.length){d.written=true;saveDay();return render()}
+    el.innerHTML=`<div class="card"><span class="tag g">${d.r}회 통과 · ${last.score}점</span>
+    <h2 style="margin:10px 0 6px">오답을 노트에 3번씩 쓰세요</h2>
+    <p class="muted" style="margin:0 0 14px">오늘 틀렸던 <b>${ws.length}개</b> 단어예요. <b>단어와 뜻을 3번씩</b> 노트에 쓰고, 다 쓰면 아래 버튼을 누르세요.</p>
+    <ol class="olist">${ws.map(id=>{const w=get(id);return `<li><b lang="en">${esc(w.en)}</b><span>${esc(w.ko)}</span></li>`}).join('')}</ol>
+    <button class="pri go2" id="bwdone">노트에 3번씩 다 썼어요 → 미니모의고사</button></div>`;
+    return;
+  }
+  if(s===3){
+    el.innerHTML=`<div class="card"><span class="tag g">어휘 관문 통과</span><h2 style="margin:10px 0 6px;font-size:clamp(26px,4vw,38px)">${GN} 미니모의고사 ${d.r}회 시작!</h2>
+    <p class="muted">어휘 ${d.attempts.length}번 만에 통과 · 오답 쓰기 완료. 지금 모의고사를 풀고, 다 풀었으면 아래 버튼을 누르세요.</p>
+    <button class="pri" id="bmock" style="margin-top:10px">모의고사 다 풀었어요</button>
+    <details style="margin-top:14px"><summary class="sm muted" style="cursor:pointer">채점까지 했다면 점수도 남기기 (선택)</summary>
+    <div class="row" style="margin-top:10px"><label>맞은 개수 <input id="mk" type="number" min="0" inputmode="numeric" style="width:90px"></label><label>전체 <input id="mt" type="number" min="1" value="12" inputmode="numeric" style="width:90px"></label></div>
+    <p class="sm muted">채점 전이면 비워 두세요. 나중에 ‘학습 기록’ 탭에서 넣을 수 있어요.</p></details></div>`;return;
+  }
+  el.innerHTML=`<div class="card"><span class="tag g">오늘 루틴 완료</span><h2 style="margin:10px 0 6px">수고했어요</h2>
+  <p class="muted">${d.r}회 · 어휘 ${d.attempts.length}번 응시 · 최종 ${last.score}점${d.mock&&d.mock.score!=null?` · 모의고사 ${d.mock.score}/${d.mock.total}`:' · 모의고사 채점 전'}. 내일 또 만나요.</p>
+  <div class="row"><button class="pri" id="bcap">📸 선생님께 보낼 화면</button><button data-go="wrong">오답노트 보기</button></div></div>`;
+}
+function showCap(){
+  const d=todayDoc(),last=d.attempts[d.attempts.length-1];if(!last)return;
+  const nm=ME?ME.name:(LS.get('name')||'');$('#capname').value=nm;$('#capname').readOnly=!!ME;
+  const pass=last.score>=PASS,col=pass?'#0f7a4a':'#d92d3a',t=new Date(last.t);
+  const hm=t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0');
+  const ws=[...new Set(d.attempts.flatMap(a=>a.wrong))].length;
+  const mock=d.mock&&d.mock.done?(d.mock.score!=null?`${d.mock.score} / ${d.mock.total}`:'풀이 완료 (채점 전)'):'아직';
+  $('#cc').innerHTML=`<div class="hd"><b>${GN} 미니모의고사 어휘 관문</b><span>${esc(d.r)}회 어휘 테스트 결과</span></div>
+  <div class="bd"><p class="nm">${esc(nm||'이름을 입력하세요')}</p><p class="tm">${esc(d.date)} ${hm} · ${d.attempts.length}번째 응시</p>
+  <div class="stp" style="color:${col}">${pass?'통과':'재도전'}</div>
+  <div class="sc" style="color:${col}">${last.score}<small>점</small></div>
+  <dl><dt>맞은 개수</dt><dd>${last.c??(last.n-last.wrong.length)} / ${last.N||last.n}</dd>
+  <dt>오늘 점수</dt><dd>${d.attempts.map(a=>a.score).join(' → ')}</dd>
+  <dt>오늘 오답</dt><dd>${ws}단어</dd>
+  <dt>오답 3번 쓰기</dt><dd>${d.written?'완료 ✓':pass?'진행 전':'통과 후 진행'}</dd>
+  <dt>미니모의고사</dt><dd>${esc(mock)}</dd></dl></div>
+  <div class="ft"><span>통과 기준 ${PASS}점</span><span>${pass?'관문 통과':'다시 도전해야 합니다'}</span></div>`;
+  $('#cap').hidden=false;
+}
+function poolInfo(){const r=+$('#rg').value,sc=$('#sc').value,n=WORDS.filter(w=>w.r===r&&(sc==='all'||w.s===sc)).length;$('#poolinfo').textContent=`${r}회 ${sc==='all'?'전체':sc+'번'} 단어 ${n}개 중에서 무작위로 출제돼요.`}
+function wRow(id){
+  const w=get(id),hand=LS.get('hand');
+  return `<div class="wr" data-id="${esc(id)}"><h3>${esc(w.en)} <span>${esc(w.ko)}</span></h3>${hand?
+  `<div class="hand row">${[1,2,3].map(k=>`<label><input type="checkbox" class="hc"> ${k}번째</label>`).join('')}</div>`:
+  `<div class="lines">${[1,2,3].map(k=>`<div class="ln"><span class="muted sm">${k}</span><input class="ie" placeholder="단어" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${k}번째 단어"><input class="ik" placeholder="뜻" autocomplete="off" aria-label="${k}번째 뜻"><span class="ck"></span></div>`).join('')}</div>`}</div>`;
+}
+function meaningOk(ko,inp){
+  const k=norm(inp);if(k.length<1)return false;
+  const whole=norm(ko),parts=ko.split(/[,;/]/).map(norm).filter(Boolean);
+  return parts.some(p=>k.includes(p))||(k.length>=2&&whole.includes(k));
+}
+function wCheck(){
+  let all=true;
+  for(const r of document.querySelectorAll('.wr')){
+    const w=get(r.dataset.id);
+    for(const ln of r.querySelectorAll('.ln')){
+      const e=ln.querySelector('.ie').value.trim().replace(/\s+/g,' ').toLowerCase(),ok=e===w.en.toLowerCase()&&meaningOk(w.ko,ln.querySelector('.ik').value);
+      ln.querySelector('.ck').textContent=ok?'✓':'';if(!ok)all=false;
+    }
+    for(const c of r.querySelectorAll('.hc'))if(!c.checked)all=false;
+  }
+  const b=$('#bwdone');if(b)b.disabled=!all;
+}
+
+/* ---------- 문제 풀기 ---------- */
+function startTest(ids,mode){RES=false;T={qs:makeQs(ids),i:0,ans:[],mode:mode||'full'};live(null,true);render()}
+function renderQ(){
+  const q=T.qs[T.i],n=T.qs.length,d=todayDoc();
+  $('#stage').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="muted sm">${T.i+1} / ${n}</span><span class="tag">${T.mode==='wrong'?'징검다리 · ':''}${q.r===d.r?q.r+'회':'오답 복습 · '+q.r+'회'}</span></div>
+  <div class="bar"><i style="width:${T.i/n*100}%"></i></div>
+  <div class="row" style="justify-content:flex-end"><span class="sm muted" id="tleft"></span></div>
+  <div class="tbar" id="tbar"><i style="animation-duration:${lim(q)}s"></i></div>
+  <p class="q" lang="en">${esc(q.en)}</p><div class="opts">${q.opts.map((o,k)=>`<button data-o="${k}">${k+1}. ${esc(o)}</button>`).join('')}</div>
+  <p class="muted sm" style="margin-top:12px">숫자키 1–4로도 고를 수 있어요.</p></div>`;
+  startClock(q);
+}
+const lim=q=>(LS.get('sec2')||6)+(/\s/.test(q.en.trim())?2:0);
+let clk=null;
+function startClock(q){
+  clearInterval(clk);const end=Date.now()+lim(q)*1000;
+  const tick=()=>{const left=Math.max(0,end-Date.now());const el=$('#tleft');if(el)el.textContent=Math.ceil(left/1000)+'초';
+    if(left<=2000)$('#tbar')?.classList.add('late');if(left<=0){clearInterval(clk);pick(-1)}};
+  tick();clk=setInterval(tick,100);
+}
+function pick(k){
+  if(!T||T.lock)return;clearInterval(clk);const q=T.qs[T.i],ok=k>=0&&q.opts[k]===q.ko;T.lock=true;
+  const bs=document.querySelectorAll('.opts button');if(k>=0)bs[k].classList.add(ok?'right':'wrongp');else{const el=$('#tleft');if(el){el.textContent='시간 초과';el.style.color='var(--red)'}}
+  const tb=$('#tbar i');if(tb)tb.style.animationPlayState='paused';if(!ok)bs[q.opts.indexOf(q.ko)].classList.add('right');
+  T.ans.push({id:q.id,ok});
+  setTimeout(()=>{T.lock=false;T.i++;if(T.i<T.qs.length){renderQ();live()}else finish()},ok?600:1600);
+}
+async function finish(){
+  const d=todayDoc(),wrong=T.ans.filter(a=>!a.ok).map(a=>a.id),N=d.set.length,mode=T.mode||'full';
+  const c=N-wrong.length,score=Math.round(c/N*100);
+  d.attempts.push({t:Date.now(),score,n:T.ans.length,wrong,mode,N,c});d.pend=wrong;if(score>=PASS)d.passed=true;
+  const now=today(),jobs=[];
+  for(const a of T.ans){
+    const key=P+'w_'+hash(a.id),cur=WRONG[key];
+    if(!a.ok){const w=get(a.id);WRONG[key]={id:a.id,en:w.en,ko:w.ko,r:w.r,cnt:(cur?.cnt||0)+1,first:cur?.first||now,last:now,streak:0,mastered:false};jobs.push(putU(key,WRONG[key]))}
+    else if(cur&&!cur.mastered&&cur.last!==now){cur.streak=(cur.streak||0)+1;if(cur.streak>=3)cur.mastered=true;cur.last=now;jobs.push(putU(key,cur))}
+  }
+  T=null;RES=true;jobs.push(saveDay());render();live(null,true);window.scrollTo({top:0});await Promise.all(jobs);
+}
+
+/* ---------- 오답노트 · 기록 · 단어장 ---------- */
+function renderWrongCount(){const n=Object.values(WRONG).filter(w=>!w.mastered).length;$('#wc').textContent=n?`(${n})`:''}
+function renderWrong(){
+  const sm=$('#wsort').value,showM=$('#wshowm').checked;
+  const a=Object.entries(WRONG).filter(([,w])=>showM||!w.mastered);
+  a.sort(sm==='cnt'?(x,y)=>y[1].cnt-x[1].cnt||y[1].last.localeCompare(x[1].last):sm==='new'?(x,y)=>y[1].last.localeCompare(x[1].last):(x,y)=>x[1].en.localeCompare(y[1].en));
+  $('#wtable').innerHTML=a.length?`<table class="stack" style="width:100%;border-collapse:collapse"><thead><tr><th align="left">단어</th><th align="left">뜻</th><th>회차</th><th>틀린 횟수</th><th>최근</th><th>상태</th></tr></thead><tbody>${a.map(([key,w])=>`<tr style="border-top:1px solid var(--rule)"><td><b>${esc(w.en)}</b></td><td>${esc(w.ko)}</td><td align="right">${esc(w.r)}회</td><td align="right" style="color:var(--red);font-weight:700">${esc(w.cnt)}</td><td align="right" style="white-space:nowrap">${esc(String(w.last).slice(5))}</td><td align="right">${w.mastered?'<span class="tag g">외움</span>':`<span class="tag">${esc(w.streak||0)}/3</span> <button class="sm" data-m="${esc(key)}" style="min-height:36px">외웠어요</button>`}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">아직 오답이 없어요. 테스트를 보면 여기에 쌓여요.</p>';
+}
+function renderLog(){
+  const ds=Object.values(DAYS).filter(d=>d.set&&d.set.length).sort((a,b)=>b.date.localeCompare(a.date));
+  $('#logv').innerHTML=ds.length?`<table class="stack" style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th align="left">날짜</th><th>회차</th><th align="left">어휘 점수 흐름</th><th>응시</th><th>오답 쓰기</th><th>모의고사</th></tr></thead><tbody>${ds.map(d=>`<tr style="border-top:1px solid var(--rule)"><td style="white-space:nowrap">${esc(d.date)}</td><td align="right">${esc(d.r)}회</td><td>${d.attempts.length?'':'<span class="muted sm">응시 중 끊김</span>'}${d.attempts.map(a=>`<span style="color:${a.score>=PASS?'var(--ok)':'var(--red)'};font-weight:700">${esc(a.score)}</span>`).join(' → ')}</td><td align="right">${d.attempts.length}번</td><td align="right">${d.written?'✓':'–'}</td><td align="right">${d.mock&&d.mock.done?(d.mock.score!=null&&d.mock.total?`${esc(d.mock.score)}/${esc(d.mock.total)}`:`<span class="row" style="justify-content:flex-end;gap:6px"><span class="sm muted">채점 전</span><input class="lk" data-d="${esc(d.date)}" type="number" min="0" inputmode="numeric" placeholder="맞은 수" style="width:84px;min-height:36px"><span class="sm">/ 12</span><button class="sm" data-ls="${esc(d.date)}" style="min-height:36px">저장</button></span>`):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">기록이 아직 없어요.</p>';
+}
+function renderBook(){
+  const br=$('#br');if(!br.options.length)br.innerHTML=ROUNDS.map(r=>`<option value="${r}">${r}회</option>`).join('');
+  $('#wstat').textContent=`1–24회 · 단어 ${WORDS.length.toLocaleString()}개 (회차 안에서 같은 단어는 뜻을 합쳐 하나로 정리)`;
+  const r=+br.value,q=$('#bq').value.trim().toLowerCase();
+  const rows=WORDS.filter(w=>q?(w.en.toLowerCase().includes(q)||w.ko.includes(q)):w.r===r).slice(0,400);
+  $('#btable').innerHTML=`<table class="stack" style="width:100%;border-collapse:collapse"><thead><tr><th>회차</th><th>문항</th><th align="left">단어</th><th align="left">뜻</th></tr></thead><tbody>${rows.map(w=>`<tr style="border-top:1px solid var(--rule)"><td align="right">${w.r}회</td><td align="right">${esc(w.q)}</td><td><b>${esc(w.en)}</b></td><td>${esc(w.ko)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ---------- 이벤트 ---------- */
+function tab(n){for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-selected',b.dataset.tab===n);for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='tab-'+n;
+  if(n==='wrong')renderWrong();if(n==='log')renderLog();if(n==='words'&&WORDS.length)renderBook();if(n==='today')render()}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.g){if(t.dataset.g===GR)return;if(T&&!window.__ok){$('#gwarn').hidden=false;window.__ok=true;return}LS.set('grade',t.dataset.g);LS.set('range',null);location.hash=t.dataset.g;location.reload();return}
+  if(t.dataset.tab)return tab(t.dataset.tab);
+  if(t.dataset.go)return tab(t.dataset.go);
+  if(t.dataset.o!=null)return pick(+t.dataset.o);
+  if(t.dataset.m){const w=WRONG[t.dataset.m];w.mastered=true;renderWrong();renderWrongCount();return putU(t.dataset.m,w)}
+  if(t.id==='bstart'){const r=+$('#rg').value,sc=$('#sc').value,n=+$('#nq').value;LS.set('nq',n);LS.set('sec2',+$('#sec').value);const d=todayDoc();Object.assign(d,{r,sec:sc,set:newSet(r,sc,n),attempts:[],passed:false,written:false,mock:null});if(!d.set.length)return;await saveDay();return startTest(d.set)}
+  if(t.dataset.ls){const k=P+'d_'+t.dataset.ls,d=DAYS[k],v=document.querySelector(`.lk[data-d="${CSS.escape(t.dataset.ls)}"]`).value.trim();if(!d||v==='')return;d.mock={done:true,score:+v,total:12};await putU(k,d);return renderLog()}
+  if(t.id==='blogout'){if(T&&!confirmOut){confirmOut=true;t.textContent='시험 중 · 한 번 더 누르면 나가요';return}await API.logout();location.reload();return}
+  if(t.id==='bcap')return showCap();
+  if(t.id==='capx'){$('#cap').hidden=true;return}
+  if(t.id==='bres'){RES=false;return render()}
+  if(t.id==='bretry'){const d=todayDoc(),last=d.attempts[d.attempts.length-1];
+    if(last&&last.score>=BRIDGE&&d.pend&&d.pend.length)return startTest(d.pend,'wrong');
+    return startTest(d.set,'full')}
+  if(t.id==='bwdone'){const d=todayDoc();d.written=true;await saveDay();live(null,true);return render()}
+  if(t.id==='bmock'){const d=todayDoc();const mk=$('#mk').value.trim();d.mock={done:true,score:mk===''?null:+mk,total:mk===''?null:(+$('#mt').value||12)};await saveDay();live(null,true);return render()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='handm'){LS.set('hand',e.target.checked);render()}
+  if(e.target.classList.contains('hc'))wCheck();
+  if(e.target.id==='rg'||e.target.id==='sc')poolInfo();
+  if(e.target.id==='wsort'||e.target.id==='wshowm')renderWrong();
+  if(e.target.id==='br'){$('#bq').value='';renderBook()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='capname'){LS.set('name',e.target.value.trim());const n=$('#cc .nm');if(n)n.textContent=e.target.value.trim()||'이름을 입력하세요'}if(e.target.matches('.ie,.ik'))wCheck();if(e.target.id==='bq')renderBook()});
+document.addEventListener('keydown',e=>{if(T&&/^[1-4]$/.test(e.key)&&!e.target.matches('input,textarea,select'))pick(+e.key-1)});
+
+/* ---------- 시작: 로그인 확인 → 단어장 + 기록 ---------- */
+function showApp(on){$('#login').hidden=on;$('#app').hidden=!on;$('#nav').hidden=!on;$('#who').hidden=!on}
+async function enter(){
+  $('#whoname').textContent=ME.name;showApp(true);
+  if(ME.grade&&GRADES[ME.grade]&&ME.grade!==GR&&!location.hash&&!LS.get('grade')){LS.set('grade',ME.grade);location.reload();return}
+  render();
+  const wordsP=loadWords().then(()=>{if(!T)render()}).catch(e=>{console.warn(e);$('#stage').innerHTML='<div class="card">단어장을 불러오지 못했어요. 새로고침해 주세요.</div>'});
+  setStore('기록 불러오는 중…');
+  await wordsP;await loadUser();if(!T)render();live(null,true);
+}
+$('#lform').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('#lerr').textContent='';
+  try{ME=await API.login($('#lname').value,$('#lcode').value);await enter()}
+  catch(x){$('#lerr').textContent=x.code==='format'?'이름과 숫자 6자리를 확인해 주세요.':x.code==='wrong'?'이름이나 학생 코드가 맞지 않아요. 선생님께 확인해 주세요.':'연결이 안 돼요. 인터넷을 확인하고 다시 눌러 주세요.';console.warn(x)}
+  b.disabled=false;
+});
+$('#lcode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)});
+(async()=>{
+  try{API=await window.MMP}catch(e){setStore('연결 실패');$('#login').hidden=false;$('#lerr').textContent='저장소에 연결하지 못했어요. 새로고침해 주세요.';return}
+  setStore(API.mode==='demo'?'데모 모드 · 이 기기에만 저장':'연결됨');
+  try{ME=await API.session()}catch(e){console.warn(e)}
+  if(ME)return enter();
+  showApp(false);$('#lname').focus();
+})();
+}
+</script>
+
+</body>
+</html>

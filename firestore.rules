@@ -1,0 +1,65 @@
+rules_version = '2';
+// 미니모의고사 어휘 관문 — Firestore 보안 규칙
+// ① 아래 TEACHER_EMAIL 을 선생님 구글 이메일로 바꾸세요. 여러 명이면 ['a@gmail.com', 'b@gmail.com'] 처럼.
+// ② Firebase 콘솔 → Firestore → 규칙 탭에 이 파일 전체를 붙여 넣고 '게시'.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isTeacher() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['TEACHER_EMAIL@gmail.com'];
+    }
+    function linkPath() { return /databases/$(database)/documents/links/$(request.auth.uid); }
+    function stuPath(sid) { return /databases/$(database)/documents/students/$(sid); }
+    // 학생 확인: 이 기기(익명 로그인)가 고른 이름의 '현재' 코드와 같고, 중지되지 않았을 때만.
+    // → 선생님이 코드를 재발급하거나 중지하면 그 학생의 기존 기기는 바로 막힌다.
+    function isStu(sid) {
+      return request.auth != null
+        && exists(linkPath())
+        && get(linkPath()).data.sid == sid
+        && exists(stuPath(sid))
+        && get(stuPath(sid)).data.code == get(linkPath()).data.code
+        && get(stuPath(sid)).data.active == true;
+    }
+
+    // 학생 명단 (코드 포함) — 선생님만 쓰고, 학생은 자기 것만 읽는다.
+    match /students/{sid} {
+      allow read: if isTeacher() || isStu(sid);
+      allow write: if isTeacher();
+    }
+
+    // 학생 로그인 표시 — 이름 + 코드가 명단과 맞아야만 만들 수 있다.
+    match /links/{uid} {
+      allow read, delete: if request.auth != null && (request.auth.uid == uid || isTeacher());
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['sid', 'code', 't'])
+        && request.resource.data.code is string
+        && exists(stuPath(request.resource.data.sid))
+        && get(stuPath(request.resource.data.sid)).data.code == request.resource.data.code
+        && get(stuPath(request.resource.data.sid)).data.active == true;
+    }
+
+    // 하루 기록: 문서 이름 = 이름__학년__날짜
+    match /mmdays/{id} {
+      allow read: if isTeacher() || isStu(resource.data.sid);
+      allow create, update: if isStu(id.split('__')[0])
+        && request.resource.data.sid == id.split('__')[0]
+        && request.resource.data.date is string;
+      allow delete: if isTeacher();
+    }
+
+    // 누적 오답: 문서 이름 = 이름__학년 (학생 1명 · 학년 1개 = 문서 1개)
+    match /mmwrong/{id} {
+      allow read: if isTeacher() || isStu(id.split('__')[0]);
+      allow create, update: if isStu(id.split('__')[0]) && request.resource.data.sid == id.split('__')[0];
+      allow delete: if isTeacher();
+    }
+
+    // 실시간 현황
+    match /live/{sid} {
+      allow read: if isTeacher();
+      allow write: if isStu(sid) && request.resource.data.sid == sid;
+    }
+  }
+}
