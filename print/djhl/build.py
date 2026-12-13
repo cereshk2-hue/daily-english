@@ -23,26 +23,56 @@ def mark(t, idxs):
         inner = inner.replace('\x01', '<b>').replace('\x02', '</b>')
         t = t.replace(E(ph), '<mark class="h%d">%s<sup>%s%s</sup></mark>' % (lv, inner, '★' * lv, num[i]), 1)
     return t
-body = ''
+CARDS = []
 LES = {'d': '3과 Life Is a Sum of Choices', 'p': '4과 Create a Greener Tomorrow'}
-cur = None
 for did in ('d1', 'd2', 'd3', 'p1', 'p2', 'p3', 'p4'):
-    if did[0] != cur:
-        cur = did[0]; body += '<h2>%s</h2>' % LES[cur]
     paras = []; notes = []
     for r, row in enumerate(P[did]):
         t = row[1]
         if re.fullmatch(r'[❶-❿]', t.strip()):
-            paras.append(['<span class="chunk">%s</span> ' % t.strip(), []]); continue
-        if not paras: paras.append(['', []])
+            paras.append(['<span class="chunk">%s</span> ' % t.strip(), [], t.strip()]); continue
+        if not paras: paras.append(['', [], ''])
         if r in (1,) and did in ('d2', 'd3', 'p2', 'p3', 'p4') and not t.endswith('.'):
             paras[-1][0] += '<span class="sub">%s</span> ' % E(t); continue
         idx = byrow.get((did, r), [])
         paras[-1][0] += mark(E(t), idx) + ' '
         paras[-1][1] += idx
-    for ptxt, idx in paras:
+    for ptxt, idx, ch in paras:
         nt = ''.join('<div class="nt l%d"><span class="no">%s%s</span><span class="pt">%s</span><span class="sw">→ %s</span></div>' % (H[i][4], '★' * H[i][4], num[i], E(H[i][5]), re.sub(r'\[(기출[^\]]*)\]', r'<span class="kx">\1</span>', E(H[i][6]))) for i in idx)
-        body += '<div class="card"><p class="ps">%s</p>%s</div>' % (ptxt, '<div class="nts">%s</div>' % nt if nt else '')
+        CARDS.append((did[0], ch, '<div class="card"><p class="ps">%s</p>%s</div>' % (ptxt, '<div class="nts">%s</div>' % nt if nt else ''), idx))
+from back import B
+import random
+def shuf(order):
+    r = random.Random('|'.join(order)); nxt = {(order[i], order[i + 1]) for i in range(len(order) - 1)}
+    for _ in range(20000):
+        o = order[:]; r.shuffle(o)
+        if o[0] != order[0] and not any((o[i], o[i + 1]) in nxt for i in range(len(o) - 1)): return o
+    raise ValueError(order)
+G = [[('d', c) for c in '❶❷❸'], [('d', c) for c in '❹❺❻'], [('d', '❼')] + [('p', c) for c in '❶❷'], [('p', c) for c in '❸❹❺'], [('p', c) for c in '❻❼']]
+body = ''; qn = 0; KEY = []
+for gi, grp in enumerate(G, 1):
+    page = ''; seen = set(); nums = []
+    for les, ch in grp:
+        if les not in seen:
+            page += '<h2>%s%s</h2>' % (LES[les], '' if (les, ch) in (('d', '❶'), ('p', '❶')) else ' (이어서)')
+        seen.add(les)
+        c = [x for x in CARDS if x[0] == les and x[1] == ch]; assert len(c) == 1, (les, ch)
+        page += c[0][2]; nums += [num[i] for i in c[0][3]]
+    body += '<section class="front">%s</section>' % page
+    bq = ''
+    for kind, q, bx, cond, ans, ex in B[gi]:
+        qn += 1
+        box = ''
+        if kind == '고쳐쓰기': box = '<div class="sbox">%s</div>' % ''.join('<p>%s</p>' % x for x in bx)
+        elif bx: box = '<div class="sbox c">&lt;보 기&gt;<br>%s</div>' % ' / '.join(shuf(bx))
+        cd = '<div class="cond">&lt;조건&gt; %s</div>' % ' '.join('◦ ' + x for x in cond) if cond else ''
+        lines = '<div class="ln"></div><div class="ln"></div>' if kind != '바꿔쓰기' or '(A)' not in q else '<div class="ln">(A)</div><div class="ln">(B)</div>'
+        tag = {'배열': '보기 배열', '영작': '조건 영작', '고쳐쓰기': '틀린 문장 고쳐 쓰기', '바꿔쓰기': '바꿔 쓰기'}[kind]
+        bq += '<div class="bq"><div class="bqh"><b>서술형 %d</b> <span class="tg">%s</span> %s</div>%s%s%s</div>' % (qn, tag, q, box, cd, lines)
+        KEY.append((qn, tag, ans, ex))
+    body += '<section class="back"><div class="bh">앞장 ★%d~★%d 문장으로 서술형 도전 <small>— 대진고 시험지 모양 그대로 · 앞장을 보지 말고 써 보세요</small></div>%s</section>' % (min(nums), max(nums), bq)
+keyh = ''.join('<div class="ky"><b>서술형 %d</b> <span class="tg">%s</span><br>%s<br><span class="kx2">▶ %s</span></div>' % (n, t, '<br>'.join('<span class="an">%s</span>' % E(a) for a in ans), E(ex)) for n, t, ans, ex in KEY)
+body += '<section class="keys"><div class="bh">뒷장 서술형 정답 · 해설 <small>— 대소문자·마침표·쉼표 차이는 맞은 것으로 보세요</small></div><div class="kcols">%s</div></section>' % keyh
 top = sorted([i for i in range(len(H)) if H[i][4] == 2], key=lambda i: num[i])
 summ = ''.join('<span class="tp">★★%d %s</span>' % (num[i], E(H[i][5].split(' · ')[0])) for i in top)
 CSS = '''<style>@page{size:A4;margin:8mm 9mm 10mm;@bottom-center{content:counter(page) ' / ' counter(pages);font-size:8pt}}*{box-sizing:border-box;margin:0;padding:0}
@@ -58,6 +88,10 @@ h2{font-size:11pt;font-weight:800;margin:2mm 0 1mm;border-left:4px solid #1e293b
 mark{padding:.2mm .4mm;border-radius:.8mm;-webkit-box-decoration-break:clone}mark.h2{background:#fed7aa}mark.h1{background:#fef9c3}
 mark b{color:#b91c1c;font-weight:700}mark.h1 b{color:#a16207}
 sup{font-family:'Noto Sans KR';font-size:6.6pt;font-weight:800;color:#c2410c;margin-left:.4mm}mark.h1 sup{color:#a16207}
+.front{break-after:page}.back{break-after:page}.bh{font-size:11.5pt;font-weight:800;border-bottom:2px solid #1e293b;padding-bottom:1mm;margin-bottom:2.5mm}.bh small{font-size:8.4pt;font-weight:400;color:#475569}
+.bq{margin-bottom:3.4mm;break-inside:avoid}.bqh{font-size:9.6pt;line-height:1.5}.tg{font-size:7.8pt;background:#1e293b;color:#fff;border-radius:1mm;padding:0 1.4mm;margin:0 1mm}
+.sbox{border:1px solid #555;padding:1.2mm 2mm;margin:1.2mm 0;font-family:'Noto Serif',serif;font-size:9.4pt;line-height:1.55}.sbox.c{text-align:center}.cond{font-size:8.4pt;color:#334155;margin:.6mm 0}
+.ln{border-bottom:1px solid #888;height:8mm;font-size:8pt;color:#888}.kcols{columns:2;column-gap:5mm}.ky{break-inside:avoid;margin-bottom:1.8mm;font-size:8.1pt;line-height:1.4}.an{font-family:'Noto Serif',serif;font-weight:700;font-size:9pt}.kx2{color:#475569}
 .nts{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 3mm;margin-top:1.2mm;border-top:1px dashed #ccc;padding-top:1mm}
 .nt{font-size:7.7pt;line-height:1.38}.nt .no{font-weight:800;color:#c2410c;margin-right:1mm}.nt.l1 .no{color:#a16207}.nt .pt{font-weight:700}.nt .sw{display:block;color:#475569;padding-left:4mm}.nt .sw .kx{color:#fff;background:#1e293b;border-radius:.8mm;padding:0 1mm;font-weight:700}
 </style>'''
