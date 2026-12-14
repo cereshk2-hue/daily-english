@@ -65,7 +65,7 @@ td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}td.
 <section id="t-now" hidden>
 <div class="row" style="margin-top:18px"><label class="row">날짜 <input type="date" id="date"></label><span class="sm muted" id="upd"></span></div>
 <div class="kpis"><div class="kpi live"><b id="k-live">0</b><span>지금 시험 중</span></div><div class="kpi ok"><b id="k-pass">0</b><span>어휘 통과</span></div><div class="kpi no"><b id="k-retry">0</b><span>재도전 중</span></div><div class="kpi"><b id="k-none">0</b><span>아직 시작 안 함</span></div></div>
-<div class="card"><table class="stack"><thead><tr><th>학생</th><th>학년</th><th>상태</th><th>범위</th><th>어휘 점수 흐름</th><th class="n">응시</th><th class="n">오늘 오답</th><th>모의고사</th><th class="n">최근 활동</th></tr></thead><tbody id="nowb"></tbody></table>
+<div class="card"><table class="stack"><thead><tr><th>학생</th><th>학년</th><th>상태</th><th>범위</th><th>어휘 점수 흐름</th><th class="n">응시</th><th class="n">남은 오답</th><th>모의고사</th><th class="n">최근 활동</th></tr></thead><tbody id="nowb"></tbody></table>
 <p class="sm muted" style="margin:12px 0 0">‘지금 시험 중’은 최근 3분 안에 문제를 풀고 있는 학생이에요. 화면은 자동으로 바뀌어요.</p></div>
 </section>
 
@@ -120,11 +120,11 @@ function renderNow(){
   for(const r of rows){if(r.st.k===0)live++;if(r.d&&r.d.passed)pass++;else if(r.d&&r.d.set&&r.d.set.length)retry++;else none++}
   $('#k-live').textContent=live;$('#k-pass').textContent=pass;$('#k-retry').textContent=retry;$('#k-none').textContent=none;
   $('#nowb').innerHTML=rows.length?rows.map(({s,d,st,t})=>{
-    const at=d&&d.attempts||[],ws=new Set(at.flatMap(a=>a.wrong||[])).size;
+    const at=d&&d.attempts||[],ws=at.length?(at[at.length-1].wrong||[]).length:0;
     const mock=d&&d.mock&&d.mock.done?(d.mock.score!=null?`${esc(d.mock.score)}/${esc(d.mock.total)}`:'풀이 완료'):'';
     const rng=d&&d.r?(esc(d.r)+'회'+(d.sec&&d.sec!=='all'?' · '+esc(d.sec)+'번':'')):'';
     return `<tr><td data-l="학생"><b>${esc(s.name)}</b></td><td data-l="학년">${esc(GN[d?d.grade:s.grade]||'')}</td><td data-l="상태">${st.html}</td><td data-l="범위">${rng}</td>
-    <td data-l="점수 흐름" class="sc">${at.map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')}</td><td data-l="응시" class="n">${at.length?at.length+'번':''}</td><td data-l="오늘 오답" class="n">${at.length?ws+'개':''}</td><td data-l="모의고사">${mock}</td><td data-l="최근 활동" class="n">${t?hm(t):''}</td></tr>`}).join('')
+    <td data-l="점수 흐름" class="sc">${at.map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')}</td><td data-l="응시" class="n">${at.length?at.length+'번':''}</td><td data-l="남은 오답" class="n">${at.length?ws+'개':''}</td><td data-l="모의고사">${mock}</td><td data-l="최근 활동" class="n">${t?hm(t):''}</td></tr>`}).join('')
     :'<tr><td colspan="9" class="muted">등록된 학생이 없어요. ‘학생 관리’에서 먼저 등록하세요.</td></tr>';
   $('#upd').textContent='업데이트 '+hm(Date.now());
 }

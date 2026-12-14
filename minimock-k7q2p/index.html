@@ -307,11 +307,11 @@ function render(){
     return;
   }
   if(s===2){
-    const ws=[...new Set(d.attempts.flatMap(a=>a.wrong))];
+    const ws=[...new Set(last.wrong||[])]; /* 90점을 넘긴 마지막 시험에서도 남은 오답만 쓴다 */
     if(!ws.length){d.written=true;saveDay();return render()}
     el.innerHTML=`<div class="card"><span class="tag g">${d.r}회 통과 · ${last.score}점</span>
     <h2 style="margin:10px 0 6px">오답을 노트에 3번씩 쓰세요</h2>
-    <p class="muted" style="margin:0 0 14px">오늘 틀렸던 <b>${ws.length}개</b> 단어예요. <b>단어와 뜻을 3번씩</b> 노트에 쓰고, 다 쓰면 아래 버튼을 누르세요.</p>
+    <p class="muted" style="margin:0 0 14px">90점을 넘긴 뒤에도 남은 오답 <b>${ws.length}개</b>예요. <b>단어와 뜻을 3번씩</b> 노트에 쓰고, 다 쓰면 아래 버튼을 누르세요.</p>
     <ol class="olist">${ws.map(id=>{const w=get(id);return `<li><b lang="en">${esc(w.en)}</b><span>${esc(w.ko)}</span></li>`}).join('')}</ol>
     <button class="pri go2" id="bwdone">노트에 3번씩 다 썼어요 → 미니모의고사</button></div>`;
     return;
@@ -333,7 +333,7 @@ function showCap(){
   const nm=ME?ME.name:(LS.get('name')||'');$('#capname').value=nm;$('#capname').readOnly=!!ME;
   const pass=last.score>=PASS,col=pass?'#0f7a4a':'#d92d3a',t=new Date(last.t);
   const hm=t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0');
-  const ws=[...new Set(d.attempts.flatMap(a=>a.wrong))].length;
+  const ws=(last.wrong||[]).length;
   const mock=d.mock&&d.mock.done?(d.mock.score!=null?`${d.mock.score} / ${d.mock.total}`:'풀이 완료 (채점 전)'):'아직';
   $('#cc').innerHTML=`<div class="hd"><b>${GN} 미니모의고사 어휘 관문</b><span>${esc(d.r)}회 어휘 테스트 결과</span></div>
   <div class="bd"><p class="nm">${esc(nm||'이름을 입력하세요')}</p><p class="tm">${esc(d.date)} ${hm} · ${d.attempts.length}번째 응시</p>
@@ -341,7 +341,7 @@ function showCap(){
   <div class="sc" style="color:${col}">${last.score}<small>점</small></div>
   <dl><dt>맞은 개수</dt><dd>${last.c??(last.n-last.wrong.length)} / ${last.N||last.n}</dd>
   <dt>오늘 점수</dt><dd>${d.attempts.map(a=>a.score).join(' → ')}</dd>
-  <dt>오늘 오답</dt><dd>${ws}단어</dd>
+  <dt>${pass?'쓸 오답':'남은 오답'}</dt><dd>${ws}단어</dd>
   <dt>오답 3번 쓰기</dt><dd>${d.written?'완료 ✓':pass?'진행 전':'통과 후 진행'}</dd>
   <dt>미니모의고사</dt><dd>${esc(mock)}</dd></dl></div>
   <div class="ft"><span>통과 기준 ${PASS}점</span><span>${pass?'관문 통과':'다시 도전해야 합니다'}</span></div>`;
