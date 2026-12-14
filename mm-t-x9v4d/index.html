@@ -124,7 +124,7 @@ function renderNow(){
     const mock=d&&d.mock&&d.mock.done?(d.mock.score!=null?`${esc(d.mock.score)}/${esc(d.mock.total)}`:'풀이 완료'):'';
     const rng=d&&d.r?(esc(d.r)+'회'+(d.sec&&d.sec!=='all'?' · '+esc(d.sec)+'번':'')):'';
     return `<tr><td data-l="학생"><b>${esc(s.name)}</b></td><td data-l="학년">${esc(GN[d?d.grade:s.grade]||'')}</td><td data-l="상태">${st.html}</td><td data-l="범위">${rng}</td>
-    <td data-l="점수 흐름" class="sc">${at.map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')}</td><td data-l="응시" class="n">${at.length?at.length+'번':''}</td><td data-l="남은 오답" class="n">${at.length?ws+'개':''}</td><td data-l="모의고사">${mock}</td><td data-l="최근 활동" class="n">${t?hm(t):''}</td></tr>`}).join('')
+    <td data-l="점수 흐름" class="sc">${d&&d.resets&&d.resets.length?`<span class="b">다시 시작 ${d.resets.length}</span> `:''}${at.map(a=>`<span class="${a.score>=90?'p':'f'}">${esc(a.score)}</span>`).join(' → ')}</td><td data-l="응시" class="n">${at.length?at.length+'번':''}</td><td data-l="남은 오답" class="n">${at.length?ws+'개':''}</td><td data-l="모의고사">${mock}</td><td data-l="최근 활동" class="n">${t?hm(t):''}</td></tr>`}).join('')
     :'<tr><td colspan="9" class="muted">등록된 학생이 없어요. ‘학생 관리’에서 먼저 등록하세요.</td></tr>';
   $('#upd').textContent='업데이트 '+hm(Date.now());
 }

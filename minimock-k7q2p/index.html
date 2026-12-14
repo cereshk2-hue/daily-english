@@ -137,6 +137,7 @@ header .grades button[aria-pressed=true]{background:var(--gc);color:#fff}
 <section id="tab-today">
 <div class="steps" id="steps"></div>
 <div id="stage"><div class="card muted">불러오는 중…</div></div>
+<div id="resetbox" style="margin:-4px 0 24px;text-align:right"></div>
 </section>
 
 <section id="tab-wrong" hidden>
@@ -265,8 +266,12 @@ function renderSteps(){
   const s=stageOf(),at=s<=1?0:s===2?1:2,L=[['1. 어휘 테스트',`${PASS}점 넘을 때까지 반복`],['2. 오답 3번 쓰기','단어 + 뜻'],['3. 미니모의고사','어휘 통과 후 시작']];
   $('#steps').innerHTML=L.map((x,i)=>{const dn=i<at||s===4;return `<div class="st ${dn?'done':i===at?'on':''}"><b>${dn?'✓ ':''}${x[0]}</b>${x[1]}</div>`}).join('');
 }
+function renderReset(){
+  const b=$('#resetbox');if(!b)return;const s=stageOf();
+  b.innerHTML=!T&&s>=1?`<button class="sm" id="breset" style="min-height:40px;background:transparent">범위 다시 고르기 · 처음부터 다시 시험</button>`:'';
+}
 function render(){
-  renderSteps();renderWrongCount();
+  renderSteps();renderReset();renderWrongCount();
   const s=stageOf(),el=$('#stage');
   if(!WORDS.length){el.innerHTML='<div class="card muted" id="loadp">단어장 불러오는 중…</div>';return}
   if(T)return renderQ();
@@ -278,7 +283,7 @@ function render(){
     <div class="row" style="margin:16px 0">
     <label>회차 <select id="rg">${ROUNDS.map(r=>`<option value="${r}" ${r===nr?'selected':''}>${r}회</option>`).join('')}</select></label>
     <label>구간 <select id="sc"><option value="all">전체 (01–12번)</option><option value="01-06">01–06번</option><option value="07-12">07–12번</option></select></label>
-    <label>문항 수 <select id="nq">${[20,30,50].map(n=>`<option ${n===(LS.get('nq')||20)?'selected':''}>${n}</option>`).join('')}<option value="9999">전부</option></select></label>
+    <label>문항 수 <select id="nq">${[20,30,50].map(n=>`<option ${n===(LS.get('nq2')||9999)?'selected':''}>${n}</option>`).join('')}<option value="9999" ${(LS.get('nq2')||9999)===9999?'selected':''}>전부</option></select></label>
     <label>제한 시간 <select id="sec">${[5,6,7,8].map(n=>`<option value="${n}" ${n===(LS.get('sec2')||6)?'selected':''}>${n}초</option>`).join('')}</select></label></div>
     <p class="sm muted">숙어·구(띄어쓰기 있는 표현)는 2초 더 줘요. 시간이 지나면 오답으로 처리돼요.</p>
     <p class="sm muted" id="poolinfo"></p>
@@ -340,7 +345,7 @@ function showCap(){
   <div class="stp" style="color:${col}">${pass?'통과':'재도전'}</div>
   <div class="sc" style="color:${col}">${last.score}<small>점</small></div>
   <dl><dt>맞은 개수</dt><dd>${last.c??(last.n-last.wrong.length)} / ${last.N||last.n}</dd>
-  <dt>오늘 점수</dt><dd>${d.attempts.map(a=>a.score).join(' → ')}</dd>
+  <dt>오늘 점수</dt><dd>${d.attempts.map(a=>a.score).join(' → ')}</dd>${d.resets&&d.resets.length?`<dt>다시 시작</dt><dd>${d.resets.length}번 (이전: ${d.resets.map(x=>`${x.n}문항 ${x.scores.join('→')||'응시 전'}`).join(', ')})</dd>`:''}
   <dt>${pass?'쓸 오답':'남은 오답'}</dt><dd>${ws}단어</dd>
   <dt>오답 3번 쓰기</dt><dd>${d.written?'완료 ✓':pass?'진행 전':'통과 후 진행'}</dd>
   <dt>미니모의고사</dt><dd>${esc(mock)}</dd></dl></div>
@@ -375,6 +380,7 @@ function wCheck(){
 /* ---------- 문제 풀기 ---------- */
 function startTest(ids,mode){RES=false;T={qs:makeQs(ids),i:0,ans:[],mode:mode||'full'};live(null,true);render()}
 function renderQ(){
+  {const b=$('#resetbox');if(b)b.innerHTML=''}
   const q=T.qs[T.i],n=T.qs.length,d=todayDoc();
   $('#stage').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><span class="muted sm">${T.i+1} / ${n}</span><span class="tag">${T.mode==='wrong'?'징검다리 · ':''}${q.r===d.r?q.r+'회':'오답 복습 · '+q.r+'회'}</span></div>
   <div class="bar"><i style="width:${T.i/n*100}%"></i></div>
@@ -422,7 +428,7 @@ function renderWrong(){
 }
 function renderLog(){
   const ds=Object.values(DAYS).filter(d=>d.set&&d.set.length).sort((a,b)=>b.date.localeCompare(a.date));
-  $('#logv').innerHTML=ds.length?`<table class="stack" style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th align="left">날짜</th><th>회차</th><th align="left">어휘 점수 흐름</th><th>응시</th><th>오답 쓰기</th><th>모의고사</th></tr></thead><tbody>${ds.map(d=>`<tr style="border-top:1px solid var(--rule)"><td style="white-space:nowrap">${esc(d.date)}</td><td align="right">${esc(d.r)}회</td><td>${d.attempts.length?'':'<span class="muted sm">응시 중 끊김</span>'}${d.attempts.map(a=>`<span style="color:${a.score>=PASS?'var(--ok)':'var(--red)'};font-weight:700">${esc(a.score)}</span>`).join(' → ')}</td><td align="right">${d.attempts.length}번</td><td align="right">${d.written?'✓':'–'}</td><td align="right">${d.mock&&d.mock.done?(d.mock.score!=null&&d.mock.total?`${esc(d.mock.score)}/${esc(d.mock.total)}`:`<span class="row" style="justify-content:flex-end;gap:6px"><span class="sm muted">채점 전</span><input class="lk" data-d="${esc(d.date)}" type="number" min="0" inputmode="numeric" placeholder="맞은 수" style="width:84px;min-height:36px"><span class="sm">/ 12</span><button class="sm" data-ls="${esc(d.date)}" style="min-height:36px">저장</button></span>`):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">기록이 아직 없어요.</p>';
+  $('#logv').innerHTML=ds.length?`<table class="stack" style="width:100%;border-collapse:collapse;margin-top:10px"><thead><tr><th align="left">날짜</th><th>회차</th><th align="left">어휘 점수 흐름</th><th>응시</th><th>오답 쓰기</th><th>모의고사</th></tr></thead><tbody>${ds.map(d=>`<tr style="border-top:1px solid var(--rule)"><td style="white-space:nowrap">${esc(d.date)}</td><td align="right">${esc(d.r)}회</td><td>${d.resets&&d.resets.length?`<span class="muted sm">다시 시작 ${d.resets.length}번 · </span>`:''}${d.attempts.length?'':'<span class="muted sm">응시 중 끊김</span>'}${d.attempts.map(a=>`<span style="color:${a.score>=PASS?'var(--ok)':'var(--red)'};font-weight:700">${esc(a.score)}</span>`).join(' → ')}</td><td align="right">${d.attempts.length}번</td><td align="right">${d.written?'✓':'–'}</td><td align="right">${d.mock&&d.mock.done?(d.mock.score!=null&&d.mock.total?`${esc(d.mock.score)}/${esc(d.mock.total)}`:`<span class="row" style="justify-content:flex-end;gap:6px"><span class="sm muted">채점 전</span><input class="lk" data-d="${esc(d.date)}" type="number" min="0" inputmode="numeric" placeholder="맞은 수" style="width:84px;min-height:36px"><span class="sm">/ 12</span><button class="sm" data-ls="${esc(d.date)}" style="min-height:36px">저장</button></span>`):'–'}</td></tr>`).join('')}</tbody></table>`:'<p class="muted">기록이 아직 없어요.</p>';
 }
 function renderBook(){
   const br=$('#br');if(!br.options.length)br.innerHTML=ROUNDS.map(r=>`<option value="${r}">${r}회</option>`).join('');
@@ -442,12 +448,19 @@ document.addEventListener('click',async e=>{
   if(t.dataset.go)return tab(t.dataset.go);
   if(t.dataset.o!=null)return pick(+t.dataset.o);
   if(t.dataset.m){const w=WRONG[t.dataset.m];w.mastered=true;renderWrong();renderWrongCount();return putU(t.dataset.m,w)}
-  if(t.id==='bstart'){const r=+$('#rg').value,sc=$('#sc').value,n=+$('#nq').value;LS.set('nq',n);LS.set('sec2',+$('#sec').value);const d=todayDoc();Object.assign(d,{r,sec:sc,set:newSet(r,sc,n),attempts:[],passed:false,written:false,mock:null});if(!d.set.length)return;await saveDay();return startTest(d.set)}
+  if(t.id==='bstart'){const r=+$('#rg').value,sc=$('#sc').value,n=+$('#nq').value;LS.set('nq2',n);LS.set('sec2',+$('#sec').value);const d=todayDoc();Object.assign(d,{r,sec:sc,set:newSet(r,sc,n),attempts:[],passed:false,written:false,mock:null});if(!d.set.length)return;await saveDay();return startTest(d.set)}
   if(t.dataset.ls){const k=P+'d_'+t.dataset.ls,d=DAYS[k],v=document.querySelector(`.lk[data-d="${CSS.escape(t.dataset.ls)}"]`).value.trim();if(!d||v==='')return;d.mock={done:true,score:+v,total:12};await putU(k,d);return renderLog()}
   if(t.id==='blogout'){if(T&&!confirmOut){confirmOut=true;t.textContent='시험 중 · 한 번 더 누르면 나가요';return}await API.logout();location.reload();return}
   if(t.id==='bcap')return showCap();
   if(t.id==='capx'){$('#cap').hidden=true;return}
   if(t.id==='bres'){RES=false;return render()}
+  if(t.id==='breset'){
+    if(!t.dataset.sure){t.dataset.sure=1;t.textContent='정말 처음부터 다시 볼까요? 한 번 더 누르세요';t.style.borderColor='var(--red)';t.style.color='var(--red)';setTimeout(()=>{if(t.isConnected)renderReset()},5000);return}
+    const d=todayDoc();
+    d.resets=(d.resets||[]).concat([{t:Date.now(),r:d.r,sec:d.sec,n:d.set.length,scores:d.attempts.map(a=>a.score)}]);
+    Object.assign(d,{set:[],attempts:[],passed:false,written:false,mock:null,pend:null});RES=false;LS.set('nq2',9999);
+    await saveDay();if(typeof live==='function')live(null,true);window.scrollTo({top:0});return render();
+  }
   if(t.id==='bretry'){const d=todayDoc(),last=d.attempts[d.attempts.length-1];
     if(last&&last.score>=BRIDGE&&d.pend&&d.pend.length)return startTest(d.pend,'wrong');
     return startTest(d.set,'full')}
