@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warm-up 선생님 페이지</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6df,#1c1913);--card:light-dark(#ffffff,#29241b);--ink:light-dark(#2a2017,#f7efe1);--mut:light-dark(#7d6c59,#b8a990);--line:light-dark(#f0e0bd,#3d3528);--red:#e5404c;--sun:#ffc626;--ok:#16924d;--no:#d63a3a;--soft:light-dark(#fff0c2,#3a311f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2","Noto Sans KR",sans-serif;line-height:1.05;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--soft);color:var(--ink)}
+button.primary{background:var(--red);color:#fff}
+input,select{min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--red);color:#fff;padding:16px}
+header .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(26px,5vw,38px);flex:1}
+header button{background:rgba(255,255,255,.2);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.login{max-width:420px;margin:40px auto;display:grid;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.stats b{display:block;font:800 36px/1.1 "Baloo 2",sans-serif}
+.stats span{color:var(--mut);font-size:14px;font-weight:700}
+.stats .alert b{color:var(--red)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filters label{display:flex;gap:6px;align-items:center;font-weight:700;font-size:15px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.4fr) repeat(4,minmax(0,.7fr)) auto;gap:8px;align-items:center;padding:12px 6px;border-top:2px dashed var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row.head{cursor:default;color:var(--mut);font-size:13px;font-weight:800}
+.row .nm{font-weight:800}
+.row small{display:block;color:var(--mut);font-size:13px}
+.sc{font:800 20px "Baloo 2",sans-serif}
+.sc.bad{color:var(--no)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--soft)}
+.pill.need{background:var(--red);color:#fff}.pill.ok{background:var(--ok);color:#fff}.pill.wait{background:var(--sun);color:#2a2017}
+.chk{width:24px;height:24px;accent-color:var(--ok)}
+.detail{padding:4px 6px 16px;border-top:0}
+.detail h3{margin:12px 0 6px;font:800 17px "Baloo 2","Noto Sans KR",sans-serif}
+.ans{display:flex;gap:8px;flex-wrap:wrap}
+.ans span{border-radius:10px;padding:4px 10px;font-weight:800;background:var(--soft)}
+.ans .x{background:var(--no);color:#fff}.ans .o{background:var(--ok);color:#fff}
+.aud{display:grid;gap:8px}
+.aud div{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
+.aud p{margin:0;font-weight:700}
+.aud audio{grid-column:2;width:100%;height:36px}
+.mut{color:var(--mut)}
+.srow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;align-items:center;padding:10px 6px;border-top:2px dashed var(--line)}
+.srow:first-child{border-top:0}.srow.head{color:var(--mut);font-size:13px;font-weight:800}
+.srow .pin{font:800 20px "Baloo 2",monospace;letter-spacing:.15em}
+.srow.closed{opacity:.55}.srow .act{display:flex;gap:6px}
+.srow .act button{min-height:38px;padding:6px 12px}
+button.danger{background:transparent;color:var(--no);border:2px solid var(--no)}
+@media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr) auto auto}.srow .hide,.srow>span:nth-child(4){display:none}.srow.head{display:none}}
+.empty{text-align:center;color:var(--mut);padding:30px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto;}.row .hide{display:none}.row.head{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Warm-up 선생님 페이지</h1><button id="out" hidden>로그아웃</button></div></header>
+<main id="app"><div class="card">불러오는 중…</div></main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const TEACHER="cereshk2@gmail.com";let NOTE="";
+const app=document.getElementById("app"),out=document.getElementById("out");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+firebase.initializeApp(window.FIREBASE_CONFIG);
+const auth=firebase.auth(),db=firebase.firestore();
+const URLS={};
+const P={};async function passage(p){if(!P[p]){const r=await fetch(`passages/p${p}.json`);P[p]=await r.json()}return P[p]}
+let rows=[],F={date:today(),q:"",onlyRec:false,onlyNew:false},open=null,unsub=null;
+
+function login(msg){
+  out.hidden=true;
+  app.innerHTML=`<div class="card login"><h2>선생님 로그인</h2>
+  <p class="mut">학원 구글 계정으로 로그인해 주세요.</p>
+  <button class="primary" id="gl">구글 계정으로 로그인</button><p class="mut" id="lm">${esc(msg||"")}</p></div>`;
+  app.querySelector("#gl").onclick=async()=>{const lm=app.querySelector("#lm");lm.textContent="로그인 창을 여는 중…";
+    try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+    catch(err){lm.textContent="로그인하지 못했어요. 팝업이 막혔다면 허용한 뒤 다시 눌러 주세요."}};
+}
+
+function listen(){
+  if(unsub)unsub();
+  let q=db.collection("warmupResults");
+  q=F.date?q.where("date","==",F.date):q.orderBy("createdAt","desc").limit(300);
+  unsub=q.onSnapshot(s=>{rows=s.docs.map(d=>({id:d.id,...d.data()}));
+    rows.sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));draw()},
+    err=>{console.error(err);app.innerHTML=`<div class="card">기록을 읽지 못했어요. 이 계정이 보안 규칙의 선생님 이메일과 같은지 확인해 주세요.<br><small class="mut">${esc(err.message)}</small></div>`});
+}
+
+function shell(){
+  out.hidden=false;
+  app.innerHTML=`<div class="stats" id="stats"></div>
+  <div class="filters">
+   <input type="date" id="fd" value="${F.date}" aria-label="날짜">
+   <button id="all">전체 기간</button>
+   <input id="fq" placeholder="이름 또는 쪽 번호" value="${esc(F.q)}" aria-label="검색">
+   <label><input type="checkbox" class="chk" id="fr" ${F.onlyRec?"checked":""}>녹음 숙제만</label>
+   <label><input type="checkbox" class="chk" id="fn" ${F.onlyNew?"checked":""}>미확인만</label>
+   <button id="dc" title="확인 표시한 기록의 녹음 파일만 지워요">확인한 녹음 지우기</button>
+  </div>
+  <div class="card" id="miss" hidden></div>
+  <details class="card" id="qrcard"><summary style="cursor:pointer;font-weight:800">학생용 링크 · QR 코드</summary>
+   <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:12px">
+    <div style="text-align:center"><div id="qr1" style="background:#fff;padding:12px;border-radius:12px;display:inline-block"></div><p><b>학원 패드용</b><br><span class="mut">이름을 기억하지 않아요(여러 아이가 같이 써요)</span></p></div>
+    <div style="text-align:center"><div id="qr2" style="background:#fff;padding:12px;border-radius:12px;display:inline-block"></div><p><b>집에서 각자 폰</b><br><span class="mut">이름을 기억해요</span></p></div>
+    <div><p class="mut">패드 링크</p><p id="u1" style="word-break:break-all"></p><p class="mut">집 링크</p><p id="u2" style="word-break:break-all"></p><button id="pr">QR 크게 보기 · 인쇄</button></div>
+   </div></details>
+  <details class="card" id="stcard" open><summary style="cursor:pointer;font-weight:800;font-size:18px">학생 목록 <span class="mut" id="stcount"></span></summary>
+   <p class="mut" style="margin:6px 0 10px">아이들이 직접 가입한 이름과 번호예요. 모르는 이름이나 이상한 이름은 <b>삭제</b>, 그만둔 아이는 <b>종료</b>를 누르세요. 종료하면 기록은 남고 그 아이만 못 들어와요.</p>
+   <div class="filters"><input id="stq" placeholder="이름 찾기"><label><input type="checkbox" class="chk" id="stclosed">종료한 아이도 보기</label></div>
+   <div id="stlist"></div></details>
+  <div class="card" id="list"></div>`;
+  const fd=app.querySelector("#fd");
+  fd.onchange=()=>{F.date=fd.value;listen()};
+  app.querySelector("#all").onclick=()=>{F.date="";fd.value="";listen()};
+  app.querySelector("#fq").oninput=e=>{F.q=e.target.value.trim();draw()};
+  app.querySelector("#fr").onchange=e=>{F.onlyRec=e.target.checked;draw()};
+  app.querySelector("#fn").onchange=e=>{F.onlyNew=e.target.checked;draw()};
+  app.querySelector("#dc").onclick=e=>delChecked(e.currentTarget);
+  const base=location.href.replace(/teacher\.html.*$/,""),padUrl=base+"?pad=1";
+  app.querySelector("#u1").textContent=padUrl;app.querySelector("#u2").textContent=base;
+  app.querySelector("#qrcard").ontoggle=e=>{if(!e.target.open||app.querySelector("#qr1").childNodes.length)return;
+    try{new QRCode(app.querySelector("#qr1"),{text:padUrl,width:180,height:180});new QRCode(app.querySelector("#qr2"),{text:base,width:180,height:180})}
+    catch(err){app.querySelector("#qr1").textContent="QR을 만들지 못했어요"}};
+  app.querySelector("#pr").onclick=()=>{const w=window.open("","_blank");if(!w)return;
+    const img1=app.querySelector("#qr1 img,#qr1 canvas"),img2=app.querySelector("#qr2 img,#qr2 canvas");
+    const src=el=>el?(el.tagName==="CANVAS"?el.toDataURL():el.src):"";
+    w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Reading Warm-Up</h1><div style="display:flex;justify-content:center;gap:80px"><div><img src="${src(img1)}" width="320"><h2>학원 패드</h2></div><div><img src="${src(img2)}" width="320"><h2>집에서</h2></div></div><p>카메라로 QR을 비추고, 선생님께 받은 비밀번호를 넣어요.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()};
+  students();
+  listen();
+}
+
+let ST=[],LAST={},stUnsub=null,lgUnsub=null;
+function students(){
+  if(stUnsub)stUnsub();if(lgUnsub)lgUnsub();
+  stUnsub=db.collection("warmupStudents").onSnapshot(s=>{ST=s.docs.map(d=>({id:d.id,...d.data()}));drawSt()},e=>{const l=app.querySelector("#stlist");if(l)l.innerHTML=`<p class="mut">학생 목록을 읽지 못했어요. 보안 규칙을 확인해 주세요.</p>`});
+  lgUnsub=db.collection("warmupLogins").onSnapshot(s=>{LAST={};s.docs.forEach(d=>{const x=d.data(),t=x.at&&x.at.seconds||0;if(!LAST[x.sid]||LAST[x.sid]<t)LAST[x.sid]=t});drawSt()},()=>{});
+  app.querySelector("#stq").oninput=drawSt;app.querySelector("#stclosed").onchange=drawSt;
+}
+function ago(sec){if(!sec)return "—";const d=new Date(sec*1000),n=new Date(),days=Math.floor((n-d)/864e5);
+  return days<1&&d.getDate()===n.getDate()?`오늘 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`:`${d.getMonth()+1}/${d.getDate()}`}
+function drawSt(){
+  const el=app.querySelector("#stlist");if(!el)return;
+  const q=(app.querySelector("#stq").value||"").trim(),showClosed=app.querySelector("#stclosed").checked;
+  const active=ST.filter(s=>s.status!=="closed");
+  app.querySelector("#stcount").textContent=`· ${active.length}명`;
+  const now=Date.now()/1000;
+  const list=ST.filter(s=>(showClosed||s.status!=="closed")&&(!q||s.name.includes(q)))
+    .sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+  if(!list.length){el.innerHTML=`<p class="empty">${ST.length?"조건에 맞는 학생이 없어요.":"아직 가입한 학생이 없어요."}</p>`;return}
+  el.innerHTML=`<div class="srow head"><span>이름</span><span>번호</span><span class="hide">가입</span><span>마지막 접속</span><span></span></div>`+list.map(s=>{
+    const isNew=s.createdAt&&now-s.createdAt.seconds<3*86400,closed=s.status==="closed";
+    return `<div class="srow ${closed?"closed":""}"><span class="nm">${esc(s.name)} ${isNew&&!closed?'<span class="pill wait">새로 가입</span>':""}${closed?'<span class="pill">종료</span>':""}</span>
+      <span class="pin">${esc(s.pin)}</span><span class="hide mut">${s.createdAt?ago(s.createdAt.seconds):"—"}</span><span class="mut">${ago(LAST[s.id])}</span>
+      <span class="act">${closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
+  const ref=id=>db.collection("warmupStudents").doc(id);
+  el.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>ref(b.dataset.close).update({status:"closed"}).catch(()=>b.textContent="실패"));
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>ref(b.dataset.open).update({status:"active"}).catch(()=>b.textContent="실패"));
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="정말 삭제?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="삭제"}},4000);return}
+    ref(b.dataset.del).delete().catch(()=>b.textContent="실패")});
+}
+function filtered(){return rows.filter(r=>(!F.q||String(r.name).includes(F.q)||String(r.page)===F.q)&&(!F.onlyRec||r.needRec)&&(!F.onlyNew||!r.checked))}
+function when(r){if(!r.createdAt)return r.date||"";const d=r.createdAt.toDate();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
+function recPill(r){if(r.status==="learning")return `<span class="pill wait">학습 중</span>`;if(!r.needRec)return `<span class="pill">없음</span>`;
+  if(r.audioDeleted)return `<span class="pill">지움</span>`;
+  const n=(r.recPaths||[]).filter(Boolean).length;
+  return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>`:`<span class="pill wait">녹음 전</span>`}
+
+function draw(){
+  const list=app.querySelector("#list"),stats=app.querySelector("#stats");if(!list)return;
+  const need=rows.filter(r=>r.needRec),undone=need.filter(r=>r.status!=="done"),unchecked=rows.filter(r=>!r.checked);
+  stats.innerHTML=`<div><b>${rows.length}</b><span>${F.date?F.date.slice(5).replace("-","/")+" 제출":"최근 제출"}</span></div>
+   <div><b>${need.length}</b><span>녹음 숙제 대상</span></div>
+   <div class="${undone.length?"alert":""}"><b>${undone.length}</b><span>녹음 아직 안 끝남</span></div>
+   <div class="${unchecked.length?"alert":""}"><b>${unchecked.length}</b><span>미확인</span></div>`;
+  const cnt={};rows.forEach(r=>((r.review&&r.review.wrong)||[]).forEach(w=>cnt[w]=(cnt[w]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12),miss=app.querySelector("#miss");
+  miss.hidden=!top.length;
+  miss.innerHTML=top.length?`<h3 style="margin:0 0 8px;font:800 18px 'Baloo 2','Noto Sans KR',sans-serif">자주 틀린 누적 단어</h3><div class="ans">${top.map(([w,n])=>`<span>${esc(w)} <b style="color:var(--red)">${n}명</b></span>`).join("")}</div>`:"";
+  const fr=filtered();
+  if(!fr.length){list.innerHTML=`<div class="empty">${rows.length?"조건에 맞는 기록이 없어요.":"아직 제출된 기록이 없어요."}</div>`;return}
+  list.innerHTML=`<div class="row head"><span>이름</span><span class="hide">지문</span><span class="hide">책</span><span class="hide">단어</span><span>Wrap-up</span><span>녹음</span><span>확인</span></div>`+
+   fr.map(r=>`<div class="row" data-id="${esc(r.id)}">
+    <span class="nm">${esc(r.name)}<small>${esc(when(r))}${r.review?` · 누적 단어 ${esc(r.review.score)}/${esc(r.review.total)}`:""}</small></span>
+    <span class="hide">p.${esc(r.page)} ${esc(r.title)}</span>
+    <span class="hide sc ${r.bookWrong>=2?"bad":""}">${4-r.bookWrong}/4</span>
+    <span class="hide sc">${esc(r.vocab)}/${esc(r.vocabN)}</span>
+    <span class="sc ${r.wrap<4?"bad":""}">${esc(r.wrap)}/4</span>
+    <span>${recPill(r)}</span>
+    <span><input type="checkbox" class="chk" data-c="${esc(r.id)}" ${r.checked?"checked":""} aria-label="확인"></span></div>
+    ${open===r.id?`<div class="detail" id="d-${esc(r.id)}">불러오는 중…</div>`:""}`).join("");
+  list.querySelectorAll(".row[data-id]").forEach(el=>el.onclick=e=>{if(e.target.matches("input"))return;open=open===el.dataset.id?null:el.dataset.id;draw()});
+  list.querySelectorAll("[data-c]").forEach(c=>c.onchange=()=>db.collection("warmupResults").doc(c.dataset.c).update({checked:c.checked}).catch(e=>{alertBox("저장하지 못했어요.");c.checked=!c.checked}));
+  if(open)detail(rows.find(r=>r.id===open));
+}
+async function delAudio(r){
+  const ids=(r.recPaths||[]).filter(Boolean),b=db.batch();
+  ids.forEach(id=>b.delete(db.collection("warmupAudio").doc(id)));
+  b.update(db.collection("warmupResults").doc(r.id),{recPaths:[],audioDeleted:true});
+  await b.commit();ids.forEach(id=>{if(URLS[id]){URL.revokeObjectURL(URLS[id]);delete URLS[id]}});
+}
+async function delChecked(btn){
+  const list=rows.filter(r=>r.checked&&(r.recPaths||[]).some(Boolean));
+  if(!list.length){btn.textContent="지울 녹음이 없어요";return}
+  if(btn.dataset.sure!=="1"){btn.dataset.sure="1";btn.textContent=`확인한 ${list.length}명의 녹음을 지울까요? 한 번 더 누르세요`;return}
+  btn.disabled=true;btn.textContent="지우는 중…";
+  try{for(const r of list)await delAudio(r);btn.textContent=`${list.length}명의 녹음을 지웠어요`}catch(e){btn.textContent="일부를 지우지 못했어요"}
+  btn.dataset.sure="";btn.disabled=false;
+}
+function alertBox(t){const l=app.querySelector("#list");if(l)l.insertAdjacentHTML("afterbegin",`<p class="mut">${esc(t)}</p>`)}
+
+async function detail(r){
+  const el=document.getElementById("d-"+r.id);if(!el||!r)return;
+  let p;try{p=await passage(r.page)}catch(e){el.textContent="지문 파일을 불러오지 못했어요.";return}
+  const book=(r.book||[]).map((a,i)=>`<span class="${a===p.key[i]?"o":"x"}">${i+1}. ${esc(a)}${a===p.key[i]?"":` → ${p.key[i]}`}</span>`).join("");
+  el.innerHTML=`${r.review?`<h3>누적 단어 Check ${esc(r.review.score)}/${esc(r.review.total)}</h3><div class="ans">${(r.review.wrong||[]).length?r.review.wrong.map(w=>`<span class="x">${esc(w)}</span>`).join(""):"<span class=\"o\">모두 맞힘</span>"}</div>`:""}<h3>책 문제 답</h3><div class="ans">${book}</div>
+   ${r.needRec?`<h3>녹음 (${(r.recPaths||[]).filter(Boolean).length}/${r.recTotal})</h3><div class="aud" id="a-${esc(r.id)}">${p.sents.map((s,i)=>`<div><b>${i+1}</b><p>${esc(s[0])}</p>${(r.recPaths||[])[i]?`<audio controls preload="none" data-p="${esc(r.recPaths[i])}"></audio>`:`<span class="mut">녹음 없음</span>`}</div>`).join("")}</div>
+   ${(r.recPaths||[]).some(Boolean)?`<p><button data-del>이 아이의 녹음 지우기</button> <span class="mut">점수 기록은 남고 녹음 파일만 지워져요.</span></p>`:""}`:`<p class="mut">녹음 숙제 대상이 아니에요.</p>`}`;
+  el.querySelectorAll("audio[data-p]").forEach(async a=>{const id=a.dataset.p;
+    try{if(!URLS[id]){const s=await db.collection("warmupAudio").doc(id).get();if(!s.exists)throw 0;const d=s.data();
+        URLS[id]=URL.createObjectURL(new Blob([d.data.toUint8Array()],{type:d.type||"audio/webm"}))}
+      a.src=URLS[id]}
+    catch(e){a.replaceWith(Object.assign(document.createElement("span"),{className:"mut",textContent:"지워졌거나 열 수 없어요"}))}});
+  const del=el.querySelector("[data-del]");if(del)del.onclick=async()=>{
+    if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}
+    del.disabled=true;del.textContent="지우는 중…";
+    try{await delAudio(r);del.textContent="녹음을 지웠어요"}catch(e){del.disabled=false;del.textContent="지우지 못했어요. 다시 누르기"}};
+}
+
+out.onclick=()=>auth.signOut();
+auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}if(stUnsub){stUnsub();stUnsub=null}if(lgUnsub){lgUnsub();lgUnsub=null}
+  if(!u||u.isAnonymous){login(NOTE);NOTE="";return}
+  if(u.email!==TEACHER){NOTE="선생님 계정("+TEACHER+")으로 로그인해 주세요.";auth.signOut();return}
+  shell();
+});
+}
+</script>
+</body>
+</html>
