@@ -50,6 +50,12 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 .aud div{display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;align-items:center;background:var(--soft);border-radius:12px;padding:8px 10px}
 .aud p{margin:0;font-weight:700}
 .aud audio{grid-column:2;width:100%;height:36px}
+.aud div.now{outline:3px solid var(--red)}
+.aud .flag{grid-column:2;font-size:13px;font-weight:800;color:#b86e00}
+.recbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.recbar button.redo{background:#fff1e6;color:#7a2e0e}
+.recbar button.ok,.srow .act button.rep{background:var(--soft)}
+.repwrap{background:#f4f6fb;border-radius:16px;padding:10px;text-align:center}.repwrap img{max-width:min(100%,420px);border-radius:12px}
 .mut{color:var(--mut)}
 .srow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;align-items:center;padding:10px 6px;border-top:2px dashed var(--line)}
 .srow:first-child{border-top:0}.srow.head{color:var(--mut);font-size:13px;font-weight:800}
@@ -128,6 +134,7 @@ function shell(){
    <p class="mut" style="margin:6px 0 10px">아이들이 직접 가입한 이름과 번호예요. 새로 가입한 아이는 <b>승인</b>을 눌러야 공부할 수 있어요. 모르는 이름은 <b>삭제</b>, 그만둔 아이는 <b>종료</b>를 누르세요. 종료하면 기록은 남고 그 아이는 내용도 못 봐요.</p>
    <div class="filters"><input id="stq" placeholder="이름 찾기"><label><input type="checkbox" class="chk" id="stclosed">종료한 아이도 보기</label></div>
    <div id="stlist"></div></details>
+  <div class="card" id="report" hidden></div>
   <div class="card" id="lock"></div>
   <div class="card" id="list"></div>`;
   const fd=app.querySelector("#fd");
@@ -149,6 +156,144 @@ function shell(){
   students();
   listen();
   lockCard();
+}
+
+/* 부모님께 보내는 리포트: 카톡에 붙여 넣을 글을 만들어요 */
+async function report(stu){
+  const el=app.querySelector("#report");if(!el||!stu)return;
+  el.hidden=false;el.innerHTML=`<p class="mut">${esc(stu.name)} 기록을 모으는 중…</p>`;el.scrollIntoView({block:"start",behavior:"smooth"});
+  let all=[];try{const q=await db.collection("warmupResults").where("sid","==",stu.id).get();all=q.docs.map(d=>({id:d.id,...d.data()}))}
+  catch(e){el.innerHTML=`<p class="mut">기록을 읽지 못했어요.</p>`;return}
+  let acad="YBM 중산";try{acad=localStorage.getItem("wu-acad")||acad}catch(e){}
+  const today=new Date(),ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const back=n=>{const d=new Date();d.setDate(d.getDate()-n);return ymd(d)};
+  el.innerHTML=`<h3 style="margin-top:0">📩 ${esc(stu.name)} · 부모님께 보낼 리포트</h3>
+   <div class="filters"><label>학원 이름 <input id="ra" value="${esc(acad)}" style="width:140px"></label>
+    <label>기간 <select id="rp"><option value="7">최근 1주</option><option value="14" selected>최근 2주</option><option value="31">최근 한 달</option><option value="9999">전체</option></select></label>
+    <label><input type="checkbox" class="chk" id="rb" checked>책 문제 점수도 넣기</label></div>
+   <label style="display:block;margin:6px 0">선생님 한마디 <input id="rm" style="width:100%" placeholder="예: 단어를 꾸준히 잘 외우고 있어요. 녹음은 조금 더 또박또박 읽어 봐요!"></label>
+   <div class="repwrap"><img id="ri" alt="리포트 카드 미리보기"></div>
+   <div class="recbar"><button id="rs" class="ok">🖼 이미지 저장</button><button id="rsh">📤 공유 (휴대폰)</button><span class="mut">저장한 이미지를 카톡으로 부모님께 보내요.</span></div>
+   <details><summary style="cursor:pointer;font-weight:800;margin:8px 0">글로 보내기</summary>
+   <textarea id="rt" style="width:100%;min-height:300px;font:15px/1.6 inherit;border:2px solid var(--line);border-radius:12px;padding:12px"></textarea>
+   <div class="recbar"><button id="rc">복사하기</button><span class="mut">복사한 뒤 카톡에 붙여 넣으세요.</span></div></details>
+   <div class="recbar"><button id="rx">닫기</button></div>`;
+  const make=()=>{
+    const from=back(+el.querySelector("#rp").value),withBook=el.querySelector("#rb").checked,ac=el.querySelector("#ra").value.trim();
+    try{localStorage.setItem("wu-acad",ac)}catch(e){}
+    const list=all.filter(r=>String(r.date)>=from&&r.status!=="learning").sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.page-b.page);
+    const md=s=>{const [y,m,d]=String(s).split("-");return `${+m}/${+d}`};
+    const span=list.length?`${md(list[0].date)} ~ ${md(list[list.length-1].date)}`:`${md(from)} ~ ${md(ymd(today))}`;
+    if(!list.length)return `[${ac} · Daily Warm-Up]\n${stu.name} 학생 학습 리포트 (${span})\n\n이 기간에 끝낸 공부가 없어요.`;
+    const avg=(k,n)=>(list.reduce((a,r)=>a+(+r[k]||0),0)/list.length).toFixed(1);
+    const need=list.filter(r=>r.needRec),doneRec=need.filter(r=>r.status==="done"),left=need.filter(r=>r.status==="recording");
+    const redo=list.reduce((a,r)=>a+(r.redoCount||0),0);
+    const pages=[...new Set(list.map(r=>r.page))];
+    let s=`[${ac} · Daily Warm-Up]\n${stu.name} 학생 학습 리포트 (${span})\n\n`;
+    s+=`✅ 끝낸 지문 ${pages.length}쪽\n📖 단어 퀴즈 평균 ${avg("vocab")} / 5\n✏️ Wrap-up 평균 ${avg("wrap")} / 4\n`;
+    if(withBook)s+=`📘 책 문제 평균 ${(list.reduce((a,r)=>a+(4-(+r.bookWrong||0)),0)/list.length).toFixed(1)} / 4\n`;
+    s+=`🎙 녹음 숙제 ${need.length}번 중 ${doneRec.length}번 완료${left.length?` · 아직 안 함 ${left.length}번`:""}\n`;
+    if(redo)s+=`🔁 녹음을 대충 해서 다시 하게 한 횟수 ${redo}번\n`;
+    if(left.length)s+=`⏳ 남은 녹음 숙제: ${left.map(r=>"p."+r.page).join(", ")}\n`;
+    s+=`\n[쪽별 기록]\n`+list.map(r=>`${md(r.date)} p.${r.page} ${r.title||""} · 단어 ${r.vocab||0}/${r.vocabN||5} · Wrap ${r.wrap||0}/4${withBook?` · 책 ${4-(+r.bookWrong||0)}/4`:""}${r.needRec?(r.status==="done"?" · 녹음 완료":" · 녹음 안 함"):""}`).join("\n");
+    return s;
+  };
+  const stats=()=>{
+    const from=back(+el.querySelector("#rp").value),withBook=el.querySelector("#rb").checked;
+    const list=all.filter(r=>String(r.date)>=from&&r.status!=="learning").sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.page-b.page);
+    const md=s=>{const [y,m,d]=String(s).split("-");return `${+m}/${+d}`};
+    const n=list.length||1,sum=k=>list.reduce((a,r)=>a+(+r[k]||0),0);
+    const book=list.reduce((a,r)=>a+(4-(+r.bookWrong||0)),0)/n,voc=sum("vocab")/n,wrap=sum("wrap")/n;
+    const need=list.filter(r=>r.needRec),recDone=need.filter(r=>r.status==="done").length;
+    const rv=list.filter(r=>r.review&&r.review.total),rvs=rv.reduce((a,r)=>a+r.review.score/r.review.total,0)/(rv.length||1);
+    const parts=[["단어 퀴즈",voc/5,`${voc.toFixed(1)}/5`],["Wrap-up",wrap/4,`${wrap.toFixed(1)}/4`]];
+    if(withBook)parts.unshift(["책 문제",book/4,`${book.toFixed(1)}/4`]);
+    if(need.length)parts.push(["녹음 숙제",recDone/need.length,`${recDone}/${need.length}`]);
+    if(rv.length)parts.push(["누적 단어",rvs,`${Math.round(rvs*100)}%`]);
+    const score=list.length?Math.round(parts.reduce((a,p)=>a+p[1],0)/parts.length*100):0;
+    return{list,parts,score,pages:new Set(list.map(r=>r.page)).size,
+      span:list.length?`${md(list[0].date)} ~ ${md(list[list.length-1].date)}`:`${md(from)} ~ ${md(ymd(today))}`,
+      redo:list.reduce((a,r)=>a+(r.redoCount||0),0),left:need.filter(r=>r.status==="recording").map(r=>"p."+r.page)}};
+  const card=()=>{
+    const S=stats(),ac=el.querySelector("#ra").value.trim(),memo=el.querySelector("#rm").value.trim();
+    const W=600,F='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
+    /* 앱과 같은 색: 빨간 머리 · 해님 노랑 · 크림 바탕 */
+    const NAVY="#2a2017",GREEN="#e5404c",RED="#d63a3a",MUT="#7d6c59",SUN="#ffc626",CREAM="#fff6df",SOFT="#fff0c2",LINE="#f0e0bd";
+    const weak=S.parts.filter(p=>p[1]<.7).map(p=>p[0]);
+    const pass=S.list.length&&S.score>=80;
+    const rows=S.parts.map(([nm,v,txt])=>[nm,txt,v<.7]);
+    if(S.redo)rows.push(["녹음 다시 하기",`${S.redo}번`,true]);
+    if(S.left.length)rows.push(["남은 녹음 숙제",S.left.join(", "),true]);
+    const wrapText=(c,txt,maxW)=>{const out=[];let line="";for(const ch of txt){if(c.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};
+    const paint=(c,draw)=>{
+      const rr=(x,y,w,h,r,fill)=>{if(!draw)return;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fillStyle=fill;c.fill()};
+      const txt=(s,x,y,font,col,al)=>{if(!draw)return;c.font=font;c.fillStyle=col;c.textAlign=al||"left";c.fillText(s,x,y);c.textAlign="left"};
+      const X=36,CW=W-72;let y=28;
+      /* 노란 머리 */
+      if(draw){c.save();c.beginPath();c.roundRect?c.roundRect(X,y,CW,110,[26,26,0,0]):c.rect(X,y,CW,110);c.fillStyle="#e5404c";c.fill();
+        /* 해님 */
+        const sx=X+CW-62,sy=y+55;c.strokeStyle=SUN;c.fillStyle=SUN;c.lineWidth=5;c.lineCap="round";
+        for(let k=0;k<8;k++){const a=k*Math.PI/4;c.beginPath();c.moveTo(sx+Math.cos(a)*30,sy+Math.sin(a)*30);c.lineTo(sx+Math.cos(a)*38,sy+Math.sin(a)*38);c.stroke()}
+        c.beginPath();c.arc(sx,sy,22,0,Math.PI*2);c.fill();c.fillStyle="#2a2017";c.beginPath();c.arc(sx-7,sy-3,2.8,0,Math.PI*2);c.arc(sx+7,sy-3,2.8,0,Math.PI*2);c.fill();
+        c.strokeStyle="#2a2017";c.lineWidth=2.6;c.beginPath();c.arc(sx,sy+3,7,.2*Math.PI,.8*Math.PI);c.stroke();c.restore()}
+      txt("Reading Warm-Up 학습 리포트",X+30,y+52,`800 27px ${F}`,"#fff");
+      txt(`${ac} · ${S.span}`,X+30,y+86,`600 17px ${F}`,"#ffe9b0");
+      y+=110;
+      /* 본문 시작 */
+      const bodyTop=y;
+      y+=50;txt(stu.name,X+30,y,`800 34px ${F}`,NAVY);
+      y+=32;txt(`끝낸 지문 ${S.pages}쪽 · 원서 읽기 Grade 1`,X+30,y,`500 17px ${F}`,MUT);
+      /* 도넛 + 점수 */
+      y+=24;const cx=X+30+88,cy=y+88,R=78;
+      if(draw){c.lineWidth=20;c.lineCap="round";c.strokeStyle=SOFT;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
+        if(S.score>0){c.strokeStyle=pass?GREEN:"#e08a00";c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(.999,S.score/100));c.stroke()}}
+      txt(String(S.score),cx,cy+18,`900 58px ${F}`,pass?GREEN:"#c46f00","center");
+      txt("점",cx,cy+44,`700 16px ${F}`,MUT,"center");
+      /* 도장 */
+      if(draw&&S.list.length){const sx=X+CW-118,sy=cy;c.save();c.translate(sx,sy);c.rotate(-.22);
+        c.lineWidth=7;c.strokeStyle=pass?GREEN:"#e08a00";c.beginPath();c.arc(0,0,72,0,Math.PI*2);c.stroke();
+        c.fillStyle=pass?GREEN:"#c46f00";c.textAlign="center";
+        if(pass){c.font=`900 27px ${F}`;c.fillText("참",0,-8);c.fillText("잘했어요",0,26)}else{c.font=`900 27px ${F}`;c.fillText("조금 더",0,-2);c.font=`800 18px ${F}`;c.fillText("힘내요!",0,26)}
+        c.restore()}
+      y=cy+R+40;
+      /* 항목별 점수 */
+      rows.forEach(([k,v,bad])=>{txt(k,X+30,y,`500 21px ${F}`,MUT);txt(v,X+230,y,`800 22px ${F}`,bad?RED:NAVY);y+=42});
+      /* 약한 부분 */
+      y+=4;if(draw)c.font=`800 17px ${F}`;
+      const wmsg=!S.list.length?"이 기간에 끝낸 공부가 없어요":weak.length?`더 연습이 필요한 부분  ${weak.join(" · ")}`:"모든 부분을 잘 해냈어요!";
+      rr(X+24,y,CW-48,50,14,weak.length||!S.list.length?"#fde4e4":SOFT);
+      txt(wmsg,X+44,y+32,`800 17px ${F}`,weak.length||!S.list.length?RED:"#8a5a00");y+=66;
+      /* 선생님 한마디 */
+      if(memo){c.font=`16px ${F}`;const lines=wrapText(c,memo,CW-96);const h=44+lines.length*25;
+        rr(X+24,y,CW-48,h,14,CREAM);txt("선생님 한마디",X+44,y+30,`800 16px ${F}`,NAVY);
+        lines.forEach((l,k)=>txt(l,X+44,y+56+k*25,`16px ${F}`,"#1d2440"));y+=h+16}
+      /* 바닥줄 */
+      if(draw){c.setLineDash([6,6]);c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(X,y+8);c.lineTo(X+CW,y+8);c.stroke();c.setLineDash([])}
+      txt("선생님이 매일 확인해요",X+30,y+46,`500 16px ${F}`,MUT);
+      txt(ac,X+CW-30,y+46,`600 16px ${F}`,MUT,"right");
+      y+=72;
+      /* 흰 본문 카드 (뒤에 깔기) */
+      return{bodyTop,end:y};
+    };
+    const probe=document.createElement("canvas").getContext("2d");const L=paint(probe,false);
+    const H=L.end+28,sc=2,cv=document.createElement("canvas");cv.width=W*sc;cv.height=H*sc;const c=cv.getContext("2d");c.scale(sc,sc);
+    c.fillStyle=CREAM;c.fillRect(0,0,W,H);
+    c.beginPath();c.roundRect?c.roundRect(36,28,W-72,L.end-28,26):c.rect(36,28,W-72,L.end-28);c.fillStyle="#fff";c.fill();c.strokeStyle=LINE;c.lineWidth=3;c.stroke();
+    paint(c,true);
+    return cv;
+  };
+  const ta=el.querySelector("#rt"),img=el.querySelector("#ri");let CV=null;
+  const upd=()=>{ta.value=make();try{CV=card();img.src=CV.toDataURL("image/png")}catch(e){console.error(e)}};upd();
+  el.querySelectorAll("#rp,#rb,#ra,#rm").forEach(x=>x.oninput=x.onchange=upd);
+  const fname=()=>`${stu.name}_웜업리포트_${ymd(today)}.png`;
+  el.querySelector("#rs").onclick=()=>{if(!CV)return;const a=document.createElement("a");a.href=CV.toDataURL("image/png");a.download=fname();document.body.appendChild(a);a.click();a.remove()};
+  el.querySelector("#rsh").onclick=()=>{if(!CV)return;CV.toBlob(async b=>{const f=new File([b],fname(),{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:`${stu.name} 학습 리포트`})}catch(e){}}
+    else el.querySelector("#rsh").textContent="이 기기는 공유가 안 돼요 · 이미지 저장을 써 주세요"},"image/png")};
+  el.querySelector("#rc").onclick=async()=>{const b=el.querySelector("#rc");
+    try{await navigator.clipboard.writeText(ta.value);b.textContent="복사했어요 ✓"}catch(e){ta.select();document.execCommand("copy");b.textContent="복사했어요 ✓"}
+    setTimeout(()=>{b.textContent="복사하기"},2000)};
+  el.querySelector("#rx").onclick=()=>{el.hidden=true};
 }
 
 /* 내용 잠그기: 지문·단어·문제를 Firebase로 옮겨서, 승인된 학생만 볼 수 있게 해요 */
@@ -200,8 +345,9 @@ function drawSt(){
     const isNew=s.createdAt&&now-s.createdAt.seconds<3*86400,closed=s.status==="closed",pending=s.status==="pending";
     return `<div class="srow ${closed?"closed":""}"><span class="nm">${esc(s.name)} ${pending?'<span class="pill need">승인 대기</span>':isNew&&!closed?'<span class="pill wait">새로 가입</span>':""}${closed?'<span class="pill">종료</span>':""}</span>
       <span class="pin">${esc(s.pin)}</span><span class="hide mut">${s.createdAt?ago(s.createdAt.seconds):"—"}</span><span class="mut">${ago(LAST[s.id])}</span>
-      <span class="act">${pending?`<button data-open="${esc(s.id)}" class="ok">승인</button>`:closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
+      <span class="act">${pending?`<button data-open="${esc(s.id)}" class="ok">승인</button>`:closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-rep="${esc(s.id)}" class="rep">📩 리포트</button><button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
   const ref=id=>db.collection("warmupStudents").doc(id);
+  el.querySelectorAll("[data-rep]").forEach(b=>b.onclick=()=>report(ST.find(s=>s.id===b.dataset.rep)));
   el.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>ref(b.dataset.close).update({status:"closed"}).catch(()=>b.textContent="실패"));
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>ref(b.dataset.open).update({status:"active"}).catch(()=>b.textContent="실패"));
   el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
@@ -213,7 +359,8 @@ function when(r){if(!r.createdAt)return r.date||"";const d=r.createdAt.toDate();
 function recPill(r){if(r.status==="learning")return `<span class="pill wait">학습 중</span>`;if(!r.needRec)return `<span class="pill">없음</span>`;
   if(r.audioDeleted)return `<span class="pill ok">완료 · 녹음 지움</span>`;
   const n=(r.recPaths||[]).filter(Boolean).length;
-  return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>`:`<span class="pill wait">녹음 전</span>`}
+  const fl=(r.recFlags||[]).filter(Boolean).length;
+  return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>${fl?` <span class="pill wait" title="소리가 작거나 짧은 문장">⚠${fl}</span>`:""}`:r.redo?`<span class="pill need">다시 녹음 중</span>`:`<span class="pill wait">녹음 전</span>`}
 
 function draw(){
   const list=app.querySelector("#list"),stats=app.querySelector("#stats");if(!list)return;
@@ -230,7 +377,7 @@ function draw(){
   if(!fr.length){list.innerHTML=`<div class="empty">${rows.length?"조건에 맞는 기록이 없어요.":"아직 제출된 기록이 없어요."}</div>`;return}
   list.innerHTML=`<div class="row head"><span>이름</span><span class="hide">지문</span><span class="hide">책</span><span class="hide">단어</span><span>Wrap-up</span><span>녹음</span><span>확인</span></div>`+
    fr.map(r=>`<div class="row" data-id="${esc(r.id)}">
-    <span class="nm">${esc(r.name)}<small>${esc(when(r))}${r.review?` · 누적 단어 ${esc(r.review.score)}/${esc(r.review.total)}`:""}</small></span>
+    <span class="nm">${esc(r.name)}${r.submittedAt?' <span class="pill ok" title="아이가 결과 카드를 선생님께 보냈어요">📨 제출</span>':""}<small>${esc(when(r))}${r.review?` · 누적 단어 ${esc(r.review.score)}/${esc(r.review.total)}`:""}</small></span>
     <span class="hide">p.${esc(r.page)} ${esc(r.title)}</span>
     <span class="hide sc ${r.bookWrong>=2?"bad":""}">${4-r.bookWrong}/4</span>
     <span class="hide sc">${esc(r.vocab)}/${esc(r.vocabN)}</span>
@@ -263,13 +410,35 @@ async function detail(r){
   let p;try{p=await passage(r.page)}catch(e){el.textContent="지문 파일을 불러오지 못했어요.";return}
   const book=(r.book||[]).map((a,i)=>`<span class="${a===p.key[i]?"o":"x"}">${i+1}. ${esc(a)}${a===p.key[i]?"":` → ${p.key[i]}`}</span>`).join("");
   el.innerHTML=`${r.review?`<h3>누적 단어 Check ${esc(r.review.score)}/${esc(r.review.total)}</h3><div class="ans">${(r.review.wrong||[]).length?r.review.wrong.map(w=>`<span class="x">${esc(w)}</span>`).join(""):"<span class=\"o\">모두 맞힘</span>"}</div>`:""}<h3>책 문제 답</h3><div class="ans">${book}</div>
-   ${r.needRec?`<h3>녹음 (${(r.recPaths||[]).filter(Boolean).length}/${r.recTotal})</h3><div class="aud" id="a-${esc(r.id)}">${p.sents.map((s,i)=>`<div><b>${i+1}</b><p>${esc(s[0])}</p>${(r.recPaths||[])[i]?`<audio controls preload="none" data-p="${esc(r.recPaths[i])}"></audio>`:`<span class="mut">녹음 없음</span>`}</div>`).join("")}</div>${r.audioDeleted?`<p class="mut">${r.audioAuto?"한 달이 지나 녹음 파일은 자동으로 지워졌어요.":"녹음 파일은 지웠어요."} 완료 기록과 점수는 그대로 남아 있어요.</p>`:""}
-   ${(r.recPaths||[]).some(Boolean)?`<p><button data-del>이 아이의 녹음 지우기</button> <span class="mut">점수 기록은 남고 녹음 파일만 지워져요.</span></p>`:""}`:`<p class="mut">녹음 숙제 대상이 아니에요.</p>`}`;
+   ${r.needRec?`<h3>녹음 (${(r.recPaths||[]).filter(Boolean).length}/${r.recTotal})</h3><div class="aud" id="a-${esc(r.id)}">${p.sents.map((s,i)=>`<div><b>${i+1}</b><p>${esc(s[0])}</p>${(r.recPaths||[])[i]?`<audio controls preload="none" data-p="${esc(r.recPaths[i])}"></audio>${(r.recFlags||[])[i]?`<span class="flag">⚠ 소리가 작거나 너무 짧았어요 (3번 시도 후 통과)</span>`:""}`:`<span class="mut">녹음 없음</span>`}</div>`).join("")}</div>${r.audioDeleted?`<p class="mut">${r.audioAuto?"한 달이 지나 녹음 파일은 자동으로 지워졌어요.":"녹음 파일은 지웠어요."} 완료 기록과 점수는 그대로 남아 있어요.</p>`:""}
+   ${(r.recPaths||[]).some(Boolean)?`<div class="recbar"><button data-play>▶ 한 번에 이어 듣기</button><select data-rate aria-label="빠르기"><option value="1">1배</option><option value="1.5" selected>1.5배</option><option value="2">2배</option></select>
+     <button data-redo class="redo">🔁 다시 녹음해 와</button></div>
+     <p><button data-del>이 아이의 녹음 지우기</button> <span class="mut">점수 기록은 남고 녹음 파일만 지워져요.</span></p>`:""}`:`<p class="mut">녹음 숙제 대상이 아니에요.</p>`}`;
   el.querySelectorAll("audio[data-p]").forEach(async a=>{const id=a.dataset.p;
     try{if(!URLS[id]){const s=await db.collection("warmupAudio").doc(id).get();if(!s.exists)throw 0;const d=s.data();
         URLS[id]=URL.createObjectURL(new Blob([d.data.toUint8Array()],{type:d.type||"audio/webm"}))}
       a.src=URLS[id]}
     catch(e){a.replaceWith(Object.assign(document.createElement("span"),{className:"mut",textContent:"지워졌거나 열 수 없어요"}))}});
+  /* 이어 듣기: 문장 녹음을 차례로 재생해요 */
+  const play=el.querySelector("[data-play]");if(play)play.onclick=()=>{
+    const list=[...el.querySelectorAll("audio")],rate=+el.querySelector("[data-rate]").value;
+    if(play.dataset.on==="1"){list.forEach(a=>a.pause());play.dataset.on="";play.textContent="▶ 한 번에 이어 듣기";return}
+    play.dataset.on="1";play.textContent="■ 멈추기";let k=0;
+    const next=()=>{el.querySelectorAll(".aud div").forEach(d=>d.classList.remove("now"));
+      if(play.dataset.on!=="1"||k>=list.length){play.dataset.on="";play.textContent="▶ 한 번에 이어 듣기";return}
+      const a=list[k++];a.closest("div").classList.add("now");a.closest("div").scrollIntoView({block:"nearest"});
+      a.playbackRate=rate;a.onended=next;a.play().catch(next)};
+    next()};
+  /* 다시 녹음해 와: 녹음을 지우고 그 아이에게 녹음 숙제를 다시 줘요 */
+  const redo=el.querySelector("[data-redo]");if(redo)redo.onclick=async()=>{
+    if(redo.dataset.sure!=="1"){redo.dataset.sure="1";redo.textContent="정말 돌려보낼까요? 한 번 더 누르세요";return}
+    redo.disabled=true;redo.textContent="보내는 중…";
+    try{const ids=(r.recPaths||[]).filter(Boolean),b=db.batch();
+      ids.forEach(id=>b.delete(db.collection("warmupAudio").doc(id)));
+      b.update(db.collection("warmupResults").doc(r.id),{status:"recording",recCount:0,recPaths:[],recFlags:[],redo:true,redoCount:(r.redoCount||0)+1,checked:false});
+      await b.commit();ids.forEach(id=>{if(URLS[id]){URL.revokeObjectURL(URLS[id]);delete URLS[id]}});
+      redo.textContent="돌려보냈어요. 아이 화면에 녹음 숙제가 다시 떠요"}
+    catch(e){redo.disabled=false;redo.textContent="보내지 못했어요. 다시 누르기"}};
   const del=el.querySelector("[data-del]");if(del)del.onclick=async()=>{
     if(del.dataset.sure!=="1"){del.dataset.sure="1";del.textContent="정말 지울까요? 한 번 더 누르면 지워져요";return}
     del.disabled=true;del.textContent="지우는 중…";
