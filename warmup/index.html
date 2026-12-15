@@ -162,7 +162,7 @@ function pickVoice(){try{
   const score=v=>{let s=0;if(/en[-_]US/i.test(v.lang))s+=20;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=10;return s};
   VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name))}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function utter(text,v){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.9;return u}
+function utter(text,v){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.95;return u}
 function say(t){try{
   if(!VOICES.length)pickVoice();
   const narr=VOICES[0],talk=VOICES[2]||VOICES[1]||VOICES[0];
