@@ -51,6 +51,13 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 .aud p{margin:0;font-weight:700}
 .aud audio{grid-column:2;width:100%;height:36px}
 .mut{color:var(--mut)}
+.srow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.9fr) auto;gap:8px;align-items:center;padding:10px 6px;border-top:2px dashed var(--line)}
+.srow:first-child{border-top:0}.srow.head{color:var(--mut);font-size:13px;font-weight:800}
+.srow .pin{font:800 20px "Baloo 2",monospace;letter-spacing:.15em}
+.srow.closed{opacity:.55}.srow .act{display:flex;gap:6px}
+.srow .act button{min-height:38px;padding:6px 12px}
+button.danger{background:transparent;color:var(--no);border:2px solid var(--no)}
+@media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr) auto auto}.srow .hide,.srow>span:nth-child(4){display:none}.srow.head{display:none}}
 .empty{text-align:center;color:var(--mut);padding:30px}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr) auto auto;}.row .hide{display:none}.row.head{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -64,6 +71,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
 const TEACHER="cereshk2@gmail.com";let NOTE="";
@@ -107,6 +115,16 @@ function shell(){
    <button id="dc" title="확인 표시한 기록의 녹음 파일만 지워요">확인한 녹음 지우기</button>
   </div>
   <div class="card" id="miss" hidden></div>
+  <details class="card" id="qrcard"><summary style="cursor:pointer;font-weight:800">학생용 링크 · QR 코드</summary>
+   <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;margin-top:12px">
+    <div style="text-align:center"><div id="qr1" style="background:#fff;padding:12px;border-radius:12px;display:inline-block"></div><p><b>학원 패드용</b><br><span class="mut">이름을 기억하지 않아요(여러 아이가 같이 써요)</span></p></div>
+    <div style="text-align:center"><div id="qr2" style="background:#fff;padding:12px;border-radius:12px;display:inline-block"></div><p><b>집에서 각자 폰</b><br><span class="mut">이름을 기억해요</span></p></div>
+    <div><p class="mut">패드 링크</p><p id="u1" style="word-break:break-all"></p><p class="mut">집 링크</p><p id="u2" style="word-break:break-all"></p><button id="pr">QR 크게 보기 · 인쇄</button></div>
+   </div></details>
+  <details class="card" id="stcard" open><summary style="cursor:pointer;font-weight:800;font-size:18px">학생 목록 <span class="mut" id="stcount"></span></summary>
+   <p class="mut" style="margin:6px 0 10px">아이들이 직접 가입한 이름과 번호예요. 모르는 이름이나 이상한 이름은 <b>삭제</b>, 그만둔 아이는 <b>종료</b>를 누르세요. 종료하면 기록은 남고 그 아이만 못 들어와요.</p>
+   <div class="filters"><input id="stq" placeholder="이름 찾기"><label><input type="checkbox" class="chk" id="stclosed">종료한 아이도 보기</label></div>
+   <div id="stlist"></div></details>
   <div class="card" id="list"></div>`;
   const fd=app.querySelector("#fd");
   fd.onchange=()=>{F.date=fd.value;listen()};
@@ -115,9 +133,49 @@ function shell(){
   app.querySelector("#fr").onchange=e=>{F.onlyRec=e.target.checked;draw()};
   app.querySelector("#fn").onchange=e=>{F.onlyNew=e.target.checked;draw()};
   app.querySelector("#dc").onclick=e=>delChecked(e.currentTarget);
+  const base=location.href.replace(/teacher\.html.*$/,""),padUrl=base+"?pad=1";
+  app.querySelector("#u1").textContent=padUrl;app.querySelector("#u2").textContent=base;
+  app.querySelector("#qrcard").ontoggle=e=>{if(!e.target.open||app.querySelector("#qr1").childNodes.length)return;
+    try{new QRCode(app.querySelector("#qr1"),{text:padUrl,width:180,height:180});new QRCode(app.querySelector("#qr2"),{text:base,width:180,height:180})}
+    catch(err){app.querySelector("#qr1").textContent="QR을 만들지 못했어요"}};
+  app.querySelector("#pr").onclick=()=>{const w=window.open("","_blank");if(!w)return;
+    const img1=app.querySelector("#qr1 img,#qr1 canvas"),img2=app.querySelector("#qr2 img,#qr2 canvas");
+    const src=el=>el?(el.tagName==="CANVAS"?el.toDataURL():el.src):"";
+    w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Reading Warm-Up</h1><div style="display:flex;justify-content:center;gap:80px"><div><img src="${src(img1)}" width="320"><h2>학원 패드</h2></div><div><img src="${src(img2)}" width="320"><h2>집에서</h2></div></div><p>카메라로 QR을 비추고, 선생님께 받은 비밀번호를 넣어요.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()};
+  students();
   listen();
 }
 
+let ST=[],LAST={},stUnsub=null,lgUnsub=null;
+function students(){
+  if(stUnsub)stUnsub();if(lgUnsub)lgUnsub();
+  stUnsub=db.collection("warmupStudents").onSnapshot(s=>{ST=s.docs.map(d=>({id:d.id,...d.data()}));drawSt()},e=>{const l=app.querySelector("#stlist");if(l)l.innerHTML=`<p class="mut">학생 목록을 읽지 못했어요. 보안 규칙을 확인해 주세요.</p>`});
+  lgUnsub=db.collection("warmupLogins").onSnapshot(s=>{LAST={};s.docs.forEach(d=>{const x=d.data(),t=x.at&&x.at.seconds||0;if(!LAST[x.sid]||LAST[x.sid]<t)LAST[x.sid]=t});drawSt()},()=>{});
+  app.querySelector("#stq").oninput=drawSt;app.querySelector("#stclosed").onchange=drawSt;
+}
+function ago(sec){if(!sec)return "—";const d=new Date(sec*1000),n=new Date(),days=Math.floor((n-d)/864e5);
+  return days<1&&d.getDate()===n.getDate()?`오늘 ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`:`${d.getMonth()+1}/${d.getDate()}`}
+function drawSt(){
+  const el=app.querySelector("#stlist");if(!el)return;
+  const q=(app.querySelector("#stq").value||"").trim(),showClosed=app.querySelector("#stclosed").checked;
+  const active=ST.filter(s=>s.status!=="closed");
+  app.querySelector("#stcount").textContent=`· ${active.length}명`;
+  const now=Date.now()/1000;
+  const list=ST.filter(s=>(showClosed||s.status!=="closed")&&(!q||s.name.includes(q)))
+    .sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+  if(!list.length){el.innerHTML=`<p class="empty">${ST.length?"조건에 맞는 학생이 없어요.":"아직 가입한 학생이 없어요."}</p>`;return}
+  el.innerHTML=`<div class="srow head"><span>이름</span><span>번호</span><span class="hide">가입</span><span>마지막 접속</span><span></span></div>`+list.map(s=>{
+    const isNew=s.createdAt&&now-s.createdAt.seconds<3*86400,closed=s.status==="closed";
+    return `<div class="srow ${closed?"closed":""}"><span class="nm">${esc(s.name)} ${isNew&&!closed?'<span class="pill wait">새로 가입</span>':""}${closed?'<span class="pill">종료</span>':""}</span>
+      <span class="pin">${esc(s.pin)}</span><span class="hide mut">${s.createdAt?ago(s.createdAt.seconds):"—"}</span><span class="mut">${ago(LAST[s.id])}</span>
+      <span class="act">${closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
+  const ref=id=>db.collection("warmupStudents").doc(id);
+  el.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>ref(b.dataset.close).update({status:"closed"}).catch(()=>b.textContent="실패"));
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>ref(b.dataset.open).update({status:"active"}).catch(()=>b.textContent="실패"));
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="정말 삭제?";setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="삭제"}},4000);return}
+    ref(b.dataset.del).delete().catch(()=>b.textContent="실패")});
+}
 function filtered(){return rows.filter(r=>(!F.q||String(r.name).includes(F.q)||String(r.page)===F.q)&&(!F.onlyRec||r.needRec)&&(!F.onlyNew||!r.checked))}
 function when(r){if(!r.createdAt)return r.date||"";const d=r.createdAt.toDate();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 function recPill(r){if(!r.needRec)return `<span class="pill">없음</span>`;
@@ -187,7 +245,7 @@ async function detail(r){
 }
 
 out.onclick=()=>auth.signOut();
-auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}
+auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}if(stUnsub){stUnsub();stUnsub=null}if(lgUnsub){lgUnsub();lgUnsub=null}
   if(!u||u.isAnonymous){login(NOTE);NOTE="";return}
   if(u.email!==TEACHER){NOTE="선생님 계정("+TEACHER+")으로 로그인해 주세요.";auth.signOut();return}
   shell();
