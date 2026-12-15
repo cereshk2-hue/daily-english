@@ -711,11 +711,11 @@ function kidCard(){
     y=cy+R+38;
     rows.forEach(([k,v,bad])=>{tx(k,X+26,y,`500 19px ${F}`,MUT);tx(v,X+210,y,`800 20px ${F}`,bad?"#d63a3a":INK);y+=38});
     y+=6;
-    const msg=rec&&!recDone?["🎙 녹음 숙제가 있어요!","오늘 안에 집에서 녹음까지 끝내야 도장을 받아요."]:["🎉 오늘 공부 끝! 정말 잘했어요.","부모님께도 이 점수가 전달돼요."];
+    const msg=rec&&!recDone?["🎙 녹음 숙제가 있어요!","오늘 안에 집에서 녹음까지 끝내야 도장을 받아요."]:["🎉 오늘 공부 끝! 정말 잘했어요.","책 문제·단어·Wrap-up·녹음까지 모두 마쳤어요."];
     rr(X+20,y,CW-40,74,14,rec&&!recDone?"#fde4e4":SOFT);
     tx(msg[0],X+38,y+31,`800 18px ${F}`,rec&&!recDone?"#d63a3a":"#8a5a00");tx(msg[1],X+38,y+58,`500 15px ${F}`,INK);y+=92;
     if(draw){c.setLineDash([6,6]);c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(X,y);c.lineTo(X+CW,y);c.stroke();c.setLineDash([])}
-    tx("📸 이 화면을 캡처해서 선생님께 꼭 제출해요",X+CW/2,y+36,`800 17px ${F}`,RED,"center");
+    tx("선생님이 확인하고 부모님께 전해 드려요",X+26,y+36,`600 15px ${F}`,MUT);tx("YBM 중산",X+CW-26,y+36,`800 15px ${F}`,RED,"right");
     return y+62;
   };
   const end=paint(document.createElement("canvas").getContext("2d"),false),H=end+20,sc=2,cv=document.createElement("canvas");
