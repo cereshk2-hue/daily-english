@@ -56,6 +56,7 @@ main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
 .srow .pin{font:800 20px "Baloo 2",monospace;letter-spacing:.15em}
 .srow.closed{opacity:.55}.srow .act{display:flex;gap:6px}
 .srow .act button{min-height:38px;padding:6px 12px}
+.srow .act button.ok{background:var(--ok);color:#fff}
 button.danger{background:transparent;color:var(--no);border:2px solid var(--no)}
 @media(max-width:700px){.srow{grid-template-columns:minmax(0,1fr) auto auto}.srow .hide,.srow>span:nth-child(4){display:none}.srow.head{display:none}}
 .empty{text-align:center;color:var(--mut);padding:30px}
@@ -81,7 +82,9 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMon
 firebase.initializeApp(window.FIREBASE_CONFIG);
 const auth=firebase.auth(),db=firebase.firestore();
 const URLS={};
-const P={};async function passage(p){if(!P[p]){const r=await fetch(`passages/p${p}.json`);P[p]=await r.json()}return P[p]}
+const P={};async function passage(p){if(!P[p]){
+  try{const d=await db.collection("warmupPassages").doc("p"+p).get();if(d.exists)P[p]=JSON.parse(d.data().json)}catch(e){}
+  if(!P[p]){const r=await fetch(`passages/p${p}.json`);P[p]=await r.json()}}return P[p]}
 let rows=[],F={date:today(),q:"",onlyRec:false,onlyNew:false},open=null,unsub=null;
 
 function login(msg){
@@ -122,9 +125,10 @@ function shell(){
     <div><p class="mut">패드 링크</p><p id="u1" style="word-break:break-all"></p><p class="mut">집 링크</p><p id="u2" style="word-break:break-all"></p><button id="pr">QR 크게 보기 · 인쇄</button></div>
    </div></details>
   <details class="card" id="stcard" open><summary style="cursor:pointer;font-weight:800;font-size:18px">학생 목록 <span class="mut" id="stcount"></span></summary>
-   <p class="mut" style="margin:6px 0 10px">아이들이 직접 가입한 이름과 번호예요. 모르는 이름이나 이상한 이름은 <b>삭제</b>, 그만둔 아이는 <b>종료</b>를 누르세요. 종료하면 기록은 남고 그 아이만 못 들어와요.</p>
+   <p class="mut" style="margin:6px 0 10px">아이들이 직접 가입한 이름과 번호예요. 새로 가입한 아이는 <b>승인</b>을 눌러야 공부할 수 있어요. 모르는 이름은 <b>삭제</b>, 그만둔 아이는 <b>종료</b>를 누르세요. 종료하면 기록은 남고 그 아이는 내용도 못 봐요.</p>
    <div class="filters"><input id="stq" placeholder="이름 찾기"><label><input type="checkbox" class="chk" id="stclosed">종료한 아이도 보기</label></div>
    <div id="stlist"></div></details>
+  <div class="card" id="lock"></div>
   <div class="card" id="list"></div>`;
   const fd=app.querySelector("#fd");
   fd.onchange=()=>{F.date=fd.value;listen()};
@@ -141,9 +145,37 @@ function shell(){
   app.querySelector("#pr").onclick=()=>{const w=window.open("","_blank");if(!w)return;
     const img1=app.querySelector("#qr1 img,#qr1 canvas"),img2=app.querySelector("#qr2 img,#qr2 canvas");
     const src=el=>el?(el.tagName==="CANVAS"?el.toDataURL():el.src):"";
-    w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Reading Warm-Up</h1><div style="display:flex;justify-content:center;gap:80px"><div><img src="${src(img1)}" width="320"><h2>학원 패드</h2></div><div><img src="${src(img2)}" width="320"><h2>집에서</h2></div></div><p>카메라로 QR을 비추고, 선생님께 받은 비밀번호를 넣어요.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()};
+    w.document.write(`<html><body style="font-family:sans-serif;text-align:center;padding:40px"><h1>Reading Warm-Up</h1><div style="display:flex;justify-content:center;gap:80px"><div><img src="${src(img1)}" width="320"><h2>학원 패드</h2></div><div><img src="${src(img2)}" width="320"><h2>집에서</h2></div></div><p>카메라로 QR을 비추고, 내 이름과 번호로 들어와요.</p><script>setTimeout(()=>print(),300)<\/script></body></html>`);w.document.close()};
   students();
   listen();
+  lockCard();
+}
+
+/* 내용 잠그기: 지문·단어·문제를 Firebase로 옮겨서, 승인된 학생만 볼 수 있게 해요 */
+async function lockCard(){
+  const el=app.querySelector("#lock");if(!el)return;
+  let have=0;try{const q=await db.collection("warmupPassages").get();have=q.size}catch(e){el.innerHTML=`<p class="mut">잠긴 내용을 확인하지 못했어요. 보안 규칙을 새로 게시했는지 확인해 주세요.</p>`;return}
+  let cat=[];try{cat=await (await fetch("catalog.json",{cache:"no-cache"})).json()}catch(e){}
+  const need=cat.filter(c=>c.ready).length+1;
+  if(have>=need){el.innerHTML=`<p>🔒 <b>내용 잠금 완료</b> · 지문 ${have-1}개가 Firebase에 있어요. 승인된 학생만 볼 수 있어요.</p>`;return}
+  el.innerHTML=`<h3 style="margin-top:0">🔒 내용 잠그기 (처음 한 번만)</h3>
+  <p>지문·단어·문제를 Firebase로 옮겨요. 옮긴 뒤에는 <b>승인된 학생</b>만 내용을 볼 수 있어요. (지금 ${Math.max(0,have-1)}/${need-1}개)</p>
+  <button id="mv" class="primary" style="width:auto;padding:0 22px">지금 옮기기</button> <span class="mut" id="mvs"></span>`;
+  el.querySelector("#mv").onclick=async()=>{
+    const b=el.querySelector("#mv"),st=el.querySelector("#mvs");b.disabled=true;
+    try{
+      const pages=cat.filter(c=>c.ready).map(c=>c.page);let n=0;
+      for(const p of pages){
+        const r=await fetch(`passages/p${p}.json`,{cache:"no-cache"});if(!r.ok)throw new Error("p"+p+" 파일이 없어요");
+        const d=await r.json();
+        await db.collection("warmupPassages").doc("p"+p).set({page:p,title:d.title,json:JSON.stringify(d)});
+        st.textContent=`옮기는 중… ${++n}/${pages.length}`;
+      }
+      const w=await fetch("passages/words.json",{cache:"no-cache"});if(!w.ok)throw new Error("words.json 파일이 없어요");
+      await db.collection("warmupPassages").doc("words").set({json:JSON.stringify(await w.json())});
+      st.textContent="";lockCard();
+    }catch(e){console.error(e);st.textContent="옮기지 못했어요: "+(e.message||e);b.disabled=false}
+  };
 }
 
 let ST=[],LAST={},stUnsub=null,lgUnsub=null;
@@ -158,17 +190,17 @@ function ago(sec){if(!sec)return "—";const d=new Date(sec*1000),n=new Date(),d
 function drawSt(){
   const el=app.querySelector("#stlist");if(!el)return;
   const q=(app.querySelector("#stq").value||"").trim(),showClosed=app.querySelector("#stclosed").checked;
-  const active=ST.filter(s=>s.status!=="closed");
-  app.querySelector("#stcount").textContent=`· ${active.length}명`;
+  const active=ST.filter(s=>s.status==="active"),pend=ST.filter(s=>s.status==="pending");
+  app.querySelector("#stcount").innerHTML=`· ${active.length}명${pend.length?` <span class="pill need">승인 대기 ${pend.length}</span>`:""}`;
   const now=Date.now()/1000;
   const list=ST.filter(s=>(showClosed||s.status!=="closed")&&(!q||s.name.includes(q)))
-    .sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+    .sort((a,b)=>((b.status==="pending")-(a.status==="pending"))||((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
   if(!list.length){el.innerHTML=`<p class="empty">${ST.length?"조건에 맞는 학생이 없어요.":"아직 가입한 학생이 없어요."}</p>`;return}
   el.innerHTML=`<div class="srow head"><span>이름</span><span>번호</span><span class="hide">가입</span><span>마지막 접속</span><span></span></div>`+list.map(s=>{
-    const isNew=s.createdAt&&now-s.createdAt.seconds<3*86400,closed=s.status==="closed";
-    return `<div class="srow ${closed?"closed":""}"><span class="nm">${esc(s.name)} ${isNew&&!closed?'<span class="pill wait">새로 가입</span>':""}${closed?'<span class="pill">종료</span>':""}</span>
+    const isNew=s.createdAt&&now-s.createdAt.seconds<3*86400,closed=s.status==="closed",pending=s.status==="pending";
+    return `<div class="srow ${closed?"closed":""}"><span class="nm">${esc(s.name)} ${pending?'<span class="pill need">승인 대기</span>':isNew&&!closed?'<span class="pill wait">새로 가입</span>':""}${closed?'<span class="pill">종료</span>':""}</span>
       <span class="pin">${esc(s.pin)}</span><span class="hide mut">${s.createdAt?ago(s.createdAt.seconds):"—"}</span><span class="mut">${ago(LAST[s.id])}</span>
-      <span class="act">${closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
+      <span class="act">${pending?`<button data-open="${esc(s.id)}" class="ok">승인</button>`:closed?`<button data-open="${esc(s.id)}">다시 열기</button>`:`<button data-close="${esc(s.id)}">종료</button>`}<button data-del="${esc(s.id)}" class="danger">삭제</button></span></div>`}).join("");
   const ref=id=>db.collection("warmupStudents").doc(id);
   el.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>ref(b.dataset.close).update({status:"closed"}).catch(()=>b.textContent="실패"));
   el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>ref(b.dataset.open).update({status:"active"}).catch(()=>b.textContent="실패"));

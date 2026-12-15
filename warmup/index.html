@@ -153,9 +153,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S={},CAT=[],pickPage=null,PROG={},DONE={};
 const PAD=/[?&]pad\b/.test(location.search);
-let ME=null,HAS_JOINED=false;
+let ME=null,HAS_JOINED=false,SIGNED=false;
 try{if(!PAD)ME=JSON.parse(localStorage.getItem("wu-me")||"null");HAS_JOINED=!!localStorage.getItem("wu-joined")}catch(e){}
-function setMe(m){ME=m;try{if(m){localStorage.setItem("wu-joined","1");HAS_JOINED=true;if(!PAD)localStorage.setItem("wu-me",JSON.stringify(m))}else localStorage.removeItem("wu-me")}catch(e){}}
+function setMe(m){ME=m;if(!m)SIGNED=false;try{if(m){localStorage.setItem("wu-joined","1");HAS_JOINED=true;if(!PAD)localStorage.setItem("wu-me",JSON.stringify(m))}else localStorage.removeItem("wu-me")}catch(e){}}
 
 /* 읽어 주기: 목소리 고르기 페이지(voices.html)와 같은 순서로 목록을 만들어,
    해설은 1번, 따옴표 안 대사는 3번 목소리로 읽어요 (수업에서 목소리 바꿔 읽듯이) */
@@ -180,12 +180,13 @@ function whyBox(inner){return `<div class="why"><h4>${SUN}해님 쌤의 해설</
 
 async function boot(){
   initFB();
-  try{const r=await fetch("passages/index.json");CAT=await r.json()}catch(e){app.innerHTML=`<div class="card"><p>지문 목록을 불러오지 못했어요. 새로고침해 주세요.</p></div>`;return}
+  try{const r=await fetch("catalog.json");CAT=await r.json()}catch(e){app.innerHTML=`<div class="card"><p>지문 목록을 불러오지 못했어요. 새로고침해 주세요.</p></div>`;return}
   home();
 }
 
 function home(){
   if(!ME){authScreen();return}
+  if(!SIGNED){gate();return}
   steps(0);sub.textContent="오늘의 지문을 골라서 시작해요";top();
   PROG={};DONE={};
   S={p:null,name:ME.name,book:[null,null,null,null],bookWrong:0,vocab:0,vocabN:5,wrap:0,review:null,rec:[],docId:null};
@@ -208,18 +209,41 @@ function home(){
   checkHomework();
   go.onclick=async()=>{
     if(pickPage&&DONE[pickPage]&&!PROG[pickPage]){go.disabled=true;go.textContent="불러오는 중…";
-      try{const r=await fetch(`passages/p${pickPage}.json`);wordReview(await r.json(),DONE[pickPage])}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
+      try{wordReview(await loadPassage(pickPage),DONE[pickPage])}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
     go.disabled=true;go.textContent="확인 중…";msg.textContent="";
     const ok=await signIn(ME.name,ME.pin,false);
+    if(ok==="pending"){SIGNED=false;waitScreen();return}
     if(ok==="bad"){setMe(null);authScreen("로그인이 풀렸어요. 이름과 번호를 다시 넣어 주세요. (계속 안 되면 선생님께 말씀드려요)");return}
     if(ok==="offline"){msg.textContent="인터넷 연결을 확인하고 다시 눌러 주세요.";msg.style.color="var(--no)";go.disabled=false;go.textContent="다시 시도하기";return}
     go.textContent="불러오는 중…";
-    try{const r=await fetch(`passages/p${pickPage}.json`);S.p=await r.json();
+    try{S.p=await loadPassage(pickPage);
       const pr=PROG[pickPage];
       if(pr){Object.assign(S,{docId:pr.id,date:pr.date,book:pr.book||S.book,bookWrong:pr.bookWrong||0,vocab:pr.vocab||0,vocabN:pr.vocabN||5,wrap:pr.wrap||0,review:pr.review||null,stage:pr.stage,bookDone:true});
         pr.stage==="wrap"?quiz("wrap"):vocabLearn();return}
       isReview(S.p.page)?review():bookStep()}
     catch(e){go.disabled=false;go.textContent="다시 시도하기"}};
+}
+
+/* 들어오기 전 확인: 번호가 맞는지, 선생님이 승인했는지 */
+async function gate(){
+  steps(0);sub.textContent="확인하는 중이에요";top();
+  app.innerHTML=`<div class="card"><p>잠깐만요, ${esc(ME.name)} 친구를 확인하고 있어요…</p></div>`;
+  const me=ME,r=await signIn(me.name,me.pin,false);
+  if(ME!==me)return;
+  if(r==="ok"){home();return}
+  if(r==="bad"){setMe(null);authScreen("들어올 수 없어요. 이름이나 번호가 틀렸거나, 선생님이 사용을 멈췄어요. 선생님께 말씀드려요.");return}
+  if(r==="pending"){waitScreen();return}
+  app.innerHTML=`<div class="card"><p>인터넷 연결을 확인해 주세요.</p></div><button class="primary" id="rt">다시 시도하기</button>`;
+  app.querySelector("#rt").onclick=gate;
+}
+function waitScreen(){
+  steps(0);sub.textContent="선생님 확인을 기다려요";top();
+  app.innerHTML=`<div class="card"><span class="tag">가입 완료</span><h2>⏳ 선생님이 확인하고 있어요</h2>
+  <p><b>${esc(ME.name)}</b> 친구, 가입을 잘 마쳤어요! 우리 학원 친구가 맞는지 선생님이 확인하면 공부를 시작할 수 있어요.</p>
+  <p class="hint">선생님이 승인한 다음 ‘다시 확인하기’를 눌러 주세요.</p></div>
+  <button class="primary" id="ck">다시 확인하기</button><button class="ghost" id="nb" style="width:100%;margin-top:10px">${PAD?"다른 친구 차례":"내가 아니에요"}</button>`;
+  app.querySelector("#ck").onclick=gate;
+  app.querySelector("#nb").onclick=()=>{setMe(null);authScreen()};
 }
 
 function authScreen(note){
@@ -250,7 +274,7 @@ function authScreen(note){
       ab.disabled=true;ab.textContent="확인 중…";
       const r=await signIn(name,pin,mode==="new");
       ab.disabled=false;ab.textContent=mode==="new"?"가입하고 시작하기":"로그인";
-      if(r==="ok"){setMe({name,pin});home();return}
+      if(r==="ok"||r==="pending"){setMe({name,pin});SIGNED=r==="ok";r==="ok"?home():waitScreen();return}
       if(r==="offline"){say("인터넷 연결을 확인하고 다시 눌러 주세요.");return}
       if(r==="taken"){say("이미 가입된 이름이에요. 내 이름이 맞으면 ‘로그인’에서 들어오고, 같은 이름 친구가 있으면 이름 뒤에 숫자를 붙여요(예: 김민준2).");return}
       say(mode==="new"?"가입하지 못했어요. 다시 해 보고, 안 되면 선생님께 말씀드려요.":"이름이나 번호가 맞지 않아요. 잊어버렸으면 선생님께 물어봐요.");
@@ -261,7 +285,9 @@ function authScreen(note){
 
 /* ---------- 누적 단어 Check (5의 배수 쪽) ---------- */
 let WORDS=null;
-async function loadWords(){if(!WORDS){const r=await fetch("passages/words.json");WORDS=await r.json()}return WORDS}
+async function loadWords(){if(!WORDS){
+  try{const d=await FB.db.collection("warmupPassages").doc("words").get();if(d.exists)WORDS=JSON.parse(d.data().json)}catch(e){}
+  if(!WORDS){const r=await fetch("passages/words.json");WORDS=await r.json()}}return WORDS}
 const isReview=p=>p%5===0&&p>100;
 function hlRe(w){const stem=(w[5]||w[0].split(" ")[0].replace(/(e|y|s)$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp("("+stem+(w[5]?")":"\\w*)"),"i")}
 async function review(){
@@ -410,11 +436,22 @@ async function signIn(name,pin,isNew){
   if(!FB.ok)return "offline";
   const sid=sidOf(name),ts=firebase.firestore.FieldValue.serverTimestamp();
   if(isNew){
-    try{await FB.db.collection("warmupStudents").doc(sid).set({name,pin,status:"active",createdAt:ts})}
+    try{await FB.db.collection("warmupStudents").doc(sid).set({name,pin,status:"pending",createdAt:ts})}
     catch(e){return e&&e.code==="permission-denied"?"taken":"offline"}
   }
-  try{await FB.db.collection("warmupLogins").doc(FB.uid).set({sid,pin,at:ts});S.sid=sid;return "ok"}
+  try{await FB.db.collection("warmupLogins").doc(FB.uid).set({sid,pin,at:ts});S.sid=sid}
   catch(e){return e&&e.code==="permission-denied"?"bad":"offline"}
+  /* 선생님 승인 확인: 아직 승인 전이면 "pending" */
+  try{const d=await FB.db.collection("warmupStudents").doc(sid).get();const st=d.exists&&d.data().status;
+    if(st==="pending")return "pending";if(st==="closed")return "bad"}catch(e){}
+  SIGNED=true;return "ok";
+}
+/* 잠긴 내용 불러오기: 승인된 학생만 Firebase에서 받아 와요 */
+const PCACHE={};
+async function loadPassage(n){
+  if(PCACHE[n])return PCACHE[n];
+  try{const d=await FB.db.collection("warmupPassages").doc("p"+n).get();if(d.exists)return PCACHE[n]=JSON.parse(d.data().json)}catch(e){console.warn("passage",e)}
+  const r=await fetch(`passages/p${n}.json`);if(!r.ok)throw new Error("no passage");return PCACHE[n]=await r.json();
 }
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function saveResult(extra){
@@ -509,7 +546,7 @@ function recIntro(resumed){
 /* 남은 녹음 숙제 찾기 (다른 기기에서 공부했어도 이름·번호로 찾아요) */
 async function checkHomework(){
   const el=app.querySelector("#hw");if(!el||!ME)return;
-  const me=ME,ok=await signIn(me.name,me.pin,false);
+  const me=ME,ok=SIGNED?"ok":await signIn(me.name,me.pin,false);
   if(ok!=="ok"||ME!==me||!app.contains(el))return;
   let list=[];
   let all=[];
@@ -543,7 +580,7 @@ function stampPages(all){
 }
 async function resumeRec(r,btn){
   btn.disabled=true;
-  try{const res=await fetch(`passages/p${r.page}.json`);const p=await res.json();
+  try{const p=await loadPassage(r.page);
     S={p,name:ME.name,date:r.date,book:r.book||[null,null,null,null],bookWrong:r.bookWrong||0,vocab:r.vocab||0,vocabN:r.vocabN||5,wrap:r.wrap||0,review:r.review||null,rec:[],docId:r.id};
     S.docPromise=Promise.resolve(true);recIntro(true)}
   catch(e){btn.disabled=false;btn.querySelector("small").textContent="불러오지 못했어요 · 다시 눌러요"}
