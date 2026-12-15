@@ -179,7 +179,7 @@ function drawSt(){
 function filtered(){return rows.filter(r=>(!F.q||String(r.name).includes(F.q)||String(r.page)===F.q)&&(!F.onlyRec||r.needRec)&&(!F.onlyNew||!r.checked))}
 function when(r){if(!r.createdAt)return r.date||"";const d=r.createdAt.toDate();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 function recPill(r){if(r.status==="learning")return `<span class="pill wait">학습 중</span>`;if(!r.needRec)return `<span class="pill">없음</span>`;
-  if(r.audioDeleted)return `<span class="pill">지움</span>`;
+  if(r.audioDeleted)return `<span class="pill ok">완료 · 녹음 지움</span>`;
   const n=(r.recPaths||[]).filter(Boolean).length;
   return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>`:`<span class="pill wait">녹음 전</span>`}
 
@@ -231,7 +231,7 @@ async function detail(r){
   let p;try{p=await passage(r.page)}catch(e){el.textContent="지문 파일을 불러오지 못했어요.";return}
   const book=(r.book||[]).map((a,i)=>`<span class="${a===p.key[i]?"o":"x"}">${i+1}. ${esc(a)}${a===p.key[i]?"":` → ${p.key[i]}`}</span>`).join("");
   el.innerHTML=`${r.review?`<h3>누적 단어 Check ${esc(r.review.score)}/${esc(r.review.total)}</h3><div class="ans">${(r.review.wrong||[]).length?r.review.wrong.map(w=>`<span class="x">${esc(w)}</span>`).join(""):"<span class=\"o\">모두 맞힘</span>"}</div>`:""}<h3>책 문제 답</h3><div class="ans">${book}</div>
-   ${r.needRec?`<h3>녹음 (${(r.recPaths||[]).filter(Boolean).length}/${r.recTotal})</h3><div class="aud" id="a-${esc(r.id)}">${p.sents.map((s,i)=>`<div><b>${i+1}</b><p>${esc(s[0])}</p>${(r.recPaths||[])[i]?`<audio controls preload="none" data-p="${esc(r.recPaths[i])}"></audio>`:`<span class="mut">녹음 없음</span>`}</div>`).join("")}</div>
+   ${r.needRec?`<h3>녹음 (${(r.recPaths||[]).filter(Boolean).length}/${r.recTotal})</h3><div class="aud" id="a-${esc(r.id)}">${p.sents.map((s,i)=>`<div><b>${i+1}</b><p>${esc(s[0])}</p>${(r.recPaths||[])[i]?`<audio controls preload="none" data-p="${esc(r.recPaths[i])}"></audio>`:`<span class="mut">녹음 없음</span>`}</div>`).join("")}</div>${r.audioDeleted?`<p class="mut">${r.audioAuto?"한 달이 지나 녹음 파일은 자동으로 지워졌어요.":"녹음 파일은 지웠어요."} 완료 기록과 점수는 그대로 남아 있어요.</p>`:""}
    ${(r.recPaths||[]).some(Boolean)?`<p><button data-del>이 아이의 녹음 지우기</button> <span class="mut">점수 기록은 남고 녹음 파일만 지워져요.</span></p>`:""}`:`<p class="mut">녹음 숙제 대상이 아니에요.</p>`}`;
   el.querySelectorAll("audio[data-p]").forEach(async a=>{const id=a.dataset.p;
     try{if(!URLS[id]){const s=await db.collection("warmupAudio").doc(id).get();if(!s.exists)throw 0;const d=s.data();
@@ -248,8 +248,29 @@ out.onclick=()=>auth.signOut();
 auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}if(stUnsub){stUnsub();stUnsub=null}if(lgUnsub){lgUnsub();lgUnsub=null}
   if(!u||u.isAnonymous){login(NOTE);NOTE="";return}
   if(u.email!==TEACHER){NOTE="선생님 계정("+TEACHER+")으로 로그인해 주세요.";auth.signOut();return}
-  shell();
+  shell();autoClean();
 });
+
+/* 한 달 지난 녹음 자동 정리: 선생님이 이 화면을 열 때 하루 한 번, 30일 지난 녹음 파일만 지워요.
+   완료 기록과 점수는 그대로 남아요. (무료 요금제 저장 공간 1GB를 아끼려고) */
+async function autoClean(){
+  const KEY="wu-clean-day",today=new Date().toISOString().slice(0,10);
+  try{if(localStorage.getItem(KEY)===today)return}catch(e){}
+  const cutoff=firebase.firestore.Timestamp.fromMillis(Date.now()-30*864e5);
+  let total=0;
+  try{
+    for(let round=0;round<20;round++){
+      const q=await db.collection("warmupAudio").where("createdAt","<",cutoff).limit(200).get();
+      if(q.empty)break;
+      const b=db.batch(),res=new Set();
+      q.docs.forEach(d=>{b.delete(d.ref);const rid=d.get("resultId");if(rid)res.add(rid)});
+      await b.commit();total+=q.size;
+      await Promise.all([...res].map(rid=>db.collection("warmupResults").doc(rid).update({recPaths:[],audioDeleted:true,audioAuto:true}).catch(()=>{})));
+    }
+    try{localStorage.setItem(KEY,today)}catch(e){}
+    if(total)app.insertAdjacentHTML("afterbegin",`<p class="mut card">🧹 한 달 지난 녹음 ${total}개를 자동으로 지웠어요. 완료 기록과 점수는 그대로 남아 있어요.</p>`);
+  }catch(e){console.warn("autoClean",e)}
+}
 }
 </script>
 </body>

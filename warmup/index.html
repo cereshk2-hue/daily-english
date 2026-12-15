@@ -135,6 +135,8 @@ button.rec{border:0}
 .mom{background:#fff0f6;color:#8a1d4f;border:2px solid #ffc2dc;border-radius:14px;padding:10px 12px;margin:8px 0 12px;font-size:15px}
 :root[data-theme=dark] .mom{background:#3a1d2b;color:#ffd0e4;border-color:#6b2c48}
 .pick .score2{display:block;margin-top:3px;font-size:12px;font-weight:800;color:#c0281e}
+.rv .wy{color:var(--ok);font-weight:800}
+.rv{border-bottom:1px dashed var(--line);padding:8px 0}.rv:last-child{border-bottom:0}.rv p{margin:4px 0}
 .pick .stamp.go{border-color:#2f6fd0;color:#2f6fd0;font-size:11px}
 .why hr{border:0;border-top:2px dashed var(--line);margin:10px 0}
 </style>
@@ -194,20 +196,19 @@ function home(){
   <div class="find"><input id="pg" inputmode="numeric" placeholder="쪽 번호 (예: 104)" aria-label="쪽 번호"></div>
   <p class="hint" id="msg" style="margin:0"></p>
   ${secs.map(s=>`<div class="sec">${esc(s)}</div><div class="pick">${CAT.filter(c=>c.section===s).map(c=>`<button data-p="${c.page}" ${c.ready?"":"disabled"}><b>p.${c.page}</b><span>${esc(c.title)}${c.ready?"":" · 준비 중"}</span>${isReview(c.page)?"<em>+ 누적 단어 Check</em>":""}</button>`).join("")}</div>`).join("")}
-  </div><div class="bar"><button class="primary" id="go" disabled>시작하기</button><button class="ghost" id="again" hidden style="width:100%;margin-top:8px">처음부터 다시 풀기</button></div>`;
+  </div><div class="bar"><button class="primary" id="go" disabled>시작하기</button></div>`;
   const go=app.querySelector("#go"),pg=app.querySelector("#pg"),msg=app.querySelector("#msg");
   app.querySelector("#out").onclick=()=>{setMe(null);authScreen()};
   const sel=p=>{pickPage=null;app.querySelectorAll(".pick button").forEach(x=>{const on=+x.dataset.p===p&&!x.disabled;x.classList.toggle("sel",on);if(on){pickPage=p}});
-    const b=app.querySelector(".pick button.sel");go.textContent=b?(PROG[pickPage]?`p.${pickPage} 이어서 하기`:DONE[pickPage]?`p.${pickPage} 단어 복습하기`:`p.${pickPage} 시작하기`):"시작하기";
-    const ag=app.querySelector("#again");if(ag)ag.hidden=!(b&&DONE[pickPage]&&!PROG[pickPage]);go.disabled=!pickPage;return b};
+    const b=app.querySelector(".pick button.sel");go.textContent=b?(PROG[pickPage]?`p.${pickPage} 이어서 하기`:DONE[pickPage]?`p.${pickPage} 다시 보기`:`p.${pickPage} 시작하기`):"시작하기";
+    go.disabled=!pickPage;return b};
   pg.oninput=()=>{const b=sel(+pg.value);if(b)b.scrollIntoView({block:"center",behavior:"smooth"})};
   app.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{pg.value=b.dataset.p;sel(+b.dataset.p)});
   if(pickPage)sel(pickPage);
   checkHomework();
-  app.querySelector("#again").onclick=()=>{if(pickPage){DONE[pickPage]=0;go.onclick()}};
   go.onclick=async()=>{
     if(pickPage&&DONE[pickPage]&&!PROG[pickPage]){go.disabled=true;go.textContent="불러오는 중…";
-      try{const r=await fetch(`passages/p${pickPage}.json`);wordReview(await r.json())}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
+      try{const r=await fetch(`passages/p${pickPage}.json`);wordReview(await r.json(),DONE[pickPage])}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
     go.disabled=true;go.textContent="확인 중…";msg.textContent="";
     const ok=await signIn(ME.name,ME.pin,false);
     if(ok==="bad"){setMe(null);authScreen("로그인이 풀렸어요. 이름과 번호를 다시 넣어 주세요. (계속 안 되면 선생님께 말씀드려요)");return}
@@ -338,12 +339,16 @@ function wordCards(P){
     return `<div class="word"><h3>${esc(w)}</h3><button class="say" data-i="${i}">▶ listen</button>
     <div class="def">${esc(ko)}</div><div class="ex">${esc(ex).replace(re,"<mark>$1</mark>")}${exk?`<small class="exko">${esc(exk)}</small>`:""}</div></div>`}).join("");
 }
-/* 다 끝낸 쪽: 단어만 다시 보기 (점수는 바뀌지 않아요) */
-function wordReview(P){
-  steps(0);sub.textContent=`p.${P.page} ${P.title} · 단어 복습`;top();
-  app.innerHTML=`<div class="card"><span class="tag">단어 복습</span><h2>p.${P.page} ${esc(P.title)}</h2>
-  <p class="hint">다시 보고 싶은 단어를 소리 내어 읽어 봐요. 여기서는 점수가 바뀌지 않아요.</p>
-  ${wordCards(P)}</div><button class="primary" id="bk">목록으로 돌아가기</button>`;
+/* 다 끝낸 쪽: 다시 보기만 해요. 답과 점수는 바꿀 수 없어요. (책 정답은 보여 주지 않아요) */
+function wordReview(P,r){
+  r=r||{};steps(0);sub.textContent=`p.${P.page} ${P.title} · 다시 보기`;top();
+  const wrap=P.wrap.map(([q,o,a,y],k)=>`<div class="rv"><p><b>${k+1}.</b> ${esc(q)}</p><p class="wy">✔ ${esc(o[a])}</p><p class="hint">${esc(y)}</p></div>`).join("");
+  app.innerHTML=`<div class="card"><span class="tag">다시 보기 · 참 잘했어요</span><h2>p.${P.page} ${esc(P.title)}</h2>
+  <p class="mom">💌 부모님께 보내드린 점수 · 단어 ${r.vocab||0}/${r.vocabN||5} · Wrap-up ${r.wrap||0}/4</p>
+  <p class="hint">다 끝낸 공부라서 보기만 할 수 있어요. 답과 점수는 바뀌지 않아요.</p></div>
+  <div class="card"><span class="tag">단어</span>${wordCards(P)}</div>
+  <div class="card"><span class="tag">Wrap-up 정답과 해설</span>${wrap}</div>
+  <button class="primary" id="bk">목록으로 돌아가기</button>`;
   app.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(P.words[+b.dataset.i][0]));
   app.querySelector("#bk").onclick=()=>{pickPage=P.page;home()};
 }
@@ -351,7 +356,7 @@ function wordReview(P){
 function vocabLearn(){
   steps(2);sub.textContent=`p.${S.p.page} ${S.p.title} · 2단계`;top();
   app.innerHTML=`<div class="card"><span class="tag">Step 2 · Key words</span><h2>Learn 5 words</h2>
-  <div class="mom">💌 여기부터는 <b>어머니께 보내드리는 점수</b>예요. 단어를 잘 익히고 퀴즈를 풀어요!</div>
+  <div class="mom">💌 여기부터는 <b>부모님께 보내드리는 점수</b>예요. 단어를 잘 익히고 퀴즈를 풀어요!</div>
   <p class="hint">소리를 듣고 따라 말하면서 뜻을 익혀요. 다음 퀴즈는 영어 뜻으로 나와요!</p>
   ${wordCards(S.p)}
   </div><button class="primary" id="nx">단어 퀴즈 풀기</button>`;
@@ -530,7 +535,7 @@ function stampPages(all){
   let n=0;
   app.querySelectorAll(".pick button").forEach(b=>{const v=best[+b.dataset.p];b.querySelector(".stamp")?.remove();b.querySelector(".score2")?.remove();
     const x=sc[+b.dataset.p];if(x){const r=x.r;b.insertAdjacentHTML("beforeend",`<small class="score2">단어 ${r.vocab||0}/${r.vocabN||5} · Wrap ${r.wrap||0}/4</small>`)}b.classList.remove("did","todo");
-    if(v===3){n++;DONE[+b.dataset.p]=1;b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
+    if(v===3){n++;DONE[+b.dataset.p]=(sc[+b.dataset.p]||{}).r||{};b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
     else if(v===2){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp rec" aria-label="녹음 남음">🎙<br>녹음</i>')}
     else if(v===1){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp go" aria-label="이어 하기">이어<br>하기</i>')}});
   const sb=app.querySelector(".pick button.sel");if(sb)sb.click();
@@ -605,7 +610,7 @@ function result(saved){
   const rec=needRec(),n=S.p.sents.length,done=S.rec.filter(Boolean).length;
   app.innerHTML=`<div class="card"><span class="tag">${esc(ds)}</span>
   <div class="big">${esc(S.name)} · p.${S.p.page} ${esc(S.p.title)}</div>
-  <p class="mom">💌 어머니께 보내드리는 점수예요</p>
+  <p class="mom">💌 부모님께 보내드리는 점수예요</p>
   <div class="res">
    <div><b>${S.vocab}/${S.vocabN}</b><span>단어 퀴즈</span></div>
    <div><b>${S.wrap}/4</b><span>Wrap-up</span></div>
