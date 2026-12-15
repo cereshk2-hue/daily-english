@@ -178,10 +178,10 @@ function drawSt(){
 }
 function filtered(){return rows.filter(r=>(!F.q||String(r.name).includes(F.q)||String(r.page)===F.q)&&(!F.onlyRec||r.needRec)&&(!F.onlyNew||!r.checked))}
 function when(r){if(!r.createdAt)return r.date||"";const d=r.createdAt.toDate();return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
-function recPill(r){if(!r.needRec)return `<span class="pill">없음</span>`;
+function recPill(r){if(r.status==="learning")return `<span class="pill wait">학습 중</span>`;if(!r.needRec)return `<span class="pill">없음</span>`;
   if(r.audioDeleted)return `<span class="pill">지움</span>`;
   const n=(r.recPaths||[]).filter(Boolean).length;
-  return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>`:`<span class="pill wait">진행 중</span>`}
+  return r.status==="done"?`<span class="pill ok">${n}/${r.recTotal}</span>`:`<span class="pill wait">녹음 전</span>`}
 
 function draw(){
   const list=app.querySelector("#list"),stats=app.querySelector("#stats");if(!list)return;
