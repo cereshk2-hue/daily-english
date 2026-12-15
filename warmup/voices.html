@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>읽어 주기 목소리 고르기</title>
+<style>
+:root{--bg:#fff8e6;--card:#fff;--ink:#2a2017;--mut:#7a6a55;--red:#e8474c;--soft:#fff0c8;--line:#f0e0b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+header{background:var(--red);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9;font-size:14px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+label{font-weight:800;font-size:14px;color:var(--mut)}
+textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;resize:vertical;min-height:70px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+input[type=range]{flex:1;min-width:160px;accent-color:var(--red)}
+.v{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.v:last-child{border-bottom:0}
+.v b{display:block}
+.v small{color:var(--mut)}
+button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;cursor:pointer}
+.play{background:var(--soft);color:var(--ink);min-width:74px}
+.play.on{background:var(--red);color:#fff}
+.pick{background:transparent;border:2px solid var(--line);color:var(--mut)}
+.pick.sel{background:var(--red);border-color:var(--red);color:#fff}
+.num{font-weight:900;color:var(--red);width:28px;text-align:center}
+.empty{color:var(--mut)}
+#picked{font-weight:800}
+.tip{font-size:14px;color:var(--mut);margin:6px 0 0}
+</style>
+</head>
+<body>
+<header><h1>읽어 주기 목소리 고르기</h1><p>이 기기에 들어 있는 영어 목소리를 하나씩 들어 보고, 아이들에게 들려줄 목소리를 골라요.</p></header>
+<main>
+  <div class="card">
+    <label for="tx">들어 볼 문장</label>
+    <textarea id="tx">“You’re ugly!” the other kids cried. Abe smiled and said, “That’s okay.”</textarea>
+    <div class="row"><label for="rt">빠르기</label><input id="rt" type="range" min="0.6" max="1.2" step="0.05" value="0.9"><span id="rtv">0.9</span></div>
+    <div class="row"><button class="play" id="mix">▶ 앱처럼 듣기 (해설 1번 · 대사 3번)</button></div>
+    <p class="tip">앱은 해설을 <b>1번</b>, 따옴표 안 대사를 <b>3번</b> 목소리로 읽어요. 목소리는 기기마다 달라요. 아이들이 쓰는 휴대폰(아이폰, 갤럭시)과 학원 패드에서도 이 페이지를 열어 들어 보세요.</p>
+  </div>
+  <div class="card">
+    <label>영어 목소리 <span id="cnt"></span></label>
+    <div id="list"><p class="empty">목소리를 불러오는 중…</p></div>
+  </div>
+  <div class="card">
+    <label>고른 목소리</label>
+    <p id="picked" class="empty">아직 고르지 않았어요. 마음에 드는 목소리의 ‘이걸로’를 눌러요.</p>
+    <p class="tip">고른 목소리 이름을 Claude에게 알려 주시면, 앱이 그 목소리를 먼저 쓰도록 바꿔 드려요. 아이 기기에 그 목소리가 없으면 비슷한 목소리로 읽어요.</p>
+  </div>
+</main>
+<script>
+(function(){
+  const list=document.getElementById("list"),cnt=document.getElementById("cnt"),tx=document.getElementById("tx"),rt=document.getElementById("rt"),rtv=document.getElementById("rtv"),picked=document.getElementById("picked");
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const region=l=>({"en-US":"미국","en-GB":"영국","en-AU":"호주","en-CA":"캐나다","en-IN":"인도","en-IE":"아일랜드","en-ZA":"남아공","en-NZ":"뉴질랜드"}[l.replace("_","-")]||l);
+  let voices=[],choice=null,playing=null;
+  rt.oninput=()=>{rtv.textContent=rt.value};
+  function score(v){let s=0;if(/en[-_]US/i.test(v.lang))s+=20;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=10;return s}
+  function draw(){
+    let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
+    voices=all.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
+    if(!voices.length){list.innerHTML='<p class="empty">이 브라우저에서 영어 목소리를 찾지 못했어요. 크롬이나 엣지, 사파리로 열어 보세요.</p>';cnt.textContent="";return}
+    cnt.textContent="("+voices.length+"개)";
+    list.innerHTML=voices.map((v,i)=>'<div class="v"><span class="num">'+(i+1)+'</span><span><b>'+esc(v.name)+'</b><small>'+esc(region(v.lang))+' 영어'+(v.localService===false?' · 인터넷 목소리':'')+'</small></span><span class="row" style="margin:0"><button class="play" data-i="'+i+'">▶ 듣기</button><button class="pick'+(choice===v.name?' sel':'')+'" data-k="'+i+'">이걸로</button></span></div>').join("");
+  }
+  list.addEventListener("click",e=>{
+    const p=e.target.closest(".play"),k=e.target.closest(".pick");
+    if(p){const v=voices[+p.dataset.i];try{speechSynthesis.cancel()}catch(x){}
+      list.querySelectorAll(".play").forEach(b=>{b.classList.remove("on");b.textContent="▶ 듣기"});
+      if(playing===p){playing=null;return}
+      const u=new SpeechSynthesisUtterance(tx.value.trim()||"Hello!");u.voice=v;u.lang=v.lang;u.rate=+rt.value;
+      u.onend=u.onerror=()=>{p.classList.remove("on");p.textContent="▶ 듣기";if(playing===p)playing=null};
+      p.classList.add("on");p.textContent="■ 멈춤";playing=p;speechSynthesis.speak(u)}
+    if(k){const v=voices[+k.dataset.k];choice=v.name;
+      picked.className="";picked.textContent=(+k.dataset.k+1)+"번 · "+v.name+" ("+region(v.lang)+" 영어) · 빠르기 "+rt.value;draw()}
+  });
+  document.getElementById("mix").onclick=()=>{if(!voices.length)return;try{speechSynthesis.cancel()}catch(e){}
+    const t=tx.value,narr=voices[0],talk=voices[2]||voices[1]||voices[0],re=/[“"]([^”"]+)[”"]/g,parts=[];let last=0,m;
+    while((m=re.exec(t))){const b=t.slice(last,m.index).trim();if(b)parts.push([b,narr]);parts.push([m[1].trim(),talk]);last=re.lastIndex}
+    const r=t.slice(last).replace(/[“”"]/g,"").trim();if(r)parts.push([r,narr]);
+    parts.forEach(([x,v])=>{if(!/[A-Za-z0-9]/.test(x))return;const u=new SpeechSynthesisUtterance(x);u.voice=v;u.lang=v.lang;u.rate=+rt.value;speechSynthesis.speak(u)})};
+  try{speechSynthesis.onvoiceschanged=draw}catch(e){}
+  draw();setTimeout(draw,600);setTimeout(draw,1500);
+})();
+</script>
+</body>
+</html>

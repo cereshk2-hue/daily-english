@@ -149,13 +149,29 @@ const app=document.getElementById("app"),stepsEl=document.getElementById("steps"
 const SUN=`<svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="#ffc626" stroke="#ffc626" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="15"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8"/></g><circle cx="27" cy="30" r="2.5" fill="#2a2017"/><circle cx="37" cy="30" r="2.5" fill="#2a2017"/><path d="M26 36q6 5 12 0" stroke="#2a2017" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let S={},CAT=[],pickPage=null,PROG={};
+let S={},CAT=[],pickPage=null,PROG={},DONE={};
 const PAD=/[?&]pad\b/.test(location.search);
 let ME=null,HAS_JOINED=false;
 try{if(!PAD)ME=JSON.parse(localStorage.getItem("wu-me")||"null");HAS_JOINED=!!localStorage.getItem("wu-joined")}catch(e){}
 function setMe(m){ME=m;try{if(m){localStorage.setItem("wu-joined","1");HAS_JOINED=true;if(!PAD)localStorage.setItem("wu-me",JSON.stringify(m))}else localStorage.removeItem("wu-me")}catch(e){}}
 
-function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/[“”]/g,""));u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+/* 읽어 주기: 목소리 고르기 페이지(voices.html)와 같은 순서로 목록을 만들어,
+   해설은 1번, 따옴표 안 대사는 3번 목소리로 읽어요 (수업에서 목소리 바꿔 읽듯이) */
+let VOICES=[];
+function pickVoice(){try{
+  const score=v=>{let s=0;if(/en[-_]US/i.test(v.lang))s+=20;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=10;return s};
+  VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name))}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function utter(text,v){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.9;return u}
+function say(t){try{
+  if(!VOICES.length)pickVoice();
+  const narr=VOICES[0],talk=VOICES[2]||VOICES[1]||VOICES[0];
+  speechSynthesis.cancel();
+  const parts=[];const re=/[“"]([^”"]+)[”"]/g;let last=0,m;
+  while((m=re.exec(t))){const before=t.slice(last,m.index).trim();if(before)parts.push([before,narr]);parts.push([m[1].trim(),talk]);last=re.lastIndex}
+  const rest=t.slice(last).replace(/[“”"]/g,"").trim();if(rest)parts.push([rest,narr]);
+  (parts.length?parts:[[t.replace(/[“”"]/g,""),narr]]).forEach(([x,v])=>{if(/[A-Za-z0-9]/.test(x))speechSynthesis.speak(utter(x,v))});
+}catch(e){}}
 function steps(n){stepsEl.innerHTML=[1,2,3,4,5].map(i=>`<span class="${i<=n?"on":""}"></span>`).join("");}
 function top(){window.scrollTo(0,0)}
 function whyBox(inner){return `<div class="why"><h4>${SUN}해님 쌤의 해설</h4>${inner}</div>`}
@@ -169,7 +185,7 @@ async function boot(){
 function home(){
   if(!ME){authScreen();return}
   steps(0);sub.textContent="오늘의 지문을 골라서 시작해요";top();
-  PROG={};
+  PROG={};DONE={};
   S={p:null,name:ME.name,book:[null,null,null,null],bookWrong:0,vocab:0,vocabN:5,wrap:0,review:null,rec:[],docId:null};
   const secs=[...new Set(CAT.map(c=>c.section))];
   app.innerHTML=`<div class="card me"><span class="hi">안녕, <b>${esc(ME.name)}</b>!</span><button class="ghost" id="out">${PAD?"다른 친구 차례":"내가 아니에요"}</button></div>
@@ -178,16 +194,20 @@ function home(){
   <div class="find"><input id="pg" inputmode="numeric" placeholder="쪽 번호 (예: 104)" aria-label="쪽 번호"></div>
   <p class="hint" id="msg" style="margin:0"></p>
   ${secs.map(s=>`<div class="sec">${esc(s)}</div><div class="pick">${CAT.filter(c=>c.section===s).map(c=>`<button data-p="${c.page}" ${c.ready?"":"disabled"}><b>p.${c.page}</b><span>${esc(c.title)}${c.ready?"":" · 준비 중"}</span>${isReview(c.page)?"<em>+ 누적 단어 Check</em>":""}</button>`).join("")}</div>`).join("")}
-  </div><div class="bar"><button class="primary" id="go" disabled>시작하기</button></div>`;
+  </div><div class="bar"><button class="primary" id="go" disabled>시작하기</button><button class="ghost" id="again" hidden style="width:100%;margin-top:8px">처음부터 다시 풀기</button></div>`;
   const go=app.querySelector("#go"),pg=app.querySelector("#pg"),msg=app.querySelector("#msg");
   app.querySelector("#out").onclick=()=>{setMe(null);authScreen()};
   const sel=p=>{pickPage=null;app.querySelectorAll(".pick button").forEach(x=>{const on=+x.dataset.p===p&&!x.disabled;x.classList.toggle("sel",on);if(on){pickPage=p}});
-    const b=app.querySelector(".pick button.sel");go.textContent=b?(PROG[pickPage]?`p.${pickPage} 이어서 하기`:`p.${pickPage} 시작하기`):"시작하기";go.disabled=!pickPage;return b};
+    const b=app.querySelector(".pick button.sel");go.textContent=b?(PROG[pickPage]?`p.${pickPage} 이어서 하기`:DONE[pickPage]?`p.${pickPage} 단어 복습하기`:`p.${pickPage} 시작하기`):"시작하기";
+    const ag=app.querySelector("#again");if(ag)ag.hidden=!(b&&DONE[pickPage]&&!PROG[pickPage]);go.disabled=!pickPage;return b};
   pg.oninput=()=>{const b=sel(+pg.value);if(b)b.scrollIntoView({block:"center",behavior:"smooth"})};
   app.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{pg.value=b.dataset.p;sel(+b.dataset.p)});
   if(pickPage)sel(pickPage);
   checkHomework();
+  app.querySelector("#again").onclick=()=>{if(pickPage){DONE[pickPage]=0;go.onclick()}};
   go.onclick=async()=>{
+    if(pickPage&&DONE[pickPage]&&!PROG[pickPage]){go.disabled=true;go.textContent="불러오는 중…";
+      try{const r=await fetch(`passages/p${pickPage}.json`);wordReview(await r.json())}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
     go.disabled=true;go.textContent="확인 중…";msg.textContent="";
     const ok=await signIn(ME.name,ME.pin,false);
     if(ok==="bad"){setMe(null);authScreen("로그인이 풀렸어요. 이름과 번호를 다시 넣어 주세요. (계속 안 되면 선생님께 말씀드려요)");return}
@@ -313,14 +333,27 @@ function bookStep(){
   };
 }
 
+function wordCards(P){
+  return P.words.map(([w,d,ex,ko,why,hl],i)=>{const exk=(P.exko||[])[i];const stem=(hl||w.split(" ")[0].replace(/(e|y|s)$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+stem+(hl?")":"\\w*)"),"i");
+    return `<div class="word"><h3>${esc(w)}</h3><button class="say" data-i="${i}">▶ listen</button>
+    <div class="def">${esc(ko)}</div><div class="ex">${esc(ex).replace(re,"<mark>$1</mark>")}${exk?`<small class="exko">${esc(exk)}</small>`:""}</div></div>`}).join("");
+}
+/* 다 끝낸 쪽: 단어만 다시 보기 (점수는 바뀌지 않아요) */
+function wordReview(P){
+  steps(0);sub.textContent=`p.${P.page} ${P.title} · 단어 복습`;top();
+  app.innerHTML=`<div class="card"><span class="tag">단어 복습</span><h2>p.${P.page} ${esc(P.title)}</h2>
+  <p class="hint">다시 보고 싶은 단어를 소리 내어 읽어 봐요. 여기서는 점수가 바뀌지 않아요.</p>
+  ${wordCards(P)}</div><button class="primary" id="bk">목록으로 돌아가기</button>`;
+  app.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(P.words[+b.dataset.i][0]));
+  app.querySelector("#bk").onclick=()=>{pickPage=P.page;home()};
+}
+
 function vocabLearn(){
   steps(2);sub.textContent=`p.${S.p.page} ${S.p.title} · 2단계`;top();
   app.innerHTML=`<div class="card"><span class="tag">Step 2 · Key words</span><h2>Learn 5 words</h2>
   <div class="mom">💌 여기부터는 <b>어머니께 보내드리는 점수</b>예요. 단어를 잘 익히고 퀴즈를 풀어요!</div>
   <p class="hint">소리를 듣고 따라 말하면서 뜻을 익혀요. 다음 퀴즈는 영어 뜻으로 나와요!</p>
-  ${S.p.words.map(([w,d,ex,ko,why,hl],i)=>{const exk=(S.p.exko||[])[i];const stem=(hl||w.split(" ")[0].replace(/(e|y|s)$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+stem+(hl?")":"\\w*)"),"i");
-    return `<div class="word"><h3>${esc(w)}</h3><button class="say" data-i="${i}">▶ listen</button>
-    <div class="def">${esc(ko)}</div><div class="ex">${esc(ex).replace(re,"<mark>$1</mark>")}${exk?`<small class="exko">${esc(exk)}</small>`:""}</div></div>`}).join("")}
+  ${wordCards(S.p)}
   </div><button class="primary" id="nx">단어 퀴즈 풀기</button>`;
   app.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(S.p.words[+b.dataset.i][0]));
   app.querySelector("#nx").onclick=()=>quiz("vocab");
@@ -400,7 +433,14 @@ async function saveNow(extra){
 const REC={stream:null,mr:null,chunks:[],on:false};
 function pickMime(){for(const m of["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"]){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
 const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
-async function getStream(){if(!REC.stream)REC.stream=await navigator.mediaDevices.getUserMedia({audio:true});return REC.stream}
+/* 마이크: 살아 있는 것만 다시 쓰고, 끊겼거나 지난번 녹음이 비었으면 새로 열어요 */
+async function getStream(){
+  const live=REC.stream&&REC.stream.getAudioTracks().some(t=>t.readyState==="live");
+  if(!live||REC.fresh){stopStream();REC.fresh=false;REC.stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  return REC.stream}
+function stopRec(){const mr=REC.mr;if(!mr)return;
+  try{if(mr.state!=="inactive"){try{mr.requestData()}catch(e){}mr.stop()}}catch(e){}
+  clearTimeout(REC.dog);REC.dog=setTimeout(()=>{REC.fresh=true;REC.finish&&REC.finish()},2500)}
 function stopStream(){if(REC.stream){REC.stream.getTracks().forEach(t=>t.stop());REC.stream=null}}
 async function upload(i){
   const r=S.rec[i];if(!r)return;
@@ -490,7 +530,7 @@ function stampPages(all){
   let n=0;
   app.querySelectorAll(".pick button").forEach(b=>{const v=best[+b.dataset.p];b.querySelector(".stamp")?.remove();b.querySelector(".score2")?.remove();
     const x=sc[+b.dataset.p];if(x){const r=x.r;b.insertAdjacentHTML("beforeend",`<small class="score2">단어 ${r.vocab||0}/${r.vocabN||5} · Wrap ${r.wrap||0}/4</small>`)}b.classList.remove("did","todo");
-    if(v===3){n++;b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
+    if(v===3){n++;DONE[+b.dataset.p]=1;b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
     else if(v===2){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp rec" aria-label="녹음 남음">🎙<br>녹음</i>')}
     else if(v===1){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp go" aria-label="이어 하기">이어<br>하기</i>')}});
   const sb=app.querySelector(".pick button.sel");if(sb)sb.click();
@@ -524,17 +564,24 @@ function recStep(i){
   app.querySelector("#ls").onclick=()=>say(en);
   if(live){const rb=app.querySelector("#rb");
     rb.onclick=async()=>{
-      if(REC.on){REC.mr.stop();return}
+      if(REC.on){stopRec();return}
+      if(REC.busy)return;REC.busy=true;
       try{speechSynthesis.cancel()}catch(e){}
       try{const st=await getStream();const mime=pickMime();
-        REC.mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}));REC.chunks=[];
-        REC.mr.ondataavailable=e=>{if(e.data&&e.data.size)REC.chunks.push(e.data)};
-        REC.mr.onstop=()=>{REC.on=false;const b=new Blob(REC.chunks,{type:REC.mr.mimeType||mime||"audio/webm"});
-          if(b.size<800){recStep(i);app.querySelector("#rs").textContent="녹음이 너무 짧아요. 다시 해 볼까요?";return}
+        const mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}));
+        const chunks=[];let done=false;
+        const finish=()=>{if(done)return;done=true;clearTimeout(REC.dog);REC.on=false;REC.mr=null;
+          const b=new Blob(chunks,{type:mr.mimeType||mime||"audio/webm"});
+          if(b.size<800){REC.fresh=true;recStep(i);const m=app.querySelector("#rs");if(m)m.textContent="녹음이 잘 안 됐어요. 한 번 더 ‘녹음하기’를 눌러 주세요.";return}
           setRec(i,b);recStep(i)};
-        REC.mr.start();REC.on=true;rb.classList.add("on");rb.textContent="■ 멈추기";rs.textContent="녹음 중… 문장을 또박또박 읽어요.";
+        mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+        mr.onstop=()=>setTimeout(finish,50);
+        mr.onerror=()=>{REC.fresh=true;finish()};
+        REC.mr=mr;REC.finish=finish;
+        mr.start(250);REC.on=true;rb.classList.add("on");rb.textContent="■ 멈추기";rs.textContent="녹음 중… 문장을 또박또박 읽어요.";
         app.querySelector("#nx").disabled=true;app.querySelector("#pv").disabled=true;
-      }catch(e){console.error(e);rs.textContent="마이크를 쓸 수 없어요. 브라우저 설정에서 마이크를 허용해 주세요."}
+      }catch(e){console.error(e);REC.fresh=true;rs.textContent="마이크를 쓸 수 없어요. 주소창 왼쪽에서 마이크를 ‘허용’으로 바꾸고 다시 눌러 주세요."}
+      finally{REC.busy=false}
     }}
   else app.querySelector("#fi").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;setRec(i,f);recStep(i)};
   app.querySelector("#pv").onclick=()=>recStep(i-1);
