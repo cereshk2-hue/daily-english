@@ -1,20 +1,630 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>데일리 영어</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<title>Reading warm-up</title>
+<meta name="description" content="A reading warm-up app for young English learners. Students pick a workbook page, enter their answers, study five key words, take a word quiz with English definitions and a four-question wrap-up with friendly explanations, then record each sentence of the passage when they miss a question. Bright, sunny workbook style with big buttons for phones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root { --bg: #f3f6f1; --ink: #1c2822; --muted: #5b6a61; --plank: #c98a1b; --plank-empty: #e6ebe4 }
-@media (prefers-color-scheme: dark) { :root { --bg: #111613; --ink: #e6ede8; --muted: #9aa8a0; --plank: #e0a645; --plank-empty: #28302b; color-scheme: dark } }
-html, body { background: var(--bg); color: var(--ink); margin: 0; font: 16px/1.6 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif }
-main { min-height: 100vh; display: grid; place-content: center; gap: 10px; text-align: center; padding: 24px }
-.planks { display: flex; gap: 4px; justify-content: center } .planks i { width: 24px; height: 7px; border-radius: 2px; background: var(--plank-empty) } .planks i:nth-child(-n+2) { background: var(--plank) }
-p { margin: 0; color: var(--muted) }
+:root{color-scheme:light dark;--bg:light-dark(#fff6df,#1c1913);--card:light-dark(#ffffff,#29241b);--ink:light-dark(#2a2017,#f7efe1);--mut:light-dark(#7d6c59,#b8a990);--line:light-dark(#f0e0bd,#3d3528);--red:#e5404c;--sun:#ffc626;--ok:#16924d;--no:#d63a3a;--soft:light-dark(#fff0c2,#3a311f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Noto Sans KR",sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main><div class="planks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><b>데일리 영어</b><p>선생님께 받은 학습 링크로 들어와 주세요.</p></main>
+<style>
+header{background:var(--red);color:#fff;padding:18px 16px 22px}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+header svg{flex:none}
+header h1{font-size:clamp(30px,7vw,46px);letter-spacing:.5px}
+header p{margin:2px 0 0;opacity:.92;font-size:15px}
+.steps{display:flex;gap:6px;max-width:760px;margin:14px auto 0}
+.steps span{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.3)}
+.steps span.on{background:var(--sun)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.tag{display:inline-block;background:var(--soft);color:var(--ink);font-weight:800;font-size:14px;border-radius:99px;padding:3px 12px;margin-bottom:8px}
+h2{font-size:clamp(28px,6vw,38px);margin-bottom:6px}
+.hint{color:var(--mut);font-size:15px;margin:4px 0 14px}
+.primary{background:var(--red);color:#fff;width:100%;font-size:19px;min-height:56px}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{background:var(--soft);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+<header>
+  <div class="in">
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><g fill="#ffc626"><circle cx="32" cy="32" r="15"/><g stroke="#ffc626" stroke-width="5" stroke-linecap="round"><path d="M32 4v8M32 52v8M4 32h8M52 32h8M12 12l6 6M46 46l6 6M12 52l6-6M46 18l6-6"/></g></g><circle cx="27" cy="30" r="2" fill="#2a2017"/><circle cx="37" cy="30" r="2" fill="#2a2017"/><path d="M26 36q6 5 12 0" stroke="#2a2017" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    <div><h1>Reading Warm-Up</h1><p id="sub">오늘의 지문을 골라서 시작해요</p></div>
+  </div>
+  <div class="steps" id="steps" aria-hidden="true"></div>
+</header>
+
+<style>
+.sec{font:800 15px "Baloo 2","Noto Sans KR",sans-serif;color:var(--mut);margin:16px 0 8px}
+.sec:first-of-type{margin-top:4px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.pick button{background:var(--soft);color:var(--ink);text-align:left;padding:8px 12px;border-radius:14px;min-height:60px;border:2px solid transparent;line-height:1.2}
+.pick button b{display:block;font-family:"Baloo 2",sans-serif;font-size:20px;color:var(--red)}
+.pick button span{font-size:14px;font-weight:700}
+.pick button.sel{border-color:var(--red);background:var(--card)}
+.pick button:disabled{opacity:.4;cursor:default}
+.find{display:flex;gap:8px;margin-bottom:6px}
+.name,.find input{width:100%;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+.bar{position:sticky;bottom:0;padding:12px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.qrow{display:grid;grid-template-columns:3.2em 1fr;align-items:center;gap:10px;padding:10px 0;border-top:2px dashed var(--line)}
+.qrow:first-of-type{border-top:0}
+.qrow b{font-family:"Baloo 2",sans-serif;font-size:24px}
+.abcd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.abcd button{background:var(--soft);color:var(--ink);font-size:20px;min-height:52px}
+.abcd button.sel{background:var(--ink);color:var(--bg)}
+.abcd button.ok{background:var(--ok);color:#fff}
+.abcd button.no{background:var(--no);color:#fff}
+.abcd button.ans{outline:3px solid var(--ok);outline-offset:-3px}
+.score{font-family:"Baloo 2",sans-serif;font-size:56px;line-height:1;color:var(--red)}
+</style>
+<main id="app"><div class="card"><p class="hint">불러오는 중…</p></div></main>
+
+<style>
+.word{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;padding:14px 0;border-top:2px dashed var(--line)}
+.word:first-of-type{border-top:0;padding-top:4px}
+.word h3{font-size:30px;color:var(--red)}
+.word .def{grid-column:1/-1;font-size:18px;font-weight:700}
+.word .ex{grid-column:1/-1;color:var(--mut);font-style:italic}
+.word .ex .exko{display:block;font-style:normal;font-size:.8em;opacity:.85;margin-top:2px}
+.word .ex mark{background:var(--sun);color:#2a2017;font-style:normal;border-radius:4px;padding:0 3px}
+.say{background:var(--soft);color:var(--ink);min-height:44px;padding:6px 14px}
+.qbox{font-size:21px;font-weight:800;margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opts button{background:var(--soft);color:var(--ink);text-align:left;font-size:18px;min-height:54px;font-weight:700}
+.opts button.ok{background:var(--ok);color:#fff}
+.opts button.no{background:var(--no);color:#fff}
+.fb{min-height:28px;font-weight:800;margin:12px 0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.sent{font-size:clamp(24px,5.6vw,32px);font-weight:800;line-height:1.3;margin:8px 0 6px}
+.ko{color:var(--mut);font-size:14px;margin:0 0 16px}
+.rec{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;border-radius:14px;min-height:56px;font-weight:800;font-size:18px;cursor:pointer;flex:1 1 160px;position:relative}
+.rec input{position:absolute;width:1px;height:1px;opacity:0}
+.rec.done{background:var(--ok)}
+audio{width:100%;margin-top:12px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.done{background:var(--ok)}.dots i.cur{outline:3px solid var(--red);outline-offset:1px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0}
+.res div{background:var(--soft);border-radius:16px;padding:12px 14px}
+.res b{display:block;font-family:"Baloo 2",sans-serif;font-size:34px;line-height:1.1}
+.res span{font-size:14px;color:var(--mut);font-weight:700}
+.big{font-family:"Baloo 2",sans-serif;font-size:clamp(34px,8vw,48px);line-height:1.05}
+.must{background:var(--red);color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;margin:10px 0 16px}
+.why{background:var(--soft);border-radius:18px;padding:14px 16px;margin:4px 0 14px}
+.why h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 17px "Baloo 2","Noto Sans KR",sans-serif}
+.why p{margin:6px 0;font-size:16px}
+.why .wy b{color:var(--ok);font-size:20px}
+.why .wn{color:var(--mut)}
+.why .wn b{color:var(--no)}
+.rec.on{background:#b3121f;animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.7}}
+button.rec{border:0}
+.dots i.up{background:var(--sun)}.dots i.err{background:var(--no)}
+.saved{color:var(--ok);font-weight:800}
+.wl{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.wl span{background:var(--soft);border-radius:12px;padding:6px 12px;font-size:15px}.wl b{color:var(--red);margin-right:4px}
+.pick button{position:relative}
+.pick .stamp{position:absolute;right:6px;top:50%;transform:translateY(-50%) rotate(-14deg);width:46px;height:46px;border-radius:50%;border:3px solid #e0352b;color:#e0352b;
+  font-style:normal;font-size:10px;font-weight:900;line-height:1.15;display:grid;place-content:center;text-align:center;background:rgba(255,255,255,.75);pointer-events:none}
+.pick .stamp.rec{border-color:#e08a00;color:#b86e00;font-size:11px}
+.pick button.did{background:#fff6f4}
+.pick button.did,.pick button.todo{padding-right:56px}
+.tag.donec:empty{display:none}.tag.donec{background:#ffe1dd;color:#c0281e}
+.pick em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--ok)}
+.me{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px}
+.me .hi{font-size:20px}.me .hi b{color:var(--red)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{background:transparent;color:var(--ink);min-height:44px}.tabs button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.warn{background:#fff1e6;color:#7a2e0e;border:2px solid #ffc9a3;border-radius:14px;padding:12px 14px;margin:8px 0 14px;font-size:15px}
+:root[data-theme=dark] .warn{background:#3a2416;color:#ffd9c2;border-color:#6b3a1e}
+.pin{display:block;letter-spacing:.5em;font-size:24px;max-width:200px}
+.hwb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin-top:8px;font-size:16px}
+.hwb b{color:var(--red)}.hwb small{margin-left:auto;color:var(--mut)}
+.card.hw{border-color:var(--red)}
+.mom{background:#fff0f6;color:#8a1d4f;border:2px solid #ffc2dc;border-radius:14px;padding:10px 12px;margin:8px 0 12px;font-size:15px}
+:root[data-theme=dark] .mom{background:#3a1d2b;color:#ffd0e4;border-color:#6b2c48}
+.pick .score2{display:block;margin-top:3px;font-size:12px;font-weight:800;color:#c0281e}
+.rv .wy{color:var(--ok);font-weight:800}
+.rv{border-bottom:1px dashed var(--line);padding:8px 0}.rv:last-child{border-bottom:0}.rv p{margin:4px 0}
+.pick .stamp.go{border-color:#2f6fd0;color:#2f6fd0;font-size:11px}
+.why hr{border:0;border-top:2px dashed var(--line);margin:10px 0}
+</style>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+const app=document.getElementById("app"),stepsEl=document.getElementById("steps"),sub=document.getElementById("sub");
+const SUN=`<svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><g fill="#ffc626" stroke="#ffc626" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="15"/><path d="M32 4v8M32 52v8M4 32h8M52 32h8"/></g><circle cx="27" cy="30" r="2.5" fill="#2a2017"/><circle cx="37" cy="30" r="2.5" fill="#2a2017"/><path d="M26 36q6 5 12 0" stroke="#2a2017" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={},CAT=[],pickPage=null,PROG={},DONE={};
+const PAD=/[?&]pad\b/.test(location.search);
+let ME=null,HAS_JOINED=false;
+try{if(!PAD)ME=JSON.parse(localStorage.getItem("wu-me")||"null");HAS_JOINED=!!localStorage.getItem("wu-joined")}catch(e){}
+function setMe(m){ME=m;try{if(m){localStorage.setItem("wu-joined","1");HAS_JOINED=true;if(!PAD)localStorage.setItem("wu-me",JSON.stringify(m))}else localStorage.removeItem("wu-me")}catch(e){}}
+
+/* 읽어 주기: 목소리 고르기 페이지(voices.html)와 같은 순서로 목록을 만들어,
+   해설은 1번, 따옴표 안 대사는 3번 목소리로 읽어요 (수업에서 목소리 바꿔 읽듯이) */
+let VOICES=[];
+function pickVoice(){try{
+  const score=v=>{let s=0;if(/en[-_]US/i.test(v.lang))s+=20;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=10;return s};
+  VOICES=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name))}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function utter(text,v){const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang="en-US";u.rate=.95;return u}
+function say(t){try{
+  if(!VOICES.length)pickVoice();
+  const narr=VOICES[0],talk=VOICES[2]||VOICES[1]||VOICES[0];
+  speechSynthesis.cancel();
+  const parts=[];const re=/[“"]([^”"]+)[”"]/g;let last=0,m;
+  while((m=re.exec(t))){const before=t.slice(last,m.index).trim();if(before)parts.push([before,narr]);parts.push([m[1].trim(),talk]);last=re.lastIndex}
+  const rest=t.slice(last).replace(/[“”"]/g,"").trim();if(rest)parts.push([rest,narr]);
+  (parts.length?parts:[[t.replace(/[“”"]/g,""),narr]]).forEach(([x,v])=>{if(/[A-Za-z0-9]/.test(x))speechSynthesis.speak(utter(x,v))});
+}catch(e){}}
+function steps(n){stepsEl.innerHTML=[1,2,3,4,5].map(i=>`<span class="${i<=n?"on":""}"></span>`).join("");}
+function top(){window.scrollTo(0,0)}
+function whyBox(inner){return `<div class="why"><h4>${SUN}해님 쌤의 해설</h4>${inner}</div>`}
+
+async function boot(){
+  initFB();
+  try{const r=await fetch("passages/index.json");CAT=await r.json()}catch(e){app.innerHTML=`<div class="card"><p>지문 목록을 불러오지 못했어요. 새로고침해 주세요.</p></div>`;return}
+  home();
+}
+
+function home(){
+  if(!ME){authScreen();return}
+  steps(0);sub.textContent="오늘의 지문을 골라서 시작해요";top();
+  PROG={};DONE={};
+  S={p:null,name:ME.name,book:[null,null,null,null],bookWrong:0,vocab:0,vocabN:5,wrap:0,review:null,rec:[],docId:null};
+  const secs=[...new Set(CAT.map(c=>c.section))];
+  app.innerHTML=`<div class="card me"><span class="hi">안녕, <b>${esc(ME.name)}</b>!</span><button class="ghost" id="out">${PAD?"다른 친구 차례":"내가 아니에요"}</button></div>
+  <div id="hw"></div>
+  <div class="card"><span class="tag">지문 고르기</span> <span class="tag donec" id="donecount"></span>
+  <div class="find"><input id="pg" inputmode="numeric" placeholder="쪽 번호 (예: 104)" aria-label="쪽 번호"></div>
+  <p class="hint" id="msg" style="margin:0"></p>
+  ${secs.map(s=>`<div class="sec">${esc(s)}</div><div class="pick">${CAT.filter(c=>c.section===s).map(c=>`<button data-p="${c.page}" ${c.ready?"":"disabled"}><b>p.${c.page}</b><span>${esc(c.title)}${c.ready?"":" · 준비 중"}</span>${isReview(c.page)?"<em>+ 누적 단어 Check</em>":""}</button>`).join("")}</div>`).join("")}
+  </div><div class="bar"><button class="primary" id="go" disabled>시작하기</button></div>`;
+  const go=app.querySelector("#go"),pg=app.querySelector("#pg"),msg=app.querySelector("#msg");
+  app.querySelector("#out").onclick=()=>{setMe(null);authScreen()};
+  const sel=p=>{pickPage=null;app.querySelectorAll(".pick button").forEach(x=>{const on=+x.dataset.p===p&&!x.disabled;x.classList.toggle("sel",on);if(on){pickPage=p}});
+    const b=app.querySelector(".pick button.sel");go.textContent=b?(PROG[pickPage]?`p.${pickPage} 이어서 하기`:DONE[pickPage]?`p.${pickPage} 다시 보기`:`p.${pickPage} 시작하기`):"시작하기";
+    go.disabled=!pickPage;return b};
+  pg.oninput=()=>{const b=sel(+pg.value);if(b)b.scrollIntoView({block:"center",behavior:"smooth"})};
+  app.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{pg.value=b.dataset.p;sel(+b.dataset.p)});
+  if(pickPage)sel(pickPage);
+  checkHomework();
+  go.onclick=async()=>{
+    if(pickPage&&DONE[pickPage]&&!PROG[pickPage]){go.disabled=true;go.textContent="불러오는 중…";
+      try{const r=await fetch(`passages/p${pickPage}.json`);wordReview(await r.json(),DONE[pickPage])}catch(e){go.disabled=false;go.textContent="다시 시도하기"}return}
+    go.disabled=true;go.textContent="확인 중…";msg.textContent="";
+    const ok=await signIn(ME.name,ME.pin,false);
+    if(ok==="bad"){setMe(null);authScreen("로그인이 풀렸어요. 이름과 번호를 다시 넣어 주세요. (계속 안 되면 선생님께 말씀드려요)");return}
+    if(ok==="offline"){msg.textContent="인터넷 연결을 확인하고 다시 눌러 주세요.";msg.style.color="var(--no)";go.disabled=false;go.textContent="다시 시도하기";return}
+    go.textContent="불러오는 중…";
+    try{const r=await fetch(`passages/p${pickPage}.json`);S.p=await r.json();
+      const pr=PROG[pickPage];
+      if(pr){Object.assign(S,{docId:pr.id,date:pr.date,book:pr.book||S.book,bookWrong:pr.bookWrong||0,vocab:pr.vocab||0,vocabN:pr.vocabN||5,wrap:pr.wrap||0,review:pr.review||null,stage:pr.stage,bookDone:true});
+        pr.stage==="wrap"?quiz("wrap"):vocabLearn();return}
+      isReview(S.p.page)?review():bookStep()}
+    catch(e){go.disabled=false;go.textContent="다시 시도하기"}};
+}
+
+function authScreen(note){
+  steps(0);sub.textContent="이름과 번호로 들어와요";top();
+  let mode=note?"in":(HAS_JOINED?"in":"new");
+  const draw=()=>{
+    app.innerHTML=`<div class="card">
+    <div class="tabs"><button data-m="new" class="${mode==="new"?"on":""}">처음이에요</button><button data-m="in" class="${mode==="in"?"on":""}">로그인</button></div>
+    ${mode==="new"?`<h2>Welcome!</h2>
+      <div class="warn"><b>꼭 내 진짜 이름으로 가입해요.</b> 선생님이 학생 목록을 매일 확인해요. 우리 학원 친구가 아니거나 이름이 이상하면 바로 내보낼 수 있어요.</div>`
+      :`<h2>Hello again!</h2><p class="hint">가입할 때 만든 이름과 번호 4자리를 넣어요.</p>`}
+    <span class="tag">이름</span><input class="name" id="nm" maxlength="20" placeholder="예: 김민준" autocomplete="off">
+    <span class="tag" style="margin-top:12px">${mode==="new"?"내 번호 만들기 (숫자 4자리)":"내 번호 (숫자 4자리)"}</span>
+    <input class="name pin" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    ${mode==="new"?`<span class="tag" style="margin-top:12px">번호 한 번 더</span><input class="name pin" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+      <p class="hint">번호를 잊어버리면 선생님께 물어보면 돼요.</p>`:""}
+    <p class="hint" id="am" style="margin:10px 0 0;${note?"color:var(--no)":""}">${esc(note||"")}</p>
+    </div><button class="primary" id="ab">${mode==="new"?"가입하고 시작하기":"로그인"}</button>`;
+    app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;note="";draw()});
+    const nm=app.querySelector("#nm"),p1=app.querySelector("#p1"),p2=app.querySelector("#p2"),am=app.querySelector("#am"),ab=app.querySelector("#ab");
+    const say=(t,bad=true)=>{am.textContent=t;am.style.color=bad?"var(--no)":"var(--ok)"};
+    [p1,p2].forEach(x=>x&&(x.oninput=()=>{x.value=x.value.replace(/\D/g,"").slice(0,4)}));
+    ab.onclick=async()=>{
+      const name=nm.value.trim().replace(/\s+/g," "),pin=p1.value;
+      if(name.replace(/\s/g,"").length<2){say("이름을 2글자 이상 써 주세요.");nm.focus();return}
+      if(!/^\d{4}$/.test(pin)){say("번호는 숫자 4자리예요.");p1.focus();return}
+      if(mode==="new"&&p2.value!==pin){say("두 번호가 서로 달라요. 다시 확인해 주세요.");p2.value="";p2.focus();return}
+      ab.disabled=true;ab.textContent="확인 중…";
+      const r=await signIn(name,pin,mode==="new");
+      ab.disabled=false;ab.textContent=mode==="new"?"가입하고 시작하기":"로그인";
+      if(r==="ok"){setMe({name,pin});home();return}
+      if(r==="offline"){say("인터넷 연결을 확인하고 다시 눌러 주세요.");return}
+      if(r==="taken"){say("이미 가입된 이름이에요. 내 이름이 맞으면 ‘로그인’에서 들어오고, 같은 이름 친구가 있으면 이름 뒤에 숫자를 붙여요(예: 김민준2).");return}
+      say(mode==="new"?"가입하지 못했어요. 다시 해 보고, 안 되면 선생님께 말씀드려요.":"이름이나 번호가 맞지 않아요. 잊어버렸으면 선생님께 물어봐요.");
+    };
+  };
+  draw();
+}
+
+/* ---------- 누적 단어 Check (5의 배수 쪽) ---------- */
+let WORDS=null;
+async function loadWords(){if(!WORDS){const r=await fetch("passages/words.json");WORDS=await r.json()}return WORDS}
+const isReview=p=>p%5===0&&p>100;
+function hlRe(w){const stem=(w[5]||w[0].split(" ")[0].replace(/(e|y|s)$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp("("+stem+(w[5]?")":"\\w*)"),"i")}
+async function review(){
+  let W;try{W=await loadWords()}catch(e){bookStep();return}
+  const P=S.p.page,pool=[],recent=[],older=[];
+  for(const [pg,o] of Object.entries(W)){const n=+pg;if(n>=P)continue;
+    o.words.forEach(w=>{const it={w,page:n,title:o.title};pool.push(it);(n>=P-5?recent:older).push(it)})}
+  if(!pool.length){bookStep();return}
+  let pick=shuffle(recent).slice(0,older.length?7:10);
+  pick=shuffle(pick.concat(shuffle(older).slice(0,10-pick.length)));
+  const names=[...new Set(pool.map(x=>x.w[0]))];
+  const items=pick.map((it,k)=>{const w=it.w,m=w[2].match(hlRe(w));
+    const cloze=k%2===0&&!!m&&m[1].toLowerCase()===w[0].toLowerCase();
+    const others=shuffle(names.filter(x=>x!==w[0])).slice(0,3);
+    return{it,ans:w[0],opts:shuffle([w[0],...others]),cloze,q:cloze?w[2].replace(m[1],"_____"):w[1]}});
+  S.review={score:0,total:items.length,wrong:[],range:`p.${P-5}~${P-1}`+(older.length?" + 그 전":"")};
+  runReview(items,true);
+}
+function runReview(items,first){
+  let i=0,right=0;const wrong=[];
+  steps(0);sub.textContent=`p.${S.p.page} · 누적 단어 Check`;
+  const draw=()=>{top();const it=items[i];
+    app.innerHTML=`<div class="card"><span class="tag">${first?"누적 단어 Check":"틀린 단어 다시 풀기"} &nbsp;${i+1} / ${items.length}</span>
+    <h2>${first?"Word Check!":"Try again!"}</h2>
+    <p class="hint">${first?`${esc(S.review.range)}에서 배운 단어예요. `:"아까 틀린 단어예요. "}${it.cloze?"빈칸에 들어갈 단어를 고르세요.":"영어 뜻을 읽고 알맞은 단어를 고르세요."}</p>
+    <div class="qbox">${esc(it.q)}</div>
+    <div class="opts">${it.opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div><div id="why"></div><button class="primary" id="nx" hidden>${i<items.length-1?"다음":"결과 보기"}</button></div>`;
+    const fb=app.querySelector("#fb"),nx=app.querySelector("#nx");let done=false;
+    app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(done)return;done=true;
+      const ok=b.textContent===it.ans;if(ok)right++;else wrong.push(it);
+      b.classList.add(ok?"ok":"no");
+      if(!ok)app.querySelectorAll(".opts button").forEach(x=>{if(x.textContent===it.ans)x.classList.add("ok")});
+      fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"Great job!":"Oops! 초록색이 정답이에요.";
+      const w=it.it.w;
+      app.querySelector("#why").innerHTML=whyBox(`<p class="wy">✔ <b>${esc(w[0])}</b> = ${esc(w[3])}</p><p>${esc(w[4])}</p><p class="wn">p.${it.it.page} ${esc(it.it.title)}에서 배운 단어예요.</p>`);
+      nx.hidden=false;nx.focus()});
+    nx.onclick=()=>{i++;if(i<items.length)draw();else finish()};
+  };
+  const retry=()=>runReview(wrong.map(x=>({it:x.it,ans:x.ans,cloze:false,q:x.it.w[1],opts:shuffle(x.opts)})),false);
+  const finish=()=>{top();
+    if(first){S.review.score=right;S.review.wrong=wrong.map(x=>x.ans);
+      app.innerHTML=`<div class="card"><span class="tag">누적 단어 Check</span><div class="score">${right} / ${items.length}</div>
+      <p class="hint">${wrong.length?`틀린 단어 ${wrong.length}개만 한 번 더 풀어 봐요.`:"전부 맞혔어요! 단어 박사님!"}</p>
+      ${wrong.length?`<div class="wl">${wrong.map(x=>`<span><b>${esc(x.ans)}</b> ${esc(x.it.w[3])}</span>`).join("")}</div>`:""}
+      </div><button class="primary" id="go2">${wrong.length?"틀린 단어 다시 풀기":"오늘 지문 시작하기"}</button>`;
+      app.querySelector("#go2").onclick=wrong.length?retry:bookStep;return}
+    if(wrong.length){retry();return}
+    app.innerHTML=`<div class="card"><span class="tag">누적 단어 Check</span><h2>All clear!</h2><p class="hint">틀렸던 단어까지 모두 맞혔어요. 이제 오늘 지문을 시작해요.</p></div><button class="primary" id="go2">오늘 지문 시작하기</button>`;
+    app.querySelector("#go2").onclick=bookStep;
+  };
+  draw();
+}
+
+function bookStep(){
+  steps(1);sub.textContent=`p.${S.p.page} ${S.p.title} · 1단계`;top();
+  app.innerHTML=`<div class="card"><span class="tag">Step 1 · 책 정답 입력</span><h2>Your answers</h2>
+  <p class="hint">책에 푼 답을 <b>그대로</b> 눌러 주세요. 답을 고치지 않아요! 정답은 선생님이 수업에서 알려 주세요.</p>
+  ${[0,1,2,3].map(q=>`<div class="qrow"><b>${q+1}.</b><div class="abcd" data-q="${q}">${["a","b","c","d"].map(l=>`<button data-l="${l}">${l}</button>`).join("")}</div></div>`).join("")}
+  </div><button class="primary" id="chk" disabled>답 제출하기</button>`;
+  const chk=app.querySelector("#chk");S.bookDone=false;
+  app.querySelectorAll(".abcd").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(S.bookDone)return;g.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    S.book[+g.dataset.q]=b.dataset.l;chk.disabled=S.book.includes(null)}));
+  chk.onclick=()=>{
+    if(S.bookDone)return;S.bookDone=true;
+    S.bookWrong=S.book.filter((a,q)=>a!==S.p.key[q]).length;
+    S.stage="vocab";saveResult({status:"learning",stage:"vocab"});
+    vocabLearn();
+  };
+}
+
+function wordCards(P){
+  return P.words.map(([w,d,ex,ko,why,hl],i)=>{const exk=(P.exko||[])[i];const stem=(hl||w.split(" ")[0].replace(/(e|y|s)$/,"")).replace(/[.*+?^${}()|[\]\\]/g,"\\$&");const re=new RegExp("("+stem+(hl?")":"\\w*)"),"i");
+    return `<div class="word"><h3>${esc(w)}</h3><button class="say" data-i="${i}">▶ listen</button>
+    <div class="def">${esc(ko)}</div><div class="ex">${esc(ex).replace(re,"<mark>$1</mark>")}${exk?`<small class="exko">${esc(exk)}</small>`:""}</div></div>`}).join("");
+}
+/* 다 끝낸 쪽: 다시 보기만 해요. 답과 점수는 바꿀 수 없어요. (책 정답은 보여 주지 않아요) */
+function wordReview(P,r){
+  r=r||{};steps(0);sub.textContent=`p.${P.page} ${P.title} · 다시 보기`;top();
+  const wrap=P.wrap.map(([q,o,a,y],k)=>`<div class="rv"><p><b>${k+1}.</b> ${esc(q)}</p><p class="wy">✔ ${esc(o[a])}</p><p class="hint">${esc(y)}</p></div>`).join("");
+  app.innerHTML=`<div class="card"><span class="tag">다시 보기 · 참 잘했어요</span><h2>p.${P.page} ${esc(P.title)}</h2>
+  <p class="mom">💌 부모님께 보내드린 점수 · 단어 ${r.vocab||0}/${r.vocabN||5} · Wrap-up ${r.wrap||0}/4</p>
+  <p class="hint">다 끝낸 공부라서 보기만 할 수 있어요. 답과 점수는 바뀌지 않아요.</p></div>
+  <div class="card"><span class="tag">단어</span>${wordCards(P)}</div>
+  <div class="card"><span class="tag">Wrap-up 정답과 해설</span>${wrap}</div>
+  <button class="primary" id="bk">목록으로 돌아가기</button>`;
+  app.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(P.words[+b.dataset.i][0]));
+  app.querySelector("#bk").onclick=()=>{pickPage=P.page;home()};
+}
+
+function vocabLearn(){
+  steps(2);sub.textContent=`p.${S.p.page} ${S.p.title} · 2단계`;top();
+  app.innerHTML=`<div class="card"><span class="tag">Step 2 · Key words</span><h2>Learn 5 words</h2>
+  <div class="mom">💌 여기부터는 <b>부모님께 보내드리는 점수</b>예요. 단어를 잘 익히고 퀴즈를 풀어요!</div>
+  <p class="hint">소리를 듣고 따라 말하면서 뜻을 익혀요. 다음 퀴즈는 영어 뜻으로 나와요!</p>
+  ${wordCards(S.p)}
+  </div><button class="primary" id="nx">단어 퀴즈 풀기</button>`;
+  app.querySelectorAll(".say").forEach(b=>b.onclick=()=>say(S.p.words[+b.dataset.i][0]));
+  app.querySelector("#nx").onclick=()=>quiz("vocab");
+}
+
+function quiz(kind){
+  const isV=kind==="vocab",W=S.p.words,f=x=>W.find(y=>y[0]===x);
+  const items=isV?shuffle(W).map(([w,d])=>{const others=shuffle(W.map(x=>x[0]).filter(x=>x!==w)).slice(0,3);return{q:d,ans:w,opts:shuffle([w,...others])}})
+    :S.p.wrap.map(([q,o,a,y,n])=>({q,ans:o[a],opts:shuffle(o),y,n}));
+  let i=0,right=0;
+  steps(isV?3:4);sub.textContent=`p.${S.p.page} ${S.p.title} · ${isV?3:4}단계`;
+  const draw=()=>{top();const it=items[i];
+    app.innerHTML=`<div class="card"><span class="tag">${isV?"Step 3 · Which word?":"Step 4 · Wrap-up"} &nbsp;${i+1} / ${items.length}</span>
+    <h2>${isV?"Find the word":"Wrap-up"}</h2>
+    <p class="hint">${isV?"영어 뜻을 읽고 알맞은 단어를 고르세요.":"지문 내용을 떠올리며 골라 보세요."}</p>
+    <div class="qbox">${esc(it.q)}</div>
+    <div class="opts">${it.opts.map(o=>`<button>${esc(o)}</button>`).join("")}</div>
+    <div class="fb" id="fb"></div><div id="why"></div><button class="primary" id="nx" hidden>${i<items.length-1?"다음":"결과 보기"}</button></div>`;
+    const fb=app.querySelector("#fb"),nx=app.querySelector("#nx"),wy=app.querySelector("#why");let done=false;
+    app.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(done)return;done=true;
+      const ok=b.textContent===it.ans;if(ok)right++;
+      b.classList.add(ok?"ok":"no");
+      if(!ok)app.querySelectorAll(".opts button").forEach(x=>{if(x.textContent===it.ans)x.classList.add("ok")});
+      fb.className="fb "+(ok?"ok":"no");fb.textContent=ok?"Great job!":"Oops! 초록색이 정답이에요.";
+      if(isV){const a=f(it.ans);
+        wy.innerHTML=whyBox(`<p class="wy">✔ <b>${esc(a[0])}</b> = ${esc(a[3])}</p><p>${esc(a[4])}</p>`+
+          it.opts.filter(o=>o!==it.ans).map(o=>`<p class="wn">✘ <b>${esc(o)}</b> → '${esc(f(o)[3])}'라서 여기선 땡~!</p>`).join(""))}
+      else wy.innerHTML=whyBox(`<p class="wy">✔ <b>${esc(it.ans)}</b></p><p>${esc(it.y)}</p><p class="wn">✘ ${esc(it.n)}</p>`);
+      nx.hidden=false;nx.focus()});
+    nx.onclick=()=>{i++;if(i<items.length)draw();else if(isV){S.vocab=right;S.vocabN=items.length;S.stage="wrap";saveResult({status:"learning",stage:"wrap"});quiz("wrap")}else{S.wrap=right;afterWrap()}};
+  };
+  draw();
+}
+
+function needRec(){return S.wrap<4||S.bookWrong>=2}
+
+/* ---------- Firebase ---------- */
+const FB={ok:false};
+async function initFB(){
+  try{
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    FB.db=firebase.firestore();
+    const cred=await firebase.auth().signInAnonymously();FB.uid=cred.user.uid;FB.ok=true;
+  }catch(e){console.error("Firebase",e);FB.err=e}
+}
+const sidOf=n=>n.replace(/\s+/g,"").slice(0,20);
+async function signIn(name,pin,isNew){
+  for(let t=0;t<40&&!FB.ok&&!FB.err;t++)await new Promise(r=>setTimeout(r,250));
+  if(!FB.ok)return "offline";
+  const sid=sidOf(name),ts=firebase.firestore.FieldValue.serverTimestamp();
+  if(isNew){
+    try{await FB.db.collection("warmupStudents").doc(sid).set({name,pin,status:"active",createdAt:ts})}
+    catch(e){return e&&e.code==="permission-denied"?"taken":"offline"}
+  }
+  try{await FB.db.collection("warmupLogins").doc(FB.uid).set({sid,pin,at:ts});S.sid=sid;return "ok"}
+  catch(e){return e&&e.code==="permission-denied"?"bad":"offline"}
+}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+function saveResult(extra){
+  const run=()=>saveNow(extra);
+  S.saveQ=(S.saveQ||Promise.resolve()).then(run,run);
+  return S.saveQ;
+}
+async function saveNow(extra){
+  if(!FB.ok)return false;
+  const ts=firebase.firestore.FieldValue.serverTimestamp();
+  const data={uid:FB.uid,sid:sidOf(S.name),name:S.name,page:S.p.page,title:S.p.title,date:S.date||today(),book:S.book,bookWrong:S.bookWrong,
+    vocab:S.vocab,vocabN:S.vocabN,wrap:S.wrap,needRec:extra.status==="learning"?false:needRec(),stage:S.stage||null,recTotal:S.p.sents.length,review:S.review?{score:S.review.score,total:S.review.total,wrong:S.review.wrong}:null,updatedAt:ts,...extra};
+  try{
+    if(!S.docId){data.createdAt=ts;data.checked=false;const r=await FB.db.collection("warmupResults").add(data);S.docId=r.id}
+    else await FB.db.collection("warmupResults").doc(S.docId).update(data);
+    return true;
+  }catch(e){console.error("save",e);return false}
+}
+
+/* ---------- Recording ---------- */
+const REC={stream:null,mr:null,chunks:[],on:false};
+function pickMime(){for(const m of["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/aac"]){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m}catch(e){}}return ""}
+const canRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+/* 마이크: 살아 있는 것만 다시 쓰고, 끊겼거나 지난번 녹음이 비었으면 새로 열어요 */
+async function getStream(){
+  const live=REC.stream&&REC.stream.getAudioTracks().some(t=>t.readyState==="live");
+  if(!live||REC.fresh){stopStream();REC.fresh=false;REC.stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  return REC.stream}
+function stopRec(){const mr=REC.mr;if(!mr)return;
+  try{if(mr.state!=="inactive"){try{mr.requestData()}catch(e){}mr.stop()}}catch(e){}
+  clearTimeout(REC.dog);REC.dog=setTimeout(()=>{REC.fresh=true;REC.finish&&REC.finish()},2500)}
+function stopStream(){if(REC.stream){REC.stream.getTracks().forEach(t=>t.stop());REC.stream=null}}
+async function upload(i){
+  const r=S.rec[i];if(!r)return;
+  if(!FB.ok){r.state="local";return}
+  r.state="up";paintDots();
+  try{
+    await S.docPromise;if(!S.docId)throw new Error("no result doc");
+    const buf=new Uint8Array(await r.blob.arrayBuffer());
+    if(buf.length>900000)throw new Error("too big");
+    const id=`${S.docId}_${String(i+1).padStart(2,"0")}`;
+    await FB.db.collection("warmupAudio").doc(id).set({uid:FB.uid,resultId:S.docId,idx:i,page:S.p.page,name:S.name,date:today(),
+      type:r.blob.type||"audio/webm",size:buf.length,data:firebase.firestore.Blob.fromUint8Array(buf),
+      createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    r.path=id;r.state="ok";
+  }catch(e){console.error("upload",e);r.state="err";if(String(e.message)==="too big")r.big=true}
+  paintDots();
+}
+function setRec(i,blob){
+  if(S.rec[i])try{URL.revokeObjectURL(S.rec[i].url)}catch(x){}
+  S.rec[i]={blob,url:URL.createObjectURL(blob),state:"new"};
+  upload(i);
+}
+function paintDots(){const el=app.querySelector(".dots");if(!el)return;
+  el.innerHTML=S.rec.map((x,j)=>`<i class="${x?(x.state==="err"?"err":x.state==="up"?"up":"done"):""} ${j===S.cur?"cur":""}"></i>`).join("")}
+
+function afterWrap(){
+  top();
+  if(!needRec()){saveResult({status:"done",recCount:0,recPaths:[]}).then(ok=>result(ok));return}
+  S.docPromise=saveResult({status:"recording",recCount:0,recPaths:[]});
+  recIntro(false);
+}
+
+/* 녹음 숙제 안내: 수업 중이면 '집에서 할게요', 집에서 이어 하면 바로 시작 */
+function recIntro(resumed){
+  steps(4);sub.textContent=`p.${S.p.page} ${S.p.title} · 녹음 숙제`;top();
+  const how=`<p>지문을 <b>한 문장씩</b> 녹음해요. 문장 ${S.p.sents.length}개를 모두 녹음해야 끝나요.</p>`;
+  app.innerHTML=`<div class="card"><span class="tag">녹음 숙제</span><h2>Let's read aloud!</h2>
+  <div class="must">🎙 오늘은 녹음 숙제가 있어요! 녹음까지 마쳐야 '참 잘했어요' 도장을 받아요.</div>
+  ${resumed?how+`<p class="hint">${canRec()?"‘녹음하기’를 누르고 문장을 읽은 뒤 ‘멈추기’를 누르세요. 처음 한 번은 마이크 사용을 허용해 주세요.":"이 기기에서는 앱 안 녹음이 안 돼서, ‘녹음하기’를 누르면 휴대폰 녹음기가 열려요."}</p>`
+   :`<p><b>집에 가서</b> 이 주소로 들어와 내 이름과 번호로 로그인하면, 맨 위에 <b>🎙 녹음 숙제</b>가 보여요. 그걸 누르고 한 문장씩 녹음하면 돼요.</p><p class="hint" id="sv">숙제를 저장하는 중…</p>`}
+  </div>
+  ${resumed?`<button class="primary" id="st">녹음 시작</button>`
+   :`<button class="primary" id="hmw" disabled>${PAD?"알겠어요! 다음 친구 차례":"알겠어요! 집에서 할게요"}</button>${PAD?"":`<button class="ghost" id="st" style="width:100%;margin-top:10px">지금 바로 녹음할래요</button>`}`}`;
+  S.rec=S.p.sents.map(()=>null);
+  const st=app.querySelector("#st");if(st)st.onclick=()=>recStep(0);
+  if(resumed)return;
+  const hmw=app.querySelector("#hmw"),sv=app.querySelector("#sv");
+  const wait=async()=>{
+    let ok=await S.docPromise;
+    if(!ok){S.docId=null;S.docPromise=saveResult({status:"recording",recCount:0,recPaths:[]});ok=await S.docPromise}
+    if(!app.contains(sv))return;
+    if(ok){sv.textContent="✓ 숙제가 선생님께 저장되었어요.";sv.className="saved";hmw.disabled=false}
+    else{sv.textContent="저장이 안 됐어요. 인터넷을 확인하고 아래 버튼을 눌러 다시 저장해요.";sv.style.color="var(--no)";hmw.disabled=false;hmw.textContent="다시 저장하기";
+      hmw.onclick=()=>{hmw.disabled=true;sv.textContent="다시 저장하는 중…";sv.style.color="";S.docPromise=saveResult({status:"recording",recCount:0,recPaths:[]});hmw.textContent=PAD?"알겠어요! 다음 친구 차례":"알겠어요! 집에서 할게요";hmw.onclick=done;wait()};return}
+  };
+  const done=()=>{if(PAD)setMe(null);home()};
+  hmw.onclick=done;
+  wait();
+}
+
+/* 남은 녹음 숙제 찾기 (다른 기기에서 공부했어도 이름·번호로 찾아요) */
+async function checkHomework(){
+  const el=app.querySelector("#hw");if(!el||!ME)return;
+  const me=ME,ok=await signIn(me.name,me.pin,false);
+  if(ok!=="ok"||ME!==me||!app.contains(el))return;
+  let list=[];
+  let all=[];
+  try{const q=await FB.db.collection("warmupResults").where("sid","==",sidOf(me.name)).get();
+    all=q.docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){console.warn("homework",e);return}
+  if(!app.contains(el))return;
+  stampPages(all);
+  list=all.filter(r=>r.status==="recording");
+  if(!list.length)return;
+  list.sort((a,b)=>String(a.date).localeCompare(String(b.date))||a.page-b.page);
+  el.innerHTML=`<div class="card hw"><span class="tag">🎙 녹음 숙제</span>
+  <p style="margin:6px 0 10px"><b>녹음 숙제가 ${list.length}개 남았어요!</b> 눌러서 바로 녹음해요.</p>
+  ${list.map((r,i)=>`<button class="hwb" data-i="${i}"><b>p.${r.page}</b> ${esc(r.title||"")}<small>${esc(String(r.date||"").slice(5).replace("-","/"))}</small></button>`).join("")}</div>`;
+  el.querySelectorAll(".hwb").forEach(b=>b.onclick=()=>resumeRec(list[+b.dataset.i],b));
+}
+/* 지문 목록에 도장: 다 끝낸 쪽은 '참 잘했어요', 녹음이 남은 쪽은 '녹음 남음' */
+function stampPages(all){
+  const best={},sc={};
+  PROG={};
+  all.forEach(r=>{const k=r.page,v=r.status==="done"?3:r.status==="recording"?2:r.status==="learning"?1:0;if(!(k in best)||v>best[k])best[k]=v;
+    if(r.status==="learning"&&(!PROG[k]||String(r.date)>=String(PROG[k].date)))PROG[k]=r;
+    if((r.status==="done"||r.status==="recording")&&(!sc[k]||sc[k].v<v||(sc[k].v===v&&String(r.date)>=String(sc[k].r.date))))sc[k]={v,r}});
+  let n=0;
+  app.querySelectorAll(".pick button").forEach(b=>{const v=best[+b.dataset.p];b.querySelector(".stamp")?.remove();b.querySelector(".score2")?.remove();
+    const x=sc[+b.dataset.p];if(x){const r=x.r;b.insertAdjacentHTML("beforeend",`<small class="score2">단어 ${r.vocab||0}/${r.vocabN||5} · Wrap ${r.wrap||0}/4</small>`)}b.classList.remove("did","todo");
+    if(v===3){n++;DONE[+b.dataset.p]=(sc[+b.dataset.p]||{}).r||{};b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
+    else if(v===2){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp rec" aria-label="녹음 남음">🎙<br>녹음</i>')}
+    else if(v===1){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp go" aria-label="이어 하기">이어<br>하기</i>')}});
+  const sb=app.querySelector(".pick button.sel");if(sb)sb.click();
+  const tg=app.querySelector("#donecount");if(tg)tg.textContent=n?`완료 ${n}쪽`:"";
+}
+async function resumeRec(r,btn){
+  btn.disabled=true;
+  try{const res=await fetch(`passages/p${r.page}.json`);const p=await res.json();
+    S={p,name:ME.name,date:r.date,book:r.book||[null,null,null,null],bookWrong:r.bookWrong||0,vocab:r.vocab||0,vocabN:r.vocabN||5,wrap:r.wrap||0,review:r.review||null,rec:[],docId:r.id};
+    S.docPromise=Promise.resolve(true);recIntro(true)}
+  catch(e){btn.disabled=false;btn.querySelector("small").textContent="불러오지 못했어요 · 다시 눌러요"}
+}
+
+function recStep(i){
+  S.cur=i;steps(5);sub.textContent=`p.${S.p.page} ${S.p.title} · 녹음`;top();
+  const [en,ko]=S.p.sents[i],r=S.rec[i],n=S.p.sents.length,all=S.rec.every(Boolean);
+  const live=canRec();
+  app.innerHTML=`<div class="card"><span class="tag">Sentence ${i+1} / ${n}</span>
+  <div class="dots"></div>
+  <p class="sent">${esc(en)}</p><p class="ko">${esc(ko)}</p>
+  <div class="row"><button class="say" id="ls">▶ listen</button>
+  ${live?`<button class="rec ${r?"done":""}" id="rb">${r?"✓ 다시 녹음하기":"● 녹음하기"}</button>`
+        :`<label class="rec ${r?"done":""}"><input type="file" accept="audio/*" capture id="fi">${r?"✓ 다시 녹음하기":"● 녹음하기"}</label>`}</div>
+  <p class="hint" id="rs"></p>
+  ${r?`<audio controls src="${r.url}"></audio>`:""}
+  </div>
+  <div class="row"><button class="ghost" id="pv" ${i?"":"disabled"} style="flex:1">이전</button>
+  <button class="primary" id="nx" style="flex:2" ${r?"":"disabled"}>${i<n-1?"다음 문장":(all?"제출하기":"다음")}</button></div>`;
+  paintDots();
+  const rs=app.querySelector("#rs");
+  app.querySelector("#ls").onclick=()=>say(en);
+  if(live){const rb=app.querySelector("#rb");
+    rb.onclick=async()=>{
+      if(REC.on){stopRec();return}
+      if(REC.busy)return;REC.busy=true;
+      try{speechSynthesis.cancel()}catch(e){}
+      try{const st=await getStream();const mime=pickMime();
+        const mr=new MediaRecorder(st,Object.assign({audioBitsPerSecond:32000},mime?{mimeType:mime}:{}));
+        const chunks=[];let done=false;
+        const finish=()=>{if(done)return;done=true;clearTimeout(REC.dog);REC.on=false;REC.mr=null;
+          const b=new Blob(chunks,{type:mr.mimeType||mime||"audio/webm"});
+          if(b.size<800){REC.fresh=true;recStep(i);const m=app.querySelector("#rs");if(m)m.textContent="녹음이 잘 안 됐어요. 한 번 더 ‘녹음하기’를 눌러 주세요.";return}
+          setRec(i,b);recStep(i)};
+        mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+        mr.onstop=()=>setTimeout(finish,50);
+        mr.onerror=()=>{REC.fresh=true;finish()};
+        REC.mr=mr;REC.finish=finish;
+        mr.start(250);REC.on=true;rb.classList.add("on");rb.textContent="■ 멈추기";rs.textContent="녹음 중… 문장을 또박또박 읽어요.";
+        app.querySelector("#nx").disabled=true;app.querySelector("#pv").disabled=true;
+      }catch(e){console.error(e);REC.fresh=true;rs.textContent="마이크를 쓸 수 없어요. 주소창 왼쪽에서 마이크를 ‘허용’으로 바꾸고 다시 눌러 주세요."}
+      finally{REC.busy=false}
+    }}
+  else app.querySelector("#fi").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;setRec(i,f);recStep(i)};
+  app.querySelector("#pv").onclick=()=>recStep(i-1);
+  app.querySelector("#nx").onclick=async()=>{
+    if(i<n-1){recStep(i+1);return}
+    const miss=S.rec.findIndex(x=>!x);if(miss>=0){recStep(miss);return}
+    const nx=app.querySelector("#nx");nx.disabled=true;nx.textContent="올리는 중…";
+    S.rec.forEach((x,j)=>{if(x.state==="err")upload(j)});
+    for(let t=0;t<120&&S.rec.some(x=>x.state==="up"||x.state==="new");t++)await new Promise(r=>setTimeout(r,500));
+    const failed=S.rec.filter(x=>x.state==="err").length;
+    if(failed&&FB.ok){nx.disabled=false;nx.textContent="다시 제출하기";rs.textContent=S.rec.some(x=>x.big)?"너무 길게 녹음된 문장이 있어요. 빨간 점 문장을 짧게 다시 녹음해 주세요.":`${failed}개 문장이 올라가지 않았어요. 인터넷을 확인하고 다시 눌러 주세요.`;S.rec.forEach((x,j)=>{if(x.state==="err")upload(j)});return}
+    stopStream();
+    const ok=await saveResult({status:"done",recCount:S.rec.length,recPaths:S.rec.map(x=>x.path||null)});
+    result(ok);
+  };
+}
+
+function result(saved){
+  steps(5);sub.textContent="오늘의 결과";top();
+  const d=new Date(),ds=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+  const rec=needRec(),n=S.p.sents.length,done=S.rec.filter(Boolean).length;
+  app.innerHTML=`<div class="card"><span class="tag">${esc(ds)}</span>
+  <div class="big">${esc(S.name)} · p.${S.p.page} ${esc(S.p.title)}</div>
+  <p class="mom">💌 부모님께 보내드리는 점수예요</p>
+  <div class="res">
+   <div><b>${S.vocab}/${S.vocabN}</b><span>단어 퀴즈</span></div>
+   <div><b>${S.wrap}/4</b><span>Wrap-up</span></div>
+   <div><b>${rec?`${done}/${n}`:"없음"}</b><span>녹음 숙제</span></div>
+   ${S.review?`<div><b>${S.review.score}/${S.review.total}</b><span>누적 단어</span></div>`:""}
+  </div>
+  <p><b>${rec?"녹음 숙제까지 모두 끝냈어요. 정말 잘했어요!":"녹음 숙제 없이 통과! Awesome!"}</b></p>
+  <p class="${saved?"saved":"hint"}">${saved?"✓ 선생님께 자동으로 제출되었어요.":"제출이 되지 않았어요. 이 화면을 캡처해서 선생님께 보내 주세요."}</p>
+  </div><button class="primary" id="hm">처음으로</button>`;
+  app.querySelector("#hm").onclick=()=>{if(PAD)setMe(null);home()};
+}
+
+boot();
+}
+</script>
 </body>
 </html>
