@@ -21,10 +21,10 @@ try:
                 for bb,bl in enumerate(it['blanks']): pg.fill('[data-tw="%d_%d"]'%(k,bb), wv.get((it['n'],bb), bl['ans'][0]))
             else:
                 for a in wrong.get(k+1, L(it['ans'])): pg.locator('#tq%d .bub'%k).nth(a).click()
-    for n in range(1,7):
+    for n in range(1,8):
         t=[x for x in T if x['id']=='djvx%d'%n][0]; I=t['items']
         chk(abs(sum(i['pts'] for i in I)-100)<1e-9 and len(I)==25,'%d: 25문항 100점'%n)
-        pg=start(b,'검수'+'하둘셋넷다여'[n-1]); go(pg,t)
+        pg=start(b,'검수'+'하둘셋넷다여일'[n-1]); go(pg,t)
         if n==1: pg.screenshot(path='/home/claude/work/djvx_omr.png',full_page=True)
         fill(pg,I); pg.click('#tsubmit'); pg.wait_for_timeout(800)
         chk(pg.locator('.tres').count()==1 and pg.locator('#rsubmit').count()==0,'%d: 바로 결과'%n)

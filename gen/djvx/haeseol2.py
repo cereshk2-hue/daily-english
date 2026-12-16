@@ -57,7 +57,7 @@ FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@
 OUT = '/home/claude/work/djvx/'
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
-    JOBS = [(1, 'set4', '최종 예상 1회', '대진고2_기말_최종예상_1회_해설지.pdf'), (2, 'set5', '최종 예상 2회', '대진고2_기말_최종예상_2회_해설지.pdf'), (3, 'set6', '약점 보완 (1회 오답 유사)', '대진고2_기말_약점보완_해설지.pdf')]
+    JOBS = [(1, 'set4', '최종 예상 1회', '대진고2_기말_최종예상_1회_해설지.pdf'), (2, 'set5', '최종 예상 2회', '대진고2_기말_최종예상_2회_해설지.pdf'), (3, 'set6', '약점 보완 (1회 오답 유사)', '대진고2_기말_약점보완_해설지.pdf'), (4, 'set7', '최종 예상 3회', '대진고2_기말_최종예상_3회_해설지.pdf')]
     if len(sys.argv) > 1: JOBS = [j for j in JOBS if j[1] in sys.argv[1:]]
     for n, mod, ttl, fn in JOBS:
         I = importlib.import_module(mod).I
@@ -96,5 +96,5 @@ with sync_playwright() as p:
         pg.pdf(path=OUT + fn, prefer_css_page_size=True, print_background=True)
     b.close()
 import pypdf
-for f in ('대진고2_기말_최종예상_1회_해설지.pdf', '대진고2_기말_최종예상_2회_해설지.pdf', '대진고2_기말_약점보완_해설지.pdf'):
+for f in ('대진고2_기말_최종예상_1회_해설지.pdf', '대진고2_기말_최종예상_2회_해설지.pdf', '대진고2_기말_약점보완_해설지.pdf', '대진고2_기말_최종예상_3회_해설지.pdf'):
     if os.path.exists(OUT + f): print(f, len(pypdf.PdfReader(OUT + f).pages))
