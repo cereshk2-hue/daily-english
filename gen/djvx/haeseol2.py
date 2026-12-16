@@ -1,5 +1,5 @@
 # 12/16 대진고2 최종 예상 1·2회 해설지(선지별 이유 포함)(2단 · 어휘 뜻 포함) — 친절한 해설지가 너무 길다는 피드백
-import html, re, importlib, sys, json
+import html, re, importlib, sys, json, os
 sys.path.insert(0, '/home/claude/srcrepo/gen/djvx'); sys.path.append('/home/claude/srcrepo/gen/djfin')
 from xcommon import C
 import vocab
@@ -57,7 +57,9 @@ FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@
 OUT = '/home/claude/work/djvx/'
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
-    for n, mod in ((1, 'set4'), (2, 'set5')):
+    JOBS = [(1, 'set4', '최종 예상 1회', '대진고2_기말_최종예상_1회_해설지.pdf'), (2, 'set5', '최종 예상 2회', '대진고2_기말_최종예상_2회_해설지.pdf'), (3, 'set6', '약점 보완 (1회 오답 유사)', '대진고2_기말_약점보완_해설지.pdf')]
+    if len(sys.argv) > 1: JOBS = [j for j in JOBS if j[1] in sys.argv[1:]]
+    for n, mod, ttl, fn in JOBS:
         I = importlib.import_module(mod).I
         mcs = [x for x in I if x['t'] == 'mc']; ws = [x for x in I if x['t'] == 'write']
         # 묶음 지문(group) 본문을 그 뒤 문항에 붙여 어휘를 찾게
@@ -91,7 +93,8 @@ with sync_playwright() as p:
                + key + '<div class="cols"><h2>선택형</h2>' + its + '<h2>논술형</h2>' + wi + '</div></body></html>')
         hp = OUT + '해설s%d.html' % n; open(hp, 'w', encoding='utf-8').write(doc)
         pg.goto('file://' + hp); pg.wait_for_timeout(1500)
-        pg.pdf(path=OUT + '대진고2_기말_최종예상_%d회_해설지.pdf' % n, prefer_css_page_size=True, print_background=True)
+        pg.pdf(path=OUT + fn, prefer_css_page_size=True, print_background=True)
     b.close()
 import pypdf
-for n in (1, 2): print(n, len(pypdf.PdfReader(OUT + '대진고2_기말_최종예상_%d회_해설지.pdf' % n).pages))
+for f in ('대진고2_기말_최종예상_1회_해설지.pdf', '대진고2_기말_최종예상_2회_해설지.pdf', '대진고2_기말_약점보완_해설지.pdf'):
+    if os.path.exists(OUT + f): print(f, len(pypdf.PdfReader(OUT + f).pages))

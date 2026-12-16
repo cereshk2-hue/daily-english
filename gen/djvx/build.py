@@ -10,11 +10,11 @@ DATA = '/home/claude/proj/data/h2-ne-oh-L3.js'
 # 해설·선지가 원래 낱말을 직접 인용하는 곳은 바꾸지 않음(해설과 지문이 어긋나지 않게)
 REP = {}
 SETS = []
-for n in range(1, 6):
+for n in range(1, 7):
     m = importlib.import_module('set%d' % n)
     SETS.append((n, m.I, m.KEY))
 def strip(s): return re.sub(r'<[^>]+>', '', s)
-def NAME(n): return ('실전 기출 어휘변형 모의고사 %d회' % n) if n <= 3 else ('기말 최종 예상 %d회' % (n - 3))
+def NAME(n): return ('실전 기출 어휘변형 모의고사 %d회' % n) if n <= 3 else ('기말 최종 예상 %d회' % (n - 3)) if n <= 5 else '기말 약점 보완 (최종 예상 1회 오답 유사)'
 def app_test(n, I):
     its = []; k = 0; w = 0
     for x in I:
@@ -28,8 +28,8 @@ def app_test(n, I):
                 bl.append(d)
             its.append({'kind': 'write', 'n': '논술형 %d' % (w + 1), 'src': x['src'], 'stem': '논술형 %d' % (w + 1), 'body': '', 'pts': WPTS[w], 'ctx': '', 'blanks': bl, 'model': x['model'], 'ex': x['ex']}); w += 1
     return {'id': 'djvx%d' % n, 'kind': 'exam', 'retry': 1,
-            'title': ('실전 OMR · 대진고2 기말 실전 기출 어휘변형 모의고사 %d회 (3·4과 + 10월 모고 · 지문 전부 변형) · 25문항' % n) if n <= 3 else ('실전 OMR · 대진고2 기말 최종 예상 %d회 (학교 어휘 프린트를 모고에 녹임 · 모고 문법 비틀기 · 교과서 어휘변형 영작) · 25문항' % (n - 3)),
-            'short': ('어휘변형 모의 %d회' % n) if n <= 3 else ('최종 예상 %d회' % (n - 3)), 'school': '대진고 2학년', 'minutes': 50,
+            'title': ('실전 OMR · 대진고2 기말 실전 기출 어휘변형 모의고사 %d회 (3·4과 + 10월 모고 · 지문 전부 변형) · 25문항' % n) if n <= 3 else ('실전 OMR · 대진고2 기말 최종 예상 %d회 (학교 어휘 프린트를 모고에 녹임 · 모고 문법 비틀기 · 교과서 어휘변형 영작) · 25문항' % (n - 3)) if n <= 5 else '실전 OMR · 대진고2 기말 약점 보완 (최종 예상 1회 오답 유사: 능동/수동·시간절·도치·반의어 함정·빈칸·형태 변형 영작) · 25문항',
+            'short': ('어휘변형 모의 %d회' % n) if n <= 3 else ('최종 예상 %d회' % (n - 3)) if n <= 5 else '약점 보완', 'school': '대진고 2학년', 'minutes': 50,
             'note': '문제는 종이 시험지(대진고2 %s)로 풀고, 여기엔 답만 입력해요. 선택형 1~20번은 번호를, 논술형 1~5는 영어로 직접 써요. 제출하면 틀린 번호만 알려 주고, 한 번 더 풀어 본 뒤에 정답과 해설이 열려요.' % (NAME(n),),
             'items': its}
 TESTS = [app_test(n, I) for n, I, K in SETS]
