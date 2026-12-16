@@ -21,7 +21,7 @@ try:
                 for bb,bl in enumerate(it['blanks']): pg.fill('[data-tw="%d_%d"]'%(k,bb), wv.get((it['n'],bb), bl['ans'][0]))
             else:
                 for a in wrong.get(k+1, L(it['ans'])): pg.locator('#tq%d .bub'%k).nth(a).click()
-    for n in range(1,4):
+    for n in range(1,6):
         t=[x for x in T if x['id']=='djvx%d'%n][0]; I=t['items']
         chk(abs(sum(i['pts'] for i in I)-100)<1e-9 and len(I)==25,'%d: 25문항 100점'%n)
         pg=start(b,'검수'+'하둘셋넷다'[n-1]); go(pg,t)

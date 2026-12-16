@@ -10,10 +10,11 @@ DATA = '/home/claude/proj/data/h2-ne-oh-L3.js'
 # 해설·선지가 원래 낱말을 직접 인용하는 곳은 바꾸지 않음(해설과 지문이 어긋나지 않게)
 REP = {}
 SETS = []
-for n in range(1, 4):
+for n in range(1, 6):
     m = importlib.import_module('set%d' % n)
     SETS.append((n, m.I, m.KEY))
 def strip(s): return re.sub(r'<[^>]+>', '', s)
+def NAME(n): return ('실전 기출 어휘변형 모의고사 %d회' % n) if n <= 3 else ('기말 최종 예상 %d회' % (n - 3))
 def app_test(n, I):
     its = []; k = 0; w = 0
     for x in I:
@@ -27,9 +28,9 @@ def app_test(n, I):
                 bl.append(d)
             its.append({'kind': 'write', 'n': '논술형 %d' % (w + 1), 'src': x['src'], 'stem': '논술형 %d' % (w + 1), 'body': '', 'pts': WPTS[w], 'ctx': '', 'blanks': bl, 'model': x['model'], 'ex': x['ex']}); w += 1
     return {'id': 'djvx%d' % n, 'kind': 'exam', 'retry': 1,
-            'title': '실전 OMR · 대진고2 기말 실전 기출 어휘변형 모의고사 %d회 (3·4과 + 10월 모고 · 지문 전부 변형) · 25문항' % n,
-            'short': '어휘변형 모의 %d회' % n, 'school': '대진고 2학년', 'minutes': 50,
-            'note': '문제는 종이 시험지(대진고2 실전 기출 어휘변형 모의고사 %d회)로 풀고, 여기엔 답만 입력해요. 선택형 1~20번은 번호를, 논술형 1~5는 영어로 직접 써요. 제출하면 틀린 번호만 알려 주고, 한 번 더 풀어 본 뒤에 정답과 해설이 열려요.' % n,
+            'title': ('실전 OMR · 대진고2 기말 실전 기출 어휘변형 모의고사 %d회 (3·4과 + 10월 모고 · 지문 전부 변형) · 25문항' % n) if n <= 3 else ('실전 OMR · 대진고2 기말 최종 예상 %d회 (학교 어휘 프린트를 모고에 녹임 · 모고 문법 비틀기 · 교과서 어휘변형 영작) · 25문항' % (n - 3)),
+            'short': ('어휘변형 모의 %d회' % n) if n <= 3 else ('최종 예상 %d회' % (n - 3)), 'school': '대진고 2학년', 'minutes': 50,
+            'note': '문제는 종이 시험지(대진고2 %s)로 풀고, 여기엔 답만 입력해요. 선택형 1~20번은 번호를, 논술형 1~5는 영어로 직접 써요. 제출하면 틀린 번호만 알려 주고, 한 번 더 풀어 본 뒤에 정답과 해설이 열려요.' % (NAME(n),),
             'items': its}
 TESTS = [app_test(n, I) for n, I, K in SETS]
 if 'swaps' in sys.argv:
@@ -108,16 +109,16 @@ def paper(n, I):
             else: lines = ''.join('<div>%s</div><div></div>' % b['label'] for b in bl)
             q.append('<div class="q"><p class="stem"><span class="no">논술형 %d</span><span class="pt">%.1f</span>%s</p>%s<div class="cond">%s</div><div class="wb">%s</div></div>' % (w + 1, WPTS[w], x['stem'], x['body'], x['cond'], lines)); w += 1
     hdr = ('<div class="cr">본 시험지는 데일리 영어 학습용 실전 대비 자료입니다. 실제 학교 시험처럼 교과서 본문과 모의고사 지문을 모두 유의어·바꿔 쓰기로 변형해 출제했습니다(원문과 똑같은 지문 없음).</div>'
-           '<table class="hdr"><tr><td class="k">과 목 명</td><td>영어Ⅱ</td><td class="tt" rowspan="3">제2학기 2차 정기시험 대비<br>실전 기출 어휘변형 모의고사 %d회<small>능률(오선영) 3·4과 + 2026 10월 고2 학평 20~24·29~42번</small></td><td class="k">학년·반</td><td>2학년 &nbsp;&nbsp;&nbsp;반</td></tr>'
+           '<table class="hdr"><tr><td class="k">과 목 명</td><td>영어Ⅱ</td><td class="tt" rowspan="3">제2학기 2차 정기시험 대비<br>%s<small>능률(오선영) 3·4과 + 2026 10월 고2 학평 20~24·29~42번</small></td><td class="k">학년·반</td><td>2학년 &nbsp;&nbsp;&nbsp;반</td></tr>'
            '<tr><td class="k">배점 기준</td><td>선택형 75점(20문항)<br>논술형 25점(5문항)</td><td class="k">번호</td><td></td></tr>'
-           '<tr><td class="k">시험 시간</td><td>50분 · 총점 100점</td><td class="k">이름</td><td></td></tr></table>') % n
-    return ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대진고2 실전 기출 어휘변형 모의고사 %d회</title>%s%s</head><body>' % (n, FONTS, CSS) +
+           '<tr><td class="k">시험 시간</td><td>50분 · 총점 100점</td><td class="k">이름</td><td></td></tr></table>') % NAME(n)
+    return ('<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>대진고2 %s</title>%s%s</head><body>' % (NAME(n), FONTS, CSS) +
             hdr + '<div class="cols">' + ''.join(q) + '<p class="end">◑ 끝. 수고하셨습니다. 답은 데일리 영어 앱 ‘실전 모의고사’ 탭 OMR에 입력하세요. ◐</p></div></body></html>')
 def keyhtml():
     rows = []
     for n, I, K in SETS:
         mcs = [x for x in I if x['t'] == 'mc']; ws = [x for x in I if x['t'] == 'write']
-        rows.append('<h3>어휘변형 모의고사 %d회</h3><table class="key"><tr>%s</tr><tr>%s</tr><tr>%s</tr><tr>%s</tr></table>' % (n,
+        rows.append('<h3>%s</h3><table class="key"><tr>%s</tr><tr>%s</tr><tr>%s</tr><tr>%s</tr></table>' % (NAME(n),
             ''.join('<td>%d</td>' % (i + 1) for i in range(10)), ''.join('<td>%s</td>' % C[x['ans']] for x in mcs[:10]),
             ''.join('<td>%d</td>' % (i + 11) for i in range(10)), ''.join('<td>%s</td>' % C[x['ans']] for x in mcs[10:])) +
             ''.join('<p class="w"><b>논술형 %d</b> %s</p>' % (i + 1, html.escape(w['model'])) for i, w in enumerate(ws)))
@@ -126,5 +127,6 @@ def keyhtml():
 if 'html' in sys.argv:
     os.makedirs('/home/claude/work/djvx', exist_ok=True)
     for n, I, K in SETS: open('/home/claude/work/djvx/set%d.html' % n, 'w').write(paper(n, I))
+    rows_bak = SETS[:]
     open('/home/claude/work/djvx/key.html', 'w').write(keyhtml())
     print('html', len(SETS))
