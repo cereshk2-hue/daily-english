@@ -1,4 +1,4 @@
-# 12/16 대진고2 최종 예상 1·2회 간단 해설지(2단 · 어휘 뜻 포함) — 친절한 해설지가 너무 길다는 피드백
+# 12/16 대진고2 최종 예상 1·2회 해설지(선지별 이유 포함)(2단 · 어휘 뜻 포함) — 친절한 해설지가 너무 길다는 피드백
 import html, re, importlib, sys, json
 sys.path.insert(0, '/home/claude/srcrepo/gen/djvx'); sys.path.append('/home/claude/srcrepo/gen/djfin')
 from xcommon import C
@@ -44,12 +44,13 @@ def vocab_line(x, ans_txt):
             seen.add(k); out.append('<b>%s</b> %s' % (k, m))
     return ' · '.join(out[:9])
 CSS = '''<style>@page{size:A4;margin:9mm 9mm 10mm;@bottom-center{content:counter(page) ' / ' counter(pages);font-size:8pt}}*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Noto Sans KR',sans-serif;font-size:9pt;color:#111;line-height:1.5}
+body{font-family:'Noto Sans KR',sans-serif;font-size:8.8pt;color:#111;line-height:1.42}
 h1{font-size:14pt;text-align:center;font-weight:800}.sub{text-align:center;color:#475569;font-size:8.6pt;margin:.5mm 0 2mm}
 table.key{border-collapse:collapse;width:100%;margin:1mm 0 2.5mm}table.key td,table.key th{border:1px solid #888;text-align:center;padding:.6mm;font-size:9.4pt}table.key th{background:#f1f5f9}
 .cols{columns:2;column-gap:5mm;column-rule:1px solid #ddd}.it{break-inside:avoid;margin-bottom:2.2mm;padding-bottom:1.6mm;border-bottom:1px dashed #ddd}
 .n{display:inline-block;background:#1e293b;color:#fff;font-weight:800;border-radius:.8mm;padding:0 1.5mm;margin-right:1mm}.a{color:#ea580c;font-weight:800;margin-right:1mm}.s{color:#64748b;font-size:8pt}
-.w{color:#1e3a8a;font-size:8.5pt;margin-top:.4mm}.w b{font-family:'Noto Serif',serif;color:#111}.an{font-family:'Noto Serif',serif;font-weight:700}
+.w{color:#1e3a8a;font-size:8.5pt;margin-top:.4mm}.w b{font-family:'Noto Serif',serif;color:#111}
+.k{margin-top:.3mm}.o{padding-left:2.5mm;font-size:8.4pt;color:#333}.ok{color:#c2410c;font-weight:700}.pt{font-size:8.3pt;color:#475569}.an{font-family:'Noto Serif',serif;font-weight:700}
 h2{font-size:11pt;border-left:4px solid #1e293b;padding-left:2mm;margin:1mm 0 2mm;column-span:all}
 </style>'''
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">'
@@ -69,17 +70,24 @@ with sync_playwright() as p:
             ''.join('<td>%d</td>' % (i + 11) for i in range(10)), ''.join('<td><b>%s</b></td>' % C[x['ans']] for x in mcs[10:]))
         its = ''
         for k, x in enumerate(mcs):
-            core = x['ex'].split('\n')[0].replace('핵심 ▶ ', '')
             y = dict(x); y['body'] = mc_ctx[k]
             vl = vocab_line(y, '')
-            its += '<div class="it"><span class="n">%d</span><span class="a">%s</span><span class="s">%s</span><br>%s%s</div>' % (k + 1, C[x['ans']], E(x['src']), E(core), '<div class="w">어휘 %s</div>' % vl if vl else '')
+            body = ''
+            for l in x['ex'].split('\n'):
+                l = l.strip()
+                if not l: continue
+                if l.startswith('핵심'): body += '<div class="k"><b>핵심</b> %s</div>' % E(l.replace('핵심 ▶ ', ''))
+                elif l.startswith('포인트'): body += '<div class="pt"><b>포인트</b> %s</div>' % E(l.replace('포인트 ▶ ', ''))
+                elif '정답' in l[:8]: body += '<div class="o ok">%s</div>' % E(l.replace('← 정답 · ', '정답 '))
+                else: body += '<div class="o">%s</div>' % E(l)
+            its += '<div class="it"><span class="n">%d</span><span class="a">%s</span><span class="s">%s</span>%s%s</div>' % (k + 1, C[x['ans']], E(x['src']), body, '<div class="w">어휘 %s</div>' % vl if vl else '')
         wi = ''
         for w, x in enumerate(ws):
             first = x['ex'].split('\n')
-            pt = ' · '.join(l.lstrip('· ').strip() for l in first[1:4] if l.strip())
+            pt = '<br>'.join(E(l.replace('핵심 ▶ ','').replace('포인트 ▶ ','포인트: ').strip()) for l in first if l.strip())
             vl = vocab_line({'body': x['body'] + x.get('cond', ''), 'opts': [], 'ex': x['ex']}, '')
-            wi += '<div class="it"><span class="n">논술 %d</span><span class="s">%s</span><br><span class="an">%s</span><br>%s%s</div>' % (w + 1, E(x['src']), E(x['model']), E(pt[:260]), '<div class="w">어휘 %s</div>' % vl if vl else '')
-        doc = ('<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body><h1>대진고2 기말 최종 예상 %d회 · 해설</h1><div class="sub">정답 · 한 줄 풀이 · 어휘 뜻(학교 어휘 프린트 유의어·반의어)</div>' % n
+            wi += '<div class="it"><span class="n">논술 %d</span><span class="s">%s</span><br><span class="an">%s</span><br>%s%s</div>' % (w + 1, E(x['src']), E(x['model']), pt, '<div class="w">어휘 %s</div>' % vl if vl else '')
+        doc = ('<!doctype html><html><head><meta charset="utf-8">' + FONTS + CSS + '</head><body><h1>대진고2 기말 최종 예상 %d회 · 해설</h1><div class="sub">정답 · 핵심 · 선지별 정답/오답 이유 · 어휘 뜻(학교 어휘 프린트 유의어·반의어)</div>' % n
                + key + '<div class="cols"><h2>선택형</h2>' + its + '<h2>논술형</h2>' + wi + '</div></body></html>')
         hp = OUT + '해설s%d.html' % n; open(hp, 'w', encoding='utf-8').write(doc)
         pg.goto('file://' + hp); pg.wait_for_timeout(1500)
