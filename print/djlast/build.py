@@ -6,8 +6,12 @@ from rows import R
 OUT = '/home/claude/out/djlast'; os.makedirs(OUT, exist_ok=True)
 E = lambda s: html.escape(s, quote=False)
 CSS = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'css.txt'), encoding='utf-8').read()
-CSS = CSS.replace('</style>', '''.ps td.st { font-size: 7.5pt; color: #1e3a8a; font-family: 'Noto Sans CJK KR', sans-serif } .ps td.st b { color: #b91c1c }
-.chk td, .chk th { font-size: 9.4pt; padding: 1.5mm 2mm } .chk td:first-child { width: 20%; font-weight: 700 } .chk td:nth-child(3) { font-family: 'Noto Serif', serif }
+CSS = CSS.replace('</style>', '''@page { margin: 9mm 10mm 10mm !important } body { font-size: 10.8pt !important; line-height: 1.42 } .rule { padding: 2mm 2.6mm !important } .ex td, .ex th { padding: 1mm 1.6mm !important } .q3 { padding: 2mm 3.5mm !important } .q3 li { margin: .5mm 0 !important } .tm td, .tm th { padding: 1.5mm 2.2mm !important } .rules2 { margin: 2.5mm 0 !important } h1 { font-size: 18pt !important } h2 { font-size: 13pt !important } .sub { font-size: 10pt !important }
+.ex td { font-size: 10.2pt !important } .q3 li { font-size: 11pt !important } .rules2 div, .tip { font-size: 10.8pt !important } .tm td, .tm th { font-size: 10.8pt !important }
+.ps td { font-size: 10pt !important; line-height: 1.38 !important; padding: 1.4mm 1.8mm !important } .ps th { font-size: 9.6pt } .no i { font-size: 9pt !important }
+.k { font-size: 8.8pt !important; line-height: 1.3 !important } .ex .k, .rules2 .k { font-size: 9pt !important } .rule { margin-bottom: 2.4mm }
+.ps td.st { font-size: 9.4pt !important; color: #1e3a8a; font-family: 'Noto Sans CJK KR', sans-serif } .ps td.st b { color: #b91c1c }
+.chk td, .chk th { font-size: 10.8pt; padding: 1.3mm 2mm } .chk td:first-child { width: 20%; font-weight: 700 } .chk td:nth-child(3) { font-family: 'Noto Serif', serif }
 .chk .bad { color: #b91c1c } .chk .good { color: #15803d; font-weight: 700 }
 </style>''')
 P1 = '''
