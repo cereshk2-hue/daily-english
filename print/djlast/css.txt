@@ -1,0 +1,19 @@
+<style>
+@page { size: A4 portrait; margin: 11mm 11mm 12mm; @bottom-center { content: counter(page) ' / ' counter(pages); font-size: 7.5pt; color: #666 } }
+body { font-family: 'Noto Sans CJK KR', sans-serif; color: #111; font-size: 9.6pt; line-height: 1.45 }
+h1 { font-size: 16pt; margin: 0 0 2mm; border-bottom: 2.5px solid #111; padding-bottom: 1.5mm } h1 b { color: #c2410c }
+.pb { page-break-before: always } .sub { color: #555; font-size: 9pt; margin-bottom: 3.5mm }
+h2 { font-size: 11.5pt; margin: 0 0 1mm } p { margin: 0 0 1.5mm }
+.rule { display: flex; gap: 3mm; border: 1.5px solid #222; border-radius: 3mm; padding: 2.6mm 3mm; margin-bottom: 3mm; page-break-inside: avoid }
+.rn { flex: none; background: #c2410c; color: #fff; font-weight: 700; border-radius: 2mm; padding: 1mm 2mm; height: fit-content; font-size: 9pt }
+table { border-collapse: collapse; width: 100% } th, td { border: 1px solid #bbb; padding: 1.2mm 1.6mm; vertical-align: top; text-align: left } th { background: #f3f4f6; font-size: 8.6pt }
+.ex td { font-size: 8.9pt } .ex td:first-child { width: 17%; font-weight: 700; white-space: nowrap }
+.q3 { background: #fff7ed; border: 2px solid #c2410c; border-radius: 3mm; padding: 2.6mm 4mm } .q3 ol { margin: 1mm 0 0 4mm; padding: 0 } .q3 li { margin: 1mm 0; font-size: 10.4pt }
+.tm td, .tm th { font-size: 10.4pt; padding: 2.4mm 2.6mm } .tm td:first-child { width: 22%; font-weight: 700; white-space: nowrap } .tm td:last-child { width: 8%; text-align: center; font-size: 13pt }
+.rules2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin: 4mm 0 } .rules2 div { border: 1.5px solid #222; border-radius: 3mm; padding: 2.6mm 3mm; font-size: 9.8pt }
+.tip { background: #fef9c3; border-radius: 3mm; padding: 2.6mm 3.5mm; font-size: 10pt }
+.ps td { font-size: 7.9pt; line-height: 1.24; padding: 0.8mm 1.4mm } .ps tr { page-break-inside: avoid } .no { font-weight: 700; white-space: nowrap } .no i { font-weight: 400; color: #666; font-style: normal; font-size: 7.6pt }
+.tr { color: #b91c1c } .e { color: #111 } .x { color: #c2410c; font-weight: 700 } .o { color: #6b7280 } .re b { color: #15803d } .o { color: #6b7280 } .n { color: #15803d; font-weight: 700 } 
+.k { display: block; font-family: 'Noto Sans CJK KR', sans-serif; font-size: 7pt; color: #6b7280; font-weight: 400; line-height: 1.25; margin: 0 0 0.4mm } td .k, p .k, div .k { } .ex .k, .rules2 .k { display: inline; font-size: 7.6pt } .gap { height: 0.6mm }
+.pp { font-family: 'Noto Serif', 'Noto Serif CJK KR', serif }
+</style>
