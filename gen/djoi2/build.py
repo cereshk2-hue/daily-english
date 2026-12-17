@@ -2,7 +2,9 @@
 #  python3 build.py [emit] [pdf]
 import sys, re, json, html, random, os
 sys.path.insert(0, '/home/claude/srcrepo/gen/djoi2'); sys.path.append('/home/claude/srcrepo/gen/djfin')
-from data import Q
+S = 2 if 's2' in sys.argv else 1
+if S == 2: from data2 import Q
+else: from data import Q
 import vocab
 C = '①②③④⑤'
 OPTS = ['(A) – (C) – (B)', '(B) – (A) – (C)', '(B) – (C) – (A)', '(C) – (A) – (B)', '(C) – (B) – (A)']
@@ -23,7 +25,7 @@ def assign(seed):
             cnt[p] += 1; r = bt(i + 1, cur + [p], cnt); cnt[p] -= 1
             if r: return r
     return bt(0, [], [0] * 5)
-ANS = assign(1216)
+ANS = assign(1216 if S == 1 else 1217)
 PTS = [4 if q['hard'] else 3 for q in Q]; assert sum(PTS) == 100
 # 어휘(학교 프린트) 뜻
 VM = {}
@@ -79,22 +81,23 @@ def build():
     return out
 I = build()
 print(''.join(C[x['ans']] for x in I), [sum(1 for x in I if x['ans'] == j) for j in range(5)], 'order', sum(1 for x in I if x['k'] == 'o'))
-NAME = '기말 순서·삽입 최종 (범위 32지문 빠짐없이)'
-TEST = {'id': 'djoi2-1', 'kind': 'exam', 'retry': 1, 'title': '실전 OMR · 대진고2 ' + NAME + ' · 지문 전부 변형 · 32문항', 'short': '순서·삽입 최종', 'school': '대진고 2학년', 'minutes': 50,
+NAME = '기말 순서·삽입 최종 (범위 32지문 빠짐없이)' if S == 1 else '기말 순서·삽입 2회 (범위 32지문 · 1회와 유형 맞바꿈)'
+TID = 'djoi2-%d' % S; TAG = 'DJOI2-TESTS' if S == 1 else 'DJOI2B-TESTS'; FN = '순서삽입_최종' if S == 1 else '순서삽입_2회'
+TEST = {'id': TID, 'kind': 'exam', 'retry': 1, 'title': '실전 OMR · 대진고2 ' + NAME + ' · 지문 전부 변형 · 32문항', 'short': '순서·삽입 최종' if S == 1 else '순서·삽입 2회', 'school': '대진고 2학년', 'minutes': 50,
         'note': '문제는 종이 시험지(대진고2 %s)로 풀고, 여기엔 번호만 입력해요. 제출하면 틀린 번호만 알려 주고, 한 번 더 풀어 본 뒤에 정답과 해설이 열려요.' % NAME,
         'items': [{'n': i + 1, 'src': x['src'], 'stem': '%d번' % (i + 1), 'body': '', 'opts': list(C), 'en': False, 'ans': x['ans'], 'ex': x['ex'], 'ctx': '', 'pts': x['pts'], 'words': [], 'kos': []} for i, x in enumerate(I)]}
 assert abs(sum(i['pts'] for i in TEST['items']) - 100) < 1e-9
 DATA = '/home/claude/proj/data/h2-ne-oh-L3.js'
 if 'emit' in sys.argv:
     src = open(DATA, encoding='utf-8').read()
-    src = re.sub(r'/\* DJOI2-TESTS.*?/\* /DJOI2-TESTS \*/\n?', '', src, flags=re.S)
-    src = src.rstrip('\n') + '\n/* DJOI2-TESTS: 순서·삽입 최종 32문항 (gen/djoi2/build.py · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return t.id !== "djoi2-1"; }).concat([%s]);\n/* /DJOI2-TESTS */\n' % json.dumps(TEST, ensure_ascii=False)
-    open(DATA, 'w', encoding='utf-8').write(src); print('emit djoi2-1')
+    src = re.sub(r'/\* ' + TAG + r'.*?/\* /' + TAG + r' \*/\n?', '', src, flags=re.S)
+    src = src.rstrip('\n') + '\n/* %s: %s 32문항 (gen/djoi2/build.py · 손으로 고치지 말 것) */\nwindow.PKG.tests = (window.PKG.tests || []).filter(function (t) { return t.id !== "%s"; }).concat([%s]);\n/* /%s */\n' % (TAG, NAME, TID, json.dumps(TEST, ensure_ascii=False), TAG)
+    open(DATA, 'w', encoding='utf-8').write(src); print('emit', TID)
 if 'blind' in sys.argv:
     pl = lambda s: re.sub(r'\s+', ' ', re.sub(r'<p>', '\n', re.sub(r'</?(div|b)[^>]*>', '\n', s))).strip()
     t = []
     for i, x in enumerate(I): t.append('%d. %s\n%s\n%s' % (i + 1, x['stem'], re.sub(r'<[^>]+>', ' ', x['body'].replace('</div>', '\n').replace('</p>', '\n')), ' / '.join('%s %s' % (C[k], o) for k, o in enumerate(x['opts'])) if x['k'] == 'o' else ''))
-    open('/home/claude/work/djoi2_blind.txt', 'w').write('\n\n'.join(t)); print('blind')
+    open('/home/claude/work/djoi2_blind%s.txt' % ('' if S == 1 else '2'), 'w').write('\n\n'.join(t)); print('blind')
 if 'pdf' in sys.argv:
     bsrc = open('/home/claude/srcrepo/gen/djvx/build.py', encoding='utf-8').read()
     CSS = re.search(r"CSS = '''(.*?)'''", bsrc, re.S).group(1); FONTS = re.search(r"FONTS = '(.*?)'\n", bsrc).group(1)
@@ -107,7 +110,7 @@ if 'pdf' in sys.argv:
            '<table class="hdr"><tr><td class="k">과 목 명</td><td>영어Ⅱ</td><td rowspan="3" class="tt">제2학기 2차 정기시험 대비<br>%s<small>능률(오선영) 3·4과 ❶~❼ + 2026 10월 고2 학평 20~24·29~42번 · 지문마다 1문항</small></td><td class="k">학년·반</td><td>2학년 &nbsp; 반</td></tr>'
            '<tr><td class="k">배점 기준</td><td>3점 × 28 · [상] 4점 × 4</td><td class="k">번호</td><td></td></tr><tr><td class="k">시험 시간</td><td>50분 · 총점 100점</td><td class="k">이름</td><td></td></tr></table>') % NAME
     doc = '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">%s%s</head><body>%s<div class="cols">%s<p class="end">• 끝. 수고하셨습니다. 답은 데일리 영어 앱 \'실전 모의고사\' 탭 OMR에 입력하세요. •</p></div></body></html>' % (FONTS, CSS, hdr, ''.join(qs))
-    D = '/home/claude/work/djoi2/'; os.makedirs(D, exist_ok=True); open(D + 'paper.html', 'w').write(doc)
+    D = '/home/claude/work/djoi2/'; os.makedirs(D, exist_ok=True); open(D + 'paper%d.html' % S, 'w').write(doc)
     # 해설지(haeseol2 방식)
     HC = '''<style>@page{size:A4;margin:9mm 9mm 10mm;@bottom-center{content:counter(page) ' / ' counter(pages);font-size:8pt}}*{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Noto Sans KR',sans-serif;font-size:8.8pt;color:#111;line-height:1.42}h1{font-size:14pt;text-align:center;font-weight:800}.sub{text-align:center;color:#475569;font-size:8.6pt;margin:.5mm 0 2mm}
@@ -127,15 +130,15 @@ table.key{border-collapse:collapse;width:100%;margin:1mm 0 2.5mm}table.key td,ta
         vl = vline(x['full'])
         its += '<div class="it"><span class="n">%d</span><span class="a">%s</span><span class="s">%s · %s</span>%s%s</div>' % (i + 1, C[x['ans']], E(x['src']), '순서' if x['k'] == 'o' else '삽입', body, '<div class="w">어휘 %s</div>' % vl if vl else '')
     hd = '<!doctype html><html><head><meta charset="utf-8">' + FONTS + HC + '</head><body><h1>대진고2 %s · 해설</h1><div class="sub">정답 · 핵심 흐름 · 선지별 정답/오답 이유 · 어휘 뜻(학교 어휘 프린트)</div><table class="key">%s%s</table><div class="cols">%s</div></body></html>' % (NAME, kt(0, 16), kt(16, 32), its)
-    open(D + 'hs.html', 'w').write(hd)
+    open(D + 'hs%d.html' % S, 'w').write(hd)
     from playwright.sync_api import sync_playwright
-    FT = '<div style="width:100%;text-align:center;font-size:8pt;font-family:sans-serif">2학년 &nbsp; 영어Ⅱ &nbsp; 순서·삽입 최종 &nbsp; <span class="pageNumber"></span>/<span class="totalPages"></span></div>'
+    FT = '<div style="width:100%;text-align:center;font-size:8pt;font-family:sans-serif">2학년 &nbsp; 영어Ⅱ &nbsp; ' + ('순서·삽입 최종' if S == 1 else '순서·삽입 2회') + ' &nbsp; <span class="pageNumber"></span>/<span class="totalPages"></span></div>'
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page()
-        pg.goto('file://' + D + 'paper.html'); pg.wait_for_timeout(1500)
-        pg.pdf(path=D + '대진고2_기말_순서삽입_최종.pdf', format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True, header_template='<div></div>', footer_template=FT, margin={'top': '11mm', 'bottom': '13mm', 'left': '11mm', 'right': '11mm'})
-        pg.goto('file://' + D + 'hs.html'); pg.wait_for_timeout(1500)
-        pg.pdf(path=D + '대진고2_기말_순서삽입_최종_해설지.pdf', prefer_css_page_size=True, print_background=True)
+        pg.goto('file://' + D + 'paper%d.html' % S); pg.wait_for_timeout(1500)
+        pg.pdf(path=D + '대진고2_기말_%s.pdf' % FN, format='A4', print_background=True, prefer_css_page_size=True, display_header_footer=True, header_template='<div></div>', footer_template=FT, margin={'top': '11mm', 'bottom': '13mm', 'left': '11mm', 'right': '11mm'})
+        pg.goto('file://' + D + 'hs%d.html' % S); pg.wait_for_timeout(1500)
+        pg.pdf(path=D + '대진고2_기말_%s_해설지.pdf' % FN, prefer_css_page_size=True, print_background=True)
         b.close()
     import pypdf
-    for f in ('대진고2_기말_순서삽입_최종.pdf', '대진고2_기말_순서삽입_최종_해설지.pdf'): print(f, len(pypdf.PdfReader(D + f).pages))
+    for f in ('대진고2_기말_%s.pdf' % FN, '대진고2_기말_%s_해설지.pdf' % FN): print(f, len(pypdf.PdfReader(D + f).pages))
