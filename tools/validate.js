@@ -12,8 +12,8 @@ for(const d of P.days){
       if(st.type==='verb'){if((q.s.match(/___/g)||[]).length!==1)err(d.id,tag,'___ 1개 필요');const f=n(q.s.replace('___',q.a[0]));if(!st.free&&!has(f))err(d.id,tag,'정답 넣은 문장이 본문에 없음: '+f);if(st.free&&q.mask){const m=q.mask.replace(/[^□a-zA-Z ]/g,'');const w=q.a[0];if(m.length!==w.length||m[0].toLowerCase()!==w[0].toLowerCase())err(d.id,tag,'네모칸 수/첫 글자 불일치: '+q.mask+' vs '+w);}}
       if(st.type==='error'){const m=[...q.s.matchAll(/\[\[(.+?)\]\]/g)];if(m.length<3||q.w>=m.length)err(d.id,tag,'표시 개수/정답 번호 이상');
         let k=0;const f=n(q.s.replace(/\[\[(.+?)\]\]/g,(a,b)=>k++===q.w?q.fix:b));if(!has(f))err(d.id,tag,'고친 문장이 본문에 없음: '+f);}
-      if(st.type==='order')q.lines.forEach(l=>{if(!lines.some(x=>x===n(l)||x.startsWith(n(l).replace(/\)$/,''))||x.includes(n(l))))err(d.id,tag,'본문에 없는 줄: '+l)});
-      if(st.type==='order'){const sl=lines.filter(x=>!/^[❶-❿]$/.test(x)),idx=q.lines.map(l=>sl.findIndex(x=>x.includes(n(l).replace(/\)$/,''))));if(idx.some((v,j)=>j&&v<=idx[j-1]))err(d.id,tag,'본문 순서와 다름 '+idx)}
+      if(st.type==='order'&&!q.ko)q.lines.forEach(l=>{if(!lines.some(x=>x===n(l)||x.startsWith(n(l).replace(/\)$/,''))||x.includes(n(l))))err(d.id,tag,'본문에 없는 줄: '+l)});
+      if(st.type==='order'&&!q.ko){const sl=lines.filter(x=>!/^[❶-❿]$/.test(x)),idx=q.lines.map(l=>sl.findIndex(x=>x.includes(n(l).replace(/\)$/,''))));if(idx.some((v,j)=>j&&v<=idx[j-1]))err(d.id,tag,'본문 순서와 다름 '+idx)}
       if(st.type==='insert'){if(!(q.given>=1&&q.given<q.lines.length))err(d.id,tag,'given 범위');q.lines.forEach(l=>{if(!has(l))err(d.id,tag,'본문에 없는 문장: '+l)});
         const sl=lines.filter(x=>!/^[❶-❿]$/.test(x)),idx=q.lines.map(l=>sl.findIndex(x=>x.includes(n(l).replace(/[.!?]$/,''))));if(idx.some((v,j)=>j&&v!==idx[j-1]+1))err(d.id,tag,'연속된 본문 문장이 아님 '+idx)}
       if(st.type==='odd'){q.lines.forEach((l,j)=>{const inP=has(l);if(j===q.odd&&inP)err(d.id,tag,'어색한 문장이 본문에 있음');if(j!==q.odd&&!inP)err(d.id,tag,'본문에 없는 문장: '+l)})}

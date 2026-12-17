@@ -58,7 +58,7 @@
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {}
   var app = document.getElementById('app');
   var CIRC = '①②③④⑤⑥⑦⑧⑨⑩';
-  var SHORT = { fixs: '문장고치기', gate: '한 판', multi: '모두고르기', hunt: '틀린곳', vocab: '어휘', tf: 'TF', verb: '동사변형', error: '오류찾기', order: '문장순서', scramble: '주요문장', mc: '문법', insert: '삽입', odd: '어색한문장', blank: '빈칸' };
+  var SHORT = { note: '해설', fixs: '문장고치기', gate: '한 판', multi: '모두고르기', hunt: '틀린곳', vocab: '어휘', tf: 'TF', verb: '동사변형', error: '오류찾기', order: '문장순서', scramble: '주요문장', mc: '문법', insert: '삽입', odd: '어색한문장', blank: '빈칸' };
 
   /* ---------- 저장 ---------- */
   /* 학생별 저장: 같은 기기(학원 아이패드)를 여러 학생이 써도 기록이 섞이지 않게 이름마다 따로 저장한다.
@@ -383,6 +383,7 @@
     };
     if (step.type === 'vocab') return gen0(step).map(function (q) { var w = step.items.filter(function (x) { return x[0] === q.key; })[0]; q = lab(q, w); var v = vocabEv(d, w); if (v.length) { q.ev = v; q.evLabel = '본문에서는 이렇게 쓰였어요'; } return q; });
     if (step.type === 'fixs' && step.one) return shuffle(step.items.slice()).map(function (it) { var q = gen0({ type: 'fixs', title: step.title, items: [it] })[0]; q.one = 1; q.items[0].no = ''; q.key = it.s.split(' ').slice(0, 5).join(' ') + '…'; return q; }); /* 12/5 한 문장씩 카드 */
+    if (step.type === 'note') return gen0(step);
     if (step.type === 'fixs') return gen0(step); /* 11/28 문장 고쳐 쓰기: 25문장이 한 카드(라운드 진행) */
     var idx = step.items.map(function (_, i) { return i; });
     if (step.type !== 'order' && step.type !== 'gate') idx = shuffle(idx);
@@ -430,7 +431,8 @@
       words(q.s.slice(last));
       return { t: 'hunt', s: q.s, toks: toks, errs: errs, need: errs.length, n: errs.length * 2, label: q.label || '', ex: q.ex || '', key: (q.label || '') + ' 틀린 곳 ' + errs.length + '개' };
     });
-    if (t === 'order') return it.map(function (q, i) { return { t: 'order', lines: q.lines, pool: shuffleDiff(q.lines.map(function (_, j) { return j; })), key: '세트 ' + (i + 1) }; });
+    if (t === 'note') return it.map(function (x, i) { return { t: 'note', note: x, key: (x.title || '해설') + (it.length > 1 ? ' ' + (i + 1) : '') }; }); /* 12/17 해설 화면(형광·화살표 말풍선·결정적 문장) */
+    if (t === 'order') return it.map(function (q, i) { return { t: 'order', lines: q.lines, pool: shuffleDiff(q.lines.map(function (_, j) { return j; })), key: q.ko ? '흐름 순서' : '세트 ' + (i + 1), ko: !!q.ko, kosum: !!q.ko }; });
     if (t === 'scramble') return shuffle(it).map(function (q) {
       var en = q.en.trim(), p = /[.!?]$/.test(en) ? en.slice(-1) : '', body = p ? en.slice(0, -1) : en, toks = body.split(/\s+/);
       if (q.chunks) { /* 11/3 본문 완전정복: 문장 전체를 의미 덩어리로 배열 (영작에 가까운 연습) */
@@ -462,7 +464,7 @@
     });
     if (t === 'multi') return shuffle(it).map(function (q) { /* 알맞은 것 모두 고르기: 정답 1개~전부, 고른 것이 정답과 똑같아야 정답 */
       return { t: 'multi', prompt: q.q, opts: shuffle(q.opts), ans: q.ans.slice(), ex: q.ex, key: strip(q.ans.slice().sort().join(' / ')), sub: q.sub || '뜻이 같은(비슷한) 말을 <b>모두</b> 고르세요 · 정답은 1개 ~ 전부' }; });
-    if (t === 'mc') return shuffle(it).map(function (q) { var ai = q.keep ? q.a : 0; return { t: 'choice', prompt: q.q, opts: q.keep ? q.opts.slice() : q.sort ? q.opts.slice().sort() : shuffle(q.opts), /* sort: 개수·기호 묶음은 차례대로 · keep: 시험지 ①~⑤ 순서 그대로(정답 번호 a) */ ans: q.opts[ai], ex: q.ex, key: strip(q.opts[ai]), num: !!q.keep }; });
+    if (t === 'mc') return shuffle(it).map(function (q) { var ai = q.keep ? q.a : 0; return { t: 'choice', prompt: q.q, opts: q.keep ? q.opts.slice() : q.sort ? q.opts.slice().sort() : shuffle(q.opts), /* sort: 개수·기호 묶음은 차례대로 · keep: 시험지 ①~⑤ 순서 그대로(정답 번호 a) */ ans: q.opts[ai], ex: q.ex, key: strip(q.opts[ai]), num: !!q.keep, retry: !!q.retry }; });
     return [];
   }
 
@@ -1372,7 +1374,48 @@
       answer(q.firstOk === q.n, lines.join('\n') || '모두 처음에 맞혔어요!', '1차 <b>' + q.firstOk + ' / ' + q.n + '</b>' + (ever.length ? ' · 다시 도전으로 고친 문장 ' + ever.filter(function (i) { return q.okk[i]; }).length + '개 · 끝까지 틀림 ' + ever.filter(function (i) { return !q.okk[i]; }).length + '개' : ' · 만점!') + tbl);
     };
   }
+  /* 12/17 예비고2 모고 오답 숙제: 해설 화면 + 틀린 이유 */
+  function noteCSS() {
+    if (document.getElementById('notecss')) return;
+    var c = document.createElement('style'); c.id = 'notecss';
+    c.textContent = '.npara{line-height:1.85;font-size:15.5px;margin:0 0 10px}.npara .ns{display:block;margin:0 0 7px}.npara .nk{display:block;font-family:inherit;font-size:12.5px;color:var(--muted);line-height:1.45}' +
+      '.npara mark{border-radius:5px;padding:0 3px;color:inherit}.npara mark.clue{background:#fef08a}.npara mark.key{background:#fdba74}.npara mark.trap{background:#e5e7eb;text-decoration:line-through}' +
+      '.npara .ntag{display:inline-block;font-family:inherit;font-size:11px;font-weight:800;border-radius:6px;padding:0 5px;margin-right:4px;vertical-align:2px;background:var(--accent);color:var(--on-accent)}' +
+      '.nchain{margin:6px 0 12px}.nb{position:relative;border:2px solid var(--accent);border-radius:14px;padding:8px 11px;background:var(--surface);font-size:14px;line-height:1.5}.nb b.k{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--accent-soft);color:var(--accent)}' +
+      '.nb.ans{border-color:var(--ok);background:var(--ok-soft)}.nb.trap{border-color:var(--bad);background:var(--bad-soft)}.narr{text-align:center;font-size:20px;line-height:1.1;color:var(--accent);margin:2px 0}' +
+      '.ncrux{border:2px dashed var(--bad);border-radius:14px;padding:10px 12px;margin:10px 0}.ncrux .h{font-weight:800;color:var(--bad);font-size:13.5px;margin-bottom:4px}.ncrux .en{font-size:15.5px;line-height:1.6}.ncrux .cut{font-size:14px;color:var(--muted);margin:4px 0}.ncrux .cut i{font-style:normal;color:var(--accent);font-weight:800}.ncrux .ko{font-size:14px;margin:4px 0}.ncrux .why{font-size:13.5px;line-height:1.55;background:var(--accent-soft);border-radius:8px;padding:6px 9px}' +
+      '.nopt{display:flex;gap:7px;align-items:flex-start;border-bottom:1px solid var(--line);padding:6px 0;font-size:14px;line-height:1.5}.nopt .tg{flex:none;font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bad-soft);color:var(--bad)}.nopt.ok .tg{background:var(--ok-soft);color:var(--ok)}' +
+      '.nflow{border:1.5px solid var(--line);border-radius:14px;padding:8px 11px;margin:10px 0;font-size:14px;line-height:1.55}.nflow div{display:flex;gap:8px;margin:2px 0}.nflow b{flex:none;color:var(--accent);min-width:44px}.nflow .yj{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}' +
+      '.ncrux u.s{text-decoration:none;border-bottom:3px solid #2563eb}.ncrux u.v{text-decoration:none;border-bottom:3px double #dc2626}.ncrux sub{font-size:10px;font-weight:800;color:#2563eb}.ncrux sub.v{color:#dc2626}.nsec{font-weight:800;font-size:14.5px;margin:12px 0 4px}' +
+      '.nlegend{font-size:12px;color:var(--muted);margin:0 0 6px}.nlegend mark{border-radius:4px;padding:0 3px}.whyp{margin:8px 0 2px;font-size:14px}.whyp .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.whyp button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 11px;font:inherit;font-size:13.5px;cursor:pointer}.whyp button.on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}';
+    document.head.appendChild(c);
+  }
+  function expHTML(n) {
+    noteCSS();
+    var mk = function (s) { return E(s).replace(/\[\[(clue|key|trap)\|(.+?)\]\]/g, '<mark class="$1">$2</mark>'); };
+    var h = '<div class="nlegend"><mark style="background:#fef08a">단서</mark> <mark style="background:#fdba74">정답 근거</mark> · 문장을 읽고 아래 화살표를 따라가요</div><div class="npara en">' +
+      (n.para || []).map(function (p) { return '<span class="ns">' + (p.tag ? '<span class="ntag">' + E(p.tag) + '</span>' : '') + mk(p.en) + (p.ko ? '<span class="nk">' + E(p.ko) + '</span>' : '') + '</span>'; }).join('') + '</div>';
+    h += '<div class="nchain">' + (n.chain || []).map(function (c, i) { return (i ? '<div class="narr">↓</div>' : '') + '<div class="nb' + (c.k === '정답' ? ' ans' : c.k === '함정' ? ' trap' : '') + '"><b class="k">' + E(c.k) + '</b>' + c.t + '</div>'; }).join('') + '</div>';
+    if (n.opts) h += '<div class="nsec">정답은 왜 이것뿐일까</div>' + n.opts.map(function (o) { return '<div class="nopt' + (o.tag === '정답' ? ' ok' : '') + '"><span>' + E(o.n) + '</span><span class="tg">' + E(o.tag) + '</span><span>' + o.t + '</span></div>'; }).join('');
+    if (n.flow) h += '<div class="nflow"><div><b>처음</b><span>' + n.flow[0] + '</span></div><div><b>중간</b><span>' + n.flow[1] + '</span></div><div><b>끝</b><span>' + n.flow[2] + '</span></div>' + (n.flow[3] ? '<div class="yj"><b>한 줄 요지</b><span>' + n.flow[3] + '</span></div>' : '') + '</div>';
+    var sv = function (t) { return E(t).replace(/\[\[s\|(.+?)\]\]/g, '<u class="s">$1</u><sub>S</sub>').replace(/\[\[v\|(.+?)\]\]/g, '<u class="v">$1</u><sub class="v">V</sub>'); };
+    if (n.crux) h += '<div class="ncrux"><div class="h">⚠ 막힌 문장 · 이 문장 해석 못 하면 못 풀어요</div><div class="en">' + sv(n.crux.en) + '</div>' + (n.crux.cut ? '<div class="cut">' + E(n.crux.cut).replace(/ \/ /g, ' <i>/</i> ') + '</div>' : '') + '<div class="ko">' + E(n.crux.ko) + '</div><div class="why">' + n.crux.why + '</div></div>';
+    return h + '<div class="nextbar"><button class="btn" id="nok">다 읽었어요</button></div>';
+  }
+  var WHY = ['단어를 몰라서', '문장 해석이 안 돼서', '글 흐름을 놓쳐서', '선지 함정에 걸려서', '시간이 부족해서'];
+  function whyPick(q) {
+    noteCSS();
+    var fb = $('#fb'), box = document.createElement('div'); box.className = 'whyp';
+    box.innerHTML = '<b>왜 틀렸을까? (하나 눌러 주세요)</b><div class="chips">' + WHY.map(function (w, i) { return '<button type="button" data-w="' + i + '">' + w + '</button>'; }).join('') + '</div>';
+    var nb = fb.querySelector('.nextbar'); fb.insertBefore(box, nb);
+    box.querySelectorAll('button').forEach(function (b) { b.onclick = function () {
+      box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      try { var d = DX(RS.di), st = DS(d.id); st.why = st.why || {}; st.why[q.key] = WHY[+b.dataset.w]; save();
+        report('틀린 이유', d, { step: (RS.si + 1) + '. ' + (d.steps[RS.si] || {}).title + ' · ' + strip(String(q.prompt || '')).slice(0, 12), stepScore: WHY[+b.dataset.w] }); } catch (e) {}
+    }; });
+  }
   function qHTML(q) {
+    if (q.t === 'note') return expHTML(q.note);
     if (q.t === 'fixs') return fixsHTML(q);
     if (q.t === 'choice') return (q.sub ? '<div class="guide" style="margin:0 0 6px">' + q.sub + '</div>' : '') +
       '<div class="prompt' + (q.big ? ' big' : '') + (q.en ? ' en' : '') + '">' + q.prompt + '</div>' +
@@ -1396,7 +1439,7 @@
       '<div class="prompt en para">' + q.rest.map(function (l, j) { return E(l) + ' <button class="mark gap" data-m="' + j + '">' + CIRC[j] + '</button> '; }).join('') + '</div>';
     if (q.t === 'odd') return '<div class="prompt en para">' + q.lines.map(function (l, j) {
       return '<button class="sent" data-m="' + j + '"><sup>' + CIRC[j] + '</sup>' + E(l) + '</button>'; }).join(' ') + '</div>';
-    if (q.t === 'order') return ordBar(q) + (q.ko ? '<div class="flowtag ko1"><b>① 우리말로 내용 흐름 먼저</b> 해석을 꼼꼼히 읽고, 글의 내용이 이어지는 순서대로 눌러요.</div>'
+    if (q.t === 'order') return ordBar(q) + (q.kosum ? '<div class="flowtag ko1"><b>이야기 흐름 순서 맞추기</b> 한국말 카드를 글의 흐름대로 눌러요.</div>' : q.ko ? '<div class="flowtag ko1"><b>① 우리말로 내용 흐름 먼저</b> 해석을 꼼꼼히 읽고, 글의 내용이 이어지는 순서대로 눌러요.</div>'
         : q.afterKo ? '<div class="flowtag en2"><b>② 이제 영어 문장 순서</b> 방금 잡은 흐름대로 영어 문장을 배열해요.</div>' : '') +
       (q.tries3 && q.phase === 'review' ? '' : '<div class="guide" style="margin:0">누른 순서대로 아래에 쌓여요. 잘못 놓았으면 다시 눌러 빼세요.</div>') +
       '<div class="tray lines" id="tray"></div><div class="pool lines" id="pool">' + q.pool.map(function (j) { return '<button class="chip' + (q.ko ? ' kochip' : ' en') + '" data-j="' + j + '">' + E(q.lines[j]) + '</button>'; }).join('') + '</div>' +
@@ -1430,13 +1473,19 @@
   }
   function bindQ(q) {
     var card = $('#qcard'); QSHOWN = Date.now();
+    if (q.t === 'note') { var nk = $('#nok'); nk.onclick = function () { if (RS.answered) return; RS.answered = true; RS.c += 1; saveRun(); next(); }; return; }
     if (q.t === 'choice' || q.t === 'pick') card.querySelectorAll('.opt').forEach(function (b) { b.onclick = confirmTap(card, '.opt', b, function () {
       var o = q.opts[+b.dataset.i], ok = o === q.ans;
+      if (q.retry && !ok && !q.tried) { /* 12/17 해설 보기 전에 한 번 더: 첫 답은 그대로 점수 */ q.tried = 1; b.classList.add('wrong'); b.disabled = true; saveRun();
+        $('#fb').innerHTML = '<div class="feedback bad" role="status"><b class="tag">아쉬워요</b><div class="answer-line">정답은 아직 비밀! 해설 보기 전에 <b>한 번 더</b> 풀어 보세요. (점수는 처음 답으로 기록돼요)</div></div>'; QSHOWN = Date.now(); return; }
+      var first = !q.tried; if (q.retry && q.tried) ok = false;
       card.querySelectorAll('.opt').forEach(function (x) { x.disabled = true; if (q.opts[+x.dataset.i] === q.ans) x.classList.add('right'); });
-      if (!ok) b.classList.add('wrong');
+      if (o !== q.ans) b.classList.add('wrong');
       var bl = $('#blank');
       if (bl && (q.t === 'pick' || q.fill)) { if (q.t === 'pick') bl.textContent = q.ans; else bl.innerHTML = q.fill; bl.classList.add('ok'); }
-      answer(ok, q.ex);
+      var second = q.retry && q.tried ? (o === q.ans ? '두 번째에 맞혔어요 → <b>실수</b>였을 가능성이 커요.' : '두 번째도 틀렸어요 → 해설을 천천히 읽어요.') : '';
+      answer(ok, q.ex, second);
+      if (q.retry && !first) whyPick(q);
     }); });
     if (q.t === 'multi') {
       var mok = $('#mok');
