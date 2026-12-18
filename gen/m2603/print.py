@@ -44,9 +44,19 @@ section{page-break-after:always}h1{font-size:17pt;margin:0 0 2mm}.cover p{font-s
 .fl{border:1px solid #ccc;border-radius:2.5mm;padding:1.2mm 2mm;font-size:8.7pt}.fl div{display:grid;grid-template-columns:13mm 1fr}.fl b{color:#1e3a8a}.fl .yj{border-top:1px dashed #bbb;margin-top:1mm;padding-top:1mm;grid-template-columns:17mm 1fr}
 .cx{border:2px dashed #b91c1c;border-radius:3mm;padding:1.6mm 3mm;margin-top:2.5mm}.cx .en{font-family:'Noto Serif',serif;font-size:10pt}.cut{color:#555;font-size:8.8pt;font-family:'Noto Serif',serif}.cut i{color:#c2410c;font-style:normal;font-weight:700}.ko2{font-size:9pt;margin:.6mm 0}.why{background:#eef2ff;border-radius:2mm;padding:1.2mm 2mm;font-size:8.7pt}
 u.s{text-decoration:none;border-bottom:2px solid #2563eb}u.v{text-decoration:none;border-bottom:3px double #dc2626}sub{font-size:6.5pt;color:#2563eb;font-weight:800}sub.v{color:#dc2626}
+.must{border:3px solid #dc2626;background:#fff7ed;border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm}.mh{font-size:15pt;font-weight:900;color:#dc2626;margin-bottom:2mm}.mr{display:grid;grid-template-columns:22mm 1fr;align-items:center;gap:2mm;font-size:10.5pt;padding:1.5mm 0;border-top:1px dashed #fdba74}.mn{font-size:20pt;font-weight:900;color:#fff;background:#dc2626;border-radius:2mm;text-align:center;padding:1mm 0}
 </style>'''
+MUST = [('32', '<b>오답률 1위 74.7%</b> · 빈칸 [3점] 일상의 미학(듀이) — <b>not in A but in B</b> 구조: 감각 안이 아니라 \'모든 평범한 경험\' 속.'),
+        ('33', '<b>2위 73.0%</b> · 빈칸 [3점] 도덕적 우월성 — 비교 대상도 <b>도덕적 행위자</b>여야, 같은 기준을 둘 다에 적용.'),
+        ('34', '<b>3위 69.4%</b> · 빈칸 [3점] AI와 침묵 — 빈칸 뒤 <b>Yet</b>(소리 > 침묵 선호)과 반대 방향: 침묵 = 의미 있는 데이터.'),
+        ('24', '<b>4위 66.3%</b> · 제목 [3점] 헤드폰 vs 스피커 — room = <b>Space</b>, signal path = <b>Route</b> 말 바꾸기 찾기.'),
+        ('39', '<b>5위 65.9%</b> · 삽입 [3점] 압력과 물질 — <b>But … trivial</b>: 우리가 겪는 압력 → 행성 규모로 화제 전환.')]
+import base64 as _b
+IMG = '<img src="data:image/png;base64,%s" style="width:70mm;border:1px solid #ddd;border-radius:2mm">' % _b.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'top15.png'), 'rb').read()).decode()
+MBOX = ('<div class="must"><div class="mh">★ 주말 숙제 · 오답률 TOP 5 — 다 맞았어도 꼭 분석</div>' + ''.join('<div class="mr"><span class="mn">%s</span><span>%s</span></div>' % m for m in MUST) + '</div>'
+  '<div style="display:flex;gap:4mm;align-items:flex-start;margin-bottom:3mm">' + IMG + '<div style="font-size:10pt"><b>전국 오답률</b><br>2026학년도 고2 3월 모의고사 영어 오답률 상위 문항이에요(노란 배경 = 3점). 상위 5개(32·33·34·24·39)가 주말 숙제예요.<br><br>TOP 5 중 3개가 <b>빈칸</b> — 빈칸 앞뒤의 <b>but · Yet · not A but B</b>로 방향을 먼저 잡고, 각 쪽 ③ <b>막힌 문장</b>을 꼭 끊어 읽어 보세요.</div></div>')
 cover = '''<section class="cover"><h1>예비고2 · 2026년 3월 고2 학력평가 18~45번 해설지</h1>
-<p><b>숙제 순서</b> ① 틀린 번호(찍어서 맞힌 번호도)의 쪽을 펴서 단어 → 형광 본문 → 화살표 해설 → 선지별 이유 → 흐름 → 막힌 문장 순서로 읽기<br>② 해설지를 덮고 <b>독해 오답노트 뒷면</b>을 내 말로 채우기<br>③ 다음 날 · 3일 뒤 · 7일 뒤 안 보고 다시 풀기</p>
+'''+MBOX+'''<p><b>숙제 순서</b> ① 틀린 번호(찍어서 맞힌 번호도)의 쪽을 펴서 단어 → 형광 본문 → 화살표 해설 → 선지별 이유 → 흐름 → 막힌 문장 순서로 읽기<br>② 해설지를 덮고 <b>독해 오답노트 뒷면</b>을 내 말로 채우기<br>③ 다음 날 · 3일 뒤 · 7일 뒤 안 보고 다시 풀기</p>
 <p><b>정답</b> 18 ⑤ · 19 ① · 20 ⑤ · 21 ② · 22 ④ · 23 ② · 24 ② · 25 ④ · 26 ③ · 27 ③ · 28 ④ · 29 ④ · 30 ③ · 31 ① · 32 ⑤ · 33 ⑤ · 34 ④ · 35 ④ · 36 ⑤ · 37 ② · 38 ④ · 39 ③ · 40 ① · 41 ③ · 42 ⑤ · 43 ② · 44 ③ · 45 ③</p>
 <p>표시 <mark class="c">단서</mark> <mark class="k">정답 근거</mark> · 막힌 문장의 <u class="s">주어</u><sub>S</sub> <u class="v">동사</u><sub class="v">V</sub> · 선지 이유 = 정답 / 반대 / 없는 말 / 일부만 / 너무 넓음</p></section>'''
 doc = '<!DOCTYPE html><html><head><meta charset="utf-8">' + CSS + '</head><body>' + cover + ''.join(pages) + '</body></html>'
