@@ -43,9 +43,14 @@ section{page-break-after:always}h1{font-size:17pt;margin:0 0 2mm}.cover p{font-s
 .fl{border:1px solid #ccc;border-radius:2.5mm;padding:1.2mm 2mm;font-size:8.7pt}.fl div{display:grid;grid-template-columns:13mm 1fr}.fl b{color:#1e3a8a}.fl .yj{border-top:1px dashed #bbb;margin-top:1mm;padding-top:1mm;grid-template-columns:17mm 1fr}
 .cx{border:2px dashed #b91c1c;border-radius:3mm;padding:1.6mm 3mm;margin-top:2.5mm}.cx .en{font-family:'Noto Serif',serif;font-size:10pt}.cut{color:#555;font-size:8.8pt;font-family:'Noto Serif',serif}.cut i{color:#c2410c;font-style:normal;font-weight:700}.ko2{font-size:9pt;margin:.6mm 0}.why{background:#eef2ff;border-radius:2mm;padding:1.2mm 2mm;font-size:8.7pt}
 u.s{text-decoration:none;border-bottom:2px solid #2563eb}u.v{text-decoration:none;border-bottom:3px double #dc2626}sub{font-size:6.5pt;color:#2563eb;font-weight:800}sub.v{color:#dc2626}
+.must{border:3px solid #dc2626;background:#fff7ed;border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm}.mh{font-size:15pt;font-weight:900;color:#dc2626;margin-bottom:2mm}.mr{display:grid;grid-template-columns:22mm 1fr;align-items:center;gap:2mm;font-size:11pt;padding:1.5mm 0;border-top:1px dashed #fdba74}.mn{font-size:20pt;font-weight:900;color:#fff;background:#dc2626;border-radius:2mm;text-align:center;padding:1mm 0}
 </style>'''
 cover = '''<section class="cover"><div class="in"><h1>고1 미니모의고사 3회 해설지 (01~12번)</h1>
 <p>중1·2 오답용 · 문항 출처는 각 쪽 맨 위에 있어요.</p>
+<div class="must"><div class="mh">★ 틀렸든 맞혔든 꼭 분석할 지문 3개</div>
+<div class="mr"><span class="mn">04</span><span>밑줄 의미 · 구직은 적극적으로 — 밑줄 뜻은 <b>글 전체</b>를 알아야 풀려요. 문장 하나하나 해석 연습에 딱 좋은 지문.</span></div>
+<div class="mr"><span class="mn">08</span><span>빈칸 · 움직이고 싶은 욕구 — <b>There is nothing more ~ than A</b>(A가 가장 ~하다) 구문 하나로 답이 갈려요.</span></div>
+<div class="mr"><span class="mn">11~12</span><span>장문 · 질문하는 마음 — <b>한 지문에 두 문제</b>. 핵심 단어 inquisitive를 모르면 둘 다 틀려요.</span></div></div>
 <p><b>정답</b> 01 ② · 02 ③ · 03 ④ · 04 ⑤ · 05 ③ · 06 ① · 07 ③ · 08 ② · 09 ③ · 10 ③ · 11 ② · 12 ④</p>
 <p><b>오답 순서</b> ① 틀린 번호(찍어서 맞힌 번호도) 쪽을 펴서 <b>단어부터</b> 외우기 → ② 형광 본문을 해석과 함께 읽기 → ③ 화살표 해설 → ④ 선지별 이유(영어 선지는 해석까지) → ⑤ 막힌 문장 끊어 읽기 → ⑥ 해설지를 덮고 오답노트 쓰기 → ⑦ 다음 날 다시 풀기</p>
 <p>표시 <mark class="c">단서</mark> <mark class="k">정답 근거</mark> · 막힌 문장의 <u class="s">주어</u><sub>S</sub> <u class="v">동사</u><sub class="v">V</sub> · 선지 이유 = 정답 / 반대 / 없는 말 / 일부만</p></div></section>'''
