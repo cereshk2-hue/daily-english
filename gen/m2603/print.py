@@ -23,13 +23,13 @@ for p in D:
     from build import optline
     why = ''.join('<div class="wy%s"><span>%s</span><b>%s</b><span>%s</span></div>' % (' ok' if t.startswith('정답') and '아님' not in t else '', C[i], E(t), optline(p, i).replace('<br>', '<br>', 2) + x) for i, (t, x) in enumerate(p['why']))
     f = p['flow']; ce, cut, ck, cw = p['crux']
-    pages.append('''<section><div class="hd"><h2>%s번 · %s</h2><span class="st">%s</span><span class="an">정답 %s</span></div>
+    pages.append('''<section><div class="in"><div class="hd"><h2>%s번 · %s</h2><span class="st">%s</span><span class="an">정답 %s</span></div>
 <div class="voc"><b class="lb">① 모르는 단어</b>%s</div>
 <div class="leg"><mark class="c">단서</mark> <mark class="k">정답 근거</mark></div><div class="para">%s</div>
 <div class="two"><div><div class="sh">왜 이게 답일까 (단서 → 근거 → 정답)</div>%s</div>
 <div><div class="sh">④ 정답은 왜 이것뿐일까</div>%s
 <div class="sh">② 글의 흐름</div><div class="fl"><div><b>처음</b>%s</div><div><b>중간</b>%s</div><div><b>끝</b>%s</div><div class="yj"><b>한 줄 요지</b>%s</div></div></div></div>
-<div class="cx"><div class="sh r">③ 막힌 문장 · 이 문장 해석 못 하면 못 풀어요</div><div class="en">%s</div><div class="cut">%s</div><div class="ko2">%s</div><div class="why">%s</div></div></section>''' % (
+<div class="cx"><div class="sh r">③ 막힌 문장 · 이 문장 해석 못 하면 못 풀어요</div><div class="en">%s</div><div class="cut">%s</div><div class="ko2">%s</div><div class="why">%s</div></div></div></section>''' % (
         p['no'], E(p['ty']), E(p['story']), ans, voc, para, chain, why, f[0], f[1], f[2], f[3], sv(ce), E(cut).replace(' / ', ' <i>/</i> '), E(ck), cw))
 CSS = '''<style>@page{size:A4;margin:9mm 10mm 10mm;@bottom-center{content:counter(page);font-size:8pt;color:#666}}*{box-sizing:border-box}
 body{font-family:'Noto Sans CJK KR','Noto Sans KR',sans-serif;font-size:9.3pt;color:#111;line-height:1.45;margin:0}
@@ -54,6 +54,15 @@ OUT = '/home/claude/out/m2603'; os.makedirs(OUT, exist_ok=True); hp = OUT + '/hs
 from playwright.sync_api import sync_playwright
 PDF = OUT + '/예비고2_2026_3월_고2학평_18-45_해설지.pdf'
 with sync_playwright() as pw:
-    b = pw.chromium.launch(); pg = b.new_page(); pg.goto('file://' + hp); pg.wait_for_timeout(1000)
+    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 718, 'height': 1000}); pg.goto('file://' + hp); pg.wait_for_timeout(1000)
+    # 12/18 한 지문 = 한 쪽: 넘치는 지문만 zoom으로 줄이고 폭은 다시 꽉 채움 (A4 190mm 폭 → 718px, 278mm 높이 → 1050px)
+    # 12/18 한 지문 = 한 쪽: 넘치면 내용(.in)을 비율 축소(transform)하고 폭은 다시 꽉 채움. 너무 작아지면(<0.72) 2쪽 허용
+    print('fit', pg.evaluate('''() => { const H = 1030, out = []; document.querySelectorAll('section').forEach(s => {
+      const inn = s.querySelector('.in'); if (!inn) return; let h = inn.scrollHeight; if (h <= H) return;
+      let z = H / h; for (let k = 0; k < 6; k++) { inn.style.width = (100 / z) + '%'; h = inn.scrollHeight; z = Math.min(1, H / h); }
+      const name = (s.querySelector('h2') || {}).textContent.slice(0, 6);
+      if (z < 0.72) { inn.style.width = ''; out.push(name + ' 2쪽'); return; }
+      inn.style.width = (100 / z) + '%'; inn.style.transform = 'scale(' + z + ')'; inn.style.transformOrigin = '0 0';
+      s.style.height = H + 'px'; s.style.overflow = 'hidden'; out.push(name + ' ' + z.toFixed(2)); }); return out; }'''))
     pg.pdf(path=PDF, format='A4', prefer_css_page_size=True, print_background=True); b.close()
 import pypdf; print('pages', len(pypdf.PdfReader(PDF).pages))
