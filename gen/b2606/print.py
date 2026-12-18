@@ -48,13 +48,18 @@ u.s{text-decoration:none;border-bottom:2px solid #2563eb}u.v{text-decoration:non
 from data import D as _D
 _C = '①②③④⑤'
 KEYS = ' · '.join('%s %s' % (q['stem'].split('.')[0], _C[q['a']]) for p in _D for q in p['qs'])
-MUST = [('21', '밑줄 의미 [3점] · 단어를 쇼핑한다 — <b>But in practice</b> 뒤가 진짜. justify(정당화하다)를 알면 ⑤가 보여요.'),
-        ('33', '빈칸 [3점] · 냄새를 말로 하기 — 빈칸 앞 <b>but</b>: 반응은 정확(+) ↔ 말하기는 서툼(−). 방향 잡기 연습.'),
-        ('41~42', '장문 · 스포츠의 예측 불가능성 — <b>한 지문 두 문제</b>. However로 좋은 점 → 어려운 점이 바뀌는 순간을 잡으세요.')]
+MUST = [('33', '<b>오답률 1위 69.6%</b> · 빈칸 [3점] 냄새를 말로 하기 — 빈칸 앞 <b>but</b>: 반응은 정확(+) ↔ 말하기는 서툼(−).'),
+        ('34', '<b>2위 60.9%</b> · 빈칸 [3점] 결과에 따라 행동 바꾸기 — 빈칸 뒤 <b>that they yield</b>(그것들이 낳는 것 = 결과)와 예시 두 개.'),
+        ('21', '<b>3위 58.6%</b> · 밑줄 의미 [3점] 단어를 쇼핑한다 — <b>But in practice</b> 뒤가 진짜, justify(정당화하다).'),
+        ('31', '<b>4위 53.1%</b> · 빈칸 같은 강에 두 번 — 빈칸 바로 뒤 <b>you change it</b>이 답의 근거.'),
+        ('37', '<b>5위 52.4%</b> · 순서 [3점] 작업 기억 — <b>all the actors</b>의 the, (A)의 <b>it</b>이 가리키는 것 찾기.')]
+import base64 as _b
+IMG = '<img src="data:image/png;base64,%s" style="width:78mm;border:1px solid #ddd;border-radius:2mm">' % _b.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'src/top15.png'), 'rb').read()).decode()
 cover = ('''<section class="cover"><div class="in"><h1>2026년 6월 고1 학력평가(부산) 영어 해설지 (18~45번)</h1>
 <p>예비고1 · 한 지문 한 쪽 · 영어 선지는 해석까지</p>
-<div class="must"><div class="mh">★ 주말 숙제 · 다 맞았어도 꼭 분석할 지문 3개</div>'''
+<div class="must"><div class="mh">★ 주말 숙제 · 오답률 TOP 5 — 다 맞았어도 꼭 분석</div>'''
  + ''.join('<div class="mr"><span class="mn">%s</span><span>%s</span></div>' % m for m in MUST) + '''</div>
+<div style="display:flex;gap:4mm;align-items:flex-start">''' + IMG + '''<div style="font-size:10pt"><b>전국 오답률</b><br>2026학년도 고1 6월 모의고사 영어 오답률 상위 문항이에요. 상위 5개(33·34·21·31·37)가 주말 숙제예요.<br><br>3점 문항(형광)은 대부분 <b>빈칸·순서·장문</b> — 한 문장 해석이 막히면 바로 틀리는 유형이라, 각 쪽 ③ <b>막힌 문장</b>을 꼭 끊어 읽어 보세요.</div></div>
 <p><b>정답</b> ''' + KEYS + '''</p>
 <p><b>오답 순서</b> ① 틀린 번호(찍어서 맞힌 번호도) 쪽을 펴서 <b>단어부터</b> 외우기 → ② 형광 본문을 해석과 함께 읽기 → ③ 화살표 해설 → ④ 선지별 이유(영어 선지는 해석까지) → ⑤ 막힌 문장 끊어 읽기 → ⑥ 해설지를 덮고 오답노트 쓰기 → ⑦ 다음 날 다시 풀기</p>
 <p>표시 <mark class="c">단서</mark> <mark class="k">정답 근거</mark> · 막힌 문장의 <u class="s">주어</u><sub>S</sub> <u class="v">동사</u><sub class="v">V</sub> · 선지 이유 = 정답 / 반대 / 없는 말 / 일부만</p></div></section>''')
