@@ -8,6 +8,11 @@ for m in ('p1', 'p2', 'p3', 'p4'):
     try: D += __import__(m).D
     except ModuleNotFoundError: pass
 def js(x): return json.dumps(x, ensure_ascii=False)
+from optko import OK
+def optline(p, i):  # 12/18 영어 선지 + 해석을 이유 앞에
+    k = OK.get(p['no'])
+    if not k: return ''
+    return '<span class="en"><b>%s</b></span><br><span style="color:#2563eb">%s</span><br>' % (p['qs'][0]['opts'][i], k[i])
 def stp(s):
     s = dict(s); t = s.pop('type'); return "{ type: '%s', " % t + js(s)[1:]  # 보드 단계 수 세기(build.py 정규식)용
 def day(p):
@@ -30,7 +35,7 @@ def day(p):
             para.append({'tag': tag, 'en': ee, 'ko': note or k})
         else: para.append({'en': e, 'ko': k})
     note = {'title': '%s번 해설' % no, 'para': para, 'chain': [{'k': k, 't': t} for k, t in p['chain']],
-            'opts': [{'n': C[i], 'tag': t, 't': x} for i, (t, x) in enumerate(p['why'])], 'flow': p['flow']}
+            'opts': [{'n': C[i], 'tag': t, 't': optline(p, i) + x} for i, (t, x) in enumerate(p['why'])], 'flow': p['flow']}
     ce, cut, ck, cw = p['crux']; plain = re.sub(r'\[\[[sv]\|(.+?)\]\]', r'\1', ce)
     assert any(plain == e for e, _ in sents) or plain in body, (no, 'crux not in passage', plain)
     note['crux'] = {'en': ce, 'cut': cut, 'ko': ck, 'why': cw}

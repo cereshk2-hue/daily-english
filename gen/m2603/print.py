@@ -20,7 +20,8 @@ for p in D:
     ans = ' · '.join('%s번 %s' % (re.match(r'\d+', q['stem']).group(0), C[q['a']]) for q in p['qs'])
     voc = ''.join('<span><b>%s</b> %s</span>' % (E(w), E(m)) for w, m in p['vocab'])
     chain = ''.join(('<div class="ar">↓</div>' if i else '') + '<div class="cb %s"><b>%s</b> %s</div>' % ({'정답': 'ok', '함정': 'tr'}.get(k, ''), E(k), t) for i, (k, t) in enumerate(p['chain']))
-    why = ''.join('<div class="wy%s"><span>%s</span><b>%s</b><span>%s</span></div>' % (' ok' if t.startswith('정답') and '아님' not in t else '', C[i], E(t), x) for i, (t, x) in enumerate(p['why']))
+    from build import optline
+    why = ''.join('<div class="wy%s"><span>%s</span><b>%s</b><span>%s</span></div>' % (' ok' if t.startswith('정답') and '아님' not in t else '', C[i], E(t), optline(p, i).replace('<br>', '<br>', 2) + x) for i, (t, x) in enumerate(p['why']))
     f = p['flow']; ce, cut, ck, cw = p['crux']
     pages.append('''<section><div class="hd"><h2>%s번 · %s</h2><span class="st">%s</span><span class="an">정답 %s</span></div>
 <div class="voc"><b class="lb">① 모르는 단어</b>%s</div>
