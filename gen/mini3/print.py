@@ -47,7 +47,7 @@ u.s{text-decoration:none;border-bottom:2px solid #2563eb}u.v{text-decoration:non
 </style>'''
 cover = '''<section class="cover"><div class="in"><h1>고1 미니모의고사 3회 해설지 (01~12번)</h1>
 <p>중1·2 오답용 · 문항 출처는 각 쪽 맨 위에 있어요.</p>
-<div class="must"><div class="mh">★ 틀렸든 맞혔든 꼭 분석할 지문 3개</div>
+<div class="must"><div class="mh">★ 주말 숙제 · 다 맞았어도 꼭 분석할 지문 3개</div>
 <div class="mr"><span class="mn">04</span><span>밑줄 의미 · 구직은 적극적으로 — 밑줄 뜻은 <b>글 전체</b>를 알아야 풀려요. 문장 하나하나 해석 연습에 딱 좋은 지문.</span></div>
 <div class="mr"><span class="mn">08</span><span>빈칸 · 움직이고 싶은 욕구 — <b>There is nothing more ~ than A</b>(A가 가장 ~하다) 구문 하나로 답이 갈려요.</span></div>
 <div class="mr"><span class="mn">11~12</span><span>장문 · 질문하는 마음 — <b>한 지문에 두 문제</b>. 핵심 단어 inquisitive를 모르면 둘 다 틀려요.</span></div></div>
