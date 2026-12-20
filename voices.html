@@ -39,8 +39,8 @@ button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:80
     <label for="tx">들어 볼 문장</label>
     <textarea id="tx">“You’re ugly!” the other kids cried. Abe smiled and said, “That’s okay.”</textarea>
     <div class="row"><label for="rt">빠르기</label><input id="rt" type="range" min="0.6" max="1.2" step="0.05" value="0.95"><span id="rtv">0.95</span></div>
-    <div class="row"><button class="play" id="mix">▶ 앱처럼 듣기 (해설 1번 · 대사 3번)</button></div>
-    <p class="tip">앱은 해설을 <b>1번</b>, 따옴표 안 대사를 <b>3번</b> 목소리로 읽어요. 목소리는 기기마다 달라요. 아이들이 쓰는 휴대폰(아이폰, 갤럭시)과 학원 패드에서도 이 페이지를 열어 들어 보세요.</p>
+    <div class="row"><button class="play" id="mix">▶ 앱처럼 듣기</button></div>
+    <p class="tip">앱은 해설을 <b>1번</b>, 따옴표 안 대사를 <b>2번</b> 목소리로 읽어요. 장난감 같은 효과음 목소리는 목록에서 뺐어요. 목소리는 기기마다 달라요. 아이들이 쓰는 휴대폰(아이폰, 갤럭시)과 학원 패드에서도 이 페이지를 열어 들어 보세요.</p>
   </div>
   <div class="card">
     <label>영어 목소리 <span id="cnt"></span></label>
@@ -59,10 +59,25 @@ button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:80
   const region=l=>({"en-US":"미국","en-GB":"영국","en-AU":"호주","en-CA":"캐나다","en-IN":"인도","en-IE":"아일랜드","en-ZA":"남아공","en-NZ":"뉴질랜드"}[l.replace("_","-")]||l);
   let voices=[],choice=null,playing=null;
   rt.oninput=()=>{rtv.textContent=rt.value};
-  function score(v){let s=0;if(/en[-_]US/i.test(v.lang))s+=20;if(/natural|neural|online|premium|enhanced/i.test(v.name))s+=10;return s}
+/* 목소리 고르기 (앱과 voices.html이 똑같이 써요)
+   - 장난감 목소리(Albert, Bahh, Bubbles, Zarvox 등 아이폰·맥 효과음 목소리)는 빼요.
+   - 해설: 자연스러운 여자 목소리, 대사: 자연스러운 남자 목소리. 없으면 같은 목소리로 읽어요. */
+const VP_BAD=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|ana\b|novelty/i;
+const VP_NARR=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Ava","Ava","Allison","Susan","Microsoft Zira","Karen","Moira","Tessa","English United States","Google UK English Female","Serena","Kate"];
+const VP_TALK=["Google UK English Male","Daniel","Microsoft Guy","Microsoft Christopher","Microsoft Ryan","Microsoft Andrew","Alex","Tom","Aaron","Arthur","Oliver","Microsoft David","Microsoft Mark","Gordon","Lee","Rishi"];
+function vpPick(all){
+  const en=all.filter(v=>/^en[-_]/i.test(v.lang)&&!VP_BAD.test(v.name));
+  const find=names=>{for(const n of names){const v=en.find(x=>x.name.toLowerCase().startsWith(n.toLowerCase()));if(v)return v}return null};
+  const us=en.filter(v=>/en[-_]US/i.test(v.lang));
+  const narr=find(VP_NARR)||us[0]||en[0]||null;
+  let talk=find(VP_TALK);if(!talk||talk===narr)talk=narr;
+  const rest=en.filter(v=>v!==narr&&v!==talk);
+  return{narr,talk,list:[narr,talk,...rest].filter((v,i,a)=>v&&a.indexOf(v)===i)};
+}
+  let PICK={narr:null,talk:null};
   function draw(){
     let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
-    voices=all.filter(v=>/^en[-_]/i.test(v.lang)).sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
+    PICK=vpPick(all);voices=PICK.list;
     if(!voices.length){list.innerHTML='<p class="empty">이 브라우저에서 영어 목소리를 찾지 못했어요. 크롬이나 엣지, 사파리로 열어 보세요.</p>';cnt.textContent="";return}
     cnt.textContent="("+voices.length+"개)";
     list.innerHTML=voices.map((v,i)=>'<div class="v"><span class="num">'+(i+1)+'</span><span><b>'+esc(v.name)+'</b><small>'+esc(region(v.lang))+' 영어'+(v.localService===false?' · 인터넷 목소리':'')+'</small></span><span class="row" style="margin:0"><button class="play" data-i="'+i+'">▶ 듣기</button><button class="pick'+(choice===v.name?' sel':'')+'" data-k="'+i+'">이걸로</button></span></div>').join("");
@@ -79,7 +94,7 @@ button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:80
       picked.className="";picked.textContent=(+k.dataset.k+1)+"번 · "+v.name+" ("+region(v.lang)+" 영어) · 빠르기 "+rt.value;draw()}
   });
   document.getElementById("mix").onclick=()=>{if(!voices.length)return;try{speechSynthesis.cancel()}catch(e){}
-    const t=tx.value,narr=voices[0],talk=voices[2]||voices[1]||voices[0],re=/[“"]([^”"]+)[”"]/g,parts=[];let last=0,m;
+    const t=tx.value,narr=PICK.narr,talk=PICK.talk||PICK.narr,re=/[“"]([^”"]+)[”"]/g,parts=[];let last=0,m;
     while((m=re.exec(t))){const b=t.slice(last,m.index).trim();if(b)parts.push([b,narr]);parts.push([m[1].trim(),talk]);last=re.lastIndex}
     const r=t.slice(last).replace(/[“”"]/g,"").trim();if(r)parts.push([r,narr]);
     parts.forEach(([x,v])=>{if(!/[A-Za-z0-9]/.test(x))return;const u=new SpeechSynthesisUtterance(x);u.voice=v;u.lang=v.lang;u.rate=+rt.value;speechSynthesis.speak(u)})};
