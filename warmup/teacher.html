@@ -211,8 +211,8 @@ async function report(stu){
     const bl=list.filter(r=>!r.noBook),book=bl.reduce((a,r)=>a+(4-(+r.bookWrong||0)),0)/(bl.length||1),voc=pct("vocab","vocabN",5),wrap=pct("wrap","wrapN",4);
     const need=list.filter(r=>r.needRec),recDone=need.filter(r=>r.status==="done").length;
     const rv=list.filter(r=>r.review&&r.review.total),rvs=rv.reduce((a,r)=>a+r.review.score/r.review.total,0)/(rv.length||1);
-    const parts=[["단어 퀴즈",voc,`${Math.round(voc*100)}%`],["Wrap-up",wrap,`${Math.round(wrap*100)}%`]];
-    if(withBook&&bl.length)parts.unshift(["책 문제",book/4,`${book.toFixed(1)}/4`]);
+    const parts=[["Word Quiz",voc,`${Math.round(voc*100)}%`],["Wrap-up",wrap,`${Math.round(wrap*100)}%`]];
+    if(withBook&&bl.length)parts.unshift(["Book Questions",book/4,`${book.toFixed(1)}/4`]);
 
     if(rv.length)parts.push(["누적 단어",rvs,`${Math.round(rvs*100)}%`]);
     const score=list.length?Math.round(parts.reduce((a,p)=>a+p[1],0)/parts.length*100):0;
@@ -227,7 +227,7 @@ async function report(stu){
     const weak=S.parts.filter(p=>p[1]<.7).map(p=>p[0]);
     const pass=S.list.length&&S.score>=80;
     const rows=S.parts.map(([nm,v,txt])=>[nm,txt,v<.7]);
-    rows.push(["틀린 단어",S.ww?`${S.ww}개`:"없음",S.ww>0]);
+    rows.push(["Words to Practice",S.ww?`${S.ww}`:"0",S.ww>0]);
     const wrapText=(c,txt,maxW)=>{const out=[];let line="";for(const ch of txt){if(c.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};
     const paint=(c,draw)=>{
       const rr=(x,y,w,h,r,fill)=>{if(!draw)return;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fillStyle=fill;c.fill()};
@@ -240,13 +240,13 @@ async function report(stu){
         for(let k=0;k<8;k++){const a=k*Math.PI/4;c.beginPath();c.moveTo(sx+Math.cos(a)*30,sy+Math.sin(a)*30);c.lineTo(sx+Math.cos(a)*38,sy+Math.sin(a)*38);c.stroke()}
         c.beginPath();c.arc(sx,sy,22,0,Math.PI*2);c.fill();c.fillStyle="#2a2017";c.beginPath();c.arc(sx-7,sy-3,2.8,0,Math.PI*2);c.arc(sx+7,sy-3,2.8,0,Math.PI*2);c.fill();
         c.strokeStyle="#2a2017";c.lineWidth=2.6;c.beginPath();c.arc(sx,sy+3,7,.2*Math.PI,.8*Math.PI);c.stroke();c.restore()}
-      txt("Reading Warm-Up 학습 리포트",X+30,y+52,`800 27px ${F}`,"#fff");
-      txt(`${ac} · ${S.span}`,X+30,y+86,`600 17px ${F}`,"#ffe9b0");
+      txt("Progress Report",X+30,y+52,`800 28px ${F}`,"#fff");
+      txt(`Reading Warm-Up · ${ac} · ${S.span}`,X+30,y+86,`600 17px ${F}`,"#ffe9b0");
       y+=110;
       /* 본문 시작 */
       const bodyTop=y;
       y+=50;txt(stu.name,X+30,y,`800 34px ${F}`,NAVY);
-      y+=32;txt(`끝낸 지문 ${S.pages}쪽 · 원서 읽기 Grade 1`,X+30,y,`500 17px ${F}`,MUT);
+      y+=32;txt(`${S.pages} ${S.pages===1?"page":"pages"} completed · Grade 1 Reading`,X+30,y,`500 17px ${F}`,MUT);
       /* 도넛 + 점수 */
       y+=24;const cx=X+30+88,cy=y+88,R=78;
       if(draw){c.lineWidth=20;c.lineCap="round";c.strokeStyle=SOFT;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
@@ -258,23 +258,23 @@ async function report(stu){
       if(draw&&S.list.length){const sx=X+CW-118,sy=cy;c.save();c.translate(sx,sy);c.rotate(-.22);
         c.lineWidth=7;c.strokeStyle=pass?GREEN:"#e08a00";c.beginPath();c.arc(0,0,72,0,Math.PI*2);c.stroke();
         c.fillStyle=pass?GREEN:"#c46f00";c.textAlign="center";
-        if(pass){c.font=`900 27px ${F}`;c.fillText("참",0,-8);c.fillText("잘했어요",0,26)}else{c.font=`900 27px ${F}`;c.fillText("조금 더",0,-2);c.font=`800 18px ${F}`;c.fillText("힘내요!",0,26)}
+        if(pass){c.font=`900 28px ${F}`;c.fillText("WELL",0,-6);c.fillText("DONE!",0,26)}else{c.font=`900 26px ${F}`;c.fillText("KEEP",0,-6);c.fillText("GOING!",0,24)}
         c.restore()}
       y=cy+R+40;
       /* 항목별 점수 */
       rows.forEach(([k,v,bad])=>{txt(k,X+30,y,`500 21px ${F}`,MUT);txt(v,X+230,y,`800 22px ${F}`,bad?RED:NAVY);y+=42});
       /* 약한 부분 */
       y+=4;if(draw)c.font=`800 17px ${F}`;
-      const wmsg=!S.list.length?"이 기간에 끝낸 공부가 없어요":weak.length?`더 연습이 필요한 부분  ${weak.join(" · ")}`:"모든 부분을 잘 해냈어요!";
+      const wmsg=!S.list.length?"No pages completed in this period.":weak.length?`Keep practicing: ${weak.join(" · ")}`:"Great job on every part!";
       rr(X+24,y,CW-48,50,14,weak.length||!S.list.length?"#fde4e4":SOFT);
       txt(wmsg,X+44,y+32,`800 17px ${F}`,weak.length||!S.list.length?RED:"#8a5a00");y+=66;
       /* 선생님 한마디 */
       if(memo){c.font=`16px ${F}`;const lines=wrapText(c,memo,CW-96);const h=44+lines.length*25;
-        rr(X+24,y,CW-48,h,14,CREAM);txt("선생님 한마디",X+44,y+30,`800 16px ${F}`,NAVY);
+        rr(X+24,y,CW-48,h,14,CREAM);txt("Teacher’s Note",X+44,y+30,`800 16px ${F}`,NAVY);
         lines.forEach((l,k)=>txt(l,X+44,y+56+k*25,`16px ${F}`,"#1d2440"));y+=h+16}
       /* 바닥줄 */
       if(draw){c.setLineDash([6,6]);c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(X,y+8);c.lineTo(X+CW,y+8);c.stroke();c.setLineDash([])}
-      txt("선생님이 매일 확인해요",X+30,y+46,`500 16px ${F}`,MUT);
+      txt("Checked daily by your teacher",X+30,y+46,`500 16px ${F}`,MUT);
       txt(ac,X+CW-30,y+46,`600 16px ${F}`,MUT,"right");
       y+=72;
       /* 흰 본문 카드 (뒤에 깔기) */

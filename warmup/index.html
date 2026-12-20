@@ -662,7 +662,7 @@ function stampPages(all){
   let n=0;
   app.querySelectorAll(".pick button").forEach(b=>{const v=best[+b.dataset.p];b.querySelector(".stamp")?.remove();b.querySelector(".score2")?.remove();
     const x=sc[+b.dataset.p];if(x){const r=x.r;b.insertAdjacentHTML("beforeend",`<small class="score2">${(g=>g.t+" "+g.s)(gradeOf(Math.round(((r.vocab||0)/(r.vocabN||5)+(r.wrap||0)/(r.wrapN||4))/2*100)))}</small>`)}b.classList.remove("did","todo");
-    if(v===3){n++;DONE[+b.dataset.p]=(sc[+b.dataset.p]||{}).r||{};b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">참<br>잘했어요</i>')}
+    if(v===3){n++;DONE[+b.dataset.p]=(sc[+b.dataset.p]||{}).r||{};b.classList.add("did");b.insertAdjacentHTML("beforeend",'<i class="stamp" aria-label="완료">Well<br>Done!</i>')}
     else if(v===2){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp rec" aria-label="녹음 남음">🎙<br>녹음</i>')}
     else if(v===1){b.classList.add("todo");b.insertAdjacentHTML("beforeend",'<i class="stamp go" aria-label="이어 하기">이어<br>하기</i>')}});
   const sb=app.querySelector(".pick button.sel");if(sb)sb.click();
@@ -744,9 +744,9 @@ function kidCard(){
   const rec=needRec(),recDone=rec&&S.rec&&S.rec.length&&S.rec.every(Boolean)&&S.finished;
   const score=Math.round((S.vocab/(S.vocabN||5)+S.wrap/(S.wrapN||4))/2*100);
   const d=new Date(),ds=S.cardDate||`${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
-  const rows=[["단어 퀴즈",`${S.vocab}/${S.vocabN||5}`,S.vocab/(S.vocabN||5)<.7],["Wrap-up",`${S.wrap}/${S.wrapN||4}`,S.wrap<(S.wrapN||4)*.7]];
+  const rows=[["Word Quiz",`${S.vocab}/${S.vocabN||5}`,S.vocab/(S.vocabN||5)<.7],["Wrap-up",`${S.wrap}/${S.wrapN||4}`,S.wrap<(S.wrapN||4)*.7]];
   if(S.review)rows.push(["누적 단어",`${S.review.score}/${S.review.total}`,S.review.score/S.review.total<.7]);
-  const WL=S.wrongs||[];rows.push(["틀린 단어",WL.length?`${WL.length}개 · 3번씩 쓰기`:"없음 👏",WL.length>0]);
+  const WL=S.wrongs||[];rows.push(["Words to Practice",WL.length?`${WL.length}`:"0 👏",WL.length>0]);
   const paint=(c,draw)=>{
     const rr=(x,y,w,h,r,f)=>{if(!draw)return;c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.fillStyle=f;c.fill()};
     const tx=(t,x,y,font,col,al)=>{if(!draw)return;c.font=font;c.fillStyle=col;c.textAlign=al||"left";c.fillText(t,x,y);c.textAlign="left"};
@@ -756,8 +756,8 @@ function kidCard(){
       for(let k=0;k<8;k++){const a=k*Math.PI/4;c.beginPath();c.moveTo(sx+Math.cos(a)*28,sy+Math.sin(a)*28);c.lineTo(sx+Math.cos(a)*36,sy+Math.sin(a)*36);c.stroke()}
       c.beginPath();c.arc(sx,sy,20,0,Math.PI*2);c.fill();c.fillStyle=INK;c.beginPath();c.arc(sx-6,sy-3,2.6,0,Math.PI*2);c.arc(sx+6,sy-3,2.6,0,Math.PI*2);c.fill();
       c.strokeStyle=INK;c.lineWidth=2.4;c.beginPath();c.arc(sx,sy+3,6.5,.2*Math.PI,.8*Math.PI);c.stroke();c.restore()}
-    tx("Reading Warm-Up 오늘의 결과",X+26,y+48,`800 25px ${F}`,"#fff");
-    {const ttl=`${S.p.label||"p."+S.p.page} ${S.p.title}`;c.font=`700 17px ${F}`;let t2=ttl;while(c.measureText(t2).width>CW-130&&t2.length>4)t2=t2.slice(0,-2);tx(t2===ttl?ttl:t2+"…",X+26,y+82,`700 17px ${F}`,"#ffe9b0")}
+    tx("Today’s Report",X+26,y+48,`800 27px ${F}`,"#fff");
+    {const ttl=`Reading Warm-Up · ${S.p.label||"p."+S.p.page} ${S.p.title}`;c.font=`700 17px ${F}`;let t2=ttl;while(c.measureText(t2).width>CW-130&&t2.length>4)t2=t2.slice(0,-2);tx(t2===ttl?ttl:t2+"…",X+26,y+82,`700 17px ${F}`,"#ffe9b0")}
     y+=104+48;tx(S.name,X+26,y,`800 32px ${F}`,INK);tx(ds,X+CW-26,y,`600 16px ${F}`,MUT,"right");
     const cx=X+26+72,cy=y+100,R=64;
     if(draw){c.lineWidth=17;c.lineCap="round";c.strokeStyle=SOFT;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
@@ -766,17 +766,17 @@ function kidCard(){
     tx(g.t,cx,cy+4,`900 ${g.t.length>8?17:23}px ${F}`,RED,"center");tx(g.s,cx,cy+30,`700 18px ${F}`,"#f0a500","center");
     if(draw){const sx=X+CW-100,sy=cy;c.save();c.translate(sx,sy);c.rotate(-.22);const col=RED;
       c.lineWidth=6;c.strokeStyle=col;c.beginPath();c.arc(0,0,62,0,Math.PI*2);c.stroke();c.fillStyle=col;c.textAlign="center";
-      c.font=`900 23px ${F}`;c.fillText("참",0,-6);c.fillText("잘했어요",0,22);c.restore()}
+      c.font=`900 26px ${F}`;c.fillText("WELL",0,-6);c.fillText("DONE!",0,24);c.restore()}
     y=cy+R+38;
     rows.forEach(([k,v,bad])=>{tx(k,X+26,y,`500 19px ${F}`,MUT);tx(v,X+210,y,`800 20px ${F}`,bad?"#d63a3a":INK);y+=38});
     y+=6;
     if(WL.length){const h=46+WL.length*30;rr(X+20,y,CW-40,h,14,"#fde4e4");
-      tx("✏️ 오답 노트 · 공책에 3번씩 써요",X+38,y+31,`800 18px ${F}`,"#d63a3a");
+      tx("✏️ Words to Practice · Write each 3 times",X+38,y+31,`800 18px ${F}`,"#d63a3a");
       WL.forEach((x,k)=>{tx(x.w,X+38,y+62+k*30,`800 17px ${F}`,INK);tx(x.ko,X+210,y+62+k*30,`500 16px ${F}`,INK)});y+=h+18}
     else{rr(X+20,y,CW-40,74,14,SOFT);
-      tx("🎉 오늘 공부 끝! 정말 잘했어요.",X+38,y+31,`800 18px ${F}`,"#8a5a00");tx("틀린 단어 없이 단어 퀴즈와 Wrap-up을 마쳤어요.",X+38,y+58,`500 15px ${F}`,INK);y+=92}
+      tx("🎉 Great work today!",X+38,y+31,`800 18px ${F}`,"#8a5a00");tx("No words to practice. 틀린 단어 없이 모두 마쳤어요.",X+38,y+58,`500 15px ${F}`,INK);y+=92}
     if(draw){c.setLineDash([6,6]);c.strokeStyle=LINE;c.lineWidth=2;c.beginPath();c.moveTo(X,y);c.lineTo(X+CW,y);c.stroke();c.setLineDash([])}
-    tx("선생님이 확인하고 부모님께 전해 드려요",X+26,y+36,`600 15px ${F}`,MUT);tx("YBM 중산",X+CW-26,y+36,`800 15px ${F}`,RED,"right");
+    tx("Checked by your teacher · 선생님 확인 후 부모님께",X+26,y+36,`600 14px ${F}`,MUT);tx("YBM 중산",X+CW-26,y+36,`800 15px ${F}`,RED,"right");
     return y+62;
   };
   const end=paint(document.createElement("canvas").getContext("2d"),false),H=end+20,sc=2,cv=document.createElement("canvas");
