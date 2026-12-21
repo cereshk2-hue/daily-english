@@ -1,0 +1,28 @@
+// Firebase 콘솔 → Firestore Database → 규칙(Rules) 탭
+// 지금 있는 규칙의  match /databases/{database}/documents {  ...  }  안쪽,
+// 맨 마지막 } 바로 위에 아래 블록을 그대로 붙여 넣고 [게시]를 누르세요.
+// (기존 웜업 규칙은 건드리지 않아요.)
+
+    // ── FBI OMR 결과 ──
+    match /fbiResults/{id} {
+      function fbiSid() {
+        return get(/databases/$(database)/documents/warmupLogins/$(request.auth.uid)).data.sid;
+      }
+      // 선생님: 모두 읽기·지우기
+      allow read, update, delete: if request.auth != null
+        && request.auth.token.email == "cereshk2@gmail.com";
+      // 학생: 선생님이 승인한 학생만 내 결과 제출 (대기·정지 학생은 못 냄)
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.sid == fbiSid()
+        && !(get(/databases/$(database)/documents/warmupStudents/$(request.resource.data.sid)).data.get("status", "") in ["pending", "closed"]);
+      // 학생: 내 결과만 보기
+      allow read: if request.auth != null && resource.data.sid == fbiSid();
+      // 학생: 오답 학습 기록만 덧붙이기 (처음 낸 답과 점수는 못 바꿈)
+      allow update: if request.auth != null
+        && resource.data.sid == fbiSid()
+        && request.resource.data.sid == resource.data.sid
+        && request.resource.data.answers == resource.data.answers
+        && request.resource.data.score == resource.data.score
+        && request.resource.data.wrong == resource.data.wrong;
+    }

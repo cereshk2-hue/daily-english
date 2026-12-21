@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBI OMR · 답 입력과 오답 학습</title>
+<meta name="description" content="FBI 교재 문제를 풀고 답을 입력하면 바로 채점하고, 틀린 문제를 친절한 해설로 다시 공부해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#17151f);--card:light-dark(#fff,#24212f);--ink:light-dark(#221d33,#f1edff);--mut:light-dark(#6f6888,#aaa3c2);--line:light-dark(#e3ddf7,#3a3550);--main:#5b3fd6;--main2:light-dark(#ece6ff,#352c5e);--sun:#ffc626;--ok:light-dark(#13874a,#4fd28a);--okbg:light-dark(#e6f7ed,#173826);--no:light-dark(#d23a3a,#ff7a7a);--nobg:light-dark(#fdecec,#3d1d1f);--hl:light-dark(#f3c6f0,#6b2f6e)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,"Noto Sans KR",system-ui,sans-serif}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 16px;font-weight:800;color:inherit;background:var(--main2)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--main);color:#fff;padding:16px 16px 18px}
+header .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px}
+header h1{font:800 26px/1.1 "Baloo 2","Noto Sans KR",sans-serif;margin:0;letter-spacing:.5px}
+header h1 small{display:block;font:700 14px/1.3 "Noto Sans KR";opacity:.85;letter-spacing:0;margin-top:2px}
+header .who{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;font-size:14px;padding:8px 12px}
+main{max-width:760px;margin:auto;padding:16px 14px 120px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:21px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.tag{display:inline-block;background:var(--main2);font-weight:800;font-size:13px;border-radius:99px;padding:2px 10px}
+.primary{background:var(--main);color:#fff;width:100%;min-height:54px;font-size:18px}
+.ghost{background:var(--main2)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input.box{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 0 10px}
+.tabs{display:flex;gap:6px;background:var(--main2);padding:5px;border-radius:16px;margin-bottom:14px}
+.tabs button{flex:1;background:none;padding:10px}.tabs button.on{background:var(--card);box-shadow:0 1px 4px #0002}
+.yr{font-weight:900;margin:18px 4px 8px;font-size:15px;color:var(--mut)}
+.unit{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.unit .no{flex:none;width:52px;height:52px;border-radius:14px;background:var(--main2);display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;line-height:1}
+.unit .no small{display:block;font:700 11px "Noto Sans KR";color:var(--mut)}
+.unit .tx{flex:1;min-width:0}.unit .tt{font-weight:800;line-height:1.35}.unit .sb{font-size:13px;color:var(--mut)}
+.st{flex:none;font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--main2)}
+.st.done{background:var(--okbg);color:var(--ok)}.st.todo{background:var(--nobg);color:var(--no)}
+/* OMR */
+.omr{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.q{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.q:first-child{border-top:0}
+.q .lb{flex:none;width:64px;font-weight:900;font-size:15px}
+.q .lb.o{color:var(--main)}
+.bub{display:flex;gap:6px;flex:1;justify-content:space-between;max-width:330px;margin-left:auto}
+.bub button{width:48px;height:48px;border-radius:50%;padding:0;background:var(--bg);border:2px solid var(--line);font:800 18px "Noto Sans KR",sans-serif;color:var(--mut)}
+.bub button.on{background:#222;color:#fff;border-color:#222}
+@media (prefers-color-scheme:dark){.bub button.on{background:#fff;color:#111;border-color:#fff}}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:760px;margin:auto;display:flex;gap:10px;align-items:center}
+.bar .in .primary{flex:1;width:auto}
+/* 결과 */
+.score{text-align:center;padding:24px 18px}
+.score .big{font:800 56px/1 "Baloo 2",sans-serif;color:var(--main)}
+.score .big small{font-size:26px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:14px}
+.grid button{padding:8px 4px;border-radius:14px;font-size:14px;line-height:1.25;background:var(--okbg);color:var(--ok)}
+.grid button.x{background:var(--nobg);color:var(--no)}
+.grid button b{display:block;font-size:20px}
+.grid button.fix{background:var(--main2);color:var(--main)}
+/* 해설 */
+.prog{height:8px;border-radius:9px;background:var(--main2);margin:4px 0 14px;overflow:hidden}.prog i{display:block;height:100%;background:var(--main);border-radius:9px}
+.stem{font-weight:800;font-size:18px;line-height:1.5}
+.qbox{border:2px dashed var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:16px}
+.bl{display:inline-block;min-width:4.5em;border-bottom:2px solid currentColor;margin:0 2px}
+.qbt{color:var(--mut);font-size:15px;margin:6px 0}
+.term{background:var(--main2);border-radius:14px;padding:10px 14px;font-size:15px;margin:8px 0}
+.opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:8px 0;font-weight:700;align-items:flex-start}
+.opt .c{flex:none;font-size:20px;line-height:1.3}
+.opt .k{display:block;font-weight:400;font-size:14px;color:var(--mut);margin-top:2px}
+.opt.was{border-style:dashed;opacity:.6}
+.opt.was::after{content:"처음 고른 답";flex:none;font-size:12px;color:var(--no);font-weight:800;margin-left:auto;white-space:nowrap}
+.opt.pick{border-color:var(--main);background:var(--main2)}
+.exc{border-radius:18px;padding:14px 16px;margin:12px 0;border:2px solid}
+.exc.bad{border-color:var(--no);background:var(--nobg)}
+.exc.good{border-color:var(--ok);background:var(--okbg)}
+.exc .h{font-weight:900;font-size:15px;margin-bottom:6px}
+.exc.bad .h{color:var(--no)}.exc.good .h{color:var(--ok)}
+.exc .en{font-weight:800;font-size:17px}
+.exc .kr{color:var(--mut);font-size:15px;margin:2px 0 8px}
+.tip{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0;font-size:15px}
+.tip b.t{display:inline-block;background:var(--no);color:#fff;border-radius:99px;font-size:12px;padding:1px 9px;margin-right:6px;vertical-align:1px}
+.why{margin:8px 0;font-size:16px}
+.ez{background:var(--card);border-left:5px solid var(--sun);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
+.ev{background:var(--card);border-radius:14px;padding:10px 12px;margin:8px 0}
+.ev .eh{font-weight:900;font-size:13px;color:var(--mut);margin-bottom:4px}
+.ev p{margin:4px 0}.ev .ee{font-size:15.5px}.ev .ee mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 2px}.ev .ek{font-size:14px;color:var(--mut)}
+details.more{margin-top:10px}details.more summary{cursor:pointer;font-weight:800;color:var(--main);padding:6px 0}
+.mini{border-top:1px dashed var(--line);padding:8px 0;font-size:15px}
+.hintbox{background:light-dark(#fff8d6,#3a3418);border-radius:14px;padding:10px 14px;margin:10px 0}
+.hintbox .ee{font-weight:700}
+.msg{min-height:1.4em;font-size:15px;margin:8px 0 0}
+.bad-t{color:var(--no)}.good-t{color:var(--ok)}
+.center{text-align:center}
+.cheer{font-size:44px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>FBI OMR<small id="sub">답 입력 · 오답 학습</small></h1><button class="who" id="who" hidden></button></div></header>
+<main id="app"><div class="card">불러오는 중…</div></main>
+<div class="bar" id="bar" hidden><div class="in" id="barin"></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script>
+"use strict";
+const app=document.getElementById("app"),sub=document.getElementById("sub"),who=document.getElementById("who"),bar=document.getElementById("bar"),barin=document.getElementById("barin");
+const C="①②③④⑤";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const PAD=/[?&]pad\b/.test(location.search);
+const toTop=()=>scrollTo({top:0});
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ---------- 로그인: 웜업과 같은 이름 + 번호 4자리 ---------- */
+let ME=PAD?null:ls.get("wu-me",null),SIGNED=false;
+const FB={ok:false};
+const sidOf=n=>n.replace(/\s+/g,"").slice(0,20);
+function setMe(m){ME=m;SIGNED=!!m&&SIGNED;if(m){ls.set("wu-joined",1);if(!PAD)ls.set("wu-me",m)}else ls.del("wu-me");drawWho()}
+function drawWho(){who.hidden=!ME;if(ME)who.textContent=(PAD?"다음 친구 · ":"")+ME.name+(PAD?"":" · 나가기")}
+who.onclick=()=>{if(confirm(PAD?"다음 친구로 바꿀까요?":"로그아웃할까요?")){setMe(null);authScreen()}};
+async function initFB(){
+  try{firebase.initializeApp(window.FIREBASE_CONFIG);FB.db=firebase.firestore();
+    const cred=await firebase.auth().signInAnonymously();FB.uid=cred.user.uid;FB.ok=true}
+  catch(e){console.error("Firebase",e);FB.err=e}
+}
+async function signIn(name,pin,isNew){
+  for(let t=0;t<40&&!FB.ok&&!FB.err;t++)await new Promise(r=>setTimeout(r,250));
+  if(!FB.ok)return "offline";
+  const sid=sidOf(name),ts=firebase.firestore.FieldValue.serverTimestamp();
+  if(isNew){try{await FB.db.collection("warmupStudents").doc(sid).set({name,pin,status:"pending",createdAt:ts})}
+    catch(e){return e&&e.code==="permission-denied"?"taken":"offline"}}
+  try{await FB.db.collection("warmupLogins").doc(FB.uid).set({sid,pin,at:ts})}
+  catch(e){return e&&e.code==="permission-denied"?"bad":"offline"}
+  try{const d=await FB.db.collection("warmupStudents").doc(sid).get();const st=d.exists&&d.data().status;
+    if(st==="pending")return "pending";if(st==="closed")return "bad"}catch(e){}
+  SIGNED=true;return "ok";
+}
+async function gate(){
+  sub.textContent="확인하는 중이에요";app.innerHTML=`<div class="card"><p>잠깐만요, ${esc(ME.name)} 친구를 확인하고 있어요…</p></div>`;
+  const me=ME,r=await signIn(me.name,me.pin,false);if(ME!==me)return;
+  if(r==="ok")return home();
+  if(r==="bad"){setMe(null);return authScreen("들어올 수 없어요. 이름이나 번호가 틀렸거나, 선생님이 사용을 멈췄어요. 선생님께 말씀드려요.")}
+  if(r==="pending")return waitScreen();
+  app.innerHTML=`<div class="card"><p>인터넷 연결을 확인해 주세요.</p></div><button class="primary" id="rt">다시 시도하기</button>`;
+  app.querySelector("#rt").onclick=gate;
+}
+function waitScreen(){
+  sub.textContent="선생님 확인을 기다려요";bar.hidden=true;
+  app.innerHTML=`<div class="card"><span class="tag">가입 완료</span><h2>⏳ 선생님이 확인하고 있어요</h2>
+  <p><b>${esc(ME.name)}</b> 친구, 가입을 잘 마쳤어요! 선생님이 확인하면 바로 시작할 수 있어요.</p></div>
+  <button class="primary" id="ck">다시 확인하기</button>`;
+  app.querySelector("#ck").onclick=gate;
+}
+function authScreen(note){
+  sub.textContent="이름과 번호로 들어와요";bar.hidden=true;toTop();
+  let mode="in";
+  const draw=()=>{
+    app.innerHTML=`<div class="card">
+    <div class="tabs"><button data-m="in" class="${mode==="in"?"on":""}">로그인</button><button data-m="new" class="${mode==="new"?"on":""}">처음이에요</button></div>
+    <h2>${mode==="new"?"Welcome!":"Hello again!"}</h2>
+    <p class="mut small">${mode==="new"?"<b>꼭 내 진짜 이름으로</b> 가입해요. 선생님이 확인한 뒤에 시작할 수 있어요.":"웜업(Reading warm-up)에서 쓰는 <b>이름과 번호 4자리</b> 그대로 들어와요."}</p>
+    <label class="tag" for="nm">이름</label><input class="box" id="nm" maxlength="20" placeholder="예: 김민준" autocomplete="off">
+    <label class="tag" for="p1">${mode==="new"?"내 번호 만들기 (숫자 4자리)":"내 번호 (숫자 4자리)"}</label>
+    <input class="box" id="p1" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+    ${mode==="new"?`<label class="tag" for="p2">번호 한 번 더</label><input class="box" id="p2" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">`:""}
+    <p class="msg bad-t" id="am">${esc(note||"")}</p></div>
+    <button class="primary" id="ab">${mode==="new"?"가입하기":"들어가기"}</button>`;
+    app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;note="";draw()});
+    const nm=app.querySelector("#nm"),p1=app.querySelector("#p1"),p2=app.querySelector("#p2"),am=app.querySelector("#am"),ab=app.querySelector("#ab");
+    [p1,p2].forEach(x=>x&&(x.oninput=()=>{x.value=x.value.replace(/\D/g,"").slice(0,4)}));
+    ab.onclick=async()=>{
+      const name=nm.value.trim().replace(/\s+/g," "),pin=p1.value;
+      if(name.replace(/\s/g,"").length<2){am.textContent="이름을 2글자 이상 써 주세요.";return nm.focus()}
+      if(!/^\d{4}$/.test(pin)){am.textContent="번호는 숫자 4자리예요.";return p1.focus()}
+      if(mode==="new"&&p2.value!==pin){am.textContent="두 번호가 서로 달라요.";p2.value="";return p2.focus()}
+      ab.disabled=true;ab.textContent="확인 중…";
+      const r=await signIn(name,pin,mode==="new");
+      ab.disabled=false;ab.textContent=mode==="new"?"가입하기":"들어가기";
+      if(r==="ok"||r==="pending"){setMe({name,pin});return r==="ok"?home():waitScreen()}
+      am.textContent=r==="offline"?"인터넷 연결을 확인하고 다시 눌러 주세요.":r==="taken"?"이미 가입된 이름이에요. 내 이름이 맞으면 ‘로그인’에서 들어와요.":"이름이나 번호가 맞지 않아요. 잊어버렸으면 선생님께 물어봐요.";
+    };
+  };
+  draw();
+}
+
+/* ---------- 교재 목록 + 내 기록 ---------- */
+let CAT=[],MY={},GRADE=ls.get("fbi-grade","고1");
+const DATA={};
+async function loadUnit(k){if(!DATA[k]){const r=await fetch("data/"+k+".json");if(!r.ok)throw 0;DATA[k]=await r.json()}return DATA[k]}
+const unitName=u=>`${u.year}년 ${u.month} ${u.num}번`;
+async function loadMine(){
+  MY={};
+  const sid=sidOf(ME.name);
+  for(const r of ls.get("fbi-local-"+sid,[]))keep(r);
+  try{const q=await FB.db.collection("fbiResults").where("sid","==",sid).get();
+    q.docs.forEach(d=>keep({id:d.id,...d.data()}))}catch(e){console.warn("내 기록",e)}
+}
+function at(r){return r.at||(r.createdAt&&r.createdAt.seconds*1000)||0}
+function keep(r){const o=MY[r.unit];if(!o||at(r)>=at(o))MY[r.unit]=r}
+function status(r){
+  if(!r)return `<span class="st">아직</span>`;
+  const left=r.wrong.filter(n=>!(r.learned||[]).includes(n)).length;
+  return left?`<span class="st todo">${r.score}/${r.total} · 오답 ${left}개 남음</span>`:`<span class="st done">✓ ${r.score}/${r.total}</span>`;
+}
+async function home(){
+  sub.textContent=ME.name+" 친구, 오늘 푼 지문을 골라요";bar.hidden=true;toTop();
+  app.innerHTML=`<div class="card">불러오는 중…</div>`;
+  if(!CAT.length){try{CAT=await (await fetch("catalog.json")).json()}catch(e){app.innerHTML=`<div class="card">목록을 불러오지 못했어요. 새로고침해 주세요.</div>`;return}}
+  await flush();await loadMine();
+  const draw=()=>{
+    ls.set("fbi-grade",GRADE);
+    const list=CAT.filter(u=>u.grade===GRADE),years=[...new Set(list.map(u=>u.year))].sort().reverse();
+    app.innerHTML=`<div class="card"><h2>📘 FBI 교재 답 입력</h2><p class="mut small" style="margin:0">교재에서 문제를 다 푼 다음, 지문을 골라 답을 입력해요. 제출하면 바로 채점되고, 틀린 문제는 친절한 해설로 다시 공부해요.</p></div>
+    <div class="tabs">${["고1","고2"].map(g=>`<button data-g="${g}" class="${g===GRADE?"on":""}">${g} FBI</button>`).join("")}</div>
+    ${years.map(y=>`<div class="yr">${y}년 ${list.find(u=>u.year===y).month} 모의고사</div>`+list.filter(u=>u.year===y).map(u=>`
+      <button class="unit" data-k="${u.key}"><span class="no">${u.num}<small>${u.type}</small></span>
+      <span class="tx"><span class="tt">${esc(u.title)}</span><br><span class="sb">${unitName(u)} · 교재 ${u.page} · ${u.count}문제</span></span>${status(MY[u.key])}</button>`).join("")).join("")}`;
+    app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{GRADE=b.dataset.g;draw()});
+    app.querySelectorAll(".unit").forEach(b=>b.onclick=()=>openUnit(b.dataset.k));
+  };
+  draw();
+}
+async function openUnit(k){
+  let u;try{u=await loadUnit(k)}catch(e){alert("문제를 불러오지 못했어요. 인터넷을 확인해 주세요.");return}
+  const r=MY[k];
+  if(!r)return omr(u);
+  bar.hidden=true;toTop();sub.textContent=unitName(u);
+  const left=r.wrong.filter(n=>!(r.learned||[]).includes(n));
+  app.innerHTML=`<div class="card"><span class="tag">${unitName(u)} · ${u.type}</span><h2>${esc(u.title)}</h2>
+   <p class="mut small">지난번 점수: <b>${r.score} / ${r.total}</b> ${left.length?`· 아직 공부 안 한 오답 ${left.length}개`:"· 오답 학습 끝!"}</p></div>
+   ${left.length?`<button class="primary" id="go">오답 이어서 공부하기 (${left.length}개)</button>`:""}
+   <div class="row" style="margin-top:10px"><button class="ghost" id="rs">결과·해설 보기</button><button class="ghost" id="re">처음부터 다시 풀기</button></div>
+   <button class="ghost" id="bk" style="width:100%;margin-top:10px">← 목록으로</button>`;
+  if(left.length)app.querySelector("#go").onclick=()=>learn(u,r,0);
+  app.querySelector("#rs").onclick=()=>result(u,r);
+  app.querySelector("#re").onclick=()=>omr(u);
+  app.querySelector("#bk").onclick=home;
+}
+
+/* ---------- OMR ---------- */
+function omr(u){
+  toTop();sub.textContent=unitName(u)+" · 답 입력";
+  const dk=`fbi-draft-${sidOf(ME.name)}-${u.key}`,A=ls.get(dk,null)||Array(u.items.length).fill(null);
+  app.innerHTML=`<div class="card"><span class="tag">${unitName(u)} · 교재 ${u.page}</span><h2>${esc(u.title)}</h2>
+   <p class="mut small" style="margin:0">교재에 푼 답을 그대로 표시해요. 고른 번호를 한 번 더 누르면 지워져요.</p></div>
+   <div class="omr">${u.items.map((it,i)=>`<div class="q"><span class="lb ${i?"":"o"}">${i?it.n-1+"번":"원문제"}</span>
+     <span class="bub" role="group" aria-label="${i?it.n-1+"번":"원문제"}">${[...C].map((c,j)=>`<button data-i="${i}" data-j="${j}" aria-label="${c}" class="${A[i]===j?"on":""}">${j+1}</button>`).join("")}</span></div>`).join("")}</div>`;
+  const cnt=()=>A.filter(x=>x!=null).length;
+  const drawBar=()=>{bar.hidden=false;barin.innerHTML=`<button class="ghost" id="bk">←</button><button class="primary" id="sb">제출하기 (${cnt()}/${A.length})</button>`;
+    barin.querySelector("#bk").onclick=()=>{bar.hidden=true;home()};barin.querySelector("#sb").onclick=submit};
+  app.querySelectorAll(".bub button").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,j=+b.dataset.j;A[i]=A[i]===j?null:j;ls.set(dk,A);
+    b.parentElement.querySelectorAll("button").forEach(x=>x.classList.toggle("on",A[i]===+x.dataset.j));drawBar()});
+  drawBar();
+  async function submit(){
+    const blank=A.map((x,i)=>x==null?(i?i+"번":"원문제"):null).filter(Boolean);
+    if(blank.length&&!confirm(`아직 안 고른 문제가 있어요: ${blank.join(", ")}\n이대로 제출할까요? (안 고른 문제는 틀린 것으로 채점돼요)`))return;
+    const sb=barin.querySelector("#sb");sb.disabled=true;sb.textContent="채점 중…";
+    const wrong=u.items.map((it,i)=>A[i]===it.ans?null:it.n).filter(x=>x!=null);
+    const data={sid:sidOf(ME.name),name:ME.name,uid:FB.uid||"",unit:u.key,grade:u.grade,title:unitName(u)+" · "+u.title,
+      answers:A.map(x=>x==null?-1:x),score:u.items.length-wrong.length,total:u.items.length,wrong,learned:[],retry:{},done:wrong.length===0,at:Date.now(),
+      date:new Date(Date.now()+9*36e5).toISOString().slice(0,10)};
+    const r=await save(data);ls.del(dk);MY[u.key]=r;bar.hidden=true;result(u,r,true);
+  }
+}
+/* 저장: Firebase 에 넣고, 실패하면 기기에 모아 두었다가 다음에 다시 보내요 */
+function localPut(r){const k="fbi-local-"+r.sid,L=ls.get(k,[]).filter(x=>x.lid!==r.lid);L.push(r);ls.set(k,L.slice(-60))}
+async function save(data){
+  const r={...data,lid:data.lid||Math.random().toString(36).slice(2)};
+  try{const ref=await FB.db.collection("fbiResults").add({...r,createdAt:firebase.firestore.FieldValue.serverTimestamp()});r.id=ref.id}
+  catch(e){console.warn("저장 실패, 기기에 보관",e);r.pending=true}
+  localPut(r);return r;
+}
+async function patch(r,fields){
+  Object.assign(r,fields);localPut(r);
+  if(r.id&&!r.pending){try{await FB.db.collection("fbiResults").doc(r.id).update({...fields,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){console.warn(e)}}
+}
+async function flush(){
+  if(!FB.ok||!ME)return;const k="fbi-local-"+sidOf(ME.name),L=ls.get(k,[]);let ch=false;
+  for(const r of L)if(r.pending){try{const {pending,id,...d}=r;d.uid=FB.uid;const ref=await FB.db.collection("fbiResults").add({...d,createdAt:firebase.firestore.FieldValue.serverTimestamp()});r.id=ref.id;delete r.pending;ch=true}catch(e){break}}
+  if(ch)ls.set(k,L);
+}
+
+/* ---------- 결과 ---------- */
+function result(u,r,fresh){
+  toTop();bar.hidden=true;sub.textContent=unitName(u)+" · 결과";
+  const left=r.wrong.filter(n=>!(r.learned||[]).includes(n)),pct=r.score/r.total;
+  const msg=pct===1?"🎉 전부 맞았어요! 완벽해요!":pct>=.8?"👏 아주 잘했어요!":pct>=.5?"💪 좋아요! 틀린 문제만 같이 정리해요.":"🌱 괜찮아요. 틀린 문제를 하나씩 이해하면 돼요.";
+  app.innerHTML=`<div class="card score"><span class="tag">${unitName(u)}</span>
+    <div class="big" style="margin-top:10px">${r.score}<small> / ${r.total}</small></div>
+    <p style="font-weight:800;margin:10px 0 0">${msg}</p>
+    ${r.pending?`<p class="mut small">인터넷이 불안해서 기기에 먼저 저장했어요. 다음에 들어오면 선생님께 자동으로 보내져요.</p>`:fresh?`<p class="mut small">선생님께 결과가 전송됐어요.</p>`:""}</div>
+   <div class="card"><b>문제별 결과</b> <span class="mut small">· 번호를 누르면 해설을 볼 수 있어요</span>
+    <div class="grid">${u.items.map((it,i)=>{const x=r.wrong.includes(it.n),f=x&&(r.learned||[]).includes(it.n);
+      return `<button data-i="${i}" class="${x?(f?"fix":"x"):""}"><b>${x?(f?"✎":"✗"):"○"}</b>${i?i+"번":"원문제"}</button>`}).join("")}</div>
+    <p class="mut small" style="margin:10px 0 0">○ 맞음 · ✗ 틀림 · ✎ 오답 학습 완료</p></div>
+   ${left.length?`<button class="primary" id="go">틀린 문제 공부하기 (${left.length}개) →</button>`:""}
+   <button class="ghost" id="bk" style="width:100%;margin-top:10px">← 목록으로</button>`;
+  app.querySelectorAll(".grid button").forEach(b=>b.onclick=()=>view(u,r,+b.dataset.i));
+  if(left.length)app.querySelector("#go").onclick=()=>learn(u,r,0);
+  app.querySelector("#bk").onclick=home;
+}
+
+/* ---------- 친절한 해설 ---------- */
+const TIPS=[
+ [/본문에 없/,"본문에 없는 내용","글 어디에도 나오지 않는 말이에요. 그럴듯해 보여도, 본문에서 근거 문장을 찾을 수 없으면 답이 될 수 없어요."],
+ [/반대/,"반대로 읽기","본문과 거꾸로 말하고 있어요. 늘다↔줄다, 좋다↔나쁘다, 원인↔결과처럼 방향이 맞는지 꼭 확인해요."],
+ [/지엽/,"지엽","본문에 나오긴 하지만 예시나 세부 내용 한 부분만 말해요. 주제·제목·요지는 글 전체를 덮어야 해요."],
+ [/너무 넓/,"너무 넓음","글이 실제로 다룬 것보다 범위가 너무 커요. 글이 말한 만큼만 말하는 선지를 골라요."],
+ [/단어 함정/,"단어 함정","본문에 나온 단어를 그대로 가져와서 낯익어 보이게 만든 함정이에요. 단어가 보인다고 고르지 말고, 뜻이 본문과 맞는지 봐요."],
+ [/단어 착각/,"단어 착각","비슷해 보이는 단어나 뜻을 헷갈리게 만든 선지예요. 단어 뜻을 정확히 다시 확인해요."],
+ [/절반만/,"절반만 맞음","한쪽은 맞지만 나머지가 틀렸어요. 선지는 처음부터 끝까지 전부 맞아야 정답이에요."],
+ [/둘 다 틀/,"둘 다 틀림","(A), (B) 두 칸 모두 본문과 맞지 않아요. 요약문은 두 칸을 따로따로 확인해요."],
+ [/\((A|B|C)\)/,"한 칸이 틀림","(A), (B) 중 한 칸이 본문과 맞지 않아요. 한 칸만 맞아서는 정답이 될 수 없어요."],
+ [/가장 헷갈/,"가장 헷갈림","제일 헷갈리는 오답이에요. 정답과 어디가 다른지 아래 설명으로 한 번 더 비교해 봐요."],
+ [/대명사/,"대명사 단서","this, they, it, such 같은 말이 무엇을 가리키는지 따라가면 알맞은 자리가 보여요."],
+ [/연결어/,"연결어 단서","However, For instance, As a result 같은 연결어가 앞뒤 관계(반대·예시·결과)를 알려 줘요."],
+ [/흐름 끊/,"흐름 끊기","이 자리에 넣으면 앞뒤 문장의 이야기가 이어지지 않아요."],
+ [/과장/,"과장","본문보다 지나치게 강하게(항상, 모든, 절대) 말하고 있어요."],
+];
+function tipOf(o){for(const[re,t,d]of TIPS)if(re.test(o.typ||"")||re.test(o.why||""))return {t,d};return null}
+const trivial=w=>!w||/^\s*(정답\.?|O|✓)\s*$/.test(w.replace(/<[^>]+>/g,""));
+function evHTML(ev,head){if(!ev||!ev.length)return "";
+  return `<div class="ev"><div class="eh">${head||"📖 본문 근거"} ${ev.map(e=>e[0]).join("")}</div>${ev.map(e=>`<p class="ee"><b>${e[0]}</b> ${e[1]}</p><p class="ek">${e[2]}</p>`).join("")}</div>`}
+function qHead(u,it,i){return `<span class="tag">${unitName(u)} · ${i?i+"번":"원문제"}</span>
+  <p class="stem">${it.stem}</p>${it.extra||""}${it.passage?`<details class="more"><summary>원래 문제 지문 보기</summary><div class="qbox">${it.passage}</div></details>`:""}`}
+function optLine(o,j){return `<span class="c">${C[j]}</span><span>${o.en}${o.kr&&o.kr!==o.en?`<span class="k">${o.kr}</span>`:""}</span>`}
+function explain(it,pick){
+  const a=it.opts[it.ans];let h="";
+  if(pick!=null&&pick>=0&&pick!==it.ans){const o=it.opts[pick],tp=tipOf(o);
+    h+=`<div class="exc bad"><div class="h">✗ 내가 고른 답 ${C[pick]} — 왜 틀렸을까?</div>
+     <div class="en">${o.en}</div>${o.kr&&o.kr!==o.en?`<div class="kr">${o.kr}</div>`:""}
+     ${tp?`<div class="tip"><b class="t">${tp.t}</b>${tp.d}</div>`:""}
+     ${trivial(o.why)||(tp&&o.why.replace(/<[^>]+>/g,"").trim().length<=12)?"":`<div class="why">${o.why}</div>`}${o.easy?`<div class="ez">💡 ${o.easy}</div>`:""}
+     ${evHTML(o.ev,"📖 본문은 이렇게 말해요")}</div>`}
+  else if(pick===-1)h+=`<div class="exc bad"><div class="h">✗ 답을 고르지 않았어요</div><div class="why">빈칸으로 두면 틀린 것으로 채점돼요. 아래 정답 설명을 같이 봐요.</div></div>`;
+  h+=`<div class="exc good"><div class="h">✓ 정답 ${C[it.ans]} — 왜 정답일까?</div>
+    <div class="en">${a.en}</div>${a.kr&&a.kr!==a.en?`<div class="kr">${a.kr}</div>`:""}
+    ${trivial(a.why)?`<div class="why">아래 본문 근거 문장이 이 선지와 같은 말을 하고 있어요.</div>`:`<div class="why">${a.why}</div>`}
+    ${a.easy?`<div class="ez">💡 쉽게 말하면 — ${a.easy}</div>`:""}${evHTML(a.ev)}</div>`;
+  const others=it.opts.map((o,j)=>j===it.ans||j===pick?"":`<div class="mini"><b>${C[j]}</b> ${o.en}${o.kr&&o.kr!==o.en?` <span class="mut">(${o.kr})</span>`:""}<br>${(t=>t?`<b class="bad-t">${t.t}</b> · `:"")(tipOf(o))}${trivial(o.why)?"":o.why}</div>`).join("");
+  if(others.trim())h+=`<details class="more"><summary>다른 선지는 왜 틀렸을까? (펼치기)</summary>${others}</details>`;
+  return h;
+}
+/* 해설만 보기 (결과 화면에서 번호 누름) */
+function view(u,r,i){
+  toTop();const it=u.items[i],p=r.answers[i];
+  app.innerHTML=`<div class="card">${qHead(u,it,i)}</div><div class="card">
+   ${p===it.ans?`<p class="good-t" style="font-weight:900;margin:0">○ 맞혔어요! 정답 근거를 한 번 더 확인해요.</p>`:""}
+   ${(r.retry||{})[it.n]!=null?`<p class="mut small">다시 풀기에서 고른 답: ${C[r.retry[it.n]]} ${r.retry[it.n]===it.ans?"(맞음)":"(틀림)"}</p>`:""}
+   ${explain(it,p)}</div>
+   <div class="row"><button class="ghost" id="pv" ${i?"":"disabled"}>← 이전</button><button class="ghost" id="nx" ${i<u.items.length-1?"":"disabled"}>다음 →</button></div>
+   <button class="primary" id="bk" style="margin-top:10px">결과로 돌아가기</button>`;
+  app.querySelector("#pv").onclick=()=>view(u,r,i-1);app.querySelector("#nx").onclick=()=>view(u,r,i+1);
+  app.querySelector("#bk").onclick=()=>result(u,r);
+}
+
+/* ---------- 오답 학습: 힌트 보고 다시 풀기 → 친절한 해설 ---------- */
+function learn(u,r,k){
+  const left=r.wrong.filter(n=>!(r.learned||[]).includes(n));
+  if(!left.length)return finish(u,r);
+  const n=left[Math.min(k,left.length-1)],i=u.items.findIndex(x=>x.n===n),it=u.items[i],was=r.answers[i];
+  const total=r.wrong.length,doneN=total-left.length;
+  toTop();bar.hidden=true;sub.textContent=`오답 학습 ${doneN+1} / ${total}`;
+  let pick=null,hint=false;
+  const a=it.opts[it.ans];
+  const draw=()=>{
+    app.innerHTML=`<div class="prog"><i style="width:${doneN/total*100}%"></i></div>
+    <div class="card">${qHead(u,it,i)}
+     <p class="mut small" style="margin:12px 0 0">🔁 한 번 더 풀어 봐요. 점선으로 된 건 처음에 고른 답이에요.</p>
+     ${it.opts.map((o,j)=>`<button class="opt ${j===was?"was":""} ${pick===j?"pick":""}" data-j="${j}">${optLine(o,j)}</button>`).join("")}
+     ${hint?`<div class="hintbox"><b>💡 힌트</b> — 이 문장을 다시 읽어 봐요.${(a.ev||[]).slice(0,2).map(e=>`<p class="ee"><b>${e[0]}</b> ${e[1]}</p><p class="mut small" style="margin:0">${e[2]}</p>`).join("")}</div>`
+       :(a.ev&&a.ev.length?`<button class="ghost" id="hn" style="width:100%;margin-top:6px">💡 힌트 보기 (근거 문장)</button>`:"")}
+    </div>
+    <button class="primary" id="ck" ${pick==null?"disabled":""}>이 답으로 확인하기</button>`;
+    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;draw()});
+    const hn=app.querySelector("#hn");if(hn)hn.onclick=()=>{hint=true;draw()};
+    app.querySelector("#ck").onclick=check;
+  };
+  async function check(){
+    const ok=pick===it.ans,retry={...(r.retry||{}),[n]:pick},hints={...(r.hints||{}),[n]:hint};
+    patch(r,{retry,hints});
+    toTop();
+    app.innerHTML=`<div class="prog"><i style="width:${(doneN+1)/total*100}%"></i></div>
+    <div class="card center">${ok?`<div class="cheer">🎉</div><h2 class="good-t">맞았어요!</h2><p class="mut small" style="margin:0">이번엔 정답을 찾았어요. 왜 정답인지 확실히 정리하고 넘어가요.</p>`
+      :`<div class="cheer">🤔</div><h2 class="bad-t">아쉬워요!</h2><p class="mut small" style="margin:0">괜찮아요. 아래 설명을 천천히 읽으면 왜 그런지 알 수 있어요.</p>`}</div>
+    <div class="card">${qHead(u,it,i)}${explain(it,ok?was:pick)}</div>
+    <button class="primary" id="nx">이해했어요 ${left.length>1?"→ 다음 문제":"→ 마무리"}</button>`;
+    app.querySelector("#nx").onclick=async()=>{
+      const learned=[...new Set([...(r.learned||[]),n])];
+      await patch(r,{learned,done:learned.length>=r.wrong.length,learnedAt:Date.now()});
+      learn(u,r,0);
+    };
+  }
+  draw();
+}
+function finish(u,r){
+  toTop();sub.textContent="오답 학습 완료";
+  const re=r.retry||{},fixed=r.wrong.filter(n=>re[n]===u.items.find(x=>x.n===n).ans).length;
+  app.innerHTML=`<div class="card score"><div class="cheer">🏆</div><h2>오답 학습 끝!</h2>
+   <p>틀린 ${r.wrong.length}문제 중 <b>${fixed}문제</b>를 다시 풀어서 맞혔어요.</p>
+   <p class="mut small">선생님께 학습 기록이 전송됐어요. 수고했어요, ${esc(ME.name)}!</p></div>
+   <button class="primary" id="rs">결과·해설 다시 보기</button>
+   <button class="ghost" id="bk" style="width:100%;margin-top:10px">← 목록으로</button>`;
+  app.querySelector("#rs").onclick=()=>result(u,r);app.querySelector("#bk").onclick=home;
+}
+
+/* ---------- 시작 ---------- */
+drawWho();
+initFB().then(()=>{ME?gate():authScreen()});
+</script>
+</body>
+</html>

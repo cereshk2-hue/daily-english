@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FBI OMR 선생님 페이지</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ff,#17151f);--card:light-dark(#fff,#24212f);--ink:light-dark(#221d33,#f1edff);--mut:light-dark(#6f6888,#aaa3c2);--line:light-dark(#e3ddf7,#3a3550);--main:#5b3fd6;--main2:light-dark(#ece6ff,#352c5e);--ok:light-dark(#13874a,#4fd28a);--okbg:light-dark(#e6f7ed,#173826);--no:light-dark(#d23a3a,#ff7a7a);--nobg:light-dark(#fdecec,#3d1d1f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Noto Sans KR",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:8px 14px;font-weight:700;background:var(--main2)}
+button.primary{background:var(--main);color:#fff}
+header{background:var(--main);color:#fff;padding:14px 16px}
+header .in{max-width:1200px;margin:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:20px}header button{background:rgba(255,255,255,.18);color:#fff}
+header .sp{flex:1}
+main{max-width:1200px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.mut{color:var(--mut)}.small{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:26px;color:var(--main)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+.filters select,.filters input{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button.on{background:var(--main);color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--main2);font-size:13px;white-space:nowrap}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--main2)}
+.sc{font-weight:900;white-space:nowrap}
+.x{display:inline-block;min-width:24px;text-align:center;border-radius:6px;padding:0 4px;margin:1px;font-size:13px;font-weight:700;background:var(--nobg);color:var(--no)}
+.x.f{background:var(--okbg);color:var(--ok)}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;background:var(--main2)}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.no{background:var(--nobg);color:var(--no)}
+.det td{background:var(--bg)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.ig div{border-radius:10px;padding:6px 8px;font-size:13px;background:var(--okbg)}
+.ig div.w{background:var(--nobg)}
+.bars .it{display:grid;grid-template-columns:70px 1fr 160px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.bars .bg{height:14px;background:var(--main2);border-radius:8px;overflow:hidden}.bars .bg i{display:block;height:100%;background:var(--no)}
+.login{max-width:420px;margin:40px auto;text-align:center}
+#qr{display:inline-block;background:#fff;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>📘 FBI OMR 선생님 페이지</h1><span class="sp"></span><button id="link" hidden>학생 주소·QR</button><button id="out" hidden>로그아웃</button></div></header>
+<main id="app"><div class="card">불러오는 중…</div></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+"use strict";
+const TEACHER="cereshk2@gmail.com",C="①②③④⑤";
+const app=document.getElementById("app"),out=document.getElementById("out"),lk=document.getElementById("link");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+firebase.initializeApp(window.FIREBASE_CONFIG);
+const auth=firebase.auth(),db=firebase.firestore();
+let rows=[],CAT=[],DATA={},unsub=null,open=null,VIEW="list";
+const today=()=>new Date(Date.now()+9*36e5).toISOString().slice(0,10);
+const F={date:"",grade:"",unit:"",q:""};
+const tsOf=r=>(r.createdAt&&r.createdAt.seconds*1000)||r.at||0;
+const when=r=>{const d=new Date(tsOf(r)+9*36e5);return d.toISOString().slice(5,16).replace("T"," ")};
+const uName=k=>{const u=CAT.find(c=>c.key===k);return u?`${u.grade} ${u.year.slice(2)}년 ${u.month} ${u.num}번`:k};
+
+out.onclick=()=>auth.signOut();
+lk.onclick=()=>{const url=new URL("./",location.href).href,pad=url+"?pad";
+  app.insertAdjacentHTML("afterbegin",`<div class="card" id="qrc"><b>학생 주소</b><p><a href="${url}" target="_blank">${url}</a></p>
+  <p class="mut small">학원 공용 패드는 <a href="${pad}" target="_blank">${pad}</a> (로그인을 기억하지 않아요)</p><div id="qr"></div>
+  <p class="mut small">웜업과 같은 이름·번호로 들어와요. 새로 가입한 학생은 웜업 선생님 페이지의 학생 목록에서 승인해 주세요.</p><button id="qx">닫기</button></div>`);
+  new QRCode(document.getElementById("qr"),{text:url,width:180,height:180});document.getElementById("qx").onclick=()=>document.getElementById("qrc").remove()};
+
+function login(msg){
+  out.hidden=lk.hidden=true;
+  app.innerHTML=`<div class="card login"><h2>선생님 로그인</h2><p class="mut">학원 구글 계정(${TEACHER})으로 로그인해 주세요.</p>
+  <button class="primary" id="gl">구글 계정으로 로그인</button><p class="mut" id="lm">${esc(msg||"")}</p></div>`;
+  app.querySelector("#gl").onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}
+    catch(e){app.querySelector("#lm").textContent="로그인하지 못했어요. 팝업이 막혔다면 허용해 주세요."}};
+}
+auth.onAuthStateChanged(async u=>{
+  if(!u||u.isAnonymous)return login();
+  if((u.email||"").toLowerCase()!==TEACHER){await auth.signOut();return login("선생님 계정("+TEACHER+")으로 로그인해 주세요.")}
+  out.hidden=lk.hidden=false;
+  try{CAT=await (await fetch("catalog.json")).json()}catch(e){}
+  listen();
+});
+function listen(){
+  if(unsub)unsub();
+  unsub=db.collection("fbiResults").orderBy("createdAt","desc").limit(1000).onSnapshot(s=>{
+    rows=s.docs.map(d=>({id:d.id,...d.data()}));draw()},
+    e=>{console.error(e);app.innerHTML=`<div class="card"><b>기록을 읽지 못했어요.</b><br>Firebase 보안 규칙에 <code>fbiResults</code> 부분을 추가했는지 확인해 주세요.<br><small class="mut">${esc(e.message)}</small></div>`});
+}
+async function unit(k){if(!DATA[k]){try{DATA[k]=await (await fetch("data/"+k+".json")).json()}catch(e){DATA[k]=null}}return DATA[k]}
+
+function filtered(){
+  const q=F.q.trim();
+  return rows.filter(r=>(!F.date||r.date===F.date)&&(!F.grade||r.grade===F.grade)&&(!F.unit||r.unit===F.unit)&&(!q||(r.name||"").includes(q)));
+}
+function draw(){
+  const L=filtered(),units=[...new Set(rows.map(r=>r.unit))].sort();
+  const ppl=new Set(L.map(r=>r.sid)).size,avg=L.length?Math.round(L.reduce((s,r)=>s+r.score/r.total,0)/L.length*100):0;
+  const pend=L.filter(r=>r.wrong&&r.wrong.length&&(r.learned||[]).length<r.wrong.length).length;
+  app.innerHTML=`<div class="stats"><div class="stat">제출<b>${L.length}</b></div><div class="stat">학생<b>${ppl}</b></div><div class="stat">평균 정답률<b>${avg}%</b></div><div class="stat">오답 학습 안 끝남<b>${pend}</b></div></div>
+  <div class="filters">
+   <input type="date" id="fd" value="${F.date}"><button id="td">오늘</button><button id="al">전체 날짜</button>
+   <select id="fg"><option value="">고1+고2</option><option ${F.grade==="고1"?"selected":""}>고1</option><option ${F.grade==="고2"?"selected":""}>고2</option></select>
+   <select id="fu"><option value="">모든 지문</option>${units.map(k=>`<option value="${k}" ${F.unit===k?"selected":""}>${uName(k)}</option>`).join("")}</select>
+   <input id="fq" placeholder="이름 검색" value="${esc(F.q)}" style="width:120px">
+   <button id="csv">엑셀(CSV) 받기</button></div>
+  <div class="tabs"><button data-v="list" class="${VIEW==="list"?"on":""}">제출 목록</button><button data-v="item" class="${VIEW==="item"?"on":""}">문항별 오답률</button><button data-v="stu" class="${VIEW==="stu"?"on":""}">학생별</button></div>
+  <div id="body"></div>`;
+  const $=s=>app.querySelector(s);
+  $("#fd").onchange=e=>{F.date=e.target.value;draw()};$("#td").onclick=()=>{F.date=today();draw()};$("#al").onclick=()=>{F.date="";draw()};
+  $("#fg").onchange=e=>{F.grade=e.target.value;draw()};$("#fu").onchange=e=>{F.unit=e.target.value;draw()};
+  $("#fq").oninput=e=>{F.q=e.target.value;clearTimeout(window.__t);window.__t=setTimeout(()=>{draw();const f=$("#fq")||app.querySelector("#fq");f.focus();f.setSelectionRange(f.value.length,f.value.length)},300)};
+  $("#csv").onclick=()=>csv(L);
+  app.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;draw()});
+  ({list:drawList,item:drawItems,stu:drawStu})[VIEW](L,$("#body"));
+}
+function wrongCells(r){const re=r.retry||{},ln=r.learned||[];
+  return (r.wrong||[]).map(n=>`<span class="x ${re[n]!=null&&ln.includes(n)?"f":""}" title="${re[n]!=null?"다시 풀기: "+C[re[n]]:""}">${n===1?"원":n-1}</span>`).join("")||`<span class="pill ok">만점</span>`}
+function learnPill(r){const w=(r.wrong||[]).length,l=(r.learned||[]).length;if(!w)return "";
+  return l>=w?`<span class="pill ok">완료</span>`:l?`<span class="pill">${l}/${w}</span>`:`<span class="pill no">안 함</span>`}
+function drawList(L,el){
+  if(!L.length){el.innerHTML=`<div class="card mut">아직 제출이 없어요.</div>`;return}
+  el.innerHTML=`<table><tr><th>시간</th><th>이름</th><th>지문</th><th>점수</th><th>틀린 번호 <span class="mut small">(초록=다시 풀어 맞힘)</span></th><th>오답 학습</th></tr>
+  ${L.map(r=>`<tr class="r" data-id="${r.id}"><td class="small">${when(r)}</td><td><b>${esc(r.name)}</b></td><td>${uName(r.unit)}</td>
+   <td class="sc">${r.score}/${r.total}</td><td>${wrongCells(r)}</td><td>${learnPill(r)}</td></tr>
+   ${open===r.id?`<tr class="det"><td colspan="6" id="dt">불러오는 중…</td></tr>`:""}`).join("")}</table>`;
+  el.querySelectorAll("tr.r").forEach(t=>t.onclick=()=>{open=open===t.dataset.id?null:t.dataset.id;draw()});
+  if(open){const r=L.find(x=>x.id===open);if(r)detail(r)}
+}
+async function detail(r){
+  const u=await unit(r.unit),el=document.getElementById("dt");if(!el)return;
+  if(!u){el.textContent="문제 정보를 불러오지 못했어요.";return}
+  const re=r.retry||{};
+  el.innerHTML=`<p class="small mut" style="margin:0 0 8px">${esc(u.title)} · 교재 ${u.page} · 칸 위 = 학생 답 / 정답</p>
+  <div class="ig">${u.items.map((it,i)=>{const a=r.answers[i],w=a!==it.ans;
+    return `<div class="${w?"w":""}"><b>${i?i+"번":"원문제"}</b><br>${a>=0?C[a]:"빈칸"} / ${C[it.ans]}${w&&re[it.n]!=null?`<br><span class="small">재도전 ${C[re[it.n]]} ${re[it.n]===it.ans?"✓":"✗"}${(r.hints||{})[it.n]?" · 힌트":""}</span>`:""}</div>`}).join("")}</div>
+  <p style="margin:10px 0 0"><button id="del">이 기록 지우기</button></p>`;
+  el.querySelector("#del").onclick=async e=>{e.stopPropagation();if(!confirm(r.name+" 학생의 이 기록을 지울까요?"))return;
+    try{await db.collection("fbiResults").doc(r.id).delete();open=null}catch(err){alert("지우지 못했어요: "+err.message)}};
+}
+async function drawItems(L,el){
+  const by={};L.forEach(r=>{(by[r.unit]=by[r.unit]||[]).push(r)});
+  const keys=Object.keys(by).sort();
+  if(!keys.length){el.innerHTML=`<div class="card mut">아직 제출이 없어요.</div>`;return}
+  el.innerHTML=keys.map(k=>`<div class="card" id="u-${k}"><b>${uName(k)}</b> <span class="mut small">· ${by[k].length}명</span><div class="bars">불러오는 중…</div></div>`).join("");
+  for(const k of keys){
+    const u=await unit(k),box=el.querySelector(`#u-${CSS.escape(k)} .bars`);if(!box||!u)continue;
+    const R=by[k],n=R.length;
+    box.insertAdjacentHTML("beforebegin",`<span class="mut small"> · ${esc(u.title)} · 평균 ${(R.reduce((s,r)=>s+r.score,0)/n).toFixed(1)}/${u.items.length}</span>`);
+    box.innerHTML=u.items.map((it,i)=>{const pk=[0,0,0,0,0];let w=0;R.forEach(r=>{const a=r.answers[i];if(a!==it.ans){w++;if(a>=0)pk[a]++}});
+      const top=pk.map((c,j)=>[c,j]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0])[0];
+      return `<div class="it"><b>${i?i+"번":"원문제"}</b><div class="bg"><i style="width:${w/n*100}%"></i></div><span class="small">${Math.round(w/n*100)}% 틀림${top?` · 많이 고른 오답 ${C[top[1]]}(${top[0]}명)`:""}</span></div>`}).join("");
+  }
+}
+function drawStu(L,el){
+  const by={};L.forEach(r=>{(by[r.sid]=by[r.sid]||[]).push(r)});
+  const S=Object.values(by).sort((a,b)=>a[0].name.localeCompare(b[0].name,"ko"));
+  if(!S.length){el.innerHTML=`<div class="card mut">아직 제출이 없어요.</div>`;return}
+  el.innerHTML=`<table><tr><th>이름</th><th>푼 지문</th><th>평균 정답률</th><th>오답 학습 안 끝난 지문</th><th>최근 제출</th></tr>${S.map(R=>{
+    const avg=Math.round(R.reduce((s,r)=>s+r.score/r.total,0)/R.length*100),left=R.filter(r=>(r.wrong||[]).length>(r.learned||[]).length);
+    return `<tr><td><b>${esc(R[0].name)}</b></td><td>${new Set(R.map(r=>r.unit)).size}</td><td>${avg}%</td><td class="small">${left.map(r=>uName(r.unit)).join(", ")||`<span class="pill ok">없음</span>`}</td><td class="small">${when(R[0])}</td></tr>`}).join("")}</table>`;
+}
+async function csv(L){
+  for(const k of new Set(L.map(r=>r.unit)))await unit(k);
+  const head=["날짜","시간","이름","학년","지문","점수","만점","틀린 번호","다시 풀어 맞힌 번호","오답 학습 완료"];
+  const lines=[head,...L.map(r=>{const re=r.retry||{};const fix=[];
+    return [r.date,when(r).slice(6),r.name,r.grade,uName(r.unit),r.score,r.total,(r.wrong||[]).map(n=>n===1?"원문제":n-1).join(" "),
+      (r.wrong||[]).filter(n=>re[n]!=null&&DATA[r.unit]&&DATA[r.unit].items.find(x=>x.n===n).ans===re[n]).map(n=>n===1?"원문제":n-1).join(" "),
+      (r.wrong||[]).length<=(r.learned||[]).length?"O":"X"]})];
+  const s="\ufeff"+lines.map(l=>l.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/csv"}));a.download=`FBI_OMR_${F.date||"전체"}.csv`;a.click();
+}
+</script>
+</body>
+</html>
